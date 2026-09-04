@@ -820,6 +820,7 @@ avr8_base_device::avr8_base_device(const machine_config &mconfig, const char *ta
 	, m_addr_mask((addr_mask << 1) | 1)
 	, m_sleeping(false)
 	, m_sei_delay_pending(false)
+	, m_pc_bytes((addr_mask > 0xffff) ? 3 : 2)
 {
 }
 
@@ -1315,6 +1316,24 @@ inline uint8_t avr8_base_device::pop()
 	return m_data->read_byte(sp);
 }
 
+inline void avr8_base_device::push_pc(uint32_t word_addr)
+{
+	push(word_addr & 0x00ff);
+	push((word_addr >> 8) & 0x00ff);
+	if (m_pc_bytes > 2)
+		push((word_addr >> 16) & 0x00ff);
+}
+
+inline uint32_t avr8_base_device::pop_pc()
+{
+	uint32_t word_addr = 0;
+	if (m_pc_bytes > 2)
+		word_addr = uint32_t(pop()) << 16;
+	word_addr |= uint32_t(pop()) << 8;
+	word_addr |= pop();
+	return word_addr;
+}
+
 //**************************************************************************
 //  IRQ HANDLING
 //**************************************************************************
@@ -1444,9 +1463,7 @@ void avr8_base_device::fire_interrupts()
 			LOGMASKED(LOG_INTERRUPTS, "firing interrupt vector %d => intidx %d\n", vector, intidx);
 
 			m_r[SREG] &= ~SREG_MASK_I;
-			push((m_pc >> 1) & 0x00ff);
-			push((m_pc >> 9) & 0x00ff);
-			// TODO: 24-bit address pushes for 2560 and friends that use bigger flash space
+			push_pc(m_pc >> 1);
 
 			m_pc = vector * (2 * vector_size_in_words());
 
