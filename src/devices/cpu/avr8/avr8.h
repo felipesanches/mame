@@ -779,6 +779,7 @@ protected:
 	uint32_t m_addr_mask;
 	bool m_sleeping;
 	bool m_sei_delay_pending;
+	uint8_t m_pc_bytes;
 
 	// other internal states
 	int m_icount;
@@ -817,6 +818,9 @@ protected:
 	 * then disable it.
 	 */
 	void clear_interrupt(uint8_t intidx);
+
+	void push_pc(uint32_t word_addr);
+	uint32_t pop_pc();
 
 	// ops
 	void populate_ops();
