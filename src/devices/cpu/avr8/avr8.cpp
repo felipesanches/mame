@@ -821,6 +821,7 @@ avr8_base_device::avr8_base_device(const machine_config &mconfig, const char *ta
 	, m_sleeping(false)
 	, m_sei_delay_pending(false)
 	, m_pc_bytes((addr_mask > 0xffff) ? 3 : 2)
+	, m_powered_up(false)
 {
 }
 
@@ -1098,6 +1099,7 @@ void avr8_base_device::device_start()
 	save_item(NAME(m_addr_mask));
 	save_item(NAME(m_sleeping));
 	save_item(NAME(m_sei_delay_pending));
+	save_item(NAME(m_powered_up));
 	save_item(NAME(m_opcycles));
 
 	// set our instruction counter
@@ -1202,10 +1204,14 @@ void avr8_base_device::device_reset()
 		LOGMASKED(LOG_BOOT, "AVR Boot loader section size: %d words\n", m_boot_size);
 	}
 
+	const uint8_t mcusr = m_r[MCUSR];
 	for (int i = 0; i < 0x200; i++)
 	{
 		m_r[i] = 0;
 	}
+
+	m_r[MCUSR] = m_powered_up ? (mcusr | EXTRF) : PORF;
+	m_powered_up = true;
 
 	m_sleeping = false;
 	m_sei_delay_pending = false;
