@@ -640,6 +640,16 @@ protected:
 		ATMEGA32U4_INT_T4FPF,
 	};
 
+	// MCUSR bit masks
+	enum : uint8_t
+	{
+		PORF    = (1 << 0),
+		EXTRF   = (1 << 1),
+		BORF    = (1 << 2),
+		WDRF    = (1 << 3),
+		JTRF    = (1 << 4)
+	};
+
 	// SPMCSR bit masks
 	enum : uint8_t
 	{
@@ -793,6 +803,7 @@ protected:
 	bool m_sleeping;
 	bool m_sei_delay_pending;
 	uint8_t m_pc_bytes;
+	bool m_powered_up;
 
 	// other internal states
 	int m_icount;
