@@ -1652,15 +1652,23 @@ void avr8_device<NumTimers>::spi_tick()
 template <int NumTimers>
 void avr8_device<NumTimers>::timer0_tick_norm()
 {
-	if (m_r[TCNT0] == 0xff)
+	const uint8_t count = m_r[TCNT0];
+
+	if (count == m_r[OCR0A])
+		set_interrupt(INTIDX_OCF0A);
+	if (count == m_r[OCR0B])
+		set_interrupt(INTIDX_OCF0B);
+
+	if (count == 0xff)
 	{
 		m_r[TCNT0] = 0;
 		set_interrupt(INTIDX_TOV0);
 	}
 	else
 	{
-		m_r[TCNT0]++;
+		m_r[TCNT0] = count + 1;
 	}
+
 	m_timer_prescale_count[0] -= m_timer_prescale[0];
 }
 
