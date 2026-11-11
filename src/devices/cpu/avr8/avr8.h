@@ -997,6 +997,9 @@ public:
 	// ADC
 	template<uint8_t Pin> auto adc_in() { return m_adc_in_cb[Pin].bind(); }
 
+	auto spi_out() { return m_spi_out_cb.bind(); }
+	auto spi_in() { return m_spi_in_cb.bind(); }
+
 protected:
 	avr8_device(const machine_config &mconfig,
 				const char *tag,
@@ -1111,6 +1114,10 @@ protected:
 	int8_t m_spi_prescale_countdown;
 	uint8_t m_spi_rx_shift;
 	bool m_spsr_read_with_spif;
+	uint8_t m_spi_in;
+
+	devcb_write8 m_spi_out_cb;
+	devcb_read8 m_spi_in_cb;
 
 	// timers
 	void gtccr_w(uint8_t data);
