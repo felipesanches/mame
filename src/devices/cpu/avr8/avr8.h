@@ -492,6 +492,10 @@ protected:
 		INTIDX_TOV5,
 	//---------------------------------
 
+		INTIDX_USART0RX,
+		INTIDX_USART0UDRE,
+		INTIDX_USART0TX,
+
 		INTIDX_COUNT
 	};
 
@@ -722,7 +726,30 @@ protected:
 		SPCR_MSTR_MASK = (1 << 4),
 		SPCR_DORD_MASK = (1 << 5),
 		SPCR_SPE_MASK = (1 << 6),
-		SPCR_SPIE_MASK = (1 << 7)
+		SPCR_SPIE_MASK = (1 << 7),
+
+		UCSRA_MPCM_MASK = (1 << 0),
+		UCSRA_U2X_MASK = (1 << 1),
+		UCSRA_UPE_MASK = (1 << 2),
+		UCSRA_DOR_MASK = (1 << 3),
+		UCSRA_FE_MASK = (1 << 4),
+		UCSRA_UDRE_MASK = (1 << 5),
+		UCSRA_TXC_MASK = (1 << 6),
+		UCSRA_RXC_MASK = (1 << 7),
+
+		UCSRB_TXB8_MASK = (1 << 0),
+		UCSRB_RXB8_MASK = (1 << 1),
+		UCSRB_UCSZ2_MASK = (1 << 2),
+		UCSRB_TXEN_MASK = (1 << 3),
+		UCSRB_RXEN_MASK = (1 << 4),
+		UCSRB_UDRIE_MASK = (1 << 5),
+		UCSRB_TXCIE_MASK = (1 << 6),
+		UCSRB_RXCIE_MASK = (1 << 7),
+
+		UCSRC_UCSZ01_MASK = (3 << 1),
+		UCSRC_USBS_MASK = (1 << 3),
+		UCSRC_UPM0_MASK = (1 << 4),
+		UCSRC_UPM1_MASK = (1 << 5)
 	};
 
 	struct interrupt_condition
@@ -733,6 +760,7 @@ protected:
 		uint8_t  m_intmask;      // bitmask for the interrupt enable flag itself
 		uint8_t  m_regindex;     // event indication register containing event flag e.g., TOV0
 		uint8_t  m_regmask;      // bitmask for the event flag itself
+		bool     m_level;        // flag follows a level (RXC, UDRE), so taking the interrupt leaves it set
 	};
 
 	// maps a GPIO port to its pin-change interrupt group, if it has one:
@@ -842,6 +870,8 @@ protected:
 	 * then disable it.
 	 */
 	void clear_interrupt(uint8_t intidx);
+
+	void update_level_interrupt(uint8_t intidx);
 
 	void push_pc(uint32_t word_addr);
 	uint32_t pop_pc();
@@ -1000,6 +1030,9 @@ public:
 	auto spi_out() { return m_spi_out_cb.bind(); }
 	auto spi_in() { return m_spi_in_cb.bind(); }
 
+	template <int N> auto txd() { return m_usart_txd_cb[N].bind(); }
+	template <int N> void rxd_w(int state) { usart_rxd_w(N, state); }
+
 protected:
 	avr8_device(const machine_config &mconfig,
 				const char *tag,
@@ -1049,9 +1082,6 @@ protected:
 	void twdr_w(uint8_t data);
 	void twcr_w(uint8_t data);
 	void twamr_w(uint8_t data);
-	void ucsr0a_w(uint8_t data);
-	void ucsr0b_w(uint8_t data);
-	void ucsr0c_w(uint8_t data);
 
 	// EEPROM
 	void eecr_w(uint8_t data);
@@ -1118,6 +1148,45 @@ protected:
 
 	devcb_write8 m_spi_out_cb;
 	devcb_read8 m_spi_in_cb;
+
+	static constexpr int USART_COUNT = 4;
+
+	template <int N> void ucsra_w(uint8_t data);
+	template <int N> void ucsrb_w(uint8_t data);
+	template <int N> void ucsrc_w(uint8_t data);
+	template <int N> void ubrrl_w(uint8_t data);
+	template <int N> void ubrrh_w(uint8_t data);
+	template <int N> void udr_w(uint8_t data);
+	template <int N> uint8_t udr_r();
+
+	void usart_rxd_w(int n, int state);
+	void usart_tick();
+	void usart_load_shifter(int n);
+	void usart_rx_complete(int n, bool framing_error);
+	void usart_rx_head(int n);
+	void usart_update_int(int n);
+	uint32_t usart_bit_cycles(int n) const;
+	uint8_t usart_data_bits(int n) const;
+	uint8_t usart_parity(int n, uint16_t data) const;
+	static constexpr uint16_t usart_base(int n) { return (n < 3) ? (0x00c0 + n * 8) : 0x0130; }
+
+	template <int N> void usart_map(address_map &map) ATTR_COLD;
+
+	devcb_write_line::array<USART_COUNT> m_usart_txd_cb;
+
+	uint8_t m_usart_active;
+	uint16_t m_usart_rx_fifo[USART_COUNT][3];
+	uint8_t m_usart_rx_status[USART_COUNT][3];
+	uint8_t m_usart_rx_fill[USART_COUNT];
+	uint16_t m_usart_tx_data[USART_COUNT];
+	bool m_usart_tx_pending[USART_COUNT];
+	uint16_t m_usart_tx_shift[USART_COUNT];
+	int8_t m_usart_tx_bits[USART_COUNT];
+	uint32_t m_usart_tx_count[USART_COUNT];
+	uint16_t m_usart_rx_shift[USART_COUNT];
+	int8_t m_usart_rx_bits[USART_COUNT];
+	int32_t m_usart_rx_count[USART_COUNT];
+	uint8_t m_usart_rxd[USART_COUNT];
 
 	// timers
 	void gtccr_w(uint8_t data);

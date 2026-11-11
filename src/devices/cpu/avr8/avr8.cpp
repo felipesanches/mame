@@ -641,24 +641,37 @@ void avr8_device<NumTimers>::base_internal_map(address_map &map)
 	map(0x00bb, 0x00bb).w(FUNC(avr8_device::twdr_w));
 	map(0x00bc, 0x00bc).w(FUNC(avr8_device::twcr_w));
 	map(0x00bd, 0x00bd).w(FUNC(avr8_device::twamr_w));
-	map(0x00c0, 0x00c0).w(FUNC(avr8_device::ucsr0a_w));
-	map(0x00c1, 0x00c1).w(FUNC(avr8_device::ucsr0b_w));
-	map(0x00c2, 0x00c2).w(FUNC(avr8_device::ucsr0c_w));
+}
+
+template <int NumTimers>
+template <int N>
+void avr8_device<NumTimers>::usart_map(address_map &map)
+{
+	constexpr uint16_t base = usart_base(N);
+	map(base + 0, base + 0).w(FUNC(avr8_device::ucsra_w<N>));
+	map(base + 1, base + 1).w(FUNC(avr8_device::ucsrb_w<N>));
+	map(base + 2, base + 2).w(FUNC(avr8_device::ucsrc_w<N>));
+	map(base + 4, base + 4).w(FUNC(avr8_device::ubrrl_w<N>));
+	map(base + 5, base + 5).w(FUNC(avr8_device::ubrrh_w<N>));
+	map(base + 6, base + 6).rw(FUNC(avr8_device::udr_r<N>), FUNC(avr8_device::udr_w<N>));
 }
 
 void atmega88_device::atmega88_internal_map(address_map &map)
 {
 	avr8_device::base_internal_map(map);
+	usart_map<0>(map);
 }
 
 void atmega168_device::atmega168_internal_map(address_map &map)
 {
 	avr8_device::base_internal_map(map);
+	usart_map<0>(map);
 }
 
 void atmega328_device::atmega328_internal_map(address_map &map)
 {
 	avr8_device::base_internal_map(map);
+	usart_map<0>(map);
 }
 
 void atmega32u4_device::atmega32u4_internal_map(address_map &map)
@@ -672,11 +685,13 @@ void atmega32u4_device::atmega32u4_internal_map(address_map &map)
 void atmega644_device::atmega644_internal_map(address_map &map)
 {
 	avr8_device::base_internal_map(map);
+	usart_map<0>(map);
 }
 
 void atmega1284_device::atmega1284_internal_map(address_map &map)
 {
 	avr8_device::base_internal_map(map);
+	usart_map<0>(map);
 }
 
 void atmega1280_device::atmega1280_internal_map(address_map &map)
@@ -696,6 +711,10 @@ void atmega1280_device::atmega1280_internal_map(address_map &map)
 	map(0x010b, 0x010b).rw(FUNC(atmega1280_device::gpio_r<GPIOL>),FUNC(atmega1280_device::port_w<GPIOL>));
 	map(0x0120, 0x0120).w(FUNC(atmega1280_device::tccr5a_w));
 	map(0x0121, 0x0121).w(FUNC(atmega1280_device::tccr5b_w));
+	usart_map<0>(map);
+	usart_map<1>(map);
+	usart_map<2>(map);
+	usart_map<3>(map);
 }
 
 void atmega2560_device::atmega2560_internal_map(address_map &map)
@@ -715,6 +734,10 @@ void atmega2560_device::atmega2560_internal_map(address_map &map)
 	map(0x010b, 0x010b).rw(FUNC(atmega2560_device::gpio_r<GPIOL>),FUNC(atmega2560_device::port_w<GPIOL>));
 	map(0x0120, 0x0120).w(FUNC(atmega2560_device::tccr5a_w));
 	map(0x0121, 0x0121).w(FUNC(atmega2560_device::tccr5b_w));
+	usart_map<0>(map);
+	usart_map<1>(map);
+	usart_map<2>(map);
+	usart_map<3>(map);
 }
 
 
@@ -839,6 +862,8 @@ avr8_device<NumTimers>::avr8_device(const machine_config &mconfig, const char *t
 	, m_spi_in(0)
 	, m_spi_out_cb(*this)
 	, m_spi_in_cb(*this, 0)
+	, m_usart_txd_cb(*this)
+	, m_usart_active(0)
 {
 	// Fill in default callbacks
 	for (int i = 0; i < 8*4; i++)
@@ -1161,6 +1186,20 @@ void avr8_device<NumTimers>::device_start()
 	save_item(NAME(m_spi_rx_shift));
 	save_item(NAME(m_spsr_read_with_spif));
 	save_item(NAME(m_spi_in));
+
+	save_item(NAME(m_usart_active));
+	save_item(NAME(m_usart_rx_fifo));
+	save_item(NAME(m_usart_rx_status));
+	save_item(NAME(m_usart_rx_fill));
+	save_item(NAME(m_usart_tx_data));
+	save_item(NAME(m_usart_tx_pending));
+	save_item(NAME(m_usart_tx_shift));
+	save_item(NAME(m_usart_tx_bits));
+	save_item(NAME(m_usart_tx_count));
+	save_item(NAME(m_usart_rx_shift));
+	save_item(NAME(m_usart_rx_bits));
+	save_item(NAME(m_usart_rx_count));
+	save_item(NAME(m_usart_rxd));
 }
 
 //-------------------------------------------------
@@ -1230,6 +1269,27 @@ template <int NumTimers>
 void avr8_device<NumTimers>::device_reset()
 {
 	avr8_base_device::device_reset();
+
+	for (int n = 0; n < USART_COUNT; n++)
+	{
+		std::fill(std::begin(m_usart_rx_fifo[n]), std::end(m_usart_rx_fifo[n]), 0);
+		std::fill(std::begin(m_usart_rx_status[n]), std::end(m_usart_rx_status[n]), 0);
+		m_usart_rx_fill[n] = 0;
+		m_usart_tx_data[n] = 0;
+		m_usart_tx_pending[n] = false;
+		m_usart_tx_shift[n] = 0;
+		m_usart_tx_bits[n] = -1;
+		m_usart_tx_count[n] = 0;
+		m_usart_rx_shift[n] = 0;
+		m_usart_rx_bits[n] = -1;
+		m_usart_rx_count[n] = 0;
+		m_usart_rxd[n] = 1;
+		m_usart_txd_cb[n](1);
+
+		m_r[usart_base(n) + 0] = UCSRA_UDRE_MASK;
+		m_r[usart_base(n) + 2] = UCSRC_UCSZ01_MASK;
+	}
+	m_usart_active = 0;
 
 	m_adc_sample = 0;
 	m_adc_result = 0;
@@ -1371,6 +1431,9 @@ const avr8_base_device::interrupt_condition avr8_base_device::s_int_conditions[]
 	{ INTIDX_PCINT2, AVR8_INT_PCINT2,  PCICR,     PCICR_PCIE2_MASK,   PCIFR,    PCIFR_PCIF2_MASK },
 	{ INTIDX_INT0,   AVR8_INT_INT0,    EIMSK,     EIMSK_INT0_MASK,    EIFR,     EIFR_INTF0_MASK  },
 	{ INTIDX_INT1,   AVR8_INT_INT1,    EIMSK,     EIMSK_INT1_MASK,    EIFR,     EIFR_INTF1_MASK  },
+	{ INTIDX_USART0RX,   AVR8_INT_USART_RX,   UCSR0B, UCSRB_RXCIE_MASK, UCSR0A, UCSRA_RXC_MASK,  true },
+	{ INTIDX_USART0UDRE, AVR8_INT_USART_UDRE, UCSR0B, UCSRB_UDRIE_MASK, UCSR0A, UCSRA_UDRE_MASK, true },
+	{ INTIDX_USART0TX,   AVR8_INT_USART_TX,   UCSR0B, UCSRB_TXCIE_MASK, UCSR0A, UCSRA_TXC_MASK,  false },
 	{ 0,             0,                0,         0,                  0,        0,               } // end of list
 };
 
@@ -1393,6 +1456,15 @@ void avr8_base_device::update_interrupt(uint8_t intidx)
 	{
 		clear_interrupt(intidx);
 	}
+}
+
+void avr8_base_device::update_level_interrupt(uint8_t intidx)
+{
+	const interrupt_condition &condition = m_int_conditions_table[intidx];
+	if (condition.m_intidx >= INTIDX_COUNT)
+		return;
+
+	set_interrupt_flag(intidx, (m_r[condition.m_intreg] & condition.m_intmask) && (m_r[condition.m_regindex] & condition.m_regmask));
 }
 
 void avr8_base_device::set_interrupt(uint8_t intidx)
@@ -1485,7 +1557,8 @@ void avr8_base_device::fire_interrupts()
 
 			m_sleeping = false;
 
-			clear_interrupt(intidx);
+			if (!condition.m_level)
+				clear_interrupt(intidx);
 			return;
 		}
 	}
@@ -1596,6 +1669,9 @@ const avr8_base_device::interrupt_condition avr8_base_device::s_mega640_int_cond
 	{ INTIDX_PCINT2, ATMEGA640_INT_PCINT2,   PCICR,    PCICR_PCIE2_MASK,   PCIFR,    PCIFR_PCIF2_MASK },
 	{ INTIDX_INT0,   ATMEGA640_INT_INT0,     EIMSK,    EIMSK_INT0_MASK,    EIFR,     EIFR_INTF0_MASK },
 	{ INTIDX_INT1,   ATMEGA640_INT_INT1,     EIMSK,    EIMSK_INT1_MASK,    EIFR,     EIFR_INTF1_MASK },
+	{ INTIDX_USART0RX,   ATMEGA640_INT_USART0_RX,   UCSR0B, UCSRB_RXCIE_MASK, UCSR0A, UCSRA_RXC_MASK,  true },
+	{ INTIDX_USART0UDRE, ATMEGA640_INT_USART0_UDRE, UCSR0B, UCSRB_UDRIE_MASK, UCSR0A, UCSRA_UDRE_MASK, true },
+	{ INTIDX_USART0TX,   ATMEGA640_INT_USART0_TX,   UCSR0B, UCSRB_TXCIE_MASK, UCSR0A, UCSRA_TXC_MASK,  false },
 	{ 0,             0,                      0,        0,                  0,        0, } // end of list
 };
 
@@ -1618,6 +1694,9 @@ const avr8_base_device::interrupt_condition avr8_base_device::s_mega644_int_cond
 	{ INTIDX_PCINT2,  ATMEGA644_INT_PCINT2,   PCICR,    PCICR_PCIE2_MASK,   PCIFR,    PCIFR_PCIF2_MASK },
 	{ INTIDX_INT0,    ATMEGA644_INT_INT0,     EIMSK,    EIMSK_INT0_MASK,    EIFR,     EIFR_INTF0_MASK },
 	{ INTIDX_INT1,    ATMEGA644_INT_INT1,     EIMSK,    EIMSK_INT1_MASK,    EIFR,     EIFR_INTF1_MASK },
+	{ INTIDX_USART0RX,   ATMEGA644_INT_USART_RX,   UCSR0B, UCSRB_RXCIE_MASK, UCSR0A, UCSRA_RXC_MASK,  true },
+	{ INTIDX_USART0UDRE, ATMEGA644_INT_USART_UDRE, UCSR0B, UCSRB_UDRIE_MASK, UCSR0A, UCSRA_UDRE_MASK, true },
+	{ INTIDX_USART0TX,   ATMEGA644_INT_USART_TX,   UCSR0B, UCSRB_TXCIE_MASK, UCSR0A, UCSRA_TXC_MASK,  false },
 	{ 0,              0,                      0,        0,                  0,        0, } // end of list
 };
 
@@ -2620,6 +2699,295 @@ TIMER_CALLBACK_MEMBER(avr8_device<NumTimers>::adc_conversion_complete)
 	// trigger another conversion if appropriate
 	if (ADCSRA_ADATE && (ADCSRB_ADTS == 0))
 		adc_start_conversion();
+}
+
+template <int NumTimers>
+uint32_t avr8_device<NumTimers>::usart_bit_cycles(int n) const
+{
+	const uint16_t base = usart_base(n);
+	const uint16_t ubrr = ((m_r[base + 5] & 0x0f) << 8) | m_r[base + 4];
+	const uint32_t mul = (m_r[base + 0] & UCSRA_U2X_MASK) ? 8 : 16;
+	return (ubrr + 1) * mul;
+}
+
+template <int NumTimers>
+uint8_t avr8_device<NumTimers>::usart_data_bits(int n) const
+{
+	static constexpr uint8_t DATA_BITS[8] = { 5, 6, 7, 8, 8, 8, 8, 9 };
+	const uint16_t base = usart_base(n);
+	return DATA_BITS[((m_r[base + 1] & UCSRB_UCSZ2_MASK) ? 4 : 0) | BIT(m_r[base + 2], 1, 2)];
+}
+
+template <int NumTimers>
+uint8_t avr8_device<NumTimers>::usart_parity(int n, uint16_t data) const
+{
+	const uint8_t odd = (m_r[usart_base(n) + 2] & UCSRC_UPM0_MASK) ? 1 : 0;
+	return (std::popcount(data) & 1) ^ odd;
+}
+
+template <int NumTimers>
+void avr8_device<NumTimers>::usart_update_int(int n)
+{
+	if (n != 0)
+		return;
+	update_level_interrupt(INTIDX_USART0RX);
+	update_level_interrupt(INTIDX_USART0UDRE);
+	update_level_interrupt(INTIDX_USART0TX);
+}
+
+template <int NumTimers>
+void avr8_device<NumTimers>::usart_load_shifter(int n)
+{
+	const uint16_t base = usart_base(n);
+	const uint8_t bits = usart_data_bits(n);
+	const uint8_t ucsrc = m_r[base + 2];
+	const uint16_t data = m_usart_tx_data[n] & util::make_bitmask<uint16_t>(bits);
+
+	uint16_t frame = data << 1;
+	int len = bits + 1;
+
+	if (ucsrc & UCSRC_UPM1_MASK)
+	{
+		frame |= usart_parity(n, data) << len;
+		len++;
+	}
+
+	frame |= 1 << len;
+	len++;
+	if (ucsrc & UCSRC_USBS_MASK)
+	{
+		frame |= 1 << len;
+		len++;
+	}
+
+	LOGMASKED(LOG_UART, "%s: USART%d transmitting 0x%03x as %d data bits in a %d bit frame, %d cycles per bit\n",
+		machine().describe_context(), n, data, bits, len, usart_bit_cycles(n));
+
+	m_usart_tx_shift[n] = frame;
+	m_usart_tx_bits[n] = len;
+	m_usart_tx_count[n] = 0;
+	m_usart_tx_pending[n] = false;
+	m_usart_active |= 1 << n;
+
+	m_r[base + 0] |= UCSRA_UDRE_MASK;
+	m_r[base + 0] &= ~UCSRA_TXC_MASK;
+	usart_update_int(n);
+}
+
+template <int NumTimers>
+void avr8_device<NumTimers>::usart_rx_head(int n)
+{
+	const uint16_t base = usart_base(n);
+	m_r[base + 0] &= ~(UCSRA_RXC_MASK | UCSRA_FE_MASK | UCSRA_DOR_MASK | UCSRA_UPE_MASK);
+	m_r[base + 1] &= ~UCSRB_RXB8_MASK;
+	if (m_usart_rx_fill[n])
+	{
+		m_r[base + 0] |= UCSRA_RXC_MASK | m_usart_rx_status[n][0];
+		if (BIT(m_usart_rx_fifo[n][0], 8))
+			m_r[base + 1] |= UCSRB_RXB8_MASK;
+	}
+	usart_update_int(n);
+}
+
+template <int NumTimers>
+void avr8_device<NumTimers>::usart_rx_complete(int n, bool framing_error)
+{
+	const uint16_t base = usart_base(n);
+	const uint8_t bits = usart_data_bits(n);
+	const uint16_t data = m_usart_rx_shift[n] & util::make_bitmask<uint16_t>(bits);
+
+	uint8_t status = framing_error ? UCSRA_FE_MASK : 0;
+	if ((m_r[base + 2] & UCSRC_UPM1_MASK) && (BIT(m_usart_rx_shift[n], bits) != usart_parity(n, data)))
+		status |= UCSRA_UPE_MASK;
+
+	const uint8_t slot = m_usart_rx_fill[n];
+	m_usart_rx_fifo[n][slot] = data;
+	m_usart_rx_status[n][slot] = status;
+	m_usart_rx_fill[n]++;
+	if (!slot)
+		usart_rx_head(n);
+}
+
+template <int NumTimers>
+void avr8_device<NumTimers>::usart_tick()
+{
+	for (int n = 0; n < USART_COUNT; n++)
+	{
+		if (!BIT(m_usart_active, n))
+			continue;
+
+		const uint16_t base = usart_base(n);
+		const uint32_t period = usart_bit_cycles(n);
+
+		if (m_usart_tx_bits[n] > 0)
+		{
+			if (m_usart_tx_count[n] == 0)
+				m_usart_txd_cb[n](BIT(m_usart_tx_shift[n], 0));
+
+			m_usart_tx_count[n]++;
+			if (m_usart_tx_count[n] >= period)
+			{
+				m_usart_tx_count[n] = 0;
+				m_usart_tx_shift[n] >>= 1;
+				m_usart_tx_bits[n]--;
+
+				if (m_usart_tx_bits[n] == 0)
+				{
+					m_usart_txd_cb[n](1);
+					if (m_usart_tx_pending[n])
+					{
+						usart_load_shifter(n);
+					}
+					else
+					{
+						m_usart_tx_bits[n] = -1;
+						m_r[base + 0] |= UCSRA_TXC_MASK;
+						usart_update_int(n);
+					}
+				}
+			}
+		}
+
+		if (m_usart_rx_bits[n] >= 0)
+		{
+			m_usart_rx_count[n]++;
+			if (m_usart_rx_count[n] >= int32_t(period))
+			{
+				m_usart_rx_count[n] = 0;
+				const int frame_bits = usart_data_bits(n) + ((m_r[base + 2] & UCSRC_UPM1_MASK) ? 1 : 0);
+				const uint8_t level = m_usart_rxd[n];
+
+				if (m_usart_rx_bits[n] < frame_bits)
+				{
+					m_usart_rx_shift[n] |= level << m_usart_rx_bits[n];
+					m_usart_rx_bits[n]++;
+				}
+				else
+				{
+					m_usart_rx_bits[n] = -1;
+					usart_rx_complete(n, !level);
+				}
+			}
+		}
+
+		if (m_usart_tx_bits[n] < 0 && m_usart_rx_bits[n] < 0)
+			m_usart_active &= ~(1 << n);
+	}
+}
+
+template <int NumTimers>
+void avr8_device<NumTimers>::usart_rxd_w(int n, int state)
+{
+	const uint16_t base = usart_base(n);
+	const uint8_t old = m_usart_rxd[n];
+	m_usart_rxd[n] = state ? 1 : 0;
+
+	if (!(m_r[base + 1] & UCSRB_RXEN_MASK))
+		return;
+	if (m_usart_rx_bits[n] >= 0 || !old || state)
+		return;
+
+	if (m_usart_rx_fill[n] == std::size(m_usart_rx_fifo[n]))
+	{
+		m_usart_rx_fill[n]--;
+		m_usart_rx_status[n][m_usart_rx_fill[n] - 1] |= UCSRA_DOR_MASK;
+	}
+
+	m_usart_rx_shift[n] = 0;
+	m_usart_rx_bits[n] = 0;
+	m_usart_rx_count[n] = -int32_t(usart_bit_cycles(n) / 2);
+	m_usart_active |= 1 << n;
+}
+
+template <int NumTimers>
+template <int N>
+void avr8_device<NumTimers>::ucsra_w(uint8_t data)
+{
+	constexpr uint16_t base = usart_base(N);
+	constexpr uint8_t writable = UCSRA_U2X_MASK | UCSRA_MPCM_MASK;
+	m_r[base + 0] = (m_r[base + 0] & ~writable) | (data & writable);
+	if (data & UCSRA_TXC_MASK)
+		m_r[base + 0] &= ~UCSRA_TXC_MASK;
+	usart_update_int(N);
+}
+
+template <int NumTimers>
+template <int N>
+void avr8_device<NumTimers>::ucsrb_w(uint8_t data)
+{
+	constexpr uint16_t base = usart_base(N);
+	const uint8_t old = m_r[base + 1];
+	m_r[base + 1] = (data & ~UCSRB_RXB8_MASK) | (old & UCSRB_RXB8_MASK);
+	if ((data & UCSRB_TXEN_MASK) && !m_usart_tx_pending[N] && m_usart_tx_bits[N] < 0)
+		m_r[base + 0] |= UCSRA_UDRE_MASK;
+	if ((old & UCSRB_RXEN_MASK) && !(data & UCSRB_RXEN_MASK))
+	{
+		m_usart_rx_bits[N] = -1;
+		m_usart_rx_fill[N] = 0;
+		usart_rx_head(N);
+	}
+	usart_update_int(N);
+}
+
+template <int NumTimers>
+template <int N>
+void avr8_device<NumTimers>::ucsrc_w(uint8_t data)
+{
+	m_r[usart_base(N) + 2] = data;
+}
+
+template <int NumTimers>
+template <int N>
+void avr8_device<NumTimers>::ubrrl_w(uint8_t data)
+{
+	m_r[usart_base(N) + 4] = data;
+}
+
+template <int NumTimers>
+template <int N>
+void avr8_device<NumTimers>::ubrrh_w(uint8_t data)
+{
+	m_r[usart_base(N) + 5] = data;
+}
+
+template <int NumTimers>
+template <int N>
+void avr8_device<NumTimers>::udr_w(uint8_t data)
+{
+	constexpr uint16_t base = usart_base(N);
+
+	if (!(m_r[base + 1] & UCSRB_TXEN_MASK))
+		return;
+
+	if (!(m_r[base + 0] & UCSRA_UDRE_MASK))
+	{
+		LOGMASKED(LOG_UART, "%s: USART%d transmit buffer full, 0x%02x ignored\n", machine().describe_context(), N, data);
+		return;
+	}
+
+	m_usart_tx_data[N] = data | ((m_r[base + 1] & UCSRB_TXB8_MASK) ? 0x100 : 0);
+	m_r[base + 0] &= ~UCSRA_UDRE_MASK;
+	usart_update_int(N);
+
+	if (m_usart_tx_bits[N] < 0)
+		usart_load_shifter(N);
+	else
+		m_usart_tx_pending[N] = true;
+}
+
+template <int NumTimers>
+template <int N>
+uint8_t avr8_device<NumTimers>::udr_r()
+{
+	const uint8_t data = m_usart_rx_fifo[N][0] & 0xff;
+	if (!machine().side_effects_disabled() && m_usart_rx_fill[N])
+	{
+		std::copy(std::begin(m_usart_rx_fifo[N]) + 1, std::end(m_usart_rx_fifo[N]), std::begin(m_usart_rx_fifo[N]));
+		std::copy(std::begin(m_usart_rx_status[N]) + 1, std::end(m_usart_rx_status[N]), std::begin(m_usart_rx_status[N]));
+		m_usart_rx_fill[N]--;
+		usart_rx_head(N);
+	}
+	return data;
 }
 
 /************************************************************************************************/
@@ -3859,24 +4227,6 @@ void avr8_device<NumTimers>::twamr_w(uint8_t data)
 	LOGMASKED(LOG_TWI, "%s: (not yet implemented) TWAMR = %02x\n", machine().describe_context(), data);
 }
 
-template <int NumTimers>
-void avr8_device<NumTimers>::ucsr0a_w(uint8_t data)
-{
-	LOGMASKED(LOG_UART, "%s: (not yet implemented) UCSR0A = %02x\n", machine().describe_context(), data);
-}
-
-template <int NumTimers>
-void avr8_device<NumTimers>::ucsr0b_w(uint8_t data)
-{
-	LOGMASKED(LOG_UART, "%s: (not yet implemented) UCSR0B = %02x\n", machine().describe_context(), data);
-}
-
-template <int NumTimers>
-void avr8_device<NumTimers>::ucsr0c_w(uint8_t data)
-{
-	LOGMASKED(LOG_UART, "%s: (not yet implemented) UCSR0C = %02x\n", machine().describe_context(), data);
-}
-
 
 //**************************************************************************
 //  CORE EXECUTION LOOP
@@ -3942,6 +4292,9 @@ void avr8_device<NumTimers>::execute_run()
 					}
 				}
 			}
+
+			if (m_usart_active)
+				usart_tick();
 
 			m_timer_prescale_count[0]++;
 			if (m_timer_prescale_count[0] > m_timer_prescale[0])
