@@ -1466,6 +1466,9 @@ void avr8_base_device::fire_interrupts()
 			push_pc(m_pc >> 1);
 
 			m_pc = vector * (2 * vector_size_in_words());
+			const int entry_cycles = (m_pc_bytes > 2) ? 5 : 4;
+			m_icount -= entry_cycles;
+			m_opcycles += entry_cycles;
 
 			m_sleeping = false;
 
