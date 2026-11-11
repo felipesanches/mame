@@ -3866,9 +3866,9 @@ void avr8_device<NumTimers>::execute_run()
 
 			const uint16_t op = (uint32_t)m_program->read_word(m_pc);
 			m_opcycles = m_op_cycles[op];
+			m_sei_delay_pending = false;
 			((this)->*(m_op_funcs[op]))(op);
 			m_pc += 2;
-			m_sei_delay_pending = false;
 		}
 
 		// pin_w() may have latched a PCIFR/EIFR flag from an arbitrary (possibly mid-instruction)

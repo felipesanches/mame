@@ -1186,6 +1186,7 @@ void avr8_base_device::op_reti(uint16_t op)
 		m_opcycles++;
 	m_pc = (pop_pc() << 1) - 2;
 	m_r[SREG] |= SREG_MASK_I;
+	m_sei_delay_pending = true;
 }
 
 void avr8_base_device::op_sleep(uint16_t op)
