@@ -836,6 +836,9 @@ avr8_device<NumTimers>::avr8_device(const machine_config &mconfig, const char *t
 	, m_spi_prescale(0)
 	, m_spi_prescale_count(0)
 	, m_spi_rx_shift(0)
+	, m_spi_in(0)
+	, m_spi_out_cb(*this)
+	, m_spi_in_cb(*this, 0)
 {
 	// Fill in default callbacks
 	for (int i = 0; i < 8*4; i++)
@@ -1157,6 +1160,7 @@ void avr8_device<NumTimers>::device_start()
 	save_item(NAME(m_spi_prescale_countdown));
 	save_item(NAME(m_spi_rx_shift));
 	save_item(NAME(m_spsr_read_with_spif));
+	save_item(NAME(m_spi_in));
 }
 
 //-------------------------------------------------
@@ -1238,6 +1242,7 @@ void avr8_device<NumTimers>::device_reset()
 	m_spi_prescale_count = 0;
 	m_spi_rx_shift = 0;
 	m_spsr_read_with_spif = false;
+	m_spi_in = 0;
 
 	for (int t = 0; t < NumTimers; t++)
 	{
@@ -1669,7 +1674,8 @@ void avr8_device<NumTimers>::spi_tick()
 
 	if (m_spi_prescale_countdown < 0)
 	{
-		m_r[SPDR] = m_spi_rx_shift;
+		m_spi_out_cb(m_r[SPDR]);
+		m_r[SPDR] = m_spi_in_cb.isunset() ? m_spi_rx_shift : m_spi_in;
 		set_interrupt(INTIDX_SPI);
 		m_spi_active = false;
 	}
@@ -3003,6 +3009,7 @@ void avr8_device<NumTimers>::spdr_w(uint8_t data)
 		return;
 
 	m_spi_rx_shift = 0;
+	m_spi_in = m_spi_in_cb();
 	m_spi_active = true;
 	m_spi_prescale_countdown = 7;
 	m_spi_prescale_count = 0;
