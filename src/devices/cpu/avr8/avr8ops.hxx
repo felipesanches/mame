@@ -1221,7 +1221,17 @@ void avr8_base_device::op_elpm(uint16_t op)
 
 void avr8_base_device::op_spm(uint16_t op)
 {
-	op_unimpl(op);
+	const uint8_t spmcsr = m_r[SPMCSR];
+	if (!(spmcsr & SPMEN))
+		return;
+
+	if ((spmcsr & ~(SPMIE | RWWSB)) != (RWWSRE | SPMEN))
+	{
+		op_unimpl(op);
+		return;
+	}
+
+	m_r[SPMCSR] &= ~(RWWSB | RWWSRE | SPMEN);
 }
 
 void avr8_base_device::op_spmzi(uint16_t op)
