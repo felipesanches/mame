@@ -1154,7 +1154,7 @@ void avr8_base_device::op_dec(uint16_t op)
 
 void avr8_base_device::op_jmp(uint16_t op)
 {
-	uint32_t offs = KCONST22(op) << 16;
+	uint32_t offs = KCONST22(op);
 	m_pc += 2;
 	offs |= m_program->read_word(m_pc);
 	m_pc = offs << 1;
@@ -1166,7 +1166,7 @@ void avr8_base_device::op_call(uint16_t op)
 	if (m_pc_bytes > 2)
 		m_opcycles++;
 	push_pc((m_pc >> 1) + 2);
-	uint32_t offs = KCONST22(op) << 16;
+	uint32_t offs = KCONST22(op);
 	m_pc += 2;
 	offs |= m_program->read_word(m_pc);
 	m_pc = offs << 1;

@@ -416,14 +416,14 @@ offs_t avr8_disassembler::disassemble(std::ostream &stream, offs_t pc, const dat
 				break;
 			case 0x000c:
 			case 0x000d:
-				addr = KCONST22(op) << 16;
+				addr = KCONST22(op);
 				addr |= opcodes.r16(pc);
 				pc += 2;
 				util::stream_format(stream, "JMP     0x%06x", addr << 1);
 				break;
 			case 0x000e:
 			case 0x000f:
-				addr = KCONST22(op) << 16;
+				addr = KCONST22(op);
 				addr |= opcodes.r16(pc);
 				pc += 2;
 				util::stream_format(stream, "CALL    0x%06x", addr << 1);
@@ -516,17 +516,17 @@ offs_t avr8_disassembler::disassemble(std::ostream &stream, offs_t pc, const dat
 				break;
 			case 0x000c:
 			case 0x000d:
-				op <<= 16;
-				op |= opcodes.r16(pc);
+				addr = KCONST22(op);
+				addr |= opcodes.r16(pc);
 				pc += 2;
-				util::stream_format(stream, "JMP     0x%06x", KCONST22(op) << 1);
+				util::stream_format(stream, "JMP     0x%06x", addr << 1);
 				break;
 			case 0x000e:
 			case 0x000f:
-				op <<= 16;
-				op |= opcodes.r16(pc);
+				addr = KCONST22(op);
+				addr |= opcodes.r16(pc);
 				pc += 2;
-				util::stream_format(stream, "CALL    0x%06x", KCONST22(op) << 1);
+				util::stream_format(stream, "CALL    0x%06x", addr << 1);
 				flags = STEP_OVER;
 				break;
 			}
