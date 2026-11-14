@@ -640,6 +640,19 @@ protected:
 		ATMEGA32U4_INT_T4FPF,
 	};
 
+	// SPMCSR bit masks
+	enum : uint8_t
+	{
+		SPMEN   = (1 << 0),
+		PGERS   = (1 << 1),
+		PGWRT   = (1 << 2),
+		BLBSET  = (1 << 3),
+		RWWSRE  = (1 << 4),
+		SIGRD   = (1 << 5),
+		RWWSB   = (1 << 6),
+		SPMIE   = (1 << 7)
+	};
+
 	// lock bit masks
 	enum : uint8_t
 	{
