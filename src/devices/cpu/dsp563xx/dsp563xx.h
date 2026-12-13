@@ -177,22 +177,41 @@ protected:
 	inline void set_eom(u8 v) { m_omr = (m_omr & 0xff00ff) | (v << 8); }
 	inline void set_scs(u8 v) { m_omr = (m_omr & 0x00ffff) | (v << 16); }
 
+	// Accumulator reads to the X and Y data buses go through the data
+	// shifter/limiter: scaled per S1/S0, then saturated to 48 bits, which
+	// sets L
+	inline s64 shift_limit(u64 v) {
+		s64 r = util::sext(v, 56);
+		if(m_mr & MR_S1)
+			r *= 2;
+		else if(m_mr & MR_S0)
+			r >>= 1;
+		if(r > 0x7fffffffffffLL) {
+			m_ccr |= CCR_L;
+			r = 0x7fffffffffffLL;
+		} else if(r < -0x800000000000LL) {
+			m_ccr |= CCR_L;
+			r = -0x800000000000LL;
+		}
+		return r;
+	}
+
 	inline u64 get_a() const { return m_a; }
-	inline u32 get_ah() const { return std::clamp(s32(m_a >> 24), -0x00800000, 0x007fffff) & 0xffffff; }
+	inline u32 get_ah() { return (shift_limit(m_a) >> 24) & 0xffffff; }
 	inline u32 get_a2() const { return m_a >> 48; }
 	inline u32 get_a1() const { return (m_a >> 24) & 0xffffff; }
 	inline u32 get_a0() const { return m_a & 0xffffff; }
 	inline u64 get_a10() const { return m_a & 0xffffffffffff; }
-	inline u64 get_al() const { return m_a & 0xffffffffffff; }
+	inline u64 get_al() { return shift_limit(m_a) & 0xffffffffffff; }
 	inline u64 get_b() const { return m_b; }
-	inline u32 get_bh() const { return std::clamp(s32(m_b >> 24), -0x00800000, 0x007fffff) & 0xffffff; }
+	inline u32 get_bh() { return (shift_limit(m_b) >> 24) & 0xffffff; }
 	inline u32 get_b2() const { return m_b >> 48; }
 	inline u32 get_b1() const { return (m_b >> 24) & 0xffffff; }
 	inline u32 get_b0() const { return m_b & 0xffffff; }
 	inline u64 get_b10() const { return m_b & 0xffffffffffff; }
-	inline u64 get_bl() const { return m_b & 0xffffffffffff; }
-	inline u64 get_ab() const { return u32(get_ah()) << 24 | get_bh(); }
-	inline u64 get_ba() const { return u32(get_bh()) << 24 | get_ah(); }
+	inline u64 get_bl() { return shift_limit(m_b) & 0xffffffffffff; }
+	inline u64 get_ab() { return u64(get_ah()) << 24 | get_bh(); }
+	inline u64 get_ba() { return u64(get_bh()) << 24 | get_ah(); }
 	inline u32 get_x0() const { return m_x0; }
 	inline u32 get_x1() const { return m_x1; }
 	inline u64 get_x() const { return u64(m_x1) << 24 | m_x0; }
