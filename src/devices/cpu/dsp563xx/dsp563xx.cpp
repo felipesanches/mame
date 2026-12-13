@@ -80,6 +80,8 @@ void dsp563xx_device::device_start()
 	state_add(DSP563XX_M7, "M7", m_m[7]).formatstr("%06X");
 	state_add(DSP563XX_VBA, "VBA", m_vba).formatstr("%06X");
 	state_add(DSP563XX_EP, "EP", m_ep).formatstr("%06X");
+	state_add(DSP563XX_SP, "SP", m_sp).formatstr("%02X");
+	state_add(DSP563XX_SC, "SC", m_sc).formatstr("%02X");
 
 	save_item(NAME(m_icount));
 	save_item(NAME(m_a));
