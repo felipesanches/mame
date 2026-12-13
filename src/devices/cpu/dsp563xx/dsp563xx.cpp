@@ -361,11 +361,11 @@ u64 dsp563xx_device::do_adc56(u64 v1, u64 v2)
 	return umask;
 }
 
-// SBC: D = D - S - !C (the carry flag is the inverse borrow).  Same flag
-// model as do_sub56.
+// SBC: D = D - S - C, where C is the borrow left by the previous operation
+// (DSP56300 Family Manual, SBC).  Same flag model as do_sub56.
 u64 dsp563xx_device::do_sbc56(u64 v1, u64 v2)
 {
-	u64 bin = (m_ccr & CCR_C) ? 0 : 1;
+	u64 bin = (m_ccr & CCR_C) ? 1 : 0;
 
 	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
 
