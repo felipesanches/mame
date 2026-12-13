@@ -10,6 +10,8 @@
 #include "screen.h"
 #include "speaker.h"
 
+#include <sstream>
+
 
 extern const uint8_t font_uismall[];
 
@@ -151,6 +153,7 @@ private:
 	u32 done_r();
 	u32 jmp0_r();
 	void trigger_test(bool stop = false);
+	void report_results();
 
 	void any_w(const char *name, std::map<u32, u32> &area, offs_t offset, u32 data);
 	u32 any_r(const char *name, std::map<u32, u32> &area, offs_t offset);
@@ -211,6 +214,7 @@ u32 utdsp563xx_state::done_r()
 			if(m_cur_block == m_blocks) {
 				m_initial_run = false;
 				m_cur_block = 0;
+				report_results();
 				break;
 			}
 		}
@@ -646,6 +650,34 @@ void utdsp563xx_state::tick(int state)
 		if(m_mode == MODE_SINGLE && (ctrl & 0x1c))
 			draw_single_test();
 	}
+}
+
+void utdsp563xx_state::report_results()
+{
+	int fails = 0;
+	for(int b = 0; b != m_blocks; b++) {
+		for(int t = 0; t != test_count(b); t++) {
+			int tidx = testblocks[b].m_testlist_start + t;
+			if(m_test_success[tidx] == 2)
+				continue;
+			fails++;
+			const testlist &tl = testlists[tidx];
+			std::ostringstream line;
+			util::stream_format(line, "FAIL %s %d/%d:", testblocks[b].m_name, t+1, test_count(b));
+			for(u32 i = tl.m_code_start; i != tl.m_code_end; i++)
+				util::stream_format(line, " %06x", code[i]);
+			line << " <";
+			for(u32 i = tl.m_pre_start; i != tl.m_pre_end; i++)
+				util::stream_format(line, " %s=%x", reg_name(i), reg_expected_value(i));
+			line << " >";
+			for(u32 i = tl.m_post_start; i != tl.m_post_end; i++) {
+				if(m_reg_results[i] != reg_expected_value(i))
+					util::stream_format(line, " %s=%x(exp %x)", reg_name(i), m_reg_results[i], reg_expected_value(i));
+			}
+			osd_printf_info("%s\n", std::move(line).str());
+		}
+	}
+	osd_printf_info("utdsp563xx: %d/%d tests passed, %d failed\n", m_tests - fails, m_tests, fails);
 }
 
 void utdsp563xx_state::trigger_test(bool stop)
