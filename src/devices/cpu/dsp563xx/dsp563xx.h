@@ -53,8 +53,8 @@ protected:
 		CCR_L = 0x40,
 		CCR_S = 0x80,
 
-		MR_S0 = 0x08,
-		MR_S1 = 0x10,
+		MR_S0 = 0x04,
+		MR_S1 = 0x08,
 		MR_SC = 0x20,
 		MR_DM = 0x40,
 		MR_LF = 0x80,
