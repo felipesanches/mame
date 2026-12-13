@@ -63794,6 +63794,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -63815,6 +63816,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -63836,6 +63838,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -63857,6 +63860,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -63878,6 +63882,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -63899,6 +63904,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -63920,6 +63926,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -63941,6 +63948,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -63961,6 +63969,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -63981,6 +63990,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64001,6 +64011,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64021,6 +64032,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64042,6 +64054,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64063,6 +64076,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64082,6 +64096,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64101,6 +64116,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64119,6 +64135,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64138,6 +64155,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64157,6 +64175,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64176,6 +64195,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64195,6 +64215,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64214,6 +64235,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64233,6 +64255,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64252,6 +64275,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64271,6 +64295,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64290,6 +64315,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64309,6 +64335,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64328,6 +64355,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64347,6 +64375,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64366,6 +64395,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64385,6 +64415,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64404,6 +64435,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64423,6 +64455,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64442,6 +64475,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64461,6 +64495,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64480,6 +64515,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64499,6 +64535,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64518,6 +64555,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64537,6 +64575,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64556,6 +64595,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64575,6 +64615,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64594,6 +64635,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64628,6 +64670,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64649,6 +64692,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64670,6 +64714,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64691,6 +64736,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64712,6 +64758,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64733,6 +64780,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64754,6 +64802,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64775,6 +64824,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64795,6 +64845,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64815,6 +64866,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64835,6 +64887,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64855,6 +64908,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64876,6 +64930,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64897,6 +64952,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64916,6 +64972,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64935,6 +64992,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64953,6 +65011,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64972,6 +65031,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -64991,6 +65051,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65010,6 +65071,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65029,6 +65091,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65048,6 +65111,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65067,6 +65131,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65086,6 +65151,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65105,6 +65171,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65124,6 +65191,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65143,6 +65211,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65162,6 +65231,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65181,6 +65251,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65200,6 +65271,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65219,6 +65291,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65238,6 +65311,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65257,6 +65331,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65276,6 +65351,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65295,6 +65371,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65314,6 +65391,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65333,6 +65411,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65352,6 +65431,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65371,6 +65451,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65390,6 +65471,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65409,6 +65491,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
@@ -65428,6 +65511,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		set_ssl(get_sr());
 		set_la(expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 		}
 		break;
 		}
