@@ -329,7 +329,7 @@ u64 dsp563xx_device::do_add56(u64 v1, u64 v2)
 	s64 r = util::sext(v2, 56) + v1;
 
 	update_eun56(r);
-	if(!r)
+	if(!(r & 0xffffffffffffff))
 		m_ccr |= CCR_Z;
 	if(BIT(r, 56) != BIT(r, 55))
 		m_ccr |= CCR_L|CCR_V;
@@ -390,7 +390,7 @@ u64 dsp563xx_device::do_sub56(u64 v1, u64 v2)
 	s64 r = util::sext(v2, 56) - v1;
 
 	update_eun56(r);
-	if(!r)
+	if(!(r & 0xffffffffffffff))
 		m_ccr |= CCR_Z;
 	if(BIT(r, 56) != BIT(r, 55))
 		m_ccr |= CCR_L|CCR_V;
@@ -477,7 +477,7 @@ u32 dsp563xx_device::do_lsl24(u8 n, u32 v)
 		m_ccr |= CCR_N;
 	if(!res)
 		m_ccr |= CCR_Z;
-	if(n != 0 && n < 24 && BIT(v, 24-n))
+	if(n != 0 && n <= 24 && BIT(v, 24-n))
 		m_ccr |= CCR_C;
 
 	return res;

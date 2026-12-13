@@ -739,7 +739,7 @@ class Source:
                         else:
                             if inst in ('a2', 'b2'):
                                 print('\t\tu32 %s = (u32)util::sext(get_%s(), 8);' % (slot, inst), file=f)
-                            elif inst in ('x0', 'x1', 'y0', 'y1') and idstr == 'cmpu':
+                            elif inst in ('x0', 'x1', 'y0', 'y1') and idstr in ('cmpu', 'cmpm'):
                                 print('\t\tu64 %s = (u64)util::sext(get_%s(), 24) << 24;' % (slot, inst), file=f)
                             else:
                                 print('\t\tu32 %s = get_%s();' % (slot, inst), file=f)

@@ -1,9 +1,15 @@
 ....00                       -
 
 ....26 abs d                 - d:acc(3)
-	if($d & 0x80000000000000) {
-		$d:w((-$d) & 0xffffffffffffff);
-	}
+	// the minimum has no positive counterpart, stays itself and overflows
+	u64 res = BIT($d, 55) ? (-$d) & 0xffffffffffffff : $d;
+	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V);
+	update_eun56(res);
+	if(!res)
+		m_ccr |= CCR_Z;
+	if(res == 0x80000000000000)
+		m_ccr |= CCR_V|CCR_L;
+	$d:w(res);
 
 ....21 adc s,d               - s:xyr(4) d:acc(3)
 	$d:w(do_adc56(util::sext($s, 48), $d));
@@ -71,14 +77,19 @@
 	(void)do_sub56(util::sext(u64($s:h) << 24, 48), $d);
 
 ....07 cmpm s,d              - s:daos3(4, 3) d:acc(3)
+	// |D| - |S|, flags as for CMP except V, which stays clear as on Motorola's simulator (the manual
+	// has V as for CMP)
 	s64 a = (s64)util::sext($d, 56);
-	s64 b = (s64)util::sext($s, 24) << 24;
+	s64 b = (s64)util::sext($s, 56);
 	u64 am = a < 0 ? (u64)(-a) : (u64)a;
 	u64 bm = b < 0 ? (u64)(-b) : (u64)b;
+	u64 res = (am - bm) & 0xffffffffffffff;
+	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+	update_eun56(res);
+	if(!res)
+		m_ccr |= CCR_Z;
 	if(bm > am)
 		m_ccr |= CCR_C;
-	else
-		m_ccr &= ~CCR_C;
 
 ....43 eor s,d               - s:daos(4) d:acc(3)
 	u32 r = $d:1 ^ $s;
@@ -1082,17 +1093,22 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 
 0c1e00 clb s,d              - s:acc(1) d:acc(0)
 	u64 v = $s;
-	if(v == 0) {
-		$d:w(0);
-	} else {
+	u64 res = 0;
+	if(v != 0) {
 		u64 shifted = v << 8;
 		u64 val = (shifted & 0x8000000000000000ULL) ? ~shifted : shifted;
 		val |= 0xff;
 		int bsr = 0;
 		for(int bit = 63; bit >= 0; --bit) if(val & (1ULL << bit)) { bsr = bit; break; }
 		int count = bsr - 54;
-		$d:w((u64)(u32)count << 24);
+		res = ((u64)(u32)count << 24) & 0xffffffffffffff;
 	}
+	m_ccr &= ~(CCR_N|CCR_Z|CCR_V);
+	if(BIT(res, 47))
+		m_ccr |= CCR_N;
+	else if(!res)
+		m_ccr |= CCR_Z;
+	$d:w(res);
 
 014085 cmp #i,d              - i:imm6(8) d:acc(3)
 	(void)do_sub56(u64($i) << 24, $d);
