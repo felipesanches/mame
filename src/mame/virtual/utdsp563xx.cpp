@@ -76,8 +76,8 @@ private:
 		F_CCR_E = 0x1005,
 		F_CCR_L = 0x1006,
 		F_CCR_S = 0x1007,
-		F_SR_S0 = 0x100b,
-		F_SR_S1 = 0x100c,
+		F_SR_S0 = 0x100a,
+		F_SR_S1 = 0x100b,
 
 		MEM_P   = 0x2000,
 		MEM_X   = 0x2001,
