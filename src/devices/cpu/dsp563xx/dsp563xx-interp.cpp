@@ -17,16 +17,28 @@ void dsp563xx_device::execute_ipar(u16 kipar)
 		}
 	case 2: { // abs a
 		u64 d = get_a();
-		if(d & 0x80000000000000) {
-		set_a((-d) & 0xffffffffffffff);
-		}
+		// the minimum has no positive counterpart, stays itself and overflows
+		u64 res = BIT(d, 55) ? (-d) & 0xffffffffffffff : d;
+		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V);
+		update_eun56(res);
+		if(!res)
+		m_ccr |= CCR_Z;
+		if(res == 0x80000000000000)
+		m_ccr |= CCR_V|CCR_L;
+		set_a(res);
 		break;
 		}
 	case 3: { // abs b
 		u64 d = get_b();
-		if(d & 0x80000000000000) {
-		set_b((-d) & 0xffffffffffffff);
-		}
+		// the minimum has no positive counterpart, stays itself and overflows
+		u64 res = BIT(d, 55) ? (-d) & 0xffffffffffffff : d;
+		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V);
+		update_eun56(res);
+		if(!res)
+		m_ccr |= CCR_Z;
+		if(res == 0x80000000000000)
+		m_ccr |= CCR_V|CCR_L;
+		set_b(res);
 		break;
 		}
 	case 4: { // adc x,a
@@ -400,131 +412,171 @@ void dsp563xx_device::execute_ipar(u16 kipar)
 	case 50: { // cmpm b,a
 		u64 d = get_a();
 		u64 s = get_b();
+		// |D| - |S|, flags as for CMP except V, which stays clear
 		s64 a = (s64)util::sext(d, 56);
-		s64 b = (s64)util::sext(s, 24) << 24;
+		s64 b = (s64)util::sext(s, 56);
 		u64 am = a < 0 ? (u64)(-a) : (u64)a;
 		u64 bm = b < 0 ? (u64)(-b) : (u64)b;
+		u64 res = (am - bm) & 0xffffffffffffff;
+		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+		update_eun56(res);
+		if(!res)
+		m_ccr |= CCR_Z;
 		if(bm > am)
 		m_ccr |= CCR_C;
-		else
-		m_ccr &= ~CCR_C;
 		break;
 		}
 	case 51: { // cmpm x0,a
 		u64 d = get_a();
-		u32 s = get_x0();
+		u64 s = (u64)util::sext(get_x0(), 24) << 24;
+		// |D| - |S|, flags as for CMP except V, which stays clear
 		s64 a = (s64)util::sext(d, 56);
-		s64 b = (s64)util::sext(s, 24) << 24;
+		s64 b = (s64)util::sext(s, 56);
 		u64 am = a < 0 ? (u64)(-a) : (u64)a;
 		u64 bm = b < 0 ? (u64)(-b) : (u64)b;
+		u64 res = (am - bm) & 0xffffffffffffff;
+		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+		update_eun56(res);
+		if(!res)
+		m_ccr |= CCR_Z;
 		if(bm > am)
 		m_ccr |= CCR_C;
-		else
-		m_ccr &= ~CCR_C;
 		break;
 		}
 	case 52: { // cmpm y0,a
 		u64 d = get_a();
-		u32 s = get_y0();
+		u64 s = (u64)util::sext(get_y0(), 24) << 24;
+		// |D| - |S|, flags as for CMP except V, which stays clear
 		s64 a = (s64)util::sext(d, 56);
-		s64 b = (s64)util::sext(s, 24) << 24;
+		s64 b = (s64)util::sext(s, 56);
 		u64 am = a < 0 ? (u64)(-a) : (u64)a;
 		u64 bm = b < 0 ? (u64)(-b) : (u64)b;
+		u64 res = (am - bm) & 0xffffffffffffff;
+		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+		update_eun56(res);
+		if(!res)
+		m_ccr |= CCR_Z;
 		if(bm > am)
 		m_ccr |= CCR_C;
-		else
-		m_ccr &= ~CCR_C;
 		break;
 		}
 	case 53: { // cmpm x1,a
 		u64 d = get_a();
-		u32 s = get_x1();
+		u64 s = (u64)util::sext(get_x1(), 24) << 24;
+		// |D| - |S|, flags as for CMP except V, which stays clear
 		s64 a = (s64)util::sext(d, 56);
-		s64 b = (s64)util::sext(s, 24) << 24;
+		s64 b = (s64)util::sext(s, 56);
 		u64 am = a < 0 ? (u64)(-a) : (u64)a;
 		u64 bm = b < 0 ? (u64)(-b) : (u64)b;
+		u64 res = (am - bm) & 0xffffffffffffff;
+		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+		update_eun56(res);
+		if(!res)
+		m_ccr |= CCR_Z;
 		if(bm > am)
 		m_ccr |= CCR_C;
-		else
-		m_ccr &= ~CCR_C;
 		break;
 		}
 	case 54: { // cmpm y1,a
 		u64 d = get_a();
-		u32 s = get_y1();
+		u64 s = (u64)util::sext(get_y1(), 24) << 24;
+		// |D| - |S|, flags as for CMP except V, which stays clear
 		s64 a = (s64)util::sext(d, 56);
-		s64 b = (s64)util::sext(s, 24) << 24;
+		s64 b = (s64)util::sext(s, 56);
 		u64 am = a < 0 ? (u64)(-a) : (u64)a;
 		u64 bm = b < 0 ? (u64)(-b) : (u64)b;
+		u64 res = (am - bm) & 0xffffffffffffff;
+		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+		update_eun56(res);
+		if(!res)
+		m_ccr |= CCR_Z;
 		if(bm > am)
 		m_ccr |= CCR_C;
-		else
-		m_ccr &= ~CCR_C;
 		break;
 		}
 	case 55: { // cmpm a,b
 		u64 d = get_b();
 		u64 s = get_a();
+		// |D| - |S|, flags as for CMP except V, which stays clear
 		s64 a = (s64)util::sext(d, 56);
-		s64 b = (s64)util::sext(s, 24) << 24;
+		s64 b = (s64)util::sext(s, 56);
 		u64 am = a < 0 ? (u64)(-a) : (u64)a;
 		u64 bm = b < 0 ? (u64)(-b) : (u64)b;
+		u64 res = (am - bm) & 0xffffffffffffff;
+		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+		update_eun56(res);
+		if(!res)
+		m_ccr |= CCR_Z;
 		if(bm > am)
 		m_ccr |= CCR_C;
-		else
-		m_ccr &= ~CCR_C;
 		break;
 		}
 	case 56: { // cmpm x0,b
 		u64 d = get_b();
-		u32 s = get_x0();
+		u64 s = (u64)util::sext(get_x0(), 24) << 24;
+		// |D| - |S|, flags as for CMP except V, which stays clear
 		s64 a = (s64)util::sext(d, 56);
-		s64 b = (s64)util::sext(s, 24) << 24;
+		s64 b = (s64)util::sext(s, 56);
 		u64 am = a < 0 ? (u64)(-a) : (u64)a;
 		u64 bm = b < 0 ? (u64)(-b) : (u64)b;
+		u64 res = (am - bm) & 0xffffffffffffff;
+		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+		update_eun56(res);
+		if(!res)
+		m_ccr |= CCR_Z;
 		if(bm > am)
 		m_ccr |= CCR_C;
-		else
-		m_ccr &= ~CCR_C;
 		break;
 		}
 	case 57: { // cmpm y0,b
 		u64 d = get_b();
-		u32 s = get_y0();
+		u64 s = (u64)util::sext(get_y0(), 24) << 24;
+		// |D| - |S|, flags as for CMP except V, which stays clear
 		s64 a = (s64)util::sext(d, 56);
-		s64 b = (s64)util::sext(s, 24) << 24;
+		s64 b = (s64)util::sext(s, 56);
 		u64 am = a < 0 ? (u64)(-a) : (u64)a;
 		u64 bm = b < 0 ? (u64)(-b) : (u64)b;
+		u64 res = (am - bm) & 0xffffffffffffff;
+		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+		update_eun56(res);
+		if(!res)
+		m_ccr |= CCR_Z;
 		if(bm > am)
 		m_ccr |= CCR_C;
-		else
-		m_ccr &= ~CCR_C;
 		break;
 		}
 	case 58: { // cmpm x1,b
 		u64 d = get_b();
-		u32 s = get_x1();
+		u64 s = (u64)util::sext(get_x1(), 24) << 24;
+		// |D| - |S|, flags as for CMP except V, which stays clear
 		s64 a = (s64)util::sext(d, 56);
-		s64 b = (s64)util::sext(s, 24) << 24;
+		s64 b = (s64)util::sext(s, 56);
 		u64 am = a < 0 ? (u64)(-a) : (u64)a;
 		u64 bm = b < 0 ? (u64)(-b) : (u64)b;
+		u64 res = (am - bm) & 0xffffffffffffff;
+		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+		update_eun56(res);
+		if(!res)
+		m_ccr |= CCR_Z;
 		if(bm > am)
 		m_ccr |= CCR_C;
-		else
-		m_ccr &= ~CCR_C;
 		break;
 		}
 	case 59: { // cmpm y1,b
 		u64 d = get_b();
-		u32 s = get_y1();
+		u64 s = (u64)util::sext(get_y1(), 24) << 24;
+		// |D| - |S|, flags as for CMP except V, which stays clear
 		s64 a = (s64)util::sext(d, 56);
-		s64 b = (s64)util::sext(s, 24) << 24;
+		s64 b = (s64)util::sext(s, 56);
 		u64 am = a < 0 ? (u64)(-a) : (u64)a;
 		u64 bm = b < 0 ? (u64)(-b) : (u64)b;
+		u64 res = (am - bm) & 0xffffffffffffff;
+		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+		update_eun56(res);
+		if(!res)
+		m_ccr |= CCR_Z;
 		if(bm > am)
 		m_ccr |= CCR_C;
-		else
-		m_ccr &= ~CCR_C;
 		break;
 		}
 	case 60: { // eor x0,a
@@ -59361,65 +59413,85 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 	case 724: { // clb a,a
 		u64 s = get_a();
 		u64 v = s;
-		if(v == 0) {
-		set_a(0);
-		} else {
+		u64 res = 0;
+		if(v != 0) {
 		u64 shifted = v << 8;
 		u64 val = (shifted & 0x8000000000000000ULL) ? ~shifted : shifted;
 		val |= 0xff;
 		int bsr = 0;
 		for(int bit = 63; bit >= 0; --bit) if(val & (1ULL << bit)) { bsr = bit; break; }
 		int count = bsr - 54;
-		set_a((u64)(u32)count << 24);
+		res = ((u64)(u32)count << 24) & 0xffffffffffffff;
 		}
+		m_ccr &= ~(CCR_N|CCR_Z|CCR_V);
+		if(BIT(res, 47))
+		m_ccr |= CCR_N;
+		else if(!res)
+		m_ccr |= CCR_Z;
+		set_a(res);
 		break;
 		}
 	case 725: { // clb a,b
 		u64 s = get_a();
 		u64 v = s;
-		if(v == 0) {
-		set_b(0);
-		} else {
+		u64 res = 0;
+		if(v != 0) {
 		u64 shifted = v << 8;
 		u64 val = (shifted & 0x8000000000000000ULL) ? ~shifted : shifted;
 		val |= 0xff;
 		int bsr = 0;
 		for(int bit = 63; bit >= 0; --bit) if(val & (1ULL << bit)) { bsr = bit; break; }
 		int count = bsr - 54;
-		set_b((u64)(u32)count << 24);
+		res = ((u64)(u32)count << 24) & 0xffffffffffffff;
 		}
+		m_ccr &= ~(CCR_N|CCR_Z|CCR_V);
+		if(BIT(res, 47))
+		m_ccr |= CCR_N;
+		else if(!res)
+		m_ccr |= CCR_Z;
+		set_b(res);
 		break;
 		}
 	case 726: { // clb b,a
 		u64 s = get_b();
 		u64 v = s;
-		if(v == 0) {
-		set_a(0);
-		} else {
+		u64 res = 0;
+		if(v != 0) {
 		u64 shifted = v << 8;
 		u64 val = (shifted & 0x8000000000000000ULL) ? ~shifted : shifted;
 		val |= 0xff;
 		int bsr = 0;
 		for(int bit = 63; bit >= 0; --bit) if(val & (1ULL << bit)) { bsr = bit; break; }
 		int count = bsr - 54;
-		set_a((u64)(u32)count << 24);
+		res = ((u64)(u32)count << 24) & 0xffffffffffffff;
 		}
+		m_ccr &= ~(CCR_N|CCR_Z|CCR_V);
+		if(BIT(res, 47))
+		m_ccr |= CCR_N;
+		else if(!res)
+		m_ccr |= CCR_Z;
+		set_a(res);
 		break;
 		}
 	case 727: { // clb b,b
 		u64 s = get_b();
 		u64 v = s;
-		if(v == 0) {
-		set_b(0);
-		} else {
+		u64 res = 0;
+		if(v != 0) {
 		u64 shifted = v << 8;
 		u64 val = (shifted & 0x8000000000000000ULL) ? ~shifted : shifted;
 		val |= 0xff;
 		int bsr = 0;
 		for(int bit = 63; bit >= 0; --bit) if(val & (1ULL << bit)) { bsr = bit; break; }
 		int count = bsr - 54;
-		set_b((u64)(u32)count << 24);
+		res = ((u64)(u32)count << 24) & 0xffffffffffffff;
 		}
+		m_ccr &= ~(CCR_N|CCR_Z|CCR_V);
+		if(BIT(res, 47))
+		m_ccr |= CCR_N;
+		else if(!res)
+		m_ccr |= CCR_Z;
+		set_b(res);
 		break;
 		}
 	case 728: { // cmp #[i],a
