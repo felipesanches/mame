@@ -206,7 +206,9 @@ void dsp563xx_device::execute_run()
 					m_lc = m_lc ? m_lc-1 : 0xffff;
 					m_npc = get_ssh();
 				} else {
-					set_sr(get_ssl());
+					// LF and FV are the only SR bits restored at the end of a loop
+					m_mr = (m_mr & ~MR_LF) | ((get_ssl() >> 8) & MR_LF);
+					m_emr = (m_emr & ~EMR_FV) | ((get_ssl() >> 16) & EMR_FV);
 					dec_sp();
 					set_la(get_ssh());
 					set_lc(get_ssl());

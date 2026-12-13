@@ -1172,6 +1172,7 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 		set_ssl(get_sr());
 		set_la($expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 	}
 
 060000 do xy:aa,expr         - aa:asa6(8) xy:xyc(6) expr:exabs()
@@ -1188,6 +1189,7 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 		set_ssl(get_sr());
 		set_la($expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 	}
 
 060080 do #i,expr            - i:imm12(0, 8) expr:exabs()
@@ -1203,6 +1205,7 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 		set_ssl(get_sr());
 		set_la($expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 	}
 
 06c000 do s,expr             - s:sbr_nos(8) expr:exabs()
@@ -1219,6 +1222,7 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 		set_ssl(get_sr());
 		set_la($expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 	}
 
 000203 do forever,expr       - expr:exabs()
@@ -1246,6 +1250,7 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 		set_ssl(get_sr());
 		set_la($expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 	}
 
 060010 dor xy:aa,expr        - aa:asa6(8) xy:xyc(6) expr:expcrel()
@@ -1262,6 +1267,7 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 		set_ssl(get_sr());
 		set_la($expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 	}
 
 060090 dor #i,expr           - i:imm12(0, 8) expr:expcrel()
@@ -1277,6 +1283,7 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 		set_ssl(get_sr());
 		set_la($expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 	}
 
 06c010 dor s,expr            - s:sbr_nos(8) expr:expcrel()
@@ -1293,6 +1300,7 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 		set_ssl(get_sr());
 		set_la($expr);
 		m_mr |= MR_LF;
+		m_emr &= ~EMR_FV;
 	}
 
 000202 dor forever,expr      - expr:expcrel()
