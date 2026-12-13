@@ -299,7 +299,7 @@ protected:
 			u32 mask = calc_modulo_mask(mode);
 			u32 mod = mode + 1;
 			u32 lower = r & ~mask;
-			u32 upper = lower + mod;
+			u32 upper = lower + mod - 1;
 			r = (r + delta) & 0xffffff;
 			u32 mod2 = (n & mask) ? mod : 0;
 			if(i3224(r) < i3224(lower))
