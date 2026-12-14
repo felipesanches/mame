@@ -7,6 +7,12 @@
 #include "hi08.h"
 #include "dsp563xx.h"
 
+#define LOG_HOST (1U << 1) // host-side register and data accesses
+#define LOG_DSP  (1U << 2) // DSP-side register and data accesses
+
+#define VERBOSE (0)
+#include "logmacro.h"
+
 DEFINE_DEVICE_TYPE(HI08, hi08_device, "hi08", "DSP563xx HI08 host interface")
 
 hi08_device::hi08_device(const machine_config &mconfig, const char *tag, device_t *owner, u32 clock) :
@@ -49,18 +55,18 @@ void hi08_device::write(offs_t offset, u8 data)
 	switch(offset) {
 	case 0:
 	m_icr = data & 0xbf;
-	logerror("host write isr %02x (%s)\n", m_isr, machine().describe_context());
+	LOGMASKED(LOG_HOST, "host write isr %02x (%s)\n", m_isr, machine().describe_context());
 	break;
 	case 1:
 	m_cvr = data;
-	logerror("host write cvr %02x (%s)\n", m_cvr, machine().describe_context());
+	LOGMASKED(LOG_HOST, "host write cvr %02x (%s)\n", m_cvr, machine().describe_context());
 	break;
 	case 2:
 	logerror("host rejected write isr %02x (%s)\n", data, machine().describe_context());
 	break;
 	case 3:
 	m_ivr = data;
-	logerror("host write ivr %02x (%s)\n", m_ivr, machine().describe_context());
+	LOGMASKED(LOG_HOST, "host write ivr %02x (%s)\n", m_ivr, machine().describe_context());
 	break;
 	case 4:
 	logerror("host rejected write unused %02x (%s)\n", data, machine().describe_context());
@@ -80,7 +86,7 @@ void hi08_device::write(offs_t offset, u8 data)
 	else
 		m_tx = (m_tx & 0xffff00) | data;
 	m_hrx = m_tx;
-	logerror("received %06x (%s)\n", m_hrx, machine().describe_context());
+	LOGMASKED(LOG_HOST, "received %06x (%s)\n", m_hrx, machine().describe_context());
 	m_isr &= ~ISR_TXDE;
 	if(!(m_isr & ISR_RXDF))
 		m_isr |= ISR_TRDY;
@@ -93,19 +99,14 @@ u8 hi08_device::read(offs_t offset)
 {
 	switch(offset) {
 	case 0:
-	logerror("host read icr (%s)\n", machine().describe_context());
 	return m_icr;
 	case 1:
-	logerror("host read cvr (%s)\n", machine().describe_context());
 	return m_cvr;
 	case 2:
-	logerror("host read isr (%s)\n", machine().describe_context());
 	return m_isr;
 	case 3:
-	logerror("host read ivr (%s)\n", machine().describe_context());
 	return m_ivr;
 	case 4:
-	logerror("host read unused (%s)\n", machine().describe_context());
 	return 0x00;
 	case 5:
 	return m_htx >> (m_icr & ICR_HLEND ? 0 : 16);
@@ -140,12 +141,11 @@ void hi08_device::map(address_map &map)
 void hi08_device::hcr_w(u32 data)
 {
 	m_hcr = data & 0x1f;
-	logerror("hcr_w %02x (%s)\n", m_hcr, machine().describe_context());
+	LOGMASKED(LOG_DSP, "hcr_w %02x (%s)\n", m_hcr, machine().describe_context());
 }
 
 u32 hi08_device::hcr_r()
 {
-	logerror("hcr_r %02x (%s)\n", m_hcr, machine().describe_context());
 	return m_hcr;
 }
 
@@ -165,30 +165,28 @@ u32 hi08_device::hsr_r()
 void hi08_device::hpcr_w(u32 data)
 {
 	m_hpcr = data & 0xff7f;
-	logerror("hpcr_w %04x (%s)\n", m_hpcr, machine().describe_context());
+	LOGMASKED(LOG_DSP, "hpcr_w %04x (%s)\n", m_hpcr, machine().describe_context());
 }
 
 u32 hi08_device::hpcr_r()
 {
-	logerror("hpcr_r %04x (%s)\n", m_hpcr, machine().describe_context());
 	return m_hpcr;
 }
 
 void hi08_device::hbar_w(u32 data)
 {
 	m_hbar = data;
-	logerror("hbar_w %02x (%s)\n", m_hbar, machine().describe_context());
+	LOGMASKED(LOG_DSP, "hbar_w %02x (%s)\n", m_hbar, machine().describe_context());
 }
 
 u32 hi08_device::hbar_r()
 {
-	logerror("hbar_r (%s)\n", machine().describe_context());
 	return m_hbar;
 }
 
 u32 hi08_device::hrx_r()
 {
-	logerror("hrx_r %06x (%s)\n", m_hrx, machine().describe_context());
+	LOGMASKED(LOG_DSP, "hrx_r %06x (%s)\n", m_hrx, machine().describe_context());
 	m_isr = (m_isr & ~ISR_TRDY) | ISR_TXDE;
 	machine().scheduler().synchronize();
 	return m_hrx;
@@ -196,7 +194,7 @@ u32 hi08_device::hrx_r()
 
 void hi08_device::htx_w(u32 data)
 {
-	logerror("htx_w %06x (%s)\n", data, machine().describe_context());
+	LOGMASKED(LOG_DSP, "htx_w %06x (%s)\n", data, machine().describe_context());
 	m_htx = data & 0xffffff;
 	// The DSP has loaded HTX with a word for the host; expose it on the
 	// host-side RX bus and assert HRDF/clear HTDE via ISR_RXDF.
