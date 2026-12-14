@@ -539,18 +539,18 @@ u64 dsp563xx_device::do_asl56(u8 n, u64 v)
 {
 	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
 
-	u64 r = (v << n) & 0xffffffffffffff;
+	u64 r = (n < 56) ? ((v << n) & 0xffffffffffffff) : 0;
 
 	update_eun56(r);
 	if(!r)
 		m_ccr |= CCR_Z;
-	if(n != 0 && n < 56) {
-		u64 smask = 0xffffffffffffff ^ ((1ULL << (56-n)) - 1);
+	if(n != 0) {
+		u64 smask = (n < 56) ? 0xffffffffffffff ^ ((1ULL << (56-n)) - 1) : 0xffffffffffffff;
 		u64 vm = v & 0xffffffffffffff;
 		if((vm & smask) != (BIT(r, 55) ? smask : 0))
 			m_ccr |= CCR_L|CCR_V;
 	}
-	if(n != 0 && BIT(v, 56-n))
+	if(n != 0 && n <= 56 && BIT(v, 56-n))
 		m_ccr |= CCR_C;
 
 	return r;
@@ -558,11 +558,18 @@ u64 dsp563xx_device::do_asl56(u8 n, u64 v)
 
 u64 dsp563xx_device::do_asr56(u8 n, u64 v)
 {
-	m_ccr &= ~(CCR_V|CCR_C);
-	if(n != 0 && BIT(v, n-1))
-		m_ccr |= CCR_C;
+	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
 
-	return util::sext(v, BIT(m_emr, 1) ? 40 : 56) >> n;
+	s64 sv = util::sext(v, BIT(m_emr, 1) ? 40 : 56);
+	if(n != 0 && BIT(sv, std::min(n - 1, 63)))
+		m_ccr |= CCR_C;
+	u64 r = (sv >> std::min<int>(n, 63)) & 0xffffffffffffff;
+
+	update_eun56(r);
+	if(!r)
+		m_ccr |= CCR_Z;
+
+	return r;
 }
 
 u32 dsp563xx_device::do_lsl24(u8 n, u32 v)

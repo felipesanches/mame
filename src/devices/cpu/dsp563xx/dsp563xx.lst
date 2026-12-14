@@ -639,13 +639,13 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	$d:w(do_asl56($i, $s2));
 
 0c1e40 asl s1,s2,d           - s2:acc(4) s1:actrl(1) d:acc(0)
-	$d:w(do_asl56($s1, $s2));
+	$d:w(do_asl56($s1 & 0x3f, $s2));
 
 0c1c00 asr #i,s2,d           - i:shift6(1) s2:acc(7) d:acc(0)
 	$d:w(do_asr56($i, $s2));
 
 0c1e60 asr s1,s2,d           - s2:acc(4) s1:actrl(1) d:acc(0)
-	$d:w(do_asr56($s1, $s2));
+	$d:w(do_asr56($s1 & 0x3f, $s2));
 
 0d1040 bcc x                 - cc:cc(0) x:expcrel() cond
 	if($cc) {
