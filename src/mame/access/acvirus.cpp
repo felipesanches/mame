@@ -424,7 +424,12 @@ void acvirus_state::virusa_common(machine_config &config)
 
 	virus_common(config);
 
-	DSP56303(config, m_dsp, 66_MHz_XTAL);
+	dsp56303_device &dsp(DSP56303(config, m_dsp, 66_MHz_XTAL));
+	// ESSI0 bit clock from outside, as on the B and C; not measured
+	dsp.set_essi_sck_clock<0>(3'000'000);
+	// transmitter 0, slots 0 and 1; which slot is the left channel is not confirmed
+	dsp.add_route(0, "speaker", 1.0, 0);
+	dsp.add_route(1, "speaker", 1.0, 1);
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
