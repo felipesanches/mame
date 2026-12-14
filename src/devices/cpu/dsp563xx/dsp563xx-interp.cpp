@@ -12121,7 +12121,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_tmp2 = s & 0xffffff;
 		break;
 		}
-	case 1468: { // x:(r)+n,x0 y:(rh)+n,y0
+	case 1468: { // x:(r),x0 y:(rh),y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12133,7 +12133,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12148,7 +12149,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1469: { // x:(r)+n,x0 y:(rh)-,y0
+	case 1469: { // x:(r),x0 y:(rh)+n,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12160,7 +12161,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12175,7 +12177,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1470: { // x:(r)+n,x0 y:(rh)+,y0
+	case 1470: { // x:(r),x0 y:(rh)-,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12187,7 +12189,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12202,7 +12205,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1471: { // x:(r)+n,x0 y:(rh),y0
+	case 1471: { // x:(r),x0 y:(rh)+,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12214,7 +12217,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12229,7 +12233,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1472: { // x:(r)+n,x0 y:(rh)+n,y1
+	case 1472: { // x:(r),x0 y:(rh),y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12241,7 +12245,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12256,7 +12261,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1473: { // x:(r)+n,x0 y:(rh)-,y1
+	case 1473: { // x:(r),x0 y:(rh)+n,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12268,7 +12273,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12283,7 +12289,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1474: { // x:(r)+n,x0 y:(rh)+,y1
+	case 1474: { // x:(r),x0 y:(rh)-,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12295,7 +12301,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12310,7 +12317,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1475: { // x:(r)+n,x0 y:(rh),y1
+	case 1475: { // x:(r),x0 y:(rh)+,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12322,7 +12329,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12337,7 +12345,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1476: { // x:(r)+n,x0 y:(rh)+n,a
+	case 1476: { // x:(r),x0 y:(rh),a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12349,7 +12357,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12364,7 +12373,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1477: { // x:(r)+n,x0 y:(rh)-,a
+	case 1477: { // x:(r),x0 y:(rh)+n,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12376,7 +12385,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12391,7 +12401,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1478: { // x:(r)+n,x0 y:(rh)+,a
+	case 1478: { // x:(r),x0 y:(rh)-,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12403,7 +12413,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12418,7 +12429,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1479: { // x:(r)+n,x0 y:(rh),a
+	case 1479: { // x:(r),x0 y:(rh)+,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12430,7 +12441,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12445,7 +12457,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1480: { // x:(r)+n,x0 y:(rh)+n,b
+	case 1480: { // x:(r),x0 y:(rh),b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12457,7 +12469,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12472,7 +12485,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1481: { // x:(r)+n,x0 y:(rh)-,b
+	case 1481: { // x:(r),x0 y:(rh)+n,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12484,7 +12497,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12499,7 +12513,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1482: { // x:(r)+n,x0 y:(rh)+,b
+	case 1482: { // x:(r),x0 y:(rh)-,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12511,7 +12525,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12526,7 +12541,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1483: { // x:(r)+n,x0 y:(rh),b
+	case 1483: { // x:(r),x0 y:(rh)+,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12538,7 +12553,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12553,7 +12569,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1484: { // x:(r)+n,x1 y:(rh)+n,y0
+	case 1484: { // x:(r),x1 y:(rh),y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12565,7 +12581,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12580,7 +12597,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1485: { // x:(r)+n,x1 y:(rh)-,y0
+	case 1485: { // x:(r),x1 y:(rh)+n,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12592,7 +12609,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12607,7 +12625,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1486: { // x:(r)+n,x1 y:(rh)+,y0
+	case 1486: { // x:(r),x1 y:(rh)-,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12619,7 +12637,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12634,7 +12653,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1487: { // x:(r)+n,x1 y:(rh),y0
+	case 1487: { // x:(r),x1 y:(rh)+,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12646,7 +12665,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12661,7 +12681,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1488: { // x:(r)+n,x1 y:(rh)+n,y1
+	case 1488: { // x:(r),x1 y:(rh),y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12673,7 +12693,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12688,7 +12709,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1489: { // x:(r)+n,x1 y:(rh)-,y1
+	case 1489: { // x:(r),x1 y:(rh)+n,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12700,7 +12721,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12715,7 +12737,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1490: { // x:(r)+n,x1 y:(rh)+,y1
+	case 1490: { // x:(r),x1 y:(rh)-,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12727,7 +12749,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12742,7 +12765,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1491: { // x:(r)+n,x1 y:(rh),y1
+	case 1491: { // x:(r),x1 y:(rh)+,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12754,7 +12777,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12769,7 +12793,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1492: { // x:(r)+n,x1 y:(rh)+n,a
+	case 1492: { // x:(r),x1 y:(rh),a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12781,7 +12805,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12796,7 +12821,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1493: { // x:(r)+n,x1 y:(rh)-,a
+	case 1493: { // x:(r),x1 y:(rh)+n,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12808,7 +12833,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12823,7 +12849,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1494: { // x:(r)+n,x1 y:(rh)+,a
+	case 1494: { // x:(r),x1 y:(rh)-,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12835,7 +12861,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12850,7 +12877,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1495: { // x:(r)+n,x1 y:(rh),a
+	case 1495: { // x:(r),x1 y:(rh)+,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12862,7 +12889,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12877,7 +12905,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1496: { // x:(r)+n,x1 y:(rh)+n,b
+	case 1496: { // x:(r),x1 y:(rh),b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12889,7 +12917,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12904,7 +12933,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1497: { // x:(r)+n,x1 y:(rh)-,b
+	case 1497: { // x:(r),x1 y:(rh)+n,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12916,7 +12945,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12931,7 +12961,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1498: { // x:(r)+n,x1 y:(rh)+,b
+	case 1498: { // x:(r),x1 y:(rh)-,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12943,7 +12973,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12958,7 +12989,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1499: { // x:(r)+n,x1 y:(rh),b
+	case 1499: { // x:(r),x1 y:(rh)+,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12970,7 +13001,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -12985,7 +13017,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1500: { // x:(r)+n,a y:(rh)+n,y0
+	case 1500: { // x:(r),a y:(rh),y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -12997,7 +13029,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13012,7 +13045,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1501: { // x:(r)+n,a y:(rh)-,y0
+	case 1501: { // x:(r),a y:(rh)+n,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13024,7 +13057,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13039,7 +13073,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1502: { // x:(r)+n,a y:(rh)+,y0
+	case 1502: { // x:(r),a y:(rh)-,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13051,7 +13085,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13066,7 +13101,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1503: { // x:(r)+n,a y:(rh),y0
+	case 1503: { // x:(r),a y:(rh)+,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13078,7 +13113,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13093,7 +13129,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1504: { // x:(r)+n,a y:(rh)+n,y1
+	case 1504: { // x:(r),a y:(rh),y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13105,7 +13141,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13120,7 +13157,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1505: { // x:(r)+n,a y:(rh)-,y1
+	case 1505: { // x:(r),a y:(rh)+n,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13132,7 +13169,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13147,7 +13185,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1506: { // x:(r)+n,a y:(rh)+,y1
+	case 1506: { // x:(r),a y:(rh)-,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13159,7 +13197,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13174,7 +13213,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1507: { // x:(r)+n,a y:(rh),y1
+	case 1507: { // x:(r),a y:(rh)+,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13186,7 +13225,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13201,7 +13241,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1508: { // x:(r)+n,a y:(rh)+n,a
+	case 1508: { // x:(r),a y:(rh),a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13213,7 +13253,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13228,7 +13269,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1509: { // x:(r)+n,a y:(rh)-,a
+	case 1509: { // x:(r),a y:(rh)+n,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13240,7 +13281,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13255,7 +13297,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1510: { // x:(r)+n,a y:(rh)+,a
+	case 1510: { // x:(r),a y:(rh)-,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13267,7 +13309,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13282,7 +13325,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1511: { // x:(r)+n,a y:(rh),a
+	case 1511: { // x:(r),a y:(rh)+,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13294,7 +13337,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13309,7 +13353,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1512: { // x:(r)+n,a y:(rh)+n,b
+	case 1512: { // x:(r),a y:(rh),b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13321,7 +13365,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13336,7 +13381,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1513: { // x:(r)+n,a y:(rh)-,b
+	case 1513: { // x:(r),a y:(rh)+n,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13348,7 +13393,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13363,7 +13409,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1514: { // x:(r)+n,a y:(rh)+,b
+	case 1514: { // x:(r),a y:(rh)-,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13375,7 +13421,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13390,7 +13437,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1515: { // x:(r)+n,a y:(rh),b
+	case 1515: { // x:(r),a y:(rh)+,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13402,7 +13449,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13417,7 +13465,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1516: { // x:(r)+n,b y:(rh)+n,y0
+	case 1516: { // x:(r),b y:(rh),y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13429,7 +13477,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13444,7 +13493,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1517: { // x:(r)+n,b y:(rh)-,y0
+	case 1517: { // x:(r),b y:(rh)+n,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13456,7 +13505,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13471,7 +13521,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1518: { // x:(r)+n,b y:(rh)+,y0
+	case 1518: { // x:(r),b y:(rh)-,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13483,7 +13533,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13498,7 +13549,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1519: { // x:(r)+n,b y:(rh),y0
+	case 1519: { // x:(r),b y:(rh)+,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13510,7 +13561,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13525,7 +13577,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1520: { // x:(r)+n,b y:(rh)+n,y1
+	case 1520: { // x:(r),b y:(rh),y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13537,7 +13589,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13552,7 +13605,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1521: { // x:(r)+n,b y:(rh)-,y1
+	case 1521: { // x:(r),b y:(rh)+n,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13564,7 +13617,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13579,7 +13633,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1522: { // x:(r)+n,b y:(rh)+,y1
+	case 1522: { // x:(r),b y:(rh)-,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13591,7 +13645,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13606,7 +13661,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1523: { // x:(r)+n,b y:(rh),y1
+	case 1523: { // x:(r),b y:(rh)+,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13618,7 +13673,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13633,7 +13689,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1524: { // x:(r)+n,b y:(rh)+n,a
+	case 1524: { // x:(r),b y:(rh),a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13645,7 +13701,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13660,7 +13717,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1525: { // x:(r)+n,b y:(rh)-,a
+	case 1525: { // x:(r),b y:(rh)+n,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13672,7 +13729,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13687,7 +13745,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1526: { // x:(r)+n,b y:(rh)+,a
+	case 1526: { // x:(r),b y:(rh)-,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13699,7 +13757,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13714,7 +13773,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1527: { // x:(r)+n,b y:(rh),a
+	case 1527: { // x:(r),b y:(rh)+,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13726,7 +13785,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13741,7 +13801,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1528: { // x:(r)+n,b y:(rh)+n,b
+	case 1528: { // x:(r),b y:(rh),b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13753,7 +13813,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13768,7 +13829,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1529: { // x:(r)+n,b y:(rh)-,b
+	case 1529: { // x:(r),b y:(rh)+n,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13780,7 +13841,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13795,7 +13857,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1530: { // x:(r)+n,b y:(rh)+,b
+	case 1530: { // x:(r),b y:(rh)-,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13807,7 +13869,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13822,7 +13885,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1531: { // x:(r)+n,b y:(rh),b
+	case 1531: { // x:(r),b y:(rh)+,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13834,7 +13897,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13849,7 +13913,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1532: { // x:(r)-,x0 y:(rh)+n,y0
+	case 1532: { // x:(r)+n,x0 y:(rh),y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13861,7 +13925,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13876,7 +13941,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1533: { // x:(r)-,x0 y:(rh)-,y0
+	case 1533: { // x:(r)+n,x0 y:(rh)+n,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13888,7 +13953,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13903,7 +13969,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1534: { // x:(r)-,x0 y:(rh)+,y0
+	case 1534: { // x:(r)+n,x0 y:(rh)-,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13915,7 +13981,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13930,7 +13997,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1535: { // x:(r)-,x0 y:(rh),y0
+	case 1535: { // x:(r)+n,x0 y:(rh)+,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13942,7 +14009,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13957,7 +14025,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1536: { // x:(r)-,x0 y:(rh)+n,y1
+	case 1536: { // x:(r)+n,x0 y:(rh),y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13969,7 +14037,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -13984,7 +14053,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1537: { // x:(r)-,x0 y:(rh)-,y1
+	case 1537: { // x:(r)+n,x0 y:(rh)+n,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -13996,7 +14065,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14011,7 +14081,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1538: { // x:(r)-,x0 y:(rh)+,y1
+	case 1538: { // x:(r)+n,x0 y:(rh)-,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14023,7 +14093,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14038,7 +14109,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1539: { // x:(r)-,x0 y:(rh),y1
+	case 1539: { // x:(r)+n,x0 y:(rh)+,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14050,7 +14121,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14065,7 +14137,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1540: { // x:(r)-,x0 y:(rh)+n,a
+	case 1540: { // x:(r)+n,x0 y:(rh),a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14077,7 +14149,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14092,7 +14165,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1541: { // x:(r)-,x0 y:(rh)-,a
+	case 1541: { // x:(r)+n,x0 y:(rh)+n,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14104,7 +14177,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14119,7 +14193,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1542: { // x:(r)-,x0 y:(rh)+,a
+	case 1542: { // x:(r)+n,x0 y:(rh)-,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14131,7 +14205,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14146,7 +14221,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1543: { // x:(r)-,x0 y:(rh),a
+	case 1543: { // x:(r)+n,x0 y:(rh)+,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14158,7 +14233,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14173,7 +14249,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1544: { // x:(r)-,x0 y:(rh)+n,b
+	case 1544: { // x:(r)+n,x0 y:(rh),b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14185,7 +14261,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14200,7 +14277,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1545: { // x:(r)-,x0 y:(rh)-,b
+	case 1545: { // x:(r)+n,x0 y:(rh)+n,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14212,7 +14289,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14227,7 +14305,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1546: { // x:(r)-,x0 y:(rh)+,b
+	case 1546: { // x:(r)+n,x0 y:(rh)-,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14239,7 +14317,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14254,7 +14333,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1547: { // x:(r)-,x0 y:(rh),b
+	case 1547: { // x:(r)+n,x0 y:(rh)+,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14266,7 +14345,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14281,7 +14361,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1548: { // x:(r)-,x1 y:(rh)+n,y0
+	case 1548: { // x:(r)+n,x1 y:(rh),y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14293,7 +14373,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14308,7 +14389,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1549: { // x:(r)-,x1 y:(rh)-,y0
+	case 1549: { // x:(r)+n,x1 y:(rh)+n,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14320,7 +14401,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14335,7 +14417,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1550: { // x:(r)-,x1 y:(rh)+,y0
+	case 1550: { // x:(r)+n,x1 y:(rh)-,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14347,7 +14429,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14362,7 +14445,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1551: { // x:(r)-,x1 y:(rh),y0
+	case 1551: { // x:(r)+n,x1 y:(rh)+,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14374,7 +14457,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14389,7 +14473,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1552: { // x:(r)-,x1 y:(rh)+n,y1
+	case 1552: { // x:(r)+n,x1 y:(rh),y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14401,7 +14485,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14416,7 +14501,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1553: { // x:(r)-,x1 y:(rh)-,y1
+	case 1553: { // x:(r)+n,x1 y:(rh)+n,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14428,7 +14513,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14443,7 +14529,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1554: { // x:(r)-,x1 y:(rh)+,y1
+	case 1554: { // x:(r)+n,x1 y:(rh)-,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14455,7 +14541,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14470,7 +14557,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1555: { // x:(r)-,x1 y:(rh),y1
+	case 1555: { // x:(r)+n,x1 y:(rh)+,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14482,7 +14569,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14497,7 +14585,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1556: { // x:(r)-,x1 y:(rh)+n,a
+	case 1556: { // x:(r)+n,x1 y:(rh),a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14509,7 +14597,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14524,7 +14613,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1557: { // x:(r)-,x1 y:(rh)-,a
+	case 1557: { // x:(r)+n,x1 y:(rh)+n,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14536,7 +14625,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14551,7 +14641,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1558: { // x:(r)-,x1 y:(rh)+,a
+	case 1558: { // x:(r)+n,x1 y:(rh)-,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14563,7 +14653,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14578,7 +14669,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1559: { // x:(r)-,x1 y:(rh),a
+	case 1559: { // x:(r)+n,x1 y:(rh)+,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14590,7 +14681,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14605,7 +14697,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1560: { // x:(r)-,x1 y:(rh)+n,b
+	case 1560: { // x:(r)+n,x1 y:(rh),b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14617,7 +14709,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14632,7 +14725,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1561: { // x:(r)-,x1 y:(rh)-,b
+	case 1561: { // x:(r)+n,x1 y:(rh)+n,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14644,7 +14737,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14659,7 +14753,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1562: { // x:(r)-,x1 y:(rh)+,b
+	case 1562: { // x:(r)+n,x1 y:(rh)-,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14671,7 +14765,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14686,7 +14781,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1563: { // x:(r)-,x1 y:(rh),b
+	case 1563: { // x:(r)+n,x1 y:(rh)+,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14698,7 +14793,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14713,7 +14809,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1564: { // x:(r)-,a y:(rh)+n,y0
+	case 1564: { // x:(r)+n,a y:(rh),y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14725,7 +14821,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14740,7 +14837,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1565: { // x:(r)-,a y:(rh)-,y0
+	case 1565: { // x:(r)+n,a y:(rh)+n,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14752,7 +14849,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14767,7 +14865,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1566: { // x:(r)-,a y:(rh)+,y0
+	case 1566: { // x:(r)+n,a y:(rh)-,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14779,7 +14877,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14794,7 +14893,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1567: { // x:(r)-,a y:(rh),y0
+	case 1567: { // x:(r)+n,a y:(rh)+,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14806,7 +14905,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14821,7 +14921,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1568: { // x:(r)-,a y:(rh)+n,y1
+	case 1568: { // x:(r)+n,a y:(rh),y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14833,7 +14933,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14848,7 +14949,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1569: { // x:(r)-,a y:(rh)-,y1
+	case 1569: { // x:(r)+n,a y:(rh)+n,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14860,7 +14961,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14875,7 +14977,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1570: { // x:(r)-,a y:(rh)+,y1
+	case 1570: { // x:(r)+n,a y:(rh)-,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14887,7 +14989,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14902,7 +15005,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1571: { // x:(r)-,a y:(rh),y1
+	case 1571: { // x:(r)+n,a y:(rh)+,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14914,7 +15017,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14929,7 +15033,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1572: { // x:(r)-,a y:(rh)+n,a
+	case 1572: { // x:(r)+n,a y:(rh),a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14941,7 +15045,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14956,7 +15061,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1573: { // x:(r)-,a y:(rh)-,a
+	case 1573: { // x:(r)+n,a y:(rh)+n,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14968,7 +15073,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -14983,7 +15089,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1574: { // x:(r)-,a y:(rh)+,a
+	case 1574: { // x:(r)+n,a y:(rh)-,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -14995,7 +15101,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15010,7 +15117,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1575: { // x:(r)-,a y:(rh),a
+	case 1575: { // x:(r)+n,a y:(rh)+,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15022,7 +15129,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15037,7 +15145,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1576: { // x:(r)-,a y:(rh)+n,b
+	case 1576: { // x:(r)+n,a y:(rh),b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15049,7 +15157,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15064,7 +15173,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1577: { // x:(r)-,a y:(rh)-,b
+	case 1577: { // x:(r)+n,a y:(rh)+n,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15076,7 +15185,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15091,7 +15201,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1578: { // x:(r)-,a y:(rh)+,b
+	case 1578: { // x:(r)+n,a y:(rh)-,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15103,7 +15213,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15118,7 +15229,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1579: { // x:(r)-,a y:(rh),b
+	case 1579: { // x:(r)+n,a y:(rh)+,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15130,7 +15241,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15145,7 +15257,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1580: { // x:(r)-,b y:(rh)+n,y0
+	case 1580: { // x:(r)+n,b y:(rh),y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15157,7 +15269,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15172,7 +15285,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1581: { // x:(r)-,b y:(rh)-,y0
+	case 1581: { // x:(r)+n,b y:(rh)+n,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15184,7 +15297,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15199,7 +15313,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1582: { // x:(r)-,b y:(rh)+,y0
+	case 1582: { // x:(r)+n,b y:(rh)-,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15211,7 +15325,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15226,7 +15341,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1583: { // x:(r)-,b y:(rh),y0
+	case 1583: { // x:(r)+n,b y:(rh)+,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15238,7 +15353,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15253,7 +15369,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1584: { // x:(r)-,b y:(rh)+n,y1
+	case 1584: { // x:(r)+n,b y:(rh),y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15265,7 +15381,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15280,7 +15397,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1585: { // x:(r)-,b y:(rh)-,y1
+	case 1585: { // x:(r)+n,b y:(rh)+n,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15292,7 +15409,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15307,7 +15425,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1586: { // x:(r)-,b y:(rh)+,y1
+	case 1586: { // x:(r)+n,b y:(rh)-,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15319,7 +15437,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15334,7 +15453,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1587: { // x:(r)-,b y:(rh),y1
+	case 1587: { // x:(r)+n,b y:(rh)+,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15346,7 +15465,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15361,7 +15481,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1588: { // x:(r)-,b y:(rh)+n,a
+	case 1588: { // x:(r)+n,b y:(rh),a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15373,7 +15493,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15388,7 +15509,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1589: { // x:(r)-,b y:(rh)-,a
+	case 1589: { // x:(r)+n,b y:(rh)+n,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15400,7 +15521,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15415,7 +15537,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1590: { // x:(r)-,b y:(rh)+,a
+	case 1590: { // x:(r)+n,b y:(rh)-,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15427,7 +15549,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15442,7 +15565,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1591: { // x:(r)-,b y:(rh),a
+	case 1591: { // x:(r)+n,b y:(rh)+,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15454,7 +15577,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15469,7 +15593,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1592: { // x:(r)-,b y:(rh)+n,b
+	case 1592: { // x:(r)+n,b y:(rh),b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15481,7 +15605,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15496,7 +15621,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1593: { // x:(r)-,b y:(rh)-,b
+	case 1593: { // x:(r)+n,b y:(rh)+n,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15508,7 +15633,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15523,7 +15649,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1594: { // x:(r)-,b y:(rh)+,b
+	case 1594: { // x:(r)+n,b y:(rh)-,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15535,7 +15661,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15550,7 +15677,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1595: { // x:(r)-,b y:(rh),b
+	case 1595: { // x:(r)+n,b y:(rh)+,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15562,7 +15689,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15577,7 +15705,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1596: { // x:(r)+,x0 y:(rh)+n,y0
+	case 1596: { // x:(r)-,x0 y:(rh),y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15589,7 +15717,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15604,7 +15733,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1597: { // x:(r)+,x0 y:(rh)-,y0
+	case 1597: { // x:(r)-,x0 y:(rh)+n,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15616,7 +15745,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15631,7 +15761,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1598: { // x:(r)+,x0 y:(rh)+,y0
+	case 1598: { // x:(r)-,x0 y:(rh)-,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15643,7 +15773,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15658,7 +15789,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1599: { // x:(r)+,x0 y:(rh),y0
+	case 1599: { // x:(r)-,x0 y:(rh)+,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15670,7 +15801,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15685,7 +15817,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1600: { // x:(r)+,x0 y:(rh)+n,y1
+	case 1600: { // x:(r)-,x0 y:(rh),y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15697,7 +15829,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15712,7 +15845,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1601: { // x:(r)+,x0 y:(rh)-,y1
+	case 1601: { // x:(r)-,x0 y:(rh)+n,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15724,7 +15857,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15739,7 +15873,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1602: { // x:(r)+,x0 y:(rh)+,y1
+	case 1602: { // x:(r)-,x0 y:(rh)-,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15751,7 +15885,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15766,7 +15901,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1603: { // x:(r)+,x0 y:(rh),y1
+	case 1603: { // x:(r)-,x0 y:(rh)+,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15778,7 +15913,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15793,7 +15929,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1604: { // x:(r)+,x0 y:(rh)+n,a
+	case 1604: { // x:(r)-,x0 y:(rh),a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15805,7 +15941,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15820,7 +15957,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1605: { // x:(r)+,x0 y:(rh)-,a
+	case 1605: { // x:(r)-,x0 y:(rh)+n,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15832,7 +15969,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15847,7 +15985,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1606: { // x:(r)+,x0 y:(rh)+,a
+	case 1606: { // x:(r)-,x0 y:(rh)-,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15859,7 +15997,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15874,7 +16013,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1607: { // x:(r)+,x0 y:(rh),a
+	case 1607: { // x:(r)-,x0 y:(rh)+,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15886,7 +16025,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15901,7 +16041,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1608: { // x:(r)+,x0 y:(rh)+n,b
+	case 1608: { // x:(r)-,x0 y:(rh),b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15913,7 +16053,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15928,7 +16069,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1609: { // x:(r)+,x0 y:(rh)-,b
+	case 1609: { // x:(r)-,x0 y:(rh)+n,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15940,7 +16081,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15955,7 +16097,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1610: { // x:(r)+,x0 y:(rh)+,b
+	case 1610: { // x:(r)-,x0 y:(rh)-,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15967,7 +16109,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -15982,7 +16125,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1611: { // x:(r)+,x0 y:(rh),b
+	case 1611: { // x:(r)-,x0 y:(rh)+,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -15994,7 +16137,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16009,7 +16153,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1612: { // x:(r)+,x1 y:(rh)+n,y0
+	case 1612: { // x:(r)-,x1 y:(rh),y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16021,7 +16165,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16036,7 +16181,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1613: { // x:(r)+,x1 y:(rh)-,y0
+	case 1613: { // x:(r)-,x1 y:(rh)+n,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16048,7 +16193,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16063,7 +16209,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1614: { // x:(r)+,x1 y:(rh)+,y0
+	case 1614: { // x:(r)-,x1 y:(rh)-,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16075,7 +16221,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16090,7 +16237,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1615: { // x:(r)+,x1 y:(rh),y0
+	case 1615: { // x:(r)-,x1 y:(rh)+,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16102,7 +16249,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16117,7 +16265,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1616: { // x:(r)+,x1 y:(rh)+n,y1
+	case 1616: { // x:(r)-,x1 y:(rh),y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16129,7 +16277,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16144,7 +16293,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1617: { // x:(r)+,x1 y:(rh)-,y1
+	case 1617: { // x:(r)-,x1 y:(rh)+n,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16156,7 +16305,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16171,7 +16321,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1618: { // x:(r)+,x1 y:(rh)+,y1
+	case 1618: { // x:(r)-,x1 y:(rh)-,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16183,7 +16333,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16198,7 +16349,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1619: { // x:(r)+,x1 y:(rh),y1
+	case 1619: { // x:(r)-,x1 y:(rh)+,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16210,7 +16361,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16225,7 +16377,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1620: { // x:(r)+,x1 y:(rh)+n,a
+	case 1620: { // x:(r)-,x1 y:(rh),a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16237,7 +16389,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16252,7 +16405,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1621: { // x:(r)+,x1 y:(rh)-,a
+	case 1621: { // x:(r)-,x1 y:(rh)+n,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16264,7 +16417,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16279,7 +16433,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1622: { // x:(r)+,x1 y:(rh)+,a
+	case 1622: { // x:(r)-,x1 y:(rh)-,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16291,7 +16445,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16306,7 +16461,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1623: { // x:(r)+,x1 y:(rh),a
+	case 1623: { // x:(r)-,x1 y:(rh)+,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16318,7 +16473,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16333,7 +16489,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1624: { // x:(r)+,x1 y:(rh)+n,b
+	case 1624: { // x:(r)-,x1 y:(rh),b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16345,7 +16501,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16360,7 +16517,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1625: { // x:(r)+,x1 y:(rh)-,b
+	case 1625: { // x:(r)-,x1 y:(rh)+n,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16372,7 +16529,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16387,7 +16545,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1626: { // x:(r)+,x1 y:(rh)+,b
+	case 1626: { // x:(r)-,x1 y:(rh)-,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16399,7 +16557,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16414,7 +16573,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1627: { // x:(r)+,x1 y:(rh),b
+	case 1627: { // x:(r)-,x1 y:(rh)+,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16426,7 +16585,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16441,7 +16601,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1628: { // x:(r)+,a y:(rh)+n,y0
+	case 1628: { // x:(r)-,a y:(rh),y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16453,7 +16613,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16468,7 +16629,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1629: { // x:(r)+,a y:(rh)-,y0
+	case 1629: { // x:(r)-,a y:(rh)+n,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16480,7 +16641,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16495,7 +16657,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1630: { // x:(r)+,a y:(rh)+,y0
+	case 1630: { // x:(r)-,a y:(rh)-,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16507,7 +16669,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16522,7 +16685,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1631: { // x:(r)+,a y:(rh),y0
+	case 1631: { // x:(r)-,a y:(rh)+,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16534,7 +16697,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16549,7 +16713,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1632: { // x:(r)+,a y:(rh)+n,y1
+	case 1632: { // x:(r)-,a y:(rh),y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16561,7 +16725,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16576,7 +16741,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1633: { // x:(r)+,a y:(rh)-,y1
+	case 1633: { // x:(r)-,a y:(rh)+n,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16588,7 +16753,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16603,7 +16769,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1634: { // x:(r)+,a y:(rh)+,y1
+	case 1634: { // x:(r)-,a y:(rh)-,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16615,7 +16781,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16630,7 +16797,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1635: { // x:(r)+,a y:(rh),y1
+	case 1635: { // x:(r)-,a y:(rh)+,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16642,7 +16809,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16657,7 +16825,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1636: { // x:(r)+,a y:(rh)+n,a
+	case 1636: { // x:(r)-,a y:(rh),a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16669,7 +16837,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16684,7 +16853,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1637: { // x:(r)+,a y:(rh)-,a
+	case 1637: { // x:(r)-,a y:(rh)+n,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16696,7 +16865,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16711,7 +16881,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1638: { // x:(r)+,a y:(rh)+,a
+	case 1638: { // x:(r)-,a y:(rh)-,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16723,7 +16893,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16738,7 +16909,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1639: { // x:(r)+,a y:(rh),a
+	case 1639: { // x:(r)-,a y:(rh)+,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16750,7 +16921,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16765,7 +16937,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1640: { // x:(r)+,a y:(rh)+n,b
+	case 1640: { // x:(r)-,a y:(rh),b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16777,7 +16949,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16792,7 +16965,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1641: { // x:(r)+,a y:(rh)-,b
+	case 1641: { // x:(r)-,a y:(rh)+n,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16804,7 +16977,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16819,7 +16993,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1642: { // x:(r)+,a y:(rh)+,b
+	case 1642: { // x:(r)-,a y:(rh)-,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16831,7 +17005,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16846,7 +17021,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1643: { // x:(r)+,a y:(rh),b
+	case 1643: { // x:(r)-,a y:(rh)+,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16858,7 +17033,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16873,7 +17049,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1644: { // x:(r)+,b y:(rh)+n,y0
+	case 1644: { // x:(r)-,b y:(rh),y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16885,7 +17061,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16900,7 +17077,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1645: { // x:(r)+,b y:(rh)-,y0
+	case 1645: { // x:(r)-,b y:(rh)+n,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16912,7 +17089,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16927,7 +17105,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1646: { // x:(r)+,b y:(rh)+,y0
+	case 1646: { // x:(r)-,b y:(rh)-,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16939,7 +17117,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16954,7 +17133,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1647: { // x:(r)+,b y:(rh),y0
+	case 1647: { // x:(r)-,b y:(rh)+,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16966,7 +17145,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -16981,7 +17161,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1648: { // x:(r)+,b y:(rh)+n,y1
+	case 1648: { // x:(r)-,b y:(rh),y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -16993,7 +17173,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17008,7 +17189,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1649: { // x:(r)+,b y:(rh)-,y1
+	case 1649: { // x:(r)-,b y:(rh)+n,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17020,7 +17201,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17035,7 +17217,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1650: { // x:(r)+,b y:(rh)+,y1
+	case 1650: { // x:(r)-,b y:(rh)-,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17047,7 +17229,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17062,7 +17245,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1651: { // x:(r)+,b y:(rh),y1
+	case 1651: { // x:(r)-,b y:(rh)+,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17074,7 +17257,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17089,7 +17273,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1652: { // x:(r)+,b y:(rh)+n,a
+	case 1652: { // x:(r)-,b y:(rh),a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17101,7 +17285,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17116,7 +17301,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1653: { // x:(r)+,b y:(rh)-,a
+	case 1653: { // x:(r)-,b y:(rh)+n,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17128,7 +17313,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17143,7 +17329,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1654: { // x:(r)+,b y:(rh)+,a
+	case 1654: { // x:(r)-,b y:(rh)-,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17155,7 +17341,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17170,7 +17357,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1655: { // x:(r)+,b y:(rh),a
+	case 1655: { // x:(r)-,b y:(rh)+,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17182,7 +17369,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17197,7 +17385,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1656: { // x:(r)+,b y:(rh)+n,b
+	case 1656: { // x:(r)-,b y:(rh),b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17209,7 +17397,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17224,7 +17413,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1657: { // x:(r)+,b y:(rh)-,b
+	case 1657: { // x:(r)-,b y:(rh)+n,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17236,7 +17425,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17251,7 +17441,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1658: { // x:(r)+,b y:(rh)+,b
+	case 1658: { // x:(r)-,b y:(rh)-,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17263,7 +17453,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17278,7 +17469,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1659: { // x:(r)+,b y:(rh),b
+	case 1659: { // x:(r)-,b y:(rh)+,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17290,7 +17481,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17305,7 +17497,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1660: { // x:(r),x0 y:(rh)+n,y0
+	case 1660: { // x:(r)+,x0 y:(rh),y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17317,7 +17509,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17332,7 +17525,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1661: { // x:(r),x0 y:(rh)-,y0
+	case 1661: { // x:(r)+,x0 y:(rh)+n,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17344,7 +17537,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17359,7 +17553,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1662: { // x:(r),x0 y:(rh)+,y0
+	case 1662: { // x:(r)+,x0 y:(rh)-,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17371,7 +17565,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17386,7 +17581,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1663: { // x:(r),x0 y:(rh),y0
+	case 1663: { // x:(r)+,x0 y:(rh)+,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17398,7 +17593,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17413,7 +17609,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1664: { // x:(r),x0 y:(rh)+n,y1
+	case 1664: { // x:(r)+,x0 y:(rh),y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17425,7 +17621,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17440,7 +17637,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1665: { // x:(r),x0 y:(rh)-,y1
+	case 1665: { // x:(r)+,x0 y:(rh)+n,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17452,7 +17649,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17467,7 +17665,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1666: { // x:(r),x0 y:(rh)+,y1
+	case 1666: { // x:(r)+,x0 y:(rh)-,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17479,7 +17677,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17494,7 +17693,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1667: { // x:(r),x0 y:(rh),y1
+	case 1667: { // x:(r)+,x0 y:(rh)+,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17506,7 +17705,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17521,7 +17721,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1668: { // x:(r),x0 y:(rh)+n,a
+	case 1668: { // x:(r)+,x0 y:(rh),a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17533,7 +17733,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17548,7 +17749,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1669: { // x:(r),x0 y:(rh)-,a
+	case 1669: { // x:(r)+,x0 y:(rh)+n,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17560,7 +17761,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17575,7 +17777,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1670: { // x:(r),x0 y:(rh)+,a
+	case 1670: { // x:(r)+,x0 y:(rh)-,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17587,7 +17789,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17602,7 +17805,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1671: { // x:(r),x0 y:(rh),a
+	case 1671: { // x:(r)+,x0 y:(rh)+,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17614,7 +17817,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17629,7 +17833,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1672: { // x:(r),x0 y:(rh)+n,b
+	case 1672: { // x:(r)+,x0 y:(rh),b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17641,7 +17845,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17656,7 +17861,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1673: { // x:(r),x0 y:(rh)-,b
+	case 1673: { // x:(r)+,x0 y:(rh)+n,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17668,7 +17873,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17683,7 +17889,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1674: { // x:(r),x0 y:(rh)+,b
+	case 1674: { // x:(r)+,x0 y:(rh)-,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17695,7 +17901,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17710,7 +17917,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1675: { // x:(r),x0 y:(rh),b
+	case 1675: { // x:(r)+,x0 y:(rh)+,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17722,7 +17929,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17737,7 +17945,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1676: { // x:(r),x1 y:(rh)+n,y0
+	case 1676: { // x:(r)+,x1 y:(rh),y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17749,7 +17957,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17764,7 +17973,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1677: { // x:(r),x1 y:(rh)-,y0
+	case 1677: { // x:(r)+,x1 y:(rh)+n,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17776,7 +17985,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17791,7 +18001,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1678: { // x:(r),x1 y:(rh)+,y0
+	case 1678: { // x:(r)+,x1 y:(rh)-,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17803,7 +18013,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17818,7 +18029,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1679: { // x:(r),x1 y:(rh),y0
+	case 1679: { // x:(r)+,x1 y:(rh)+,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17830,7 +18041,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17845,7 +18057,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1680: { // x:(r),x1 y:(rh)+n,y1
+	case 1680: { // x:(r)+,x1 y:(rh),y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17857,7 +18069,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17872,7 +18085,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1681: { // x:(r),x1 y:(rh)-,y1
+	case 1681: { // x:(r)+,x1 y:(rh)+n,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17884,7 +18097,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17899,7 +18113,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1682: { // x:(r),x1 y:(rh)+,y1
+	case 1682: { // x:(r)+,x1 y:(rh)-,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17911,7 +18125,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17926,7 +18141,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1683: { // x:(r),x1 y:(rh),y1
+	case 1683: { // x:(r)+,x1 y:(rh)+,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17938,7 +18153,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17953,7 +18169,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1684: { // x:(r),x1 y:(rh)+n,a
+	case 1684: { // x:(r)+,x1 y:(rh),a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17965,7 +18181,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -17980,7 +18197,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1685: { // x:(r),x1 y:(rh)-,a
+	case 1685: { // x:(r)+,x1 y:(rh)+n,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -17992,7 +18209,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18007,7 +18225,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1686: { // x:(r),x1 y:(rh)+,a
+	case 1686: { // x:(r)+,x1 y:(rh)-,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18019,7 +18237,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18034,7 +18253,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1687: { // x:(r),x1 y:(rh),a
+	case 1687: { // x:(r)+,x1 y:(rh)+,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18046,7 +18265,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18061,7 +18281,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1688: { // x:(r),x1 y:(rh)+n,b
+	case 1688: { // x:(r)+,x1 y:(rh),b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18073,7 +18293,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18088,7 +18309,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1689: { // x:(r),x1 y:(rh)-,b
+	case 1689: { // x:(r)+,x1 y:(rh)+n,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18100,7 +18321,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18115,7 +18337,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1690: { // x:(r),x1 y:(rh)+,b
+	case 1690: { // x:(r)+,x1 y:(rh)-,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18127,7 +18349,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18142,7 +18365,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1691: { // x:(r),x1 y:(rh),b
+	case 1691: { // x:(r)+,x1 y:(rh)+,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18154,7 +18377,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18169,7 +18393,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1692: { // x:(r),a y:(rh)+n,y0
+	case 1692: { // x:(r)+,a y:(rh),y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18181,7 +18405,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18196,7 +18421,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1693: { // x:(r),a y:(rh)-,y0
+	case 1693: { // x:(r)+,a y:(rh)+n,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18208,7 +18433,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18223,7 +18449,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1694: { // x:(r),a y:(rh)+,y0
+	case 1694: { // x:(r)+,a y:(rh)-,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18235,7 +18461,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18250,7 +18477,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1695: { // x:(r),a y:(rh),y0
+	case 1695: { // x:(r)+,a y:(rh)+,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18262,7 +18489,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18277,7 +18505,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1696: { // x:(r),a y:(rh)+n,y1
+	case 1696: { // x:(r)+,a y:(rh),y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18289,7 +18517,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18304,7 +18533,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1697: { // x:(r),a y:(rh)-,y1
+	case 1697: { // x:(r)+,a y:(rh)+n,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18316,7 +18545,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18331,7 +18561,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1698: { // x:(r),a y:(rh)+,y1
+	case 1698: { // x:(r)+,a y:(rh)-,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18343,7 +18573,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18358,7 +18589,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1699: { // x:(r),a y:(rh),y1
+	case 1699: { // x:(r)+,a y:(rh)+,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18370,7 +18601,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18385,7 +18617,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1700: { // x:(r),a y:(rh)+n,a
+	case 1700: { // x:(r)+,a y:(rh),a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18397,7 +18629,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18412,7 +18645,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1701: { // x:(r),a y:(rh)-,a
+	case 1701: { // x:(r)+,a y:(rh)+n,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18424,7 +18657,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18439,7 +18673,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1702: { // x:(r),a y:(rh)+,a
+	case 1702: { // x:(r)+,a y:(rh)-,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18451,7 +18685,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18466,7 +18701,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1703: { // x:(r),a y:(rh),a
+	case 1703: { // x:(r)+,a y:(rh)+,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18478,7 +18713,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18493,7 +18729,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1704: { // x:(r),a y:(rh)+n,b
+	case 1704: { // x:(r)+,a y:(rh),b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18505,7 +18741,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18520,7 +18757,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1705: { // x:(r),a y:(rh)-,b
+	case 1705: { // x:(r)+,a y:(rh)+n,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18532,7 +18769,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18547,7 +18785,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1706: { // x:(r),a y:(rh)+,b
+	case 1706: { // x:(r)+,a y:(rh)-,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18559,7 +18797,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18574,7 +18813,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1707: { // x:(r),a y:(rh),b
+	case 1707: { // x:(r)+,a y:(rh)+,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18586,7 +18825,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18601,7 +18841,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1708: { // x:(r),b y:(rh)+n,y0
+	case 1708: { // x:(r)+,b y:(rh),y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18613,7 +18853,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18628,7 +18869,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1709: { // x:(r),b y:(rh)-,y0
+	case 1709: { // x:(r)+,b y:(rh)+n,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18640,7 +18881,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18655,7 +18897,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1710: { // x:(r),b y:(rh)+,y0
+	case 1710: { // x:(r)+,b y:(rh)-,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18667,7 +18909,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18682,7 +18925,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1711: { // x:(r),b y:(rh),y0
+	case 1711: { // x:(r)+,b y:(rh)+,y0
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18694,7 +18937,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18709,7 +18953,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1712: { // x:(r),b y:(rh)+n,y1
+	case 1712: { // x:(r)+,b y:(rh),y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18721,7 +18965,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18736,7 +18981,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1713: { // x:(r),b y:(rh)-,y1
+	case 1713: { // x:(r)+,b y:(rh)+n,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18748,7 +18993,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18763,7 +19009,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1714: { // x:(r),b y:(rh)+,y1
+	case 1714: { // x:(r)+,b y:(rh)-,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18775,7 +19021,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18790,7 +19037,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1715: { // x:(r),b y:(rh),y1
+	case 1715: { // x:(r)+,b y:(rh)+,y1
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18802,7 +19049,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18817,7 +19065,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1716: { // x:(r),b y:(rh)+n,a
+	case 1716: { // x:(r)+,b y:(rh),a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18829,7 +19077,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18844,7 +19093,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1717: { // x:(r),b y:(rh)-,a
+	case 1717: { // x:(r)+,b y:(rh)+n,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18856,7 +19105,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18871,7 +19121,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1718: { // x:(r),b y:(rh)+,a
+	case 1718: { // x:(r)+,b y:(rh)-,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18883,7 +19133,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18898,7 +19149,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1719: { // x:(r),b y:(rh),a
+	case 1719: { // x:(r)+,b y:(rh)+,a
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18910,7 +19161,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18925,7 +19177,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1720: { // x:(r),b y:(rh)+n,b
+	case 1720: { // x:(r)+,b y:(rh),b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18937,7 +19189,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18952,7 +19205,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1721: { // x:(r),b y:(rh)-,b
+	case 1721: { // x:(r)+,b y:(rh)+n,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18964,7 +19217,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -18979,7 +19233,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1722: { // x:(r),b y:(rh)+,b
+	case 1722: { // x:(r)+,b y:(rh)-,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -18991,7 +19245,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19006,7 +19261,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1723: { // x:(r),b y:(rh),b
+	case 1723: { // x:(r)+,b y:(rh)+,b
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
 		{
@@ -19018,7 +19273,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19033,7 +19289,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1724: { // x:(r)+n,x0 y0,y:(rh)+n
+	case 1724: { // x:(r),x0 y0,y:(rh)
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19046,7 +19302,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19061,7 +19318,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1725: { // x:(r)+n,x0 y0,y:(rh)-
+	case 1725: { // x:(r),x0 y0,y:(rh)+n
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19074,7 +19331,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19089,7 +19347,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1726: { // x:(r)+n,x0 y0,y:(rh)+
+	case 1726: { // x:(r),x0 y0,y:(rh)-
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19102,7 +19360,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19117,7 +19376,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1727: { // x:(r)+n,x0 y0,y:(rh)
+	case 1727: { // x:(r),x0 y0,y:(rh)+
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19130,7 +19389,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19145,7 +19405,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1728: { // x:(r)+n,x0 y1,y:(rh)+n
+	case 1728: { // x:(r),x0 y1,y:(rh)
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19158,7 +19418,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19173,7 +19434,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1729: { // x:(r)+n,x0 y1,y:(rh)-
+	case 1729: { // x:(r),x0 y1,y:(rh)+n
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19186,7 +19447,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19201,7 +19463,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1730: { // x:(r)+n,x0 y1,y:(rh)+
+	case 1730: { // x:(r),x0 y1,y:(rh)-
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19214,7 +19476,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19229,7 +19492,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1731: { // x:(r)+n,x0 y1,y:(rh)
+	case 1731: { // x:(r),x0 y1,y:(rh)+
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19242,7 +19505,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19257,7 +19521,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1732: { // x:(r)+n,x0 a,y:(rh)+n
+	case 1732: { // x:(r),x0 a,y:(rh)
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19270,7 +19534,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19285,7 +19550,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1733: { // x:(r)+n,x0 a,y:(rh)-
+	case 1733: { // x:(r),x0 a,y:(rh)+n
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19298,7 +19563,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19313,7 +19579,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1734: { // x:(r)+n,x0 a,y:(rh)+
+	case 1734: { // x:(r),x0 a,y:(rh)-
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19326,7 +19592,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19341,7 +19608,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1735: { // x:(r)+n,x0 a,y:(rh)
+	case 1735: { // x:(r),x0 a,y:(rh)+
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19354,7 +19621,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19369,7 +19637,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1736: { // x:(r)+n,x0 b,y:(rh)+n
+	case 1736: { // x:(r),x0 b,y:(rh)
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19382,7 +19650,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19397,7 +19666,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1737: { // x:(r)+n,x0 b,y:(rh)-
+	case 1737: { // x:(r),x0 b,y:(rh)+n
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19410,7 +19679,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19425,7 +19695,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1738: { // x:(r)+n,x0 b,y:(rh)+
+	case 1738: { // x:(r),x0 b,y:(rh)-
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19438,7 +19708,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19453,7 +19724,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1739: { // x:(r)+n,x0 b,y:(rh)
+	case 1739: { // x:(r),x0 b,y:(rh)+
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19466,7 +19737,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19481,7 +19753,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1740: { // x:(r)+n,x1 y0,y:(rh)+n
+	case 1740: { // x:(r),x1 y0,y:(rh)
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19494,7 +19766,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19509,7 +19782,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1741: { // x:(r)+n,x1 y0,y:(rh)-
+	case 1741: { // x:(r),x1 y0,y:(rh)+n
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19522,7 +19795,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19537,7 +19811,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1742: { // x:(r)+n,x1 y0,y:(rh)+
+	case 1742: { // x:(r),x1 y0,y:(rh)-
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19550,7 +19824,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19565,7 +19840,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1743: { // x:(r)+n,x1 y0,y:(rh)
+	case 1743: { // x:(r),x1 y0,y:(rh)+
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19578,7 +19853,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19593,7 +19869,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1744: { // x:(r)+n,x1 y1,y:(rh)+n
+	case 1744: { // x:(r),x1 y1,y:(rh)
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19606,7 +19882,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19621,7 +19898,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1745: { // x:(r)+n,x1 y1,y:(rh)-
+	case 1745: { // x:(r),x1 y1,y:(rh)+n
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19634,7 +19911,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19649,7 +19927,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1746: { // x:(r)+n,x1 y1,y:(rh)+
+	case 1746: { // x:(r),x1 y1,y:(rh)-
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19662,7 +19940,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19677,7 +19956,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1747: { // x:(r)+n,x1 y1,y:(rh)
+	case 1747: { // x:(r),x1 y1,y:(rh)+
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19690,7 +19969,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19705,7 +19985,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1748: { // x:(r)+n,x1 a,y:(rh)+n
+	case 1748: { // x:(r),x1 a,y:(rh)
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19718,7 +19998,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19733,7 +20014,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1749: { // x:(r)+n,x1 a,y:(rh)-
+	case 1749: { // x:(r),x1 a,y:(rh)+n
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19746,7 +20027,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19761,7 +20043,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1750: { // x:(r)+n,x1 a,y:(rh)+
+	case 1750: { // x:(r),x1 a,y:(rh)-
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19774,7 +20056,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19789,7 +20072,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1751: { // x:(r)+n,x1 a,y:(rh)
+	case 1751: { // x:(r),x1 a,y:(rh)+
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19802,7 +20085,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19817,7 +20101,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1752: { // x:(r)+n,x1 b,y:(rh)+n
+	case 1752: { // x:(r),x1 b,y:(rh)
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19830,7 +20114,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19845,7 +20130,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1753: { // x:(r)+n,x1 b,y:(rh)-
+	case 1753: { // x:(r),x1 b,y:(rh)+n
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19858,7 +20143,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19873,7 +20159,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1754: { // x:(r)+n,x1 b,y:(rh)+
+	case 1754: { // x:(r),x1 b,y:(rh)-
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19886,7 +20172,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19901,7 +20188,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1755: { // x:(r)+n,x1 b,y:(rh)
+	case 1755: { // x:(r),x1 b,y:(rh)+
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19914,7 +20201,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19929,7 +20217,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1756: { // x:(r)+n,a y0,y:(rh)+n
+	case 1756: { // x:(r),a y0,y:(rh)
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19942,7 +20230,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19957,7 +20246,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1757: { // x:(r)+n,a y0,y:(rh)-
+	case 1757: { // x:(r),a y0,y:(rh)+n
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19970,7 +20259,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -19985,7 +20275,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1758: { // x:(r)+n,a y0,y:(rh)+
+	case 1758: { // x:(r),a y0,y:(rh)-
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -19998,7 +20288,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20013,7 +20304,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1759: { // x:(r)+n,a y0,y:(rh)
+	case 1759: { // x:(r),a y0,y:(rh)+
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20026,7 +20317,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20041,7 +20333,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1760: { // x:(r)+n,a y1,y:(rh)+n
+	case 1760: { // x:(r),a y1,y:(rh)
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20054,7 +20346,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20069,7 +20362,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1761: { // x:(r)+n,a y1,y:(rh)-
+	case 1761: { // x:(r),a y1,y:(rh)+n
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20082,7 +20375,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20097,7 +20391,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1762: { // x:(r)+n,a y1,y:(rh)+
+	case 1762: { // x:(r),a y1,y:(rh)-
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20110,7 +20404,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20125,7 +20420,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1763: { // x:(r)+n,a y1,y:(rh)
+	case 1763: { // x:(r),a y1,y:(rh)+
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20138,7 +20433,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20153,7 +20449,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1764: { // x:(r)+n,a a,y:(rh)+n
+	case 1764: { // x:(r),a a,y:(rh)
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20166,7 +20462,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20181,7 +20478,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1765: { // x:(r)+n,a a,y:(rh)-
+	case 1765: { // x:(r),a a,y:(rh)+n
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20194,7 +20491,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20209,7 +20507,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1766: { // x:(r)+n,a a,y:(rh)+
+	case 1766: { // x:(r),a a,y:(rh)-
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20222,7 +20520,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20237,7 +20536,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1767: { // x:(r)+n,a a,y:(rh)
+	case 1767: { // x:(r),a a,y:(rh)+
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20250,7 +20549,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20265,7 +20565,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1768: { // x:(r)+n,a b,y:(rh)+n
+	case 1768: { // x:(r),a b,y:(rh)
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20278,7 +20578,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20293,7 +20594,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1769: { // x:(r)+n,a b,y:(rh)-
+	case 1769: { // x:(r),a b,y:(rh)+n
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20306,7 +20607,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20321,7 +20623,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1770: { // x:(r)+n,a b,y:(rh)+
+	case 1770: { // x:(r),a b,y:(rh)-
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20334,7 +20636,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20349,7 +20652,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1771: { // x:(r)+n,a b,y:(rh)
+	case 1771: { // x:(r),a b,y:(rh)+
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20362,7 +20665,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20377,7 +20681,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1772: { // x:(r)+n,b y0,y:(rh)+n
+	case 1772: { // x:(r),b y0,y:(rh)
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20390,7 +20694,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20405,7 +20710,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1773: { // x:(r)+n,b y0,y:(rh)-
+	case 1773: { // x:(r),b y0,y:(rh)+n
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20418,7 +20723,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20433,7 +20739,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1774: { // x:(r)+n,b y0,y:(rh)+
+	case 1774: { // x:(r),b y0,y:(rh)-
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20446,7 +20752,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20461,7 +20768,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1775: { // x:(r)+n,b y0,y:(rh)
+	case 1775: { // x:(r),b y0,y:(rh)+
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20474,7 +20781,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20489,7 +20797,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1776: { // x:(r)+n,b y1,y:(rh)+n
+	case 1776: { // x:(r),b y1,y:(rh)
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20502,7 +20810,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20517,7 +20826,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1777: { // x:(r)+n,b y1,y:(rh)-
+	case 1777: { // x:(r),b y1,y:(rh)+n
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20530,7 +20839,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20545,7 +20855,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1778: { // x:(r)+n,b y1,y:(rh)+
+	case 1778: { // x:(r),b y1,y:(rh)-
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20558,7 +20868,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20573,7 +20884,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1779: { // x:(r)+n,b y1,y:(rh)
+	case 1779: { // x:(r),b y1,y:(rh)+
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20586,7 +20897,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20601,7 +20913,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1780: { // x:(r)+n,b a,y:(rh)+n
+	case 1780: { // x:(r),b a,y:(rh)
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20614,7 +20926,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20629,7 +20942,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1781: { // x:(r)+n,b a,y:(rh)-
+	case 1781: { // x:(r),b a,y:(rh)+n
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20642,7 +20955,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20657,7 +20971,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1782: { // x:(r)+n,b a,y:(rh)+
+	case 1782: { // x:(r),b a,y:(rh)-
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20670,7 +20984,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20685,7 +21000,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1783: { // x:(r)+n,b a,y:(rh)
+	case 1783: { // x:(r),b a,y:(rh)+
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20698,7 +21013,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20713,7 +21029,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1784: { // x:(r)+n,b b,y:(rh)+n
+	case 1784: { // x:(r),b b,y:(rh)
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20726,7 +21042,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20741,7 +21058,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1785: { // x:(r)+n,b b,y:(rh)-
+	case 1785: { // x:(r),b b,y:(rh)+n
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20754,7 +21071,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20769,7 +21087,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1786: { // x:(r)+n,b b,y:(rh)+
+	case 1786: { // x:(r),b b,y:(rh)-
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20782,7 +21100,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20797,7 +21116,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1787: { // x:(r)+n,b b,y:(rh)
+	case 1787: { // x:(r),b b,y:(rh)+
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20810,7 +21129,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20825,7 +21145,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1788: { // x:(r)-,x0 y0,y:(rh)+n
+	case 1788: { // x:(r)+n,x0 y0,y:(rh)
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20838,7 +21158,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20853,7 +21174,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1789: { // x:(r)-,x0 y0,y:(rh)-
+	case 1789: { // x:(r)+n,x0 y0,y:(rh)+n
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20866,7 +21187,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20881,7 +21203,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1790: { // x:(r)-,x0 y0,y:(rh)+
+	case 1790: { // x:(r)+n,x0 y0,y:(rh)-
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20894,7 +21216,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20909,7 +21232,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1791: { // x:(r)-,x0 y0,y:(rh)
+	case 1791: { // x:(r)+n,x0 y0,y:(rh)+
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20922,7 +21245,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20937,7 +21261,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1792: { // x:(r)-,x0 y1,y:(rh)+n
+	case 1792: { // x:(r)+n,x0 y1,y:(rh)
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20950,7 +21274,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20965,7 +21290,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1793: { // x:(r)-,x0 y1,y:(rh)-
+	case 1793: { // x:(r)+n,x0 y1,y:(rh)+n
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -20978,7 +21303,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -20993,7 +21319,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1794: { // x:(r)-,x0 y1,y:(rh)+
+	case 1794: { // x:(r)+n,x0 y1,y:(rh)-
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21006,7 +21332,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21021,7 +21348,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1795: { // x:(r)-,x0 y1,y:(rh)
+	case 1795: { // x:(r)+n,x0 y1,y:(rh)+
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21034,7 +21361,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21049,7 +21377,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1796: { // x:(r)-,x0 a,y:(rh)+n
+	case 1796: { // x:(r)+n,x0 a,y:(rh)
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21062,7 +21390,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21077,7 +21406,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1797: { // x:(r)-,x0 a,y:(rh)-
+	case 1797: { // x:(r)+n,x0 a,y:(rh)+n
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21090,7 +21419,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21105,7 +21435,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1798: { // x:(r)-,x0 a,y:(rh)+
+	case 1798: { // x:(r)+n,x0 a,y:(rh)-
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21118,7 +21448,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21133,7 +21464,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1799: { // x:(r)-,x0 a,y:(rh)
+	case 1799: { // x:(r)+n,x0 a,y:(rh)+
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21146,7 +21477,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21161,7 +21493,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1800: { // x:(r)-,x0 b,y:(rh)+n
+	case 1800: { // x:(r)+n,x0 b,y:(rh)
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21174,7 +21506,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21189,7 +21522,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1801: { // x:(r)-,x0 b,y:(rh)-
+	case 1801: { // x:(r)+n,x0 b,y:(rh)+n
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21202,7 +21535,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21217,7 +21551,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1802: { // x:(r)-,x0 b,y:(rh)+
+	case 1802: { // x:(r)+n,x0 b,y:(rh)-
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21230,7 +21564,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21245,7 +21580,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1803: { // x:(r)-,x0 b,y:(rh)
+	case 1803: { // x:(r)+n,x0 b,y:(rh)+
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21258,7 +21593,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21273,7 +21609,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1804: { // x:(r)-,x1 y0,y:(rh)+n
+	case 1804: { // x:(r)+n,x1 y0,y:(rh)
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21286,7 +21622,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21301,7 +21638,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1805: { // x:(r)-,x1 y0,y:(rh)-
+	case 1805: { // x:(r)+n,x1 y0,y:(rh)+n
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21314,7 +21651,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21329,7 +21667,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1806: { // x:(r)-,x1 y0,y:(rh)+
+	case 1806: { // x:(r)+n,x1 y0,y:(rh)-
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21342,7 +21680,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21357,7 +21696,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1807: { // x:(r)-,x1 y0,y:(rh)
+	case 1807: { // x:(r)+n,x1 y0,y:(rh)+
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21370,7 +21709,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21385,7 +21725,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1808: { // x:(r)-,x1 y1,y:(rh)+n
+	case 1808: { // x:(r)+n,x1 y1,y:(rh)
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21398,7 +21738,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21413,7 +21754,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1809: { // x:(r)-,x1 y1,y:(rh)-
+	case 1809: { // x:(r)+n,x1 y1,y:(rh)+n
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21426,7 +21767,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21441,7 +21783,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1810: { // x:(r)-,x1 y1,y:(rh)+
+	case 1810: { // x:(r)+n,x1 y1,y:(rh)-
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21454,7 +21796,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21469,7 +21812,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1811: { // x:(r)-,x1 y1,y:(rh)
+	case 1811: { // x:(r)+n,x1 y1,y:(rh)+
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21482,7 +21825,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21497,7 +21841,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1812: { // x:(r)-,x1 a,y:(rh)+n
+	case 1812: { // x:(r)+n,x1 a,y:(rh)
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21510,7 +21854,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21525,7 +21870,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1813: { // x:(r)-,x1 a,y:(rh)-
+	case 1813: { // x:(r)+n,x1 a,y:(rh)+n
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21538,7 +21883,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21553,7 +21899,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1814: { // x:(r)-,x1 a,y:(rh)+
+	case 1814: { // x:(r)+n,x1 a,y:(rh)-
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21566,7 +21912,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21581,7 +21928,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1815: { // x:(r)-,x1 a,y:(rh)
+	case 1815: { // x:(r)+n,x1 a,y:(rh)+
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21594,7 +21941,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21609,7 +21957,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1816: { // x:(r)-,x1 b,y:(rh)+n
+	case 1816: { // x:(r)+n,x1 b,y:(rh)
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21622,7 +21970,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21637,7 +21986,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1817: { // x:(r)-,x1 b,y:(rh)-
+	case 1817: { // x:(r)+n,x1 b,y:(rh)+n
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21650,7 +21999,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21665,7 +22015,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1818: { // x:(r)-,x1 b,y:(rh)+
+	case 1818: { // x:(r)+n,x1 b,y:(rh)-
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21678,7 +22028,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21693,7 +22044,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1819: { // x:(r)-,x1 b,y:(rh)
+	case 1819: { // x:(r)+n,x1 b,y:(rh)+
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21706,7 +22057,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21721,7 +22073,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1820: { // x:(r)-,a y0,y:(rh)+n
+	case 1820: { // x:(r)+n,a y0,y:(rh)
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21734,7 +22086,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21749,7 +22102,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1821: { // x:(r)-,a y0,y:(rh)-
+	case 1821: { // x:(r)+n,a y0,y:(rh)+n
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21762,7 +22115,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21777,7 +22131,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1822: { // x:(r)-,a y0,y:(rh)+
+	case 1822: { // x:(r)+n,a y0,y:(rh)-
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21790,7 +22144,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21805,7 +22160,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1823: { // x:(r)-,a y0,y:(rh)
+	case 1823: { // x:(r)+n,a y0,y:(rh)+
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21818,7 +22173,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21833,7 +22189,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1824: { // x:(r)-,a y1,y:(rh)+n
+	case 1824: { // x:(r)+n,a y1,y:(rh)
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21846,7 +22202,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21861,7 +22218,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1825: { // x:(r)-,a y1,y:(rh)-
+	case 1825: { // x:(r)+n,a y1,y:(rh)+n
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21874,7 +22231,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21889,7 +22247,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1826: { // x:(r)-,a y1,y:(rh)+
+	case 1826: { // x:(r)+n,a y1,y:(rh)-
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21902,7 +22260,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21917,7 +22276,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1827: { // x:(r)-,a y1,y:(rh)
+	case 1827: { // x:(r)+n,a y1,y:(rh)+
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21930,7 +22289,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21945,7 +22305,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1828: { // x:(r)-,a a,y:(rh)+n
+	case 1828: { // x:(r)+n,a a,y:(rh)
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21958,7 +22318,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -21973,7 +22334,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1829: { // x:(r)-,a a,y:(rh)-
+	case 1829: { // x:(r)+n,a a,y:(rh)+n
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -21986,7 +22347,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22001,7 +22363,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1830: { // x:(r)-,a a,y:(rh)+
+	case 1830: { // x:(r)+n,a a,y:(rh)-
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22014,7 +22376,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22029,7 +22392,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1831: { // x:(r)-,a a,y:(rh)
+	case 1831: { // x:(r)+n,a a,y:(rh)+
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22042,7 +22405,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22057,7 +22421,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1832: { // x:(r)-,a b,y:(rh)+n
+	case 1832: { // x:(r)+n,a b,y:(rh)
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22070,7 +22434,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22085,7 +22450,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1833: { // x:(r)-,a b,y:(rh)-
+	case 1833: { // x:(r)+n,a b,y:(rh)+n
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22098,7 +22463,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22113,7 +22479,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1834: { // x:(r)-,a b,y:(rh)+
+	case 1834: { // x:(r)+n,a b,y:(rh)-
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22126,7 +22492,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22141,7 +22508,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1835: { // x:(r)-,a b,y:(rh)
+	case 1835: { // x:(r)+n,a b,y:(rh)+
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22154,7 +22521,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22169,7 +22537,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1836: { // x:(r)-,b y0,y:(rh)+n
+	case 1836: { // x:(r)+n,b y0,y:(rh)
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22182,7 +22550,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22197,7 +22566,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1837: { // x:(r)-,b y0,y:(rh)-
+	case 1837: { // x:(r)+n,b y0,y:(rh)+n
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22210,7 +22579,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22225,7 +22595,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1838: { // x:(r)-,b y0,y:(rh)+
+	case 1838: { // x:(r)+n,b y0,y:(rh)-
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22238,7 +22608,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22253,7 +22624,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1839: { // x:(r)-,b y0,y:(rh)
+	case 1839: { // x:(r)+n,b y0,y:(rh)+
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22266,7 +22637,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22281,7 +22653,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1840: { // x:(r)-,b y1,y:(rh)+n
+	case 1840: { // x:(r)+n,b y1,y:(rh)
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22294,7 +22666,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22309,7 +22682,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1841: { // x:(r)-,b y1,y:(rh)-
+	case 1841: { // x:(r)+n,b y1,y:(rh)+n
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22322,7 +22695,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22337,7 +22711,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1842: { // x:(r)-,b y1,y:(rh)+
+	case 1842: { // x:(r)+n,b y1,y:(rh)-
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22350,7 +22724,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22365,7 +22740,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1843: { // x:(r)-,b y1,y:(rh)
+	case 1843: { // x:(r)+n,b y1,y:(rh)+
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22378,7 +22753,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22393,7 +22769,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1844: { // x:(r)-,b a,y:(rh)+n
+	case 1844: { // x:(r)+n,b a,y:(rh)
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22406,7 +22782,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22421,7 +22798,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1845: { // x:(r)-,b a,y:(rh)-
+	case 1845: { // x:(r)+n,b a,y:(rh)+n
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22434,7 +22811,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22449,7 +22827,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1846: { // x:(r)-,b a,y:(rh)+
+	case 1846: { // x:(r)+n,b a,y:(rh)-
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22462,7 +22840,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22477,7 +22856,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1847: { // x:(r)-,b a,y:(rh)
+	case 1847: { // x:(r)+n,b a,y:(rh)+
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22490,7 +22869,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22505,7 +22885,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1848: { // x:(r)-,b b,y:(rh)+n
+	case 1848: { // x:(r)+n,b b,y:(rh)
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22518,7 +22898,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22533,7 +22914,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1849: { // x:(r)-,b b,y:(rh)-
+	case 1849: { // x:(r)+n,b b,y:(rh)+n
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22546,7 +22927,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22561,7 +22943,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1850: { // x:(r)-,b b,y:(rh)+
+	case 1850: { // x:(r)+n,b b,y:(rh)-
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22574,7 +22956,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22589,7 +22972,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1851: { // x:(r)-,b b,y:(rh)
+	case 1851: { // x:(r)+n,b b,y:(rh)+
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22602,7 +22985,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22617,7 +23001,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1852: { // x:(r)+,x0 y0,y:(rh)+n
+	case 1852: { // x:(r)-,x0 y0,y:(rh)
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22630,7 +23014,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22645,7 +23030,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1853: { // x:(r)+,x0 y0,y:(rh)-
+	case 1853: { // x:(r)-,x0 y0,y:(rh)+n
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22658,7 +23043,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22673,7 +23059,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1854: { // x:(r)+,x0 y0,y:(rh)+
+	case 1854: { // x:(r)-,x0 y0,y:(rh)-
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22686,7 +23072,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22701,7 +23088,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1855: { // x:(r)+,x0 y0,y:(rh)
+	case 1855: { // x:(r)-,x0 y0,y:(rh)+
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22714,7 +23101,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22729,7 +23117,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1856: { // x:(r)+,x0 y1,y:(rh)+n
+	case 1856: { // x:(r)-,x0 y1,y:(rh)
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22742,7 +23130,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22757,7 +23146,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1857: { // x:(r)+,x0 y1,y:(rh)-
+	case 1857: { // x:(r)-,x0 y1,y:(rh)+n
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22770,7 +23159,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22785,7 +23175,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1858: { // x:(r)+,x0 y1,y:(rh)+
+	case 1858: { // x:(r)-,x0 y1,y:(rh)-
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22798,7 +23188,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22813,7 +23204,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1859: { // x:(r)+,x0 y1,y:(rh)
+	case 1859: { // x:(r)-,x0 y1,y:(rh)+
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22826,7 +23217,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22841,7 +23233,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1860: { // x:(r)+,x0 a,y:(rh)+n
+	case 1860: { // x:(r)-,x0 a,y:(rh)
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22854,7 +23246,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22869,7 +23262,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1861: { // x:(r)+,x0 a,y:(rh)-
+	case 1861: { // x:(r)-,x0 a,y:(rh)+n
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22882,7 +23275,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22897,7 +23291,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1862: { // x:(r)+,x0 a,y:(rh)+
+	case 1862: { // x:(r)-,x0 a,y:(rh)-
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22910,7 +23304,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22925,7 +23320,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1863: { // x:(r)+,x0 a,y:(rh)
+	case 1863: { // x:(r)-,x0 a,y:(rh)+
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22938,7 +23333,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22953,7 +23349,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1864: { // x:(r)+,x0 b,y:(rh)+n
+	case 1864: { // x:(r)-,x0 b,y:(rh)
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22966,7 +23362,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -22981,7 +23378,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1865: { // x:(r)+,x0 b,y:(rh)-
+	case 1865: { // x:(r)-,x0 b,y:(rh)+n
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -22994,7 +23391,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23009,7 +23407,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1866: { // x:(r)+,x0 b,y:(rh)+
+	case 1866: { // x:(r)-,x0 b,y:(rh)-
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23022,7 +23420,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23037,7 +23436,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1867: { // x:(r)+,x0 b,y:(rh)
+	case 1867: { // x:(r)-,x0 b,y:(rh)+
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23050,7 +23449,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23065,7 +23465,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1868: { // x:(r)+,x1 y0,y:(rh)+n
+	case 1868: { // x:(r)-,x1 y0,y:(rh)
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23078,7 +23478,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23093,7 +23494,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1869: { // x:(r)+,x1 y0,y:(rh)-
+	case 1869: { // x:(r)-,x1 y0,y:(rh)+n
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23106,7 +23507,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23121,7 +23523,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1870: { // x:(r)+,x1 y0,y:(rh)+
+	case 1870: { // x:(r)-,x1 y0,y:(rh)-
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23134,7 +23536,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23149,7 +23552,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1871: { // x:(r)+,x1 y0,y:(rh)
+	case 1871: { // x:(r)-,x1 y0,y:(rh)+
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23162,7 +23565,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23177,7 +23581,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1872: { // x:(r)+,x1 y1,y:(rh)+n
+	case 1872: { // x:(r)-,x1 y1,y:(rh)
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23190,7 +23594,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23205,7 +23610,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1873: { // x:(r)+,x1 y1,y:(rh)-
+	case 1873: { // x:(r)-,x1 y1,y:(rh)+n
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23218,7 +23623,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23233,7 +23639,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1874: { // x:(r)+,x1 y1,y:(rh)+
+	case 1874: { // x:(r)-,x1 y1,y:(rh)-
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23246,7 +23652,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23261,7 +23668,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1875: { // x:(r)+,x1 y1,y:(rh)
+	case 1875: { // x:(r)-,x1 y1,y:(rh)+
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23274,7 +23681,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23289,7 +23697,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1876: { // x:(r)+,x1 a,y:(rh)+n
+	case 1876: { // x:(r)-,x1 a,y:(rh)
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23302,7 +23710,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23317,7 +23726,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1877: { // x:(r)+,x1 a,y:(rh)-
+	case 1877: { // x:(r)-,x1 a,y:(rh)+n
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23330,7 +23739,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23345,7 +23755,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1878: { // x:(r)+,x1 a,y:(rh)+
+	case 1878: { // x:(r)-,x1 a,y:(rh)-
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23358,7 +23768,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23373,7 +23784,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1879: { // x:(r)+,x1 a,y:(rh)
+	case 1879: { // x:(r)-,x1 a,y:(rh)+
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23386,7 +23797,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23401,7 +23813,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1880: { // x:(r)+,x1 b,y:(rh)+n
+	case 1880: { // x:(r)-,x1 b,y:(rh)
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23414,7 +23826,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23429,7 +23842,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1881: { // x:(r)+,x1 b,y:(rh)-
+	case 1881: { // x:(r)-,x1 b,y:(rh)+n
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23442,7 +23855,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23457,7 +23871,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1882: { // x:(r)+,x1 b,y:(rh)+
+	case 1882: { // x:(r)-,x1 b,y:(rh)-
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23470,7 +23884,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23485,7 +23900,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1883: { // x:(r)+,x1 b,y:(rh)
+	case 1883: { // x:(r)-,x1 b,y:(rh)+
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23498,7 +23913,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23513,7 +23929,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1884: { // x:(r)+,a y0,y:(rh)+n
+	case 1884: { // x:(r)-,a y0,y:(rh)
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23526,7 +23942,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23541,7 +23958,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1885: { // x:(r)+,a y0,y:(rh)-
+	case 1885: { // x:(r)-,a y0,y:(rh)+n
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23554,7 +23971,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23569,7 +23987,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1886: { // x:(r)+,a y0,y:(rh)+
+	case 1886: { // x:(r)-,a y0,y:(rh)-
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23582,7 +24000,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23597,7 +24016,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1887: { // x:(r)+,a y0,y:(rh)
+	case 1887: { // x:(r)-,a y0,y:(rh)+
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23610,7 +24029,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23625,7 +24045,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1888: { // x:(r)+,a y1,y:(rh)+n
+	case 1888: { // x:(r)-,a y1,y:(rh)
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23638,7 +24058,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23653,7 +24074,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1889: { // x:(r)+,a y1,y:(rh)-
+	case 1889: { // x:(r)-,a y1,y:(rh)+n
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23666,7 +24087,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23681,7 +24103,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1890: { // x:(r)+,a y1,y:(rh)+
+	case 1890: { // x:(r)-,a y1,y:(rh)-
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23694,7 +24116,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23709,7 +24132,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1891: { // x:(r)+,a y1,y:(rh)
+	case 1891: { // x:(r)-,a y1,y:(rh)+
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23722,7 +24145,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23737,7 +24161,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1892: { // x:(r)+,a a,y:(rh)+n
+	case 1892: { // x:(r)-,a a,y:(rh)
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23750,7 +24174,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23765,7 +24190,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1893: { // x:(r)+,a a,y:(rh)-
+	case 1893: { // x:(r)-,a a,y:(rh)+n
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23778,7 +24203,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23793,7 +24219,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1894: { // x:(r)+,a a,y:(rh)+
+	case 1894: { // x:(r)-,a a,y:(rh)-
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23806,7 +24232,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23821,7 +24248,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1895: { // x:(r)+,a a,y:(rh)
+	case 1895: { // x:(r)-,a a,y:(rh)+
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23834,7 +24261,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23849,7 +24277,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1896: { // x:(r)+,a b,y:(rh)+n
+	case 1896: { // x:(r)-,a b,y:(rh)
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23862,7 +24290,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23877,7 +24306,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1897: { // x:(r)+,a b,y:(rh)-
+	case 1897: { // x:(r)-,a b,y:(rh)+n
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23890,7 +24319,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23905,7 +24335,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1898: { // x:(r)+,a b,y:(rh)+
+	case 1898: { // x:(r)-,a b,y:(rh)-
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23918,7 +24348,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23933,7 +24364,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1899: { // x:(r)+,a b,y:(rh)
+	case 1899: { // x:(r)-,a b,y:(rh)+
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23946,7 +24377,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23961,7 +24393,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1900: { // x:(r)+,b y0,y:(rh)+n
+	case 1900: { // x:(r)-,b y0,y:(rh)
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -23974,7 +24406,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -23989,7 +24422,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1901: { // x:(r)+,b y0,y:(rh)-
+	case 1901: { // x:(r)-,b y0,y:(rh)+n
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24002,7 +24435,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24017,7 +24451,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1902: { // x:(r)+,b y0,y:(rh)+
+	case 1902: { // x:(r)-,b y0,y:(rh)-
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24030,7 +24464,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24045,7 +24480,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1903: { // x:(r)+,b y0,y:(rh)
+	case 1903: { // x:(r)-,b y0,y:(rh)+
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24058,7 +24493,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24073,7 +24509,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1904: { // x:(r)+,b y1,y:(rh)+n
+	case 1904: { // x:(r)-,b y1,y:(rh)
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24086,7 +24522,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24101,7 +24538,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1905: { // x:(r)+,b y1,y:(rh)-
+	case 1905: { // x:(r)-,b y1,y:(rh)+n
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24114,7 +24551,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24129,7 +24567,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1906: { // x:(r)+,b y1,y:(rh)+
+	case 1906: { // x:(r)-,b y1,y:(rh)-
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24142,7 +24580,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24157,7 +24596,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1907: { // x:(r)+,b y1,y:(rh)
+	case 1907: { // x:(r)-,b y1,y:(rh)+
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24170,7 +24609,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24185,7 +24625,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1908: { // x:(r)+,b a,y:(rh)+n
+	case 1908: { // x:(r)-,b a,y:(rh)
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24198,7 +24638,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24213,7 +24654,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1909: { // x:(r)+,b a,y:(rh)-
+	case 1909: { // x:(r)-,b a,y:(rh)+n
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24226,7 +24667,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24241,7 +24683,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1910: { // x:(r)+,b a,y:(rh)+
+	case 1910: { // x:(r)-,b a,y:(rh)-
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24254,7 +24696,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24269,7 +24712,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1911: { // x:(r)+,b a,y:(rh)
+	case 1911: { // x:(r)-,b a,y:(rh)+
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24282,7 +24725,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24297,7 +24741,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1912: { // x:(r)+,b b,y:(rh)+n
+	case 1912: { // x:(r)-,b b,y:(rh)
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24310,7 +24754,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24325,7 +24770,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1913: { // x:(r)+,b b,y:(rh)-
+	case 1913: { // x:(r)-,b b,y:(rh)+n
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24338,7 +24783,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24353,7 +24799,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1914: { // x:(r)+,b b,y:(rh)+
+	case 1914: { // x:(r)-,b b,y:(rh)-
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24366,7 +24812,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24381,7 +24828,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1915: { // x:(r)+,b b,y:(rh)
+	case 1915: { // x:(r)-,b b,y:(rh)+
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24394,7 +24841,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24409,7 +24857,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1916: { // x:(r),x0 y0,y:(rh)+n
+	case 1916: { // x:(r)+,x0 y0,y:(rh)
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24422,7 +24870,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24437,7 +24886,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1917: { // x:(r),x0 y0,y:(rh)-
+	case 1917: { // x:(r)+,x0 y0,y:(rh)+n
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24450,7 +24899,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24465,7 +24915,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1918: { // x:(r),x0 y0,y:(rh)+
+	case 1918: { // x:(r)+,x0 y0,y:(rh)-
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24478,7 +24928,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24493,7 +24944,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1919: { // x:(r),x0 y0,y:(rh)
+	case 1919: { // x:(r)+,x0 y0,y:(rh)+
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24506,7 +24957,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24521,7 +24973,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1920: { // x:(r),x0 y1,y:(rh)+n
+	case 1920: { // x:(r)+,x0 y1,y:(rh)
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24534,7 +24986,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24549,7 +25002,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1921: { // x:(r),x0 y1,y:(rh)-
+	case 1921: { // x:(r)+,x0 y1,y:(rh)+n
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24562,7 +25015,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24577,7 +25031,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1922: { // x:(r),x0 y1,y:(rh)+
+	case 1922: { // x:(r)+,x0 y1,y:(rh)-
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24590,7 +25044,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24605,7 +25060,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1923: { // x:(r),x0 y1,y:(rh)
+	case 1923: { // x:(r)+,x0 y1,y:(rh)+
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24618,7 +25073,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24633,7 +25089,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1924: { // x:(r),x0 a,y:(rh)+n
+	case 1924: { // x:(r)+,x0 a,y:(rh)
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24646,7 +25102,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24661,7 +25118,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1925: { // x:(r),x0 a,y:(rh)-
+	case 1925: { // x:(r)+,x0 a,y:(rh)+n
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24674,7 +25131,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24689,7 +25147,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1926: { // x:(r),x0 a,y:(rh)+
+	case 1926: { // x:(r)+,x0 a,y:(rh)-
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24702,7 +25160,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24717,7 +25176,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1927: { // x:(r),x0 a,y:(rh)
+	case 1927: { // x:(r)+,x0 a,y:(rh)+
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24730,7 +25189,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24745,7 +25205,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1928: { // x:(r),x0 b,y:(rh)+n
+	case 1928: { // x:(r)+,x0 b,y:(rh)
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24758,7 +25218,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24773,7 +25234,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1929: { // x:(r),x0 b,y:(rh)-
+	case 1929: { // x:(r)+,x0 b,y:(rh)+n
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24786,7 +25247,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24801,7 +25263,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1930: { // x:(r),x0 b,y:(rh)+
+	case 1930: { // x:(r)+,x0 b,y:(rh)-
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24814,7 +25276,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24829,7 +25292,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1931: { // x:(r),x0 b,y:(rh)
+	case 1931: { // x:(r)+,x0 b,y:(rh)+
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24842,7 +25305,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24857,7 +25321,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1932: { // x:(r),x1 y0,y:(rh)+n
+	case 1932: { // x:(r)+,x1 y0,y:(rh)
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24870,7 +25334,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24885,7 +25350,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1933: { // x:(r),x1 y0,y:(rh)-
+	case 1933: { // x:(r)+,x1 y0,y:(rh)+n
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24898,7 +25363,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24913,7 +25379,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1934: { // x:(r),x1 y0,y:(rh)+
+	case 1934: { // x:(r)+,x1 y0,y:(rh)-
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24926,7 +25392,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24941,7 +25408,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1935: { // x:(r),x1 y0,y:(rh)
+	case 1935: { // x:(r)+,x1 y0,y:(rh)+
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24954,7 +25421,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24969,7 +25437,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1936: { // x:(r),x1 y1,y:(rh)+n
+	case 1936: { // x:(r)+,x1 y1,y:(rh)
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -24982,7 +25450,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -24997,7 +25466,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1937: { // x:(r),x1 y1,y:(rh)-
+	case 1937: { // x:(r)+,x1 y1,y:(rh)+n
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25010,7 +25479,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25025,7 +25495,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1938: { // x:(r),x1 y1,y:(rh)+
+	case 1938: { // x:(r)+,x1 y1,y:(rh)-
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25038,7 +25508,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25053,7 +25524,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1939: { // x:(r),x1 y1,y:(rh)
+	case 1939: { // x:(r)+,x1 y1,y:(rh)+
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25066,7 +25537,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25081,7 +25553,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1940: { // x:(r),x1 a,y:(rh)+n
+	case 1940: { // x:(r)+,x1 a,y:(rh)
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25094,7 +25566,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25109,7 +25582,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1941: { // x:(r),x1 a,y:(rh)-
+	case 1941: { // x:(r)+,x1 a,y:(rh)+n
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25122,7 +25595,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25137,7 +25611,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1942: { // x:(r),x1 a,y:(rh)+
+	case 1942: { // x:(r)+,x1 a,y:(rh)-
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25150,7 +25624,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25165,7 +25640,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1943: { // x:(r),x1 a,y:(rh)
+	case 1943: { // x:(r)+,x1 a,y:(rh)+
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25178,7 +25653,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25193,7 +25669,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1944: { // x:(r),x1 b,y:(rh)+n
+	case 1944: { // x:(r)+,x1 b,y:(rh)
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25206,7 +25682,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25221,7 +25698,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1945: { // x:(r),x1 b,y:(rh)-
+	case 1945: { // x:(r)+,x1 b,y:(rh)+n
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25234,7 +25711,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25249,7 +25727,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1946: { // x:(r),x1 b,y:(rh)+
+	case 1946: { // x:(r)+,x1 b,y:(rh)-
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25262,7 +25740,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25277,7 +25756,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1947: { // x:(r),x1 b,y:(rh)
+	case 1947: { // x:(r)+,x1 b,y:(rh)+
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25290,7 +25769,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25305,7 +25785,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1948: { // x:(r),a y0,y:(rh)+n
+	case 1948: { // x:(r)+,a y0,y:(rh)
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25318,7 +25798,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25333,7 +25814,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1949: { // x:(r),a y0,y:(rh)-
+	case 1949: { // x:(r)+,a y0,y:(rh)+n
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25346,7 +25827,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25361,7 +25843,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1950: { // x:(r),a y0,y:(rh)+
+	case 1950: { // x:(r)+,a y0,y:(rh)-
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25374,7 +25856,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25389,7 +25872,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1951: { // x:(r),a y0,y:(rh)
+	case 1951: { // x:(r)+,a y0,y:(rh)+
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25402,7 +25885,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25417,7 +25901,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1952: { // x:(r),a y1,y:(rh)+n
+	case 1952: { // x:(r)+,a y1,y:(rh)
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25430,7 +25914,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25445,7 +25930,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1953: { // x:(r),a y1,y:(rh)-
+	case 1953: { // x:(r)+,a y1,y:(rh)+n
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25458,7 +25943,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25473,7 +25959,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1954: { // x:(r),a y1,y:(rh)+
+	case 1954: { // x:(r)+,a y1,y:(rh)-
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25486,7 +25972,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25501,7 +25988,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1955: { // x:(r),a y1,y:(rh)
+	case 1955: { // x:(r)+,a y1,y:(rh)+
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25514,7 +26001,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25529,7 +26017,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1956: { // x:(r),a a,y:(rh)+n
+	case 1956: { // x:(r)+,a a,y:(rh)
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25542,7 +26030,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25557,7 +26046,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1957: { // x:(r),a a,y:(rh)-
+	case 1957: { // x:(r)+,a a,y:(rh)+n
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25570,7 +26059,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25585,7 +26075,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1958: { // x:(r),a a,y:(rh)+
+	case 1958: { // x:(r)+,a a,y:(rh)-
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25598,7 +26088,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25613,7 +26104,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1959: { // x:(r),a a,y:(rh)
+	case 1959: { // x:(r)+,a a,y:(rh)+
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25626,7 +26117,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25641,7 +26133,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1960: { // x:(r),a b,y:(rh)+n
+	case 1960: { // x:(r)+,a b,y:(rh)
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25654,7 +26146,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25669,7 +26162,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1961: { // x:(r),a b,y:(rh)-
+	case 1961: { // x:(r)+,a b,y:(rh)+n
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25682,7 +26175,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25697,7 +26191,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1962: { // x:(r),a b,y:(rh)+
+	case 1962: { // x:(r)+,a b,y:(rh)-
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25710,7 +26204,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25725,7 +26220,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1963: { // x:(r),a b,y:(rh)
+	case 1963: { // x:(r)+,a b,y:(rh)+
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25738,7 +26233,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25753,7 +26249,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1964: { // x:(r),b y0,y:(rh)+n
+	case 1964: { // x:(r)+,b y0,y:(rh)
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25766,7 +26262,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25781,7 +26278,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1965: { // x:(r),b y0,y:(rh)-
+	case 1965: { // x:(r)+,b y0,y:(rh)+n
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25794,7 +26291,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25809,7 +26307,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1966: { // x:(r),b y0,y:(rh)+
+	case 1966: { // x:(r)+,b y0,y:(rh)-
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25822,7 +26320,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25837,7 +26336,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1967: { // x:(r),b y0,y:(rh)
+	case 1967: { // x:(r)+,b y0,y:(rh)+
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25850,7 +26349,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25865,7 +26365,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1968: { // x:(r),b y1,y:(rh)+n
+	case 1968: { // x:(r)+,b y1,y:(rh)
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25878,7 +26378,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25893,7 +26394,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1969: { // x:(r),b y1,y:(rh)-
+	case 1969: { // x:(r)+,b y1,y:(rh)+n
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25906,7 +26407,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25921,7 +26423,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1970: { // x:(r),b y1,y:(rh)+
+	case 1970: { // x:(r)+,b y1,y:(rh)-
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25934,7 +26436,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25949,7 +26452,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1971: { // x:(r),b y1,y:(rh)
+	case 1971: { // x:(r)+,b y1,y:(rh)+
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25962,7 +26465,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -25977,7 +26481,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 1972: { // x:(r),b a,y:(rh)+n
+	case 1972: { // x:(r)+,b a,y:(rh)
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -25990,7 +26494,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26005,7 +26510,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1973: { // x:(r),b a,y:(rh)-
+	case 1973: { // x:(r)+,b a,y:(rh)+n
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26018,7 +26523,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26033,7 +26539,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1974: { // x:(r),b a,y:(rh)+
+	case 1974: { // x:(r)+,b a,y:(rh)-
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26046,7 +26552,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26061,7 +26568,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1975: { // x:(r),b a,y:(rh)
+	case 1975: { // x:(r)+,b a,y:(rh)+
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26074,7 +26581,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26089,7 +26597,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1976: { // x:(r),b b,y:(rh)+n
+	case 1976: { // x:(r)+,b b,y:(rh)
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26102,7 +26610,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26117,7 +26626,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1977: { // x:(r),b b,y:(rh)-
+	case 1977: { // x:(r)+,b b,y:(rh)+n
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26130,7 +26639,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26145,7 +26655,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1978: { // x:(r),b b,y:(rh)+
+	case 1978: { // x:(r)+,b b,y:(rh)-
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26158,7 +26668,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26173,7 +26684,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1979: { // x:(r),b b,y:(rh)
+	case 1979: { // x:(r)+,b b,y:(rh)+
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26186,7 +26697,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26201,7 +26713,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 1980: { // x0,x:(r)+n y:(rh)+n,y0
+	case 1980: { // x0,x:(r) y:(rh),y0
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26214,7 +26726,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26229,7 +26742,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1981: { // x0,x:(r)+n y:(rh)-,y0
+	case 1981: { // x0,x:(r) y:(rh)+n,y0
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26242,7 +26755,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26257,7 +26771,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1982: { // x0,x:(r)+n y:(rh)+,y0
+	case 1982: { // x0,x:(r) y:(rh)-,y0
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26270,7 +26784,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26285,7 +26800,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1983: { // x0,x:(r)+n y:(rh),y0
+	case 1983: { // x0,x:(r) y:(rh)+,y0
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26298,7 +26813,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26313,7 +26829,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1984: { // x0,x:(r)+n y:(rh)+n,y1
+	case 1984: { // x0,x:(r) y:(rh),y1
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26326,7 +26842,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26341,7 +26858,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1985: { // x0,x:(r)+n y:(rh)-,y1
+	case 1985: { // x0,x:(r) y:(rh)+n,y1
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26354,7 +26871,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26369,7 +26887,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1986: { // x0,x:(r)+n y:(rh)+,y1
+	case 1986: { // x0,x:(r) y:(rh)-,y1
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26382,7 +26900,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26397,7 +26916,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1987: { // x0,x:(r)+n y:(rh),y1
+	case 1987: { // x0,x:(r) y:(rh)+,y1
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26410,7 +26929,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26425,7 +26945,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1988: { // x0,x:(r)+n y:(rh)+n,a
+	case 1988: { // x0,x:(r) y:(rh),a
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26438,7 +26958,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26453,7 +26974,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1989: { // x0,x:(r)+n y:(rh)-,a
+	case 1989: { // x0,x:(r) y:(rh)+n,a
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26466,7 +26987,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26481,7 +27003,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1990: { // x0,x:(r)+n y:(rh)+,a
+	case 1990: { // x0,x:(r) y:(rh)-,a
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26494,7 +27016,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26509,7 +27032,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1991: { // x0,x:(r)+n y:(rh),a
+	case 1991: { // x0,x:(r) y:(rh)+,a
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26522,7 +27045,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26537,7 +27061,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1992: { // x0,x:(r)+n y:(rh)+n,b
+	case 1992: { // x0,x:(r) y:(rh),b
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26550,7 +27074,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26565,7 +27090,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1993: { // x0,x:(r)+n y:(rh)-,b
+	case 1993: { // x0,x:(r) y:(rh)+n,b
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26578,7 +27103,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26593,7 +27119,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1994: { // x0,x:(r)+n y:(rh)+,b
+	case 1994: { // x0,x:(r) y:(rh)-,b
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26606,7 +27132,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26621,7 +27148,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1995: { // x0,x:(r)+n y:(rh),b
+	case 1995: { // x0,x:(r) y:(rh)+,b
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26634,7 +27161,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26649,7 +27177,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1996: { // x1,x:(r)+n y:(rh)+n,y0
+	case 1996: { // x1,x:(r) y:(rh),y0
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26662,7 +27190,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26677,7 +27206,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1997: { // x1,x:(r)+n y:(rh)-,y0
+	case 1997: { // x1,x:(r) y:(rh)+n,y0
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26690,7 +27219,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26705,7 +27235,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1998: { // x1,x:(r)+n y:(rh)+,y0
+	case 1998: { // x1,x:(r) y:(rh)-,y0
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26718,7 +27248,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26733,7 +27264,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 1999: { // x1,x:(r)+n y:(rh),y0
+	case 1999: { // x1,x:(r) y:(rh)+,y0
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26746,7 +27277,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26761,7 +27293,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2000: { // x1,x:(r)+n y:(rh)+n,y1
+	case 2000: { // x1,x:(r) y:(rh),y1
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26774,7 +27306,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26789,7 +27322,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2001: { // x1,x:(r)+n y:(rh)-,y1
+	case 2001: { // x1,x:(r) y:(rh)+n,y1
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26802,7 +27335,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26817,7 +27351,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2002: { // x1,x:(r)+n y:(rh)+,y1
+	case 2002: { // x1,x:(r) y:(rh)-,y1
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26830,7 +27364,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26845,7 +27380,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2003: { // x1,x:(r)+n y:(rh),y1
+	case 2003: { // x1,x:(r) y:(rh)+,y1
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26858,7 +27393,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26873,7 +27409,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2004: { // x1,x:(r)+n y:(rh)+n,a
+	case 2004: { // x1,x:(r) y:(rh),a
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26886,7 +27422,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26901,7 +27438,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2005: { // x1,x:(r)+n y:(rh)-,a
+	case 2005: { // x1,x:(r) y:(rh)+n,a
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26914,7 +27451,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26929,7 +27467,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2006: { // x1,x:(r)+n y:(rh)+,a
+	case 2006: { // x1,x:(r) y:(rh)-,a
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26942,7 +27480,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26957,7 +27496,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2007: { // x1,x:(r)+n y:(rh),a
+	case 2007: { // x1,x:(r) y:(rh)+,a
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26970,7 +27509,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -26985,7 +27525,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2008: { // x1,x:(r)+n y:(rh)+n,b
+	case 2008: { // x1,x:(r) y:(rh),b
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -26998,7 +27538,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27013,7 +27554,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2009: { // x1,x:(r)+n y:(rh)-,b
+	case 2009: { // x1,x:(r) y:(rh)+n,b
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27026,7 +27567,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27041,7 +27583,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2010: { // x1,x:(r)+n y:(rh)+,b
+	case 2010: { // x1,x:(r) y:(rh)-,b
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27054,7 +27596,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27069,7 +27612,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2011: { // x1,x:(r)+n y:(rh),b
+	case 2011: { // x1,x:(r) y:(rh)+,b
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27082,7 +27625,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27097,7 +27641,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2012: { // a,x:(r)+n y:(rh)+n,y0
+	case 2012: { // a,x:(r) y:(rh),y0
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27110,7 +27654,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27125,7 +27670,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2013: { // a,x:(r)+n y:(rh)-,y0
+	case 2013: { // a,x:(r) y:(rh)+n,y0
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27138,7 +27683,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27153,7 +27699,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2014: { // a,x:(r)+n y:(rh)+,y0
+	case 2014: { // a,x:(r) y:(rh)-,y0
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27166,7 +27712,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27181,7 +27728,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2015: { // a,x:(r)+n y:(rh),y0
+	case 2015: { // a,x:(r) y:(rh)+,y0
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27194,7 +27741,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27209,7 +27757,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2016: { // a,x:(r)+n y:(rh)+n,y1
+	case 2016: { // a,x:(r) y:(rh),y1
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27222,7 +27770,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27237,7 +27786,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2017: { // a,x:(r)+n y:(rh)-,y1
+	case 2017: { // a,x:(r) y:(rh)+n,y1
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27250,7 +27799,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27265,7 +27815,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2018: { // a,x:(r)+n y:(rh)+,y1
+	case 2018: { // a,x:(r) y:(rh)-,y1
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27278,7 +27828,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27293,7 +27844,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2019: { // a,x:(r)+n y:(rh),y1
+	case 2019: { // a,x:(r) y:(rh)+,y1
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27306,7 +27857,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27321,7 +27873,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2020: { // a,x:(r)+n y:(rh)+n,a
+	case 2020: { // a,x:(r) y:(rh),a
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27334,7 +27886,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27349,7 +27902,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2021: { // a,x:(r)+n y:(rh)-,a
+	case 2021: { // a,x:(r) y:(rh)+n,a
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27362,7 +27915,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27377,7 +27931,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2022: { // a,x:(r)+n y:(rh)+,a
+	case 2022: { // a,x:(r) y:(rh)-,a
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27390,7 +27944,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27405,7 +27960,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2023: { // a,x:(r)+n y:(rh),a
+	case 2023: { // a,x:(r) y:(rh)+,a
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27418,7 +27973,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27433,7 +27989,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2024: { // a,x:(r)+n y:(rh)+n,b
+	case 2024: { // a,x:(r) y:(rh),b
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27446,7 +28002,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27461,7 +28018,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2025: { // a,x:(r)+n y:(rh)-,b
+	case 2025: { // a,x:(r) y:(rh)+n,b
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27474,7 +28031,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27489,7 +28047,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2026: { // a,x:(r)+n y:(rh)+,b
+	case 2026: { // a,x:(r) y:(rh)-,b
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27502,7 +28060,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27517,7 +28076,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2027: { // a,x:(r)+n y:(rh),b
+	case 2027: { // a,x:(r) y:(rh)+,b
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27530,7 +28089,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27545,7 +28105,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2028: { // b,x:(r)+n y:(rh)+n,y0
+	case 2028: { // b,x:(r) y:(rh),y0
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27558,7 +28118,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27573,7 +28134,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2029: { // b,x:(r)+n y:(rh)-,y0
+	case 2029: { // b,x:(r) y:(rh)+n,y0
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27586,7 +28147,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27601,7 +28163,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2030: { // b,x:(r)+n y:(rh)+,y0
+	case 2030: { // b,x:(r) y:(rh)-,y0
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27614,7 +28176,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27629,7 +28192,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2031: { // b,x:(r)+n y:(rh),y0
+	case 2031: { // b,x:(r) y:(rh)+,y0
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27642,7 +28205,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27657,7 +28221,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2032: { // b,x:(r)+n y:(rh)+n,y1
+	case 2032: { // b,x:(r) y:(rh),y1
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27670,7 +28234,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27685,7 +28250,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2033: { // b,x:(r)+n y:(rh)-,y1
+	case 2033: { // b,x:(r) y:(rh)+n,y1
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27698,7 +28263,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27713,7 +28279,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2034: { // b,x:(r)+n y:(rh)+,y1
+	case 2034: { // b,x:(r) y:(rh)-,y1
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27726,7 +28292,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27741,7 +28308,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2035: { // b,x:(r)+n y:(rh),y1
+	case 2035: { // b,x:(r) y:(rh)+,y1
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27754,7 +28321,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27769,7 +28337,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2036: { // b,x:(r)+n y:(rh)+n,a
+	case 2036: { // b,x:(r) y:(rh),a
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27782,7 +28350,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27797,7 +28366,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2037: { // b,x:(r)+n y:(rh)-,a
+	case 2037: { // b,x:(r) y:(rh)+n,a
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27810,7 +28379,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27825,7 +28395,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2038: { // b,x:(r)+n y:(rh)+,a
+	case 2038: { // b,x:(r) y:(rh)-,a
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27838,7 +28408,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27853,7 +28424,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2039: { // b,x:(r)+n y:(rh),a
+	case 2039: { // b,x:(r) y:(rh)+,a
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27866,7 +28437,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27881,7 +28453,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2040: { // b,x:(r)+n y:(rh)+n,b
+	case 2040: { // b,x:(r) y:(rh),b
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27894,7 +28466,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27909,7 +28482,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2041: { // b,x:(r)+n y:(rh)-,b
+	case 2041: { // b,x:(r) y:(rh)+n,b
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27922,7 +28495,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27937,7 +28511,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2042: { // b,x:(r)+n y:(rh)+,b
+	case 2042: { // b,x:(r) y:(rh)-,b
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27950,7 +28524,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27965,7 +28540,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2043: { // b,x:(r)+n y:(rh),b
+	case 2043: { // b,x:(r) y:(rh)+,b
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -27978,7 +28553,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -27993,7 +28569,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2044: { // x0,x:(r)- y:(rh)+n,y0
+	case 2044: { // x0,x:(r)+n y:(rh),y0
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28006,7 +28582,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28021,7 +28598,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2045: { // x0,x:(r)- y:(rh)-,y0
+	case 2045: { // x0,x:(r)+n y:(rh)+n,y0
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28034,7 +28611,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28049,7 +28627,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2046: { // x0,x:(r)- y:(rh)+,y0
+	case 2046: { // x0,x:(r)+n y:(rh)-,y0
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28062,7 +28640,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28077,7 +28656,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2047: { // x0,x:(r)- y:(rh),y0
+	case 2047: { // x0,x:(r)+n y:(rh)+,y0
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28090,7 +28669,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28105,7 +28685,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2048: { // x0,x:(r)- y:(rh)+n,y1
+	case 2048: { // x0,x:(r)+n y:(rh),y1
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28118,7 +28698,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28133,7 +28714,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2049: { // x0,x:(r)- y:(rh)-,y1
+	case 2049: { // x0,x:(r)+n y:(rh)+n,y1
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28146,7 +28727,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28161,7 +28743,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2050: { // x0,x:(r)- y:(rh)+,y1
+	case 2050: { // x0,x:(r)+n y:(rh)-,y1
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28174,7 +28756,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28189,7 +28772,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2051: { // x0,x:(r)- y:(rh),y1
+	case 2051: { // x0,x:(r)+n y:(rh)+,y1
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28202,7 +28785,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28217,7 +28801,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2052: { // x0,x:(r)- y:(rh)+n,a
+	case 2052: { // x0,x:(r)+n y:(rh),a
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28230,7 +28814,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28245,7 +28830,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2053: { // x0,x:(r)- y:(rh)-,a
+	case 2053: { // x0,x:(r)+n y:(rh)+n,a
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28258,7 +28843,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28273,7 +28859,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2054: { // x0,x:(r)- y:(rh)+,a
+	case 2054: { // x0,x:(r)+n y:(rh)-,a
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28286,7 +28872,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28301,7 +28888,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2055: { // x0,x:(r)- y:(rh),a
+	case 2055: { // x0,x:(r)+n y:(rh)+,a
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28314,7 +28901,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28329,7 +28917,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2056: { // x0,x:(r)- y:(rh)+n,b
+	case 2056: { // x0,x:(r)+n y:(rh),b
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28342,7 +28930,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28357,7 +28946,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2057: { // x0,x:(r)- y:(rh)-,b
+	case 2057: { // x0,x:(r)+n y:(rh)+n,b
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28370,7 +28959,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28385,7 +28975,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2058: { // x0,x:(r)- y:(rh)+,b
+	case 2058: { // x0,x:(r)+n y:(rh)-,b
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28398,7 +28988,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28413,7 +29004,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2059: { // x0,x:(r)- y:(rh),b
+	case 2059: { // x0,x:(r)+n y:(rh)+,b
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28426,7 +29017,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28441,7 +29033,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2060: { // x1,x:(r)- y:(rh)+n,y0
+	case 2060: { // x1,x:(r)+n y:(rh),y0
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28454,7 +29046,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28469,7 +29062,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2061: { // x1,x:(r)- y:(rh)-,y0
+	case 2061: { // x1,x:(r)+n y:(rh)+n,y0
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28482,7 +29075,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28497,7 +29091,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2062: { // x1,x:(r)- y:(rh)+,y0
+	case 2062: { // x1,x:(r)+n y:(rh)-,y0
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28510,7 +29104,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28525,7 +29120,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2063: { // x1,x:(r)- y:(rh),y0
+	case 2063: { // x1,x:(r)+n y:(rh)+,y0
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28538,7 +29133,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28553,7 +29149,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2064: { // x1,x:(r)- y:(rh)+n,y1
+	case 2064: { // x1,x:(r)+n y:(rh),y1
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28566,7 +29162,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28581,7 +29178,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2065: { // x1,x:(r)- y:(rh)-,y1
+	case 2065: { // x1,x:(r)+n y:(rh)+n,y1
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28594,7 +29191,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28609,7 +29207,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2066: { // x1,x:(r)- y:(rh)+,y1
+	case 2066: { // x1,x:(r)+n y:(rh)-,y1
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28622,7 +29220,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28637,7 +29236,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2067: { // x1,x:(r)- y:(rh),y1
+	case 2067: { // x1,x:(r)+n y:(rh)+,y1
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28650,7 +29249,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28665,7 +29265,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2068: { // x1,x:(r)- y:(rh)+n,a
+	case 2068: { // x1,x:(r)+n y:(rh),a
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28678,7 +29278,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28693,7 +29294,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2069: { // x1,x:(r)- y:(rh)-,a
+	case 2069: { // x1,x:(r)+n y:(rh)+n,a
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28706,7 +29307,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28721,7 +29323,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2070: { // x1,x:(r)- y:(rh)+,a
+	case 2070: { // x1,x:(r)+n y:(rh)-,a
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28734,7 +29336,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28749,7 +29352,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2071: { // x1,x:(r)- y:(rh),a
+	case 2071: { // x1,x:(r)+n y:(rh)+,a
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28762,7 +29365,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28777,7 +29381,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2072: { // x1,x:(r)- y:(rh)+n,b
+	case 2072: { // x1,x:(r)+n y:(rh),b
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28790,7 +29394,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28805,7 +29410,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2073: { // x1,x:(r)- y:(rh)-,b
+	case 2073: { // x1,x:(r)+n y:(rh)+n,b
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28818,7 +29423,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28833,7 +29439,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2074: { // x1,x:(r)- y:(rh)+,b
+	case 2074: { // x1,x:(r)+n y:(rh)-,b
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28846,7 +29452,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28861,7 +29468,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2075: { // x1,x:(r)- y:(rh),b
+	case 2075: { // x1,x:(r)+n y:(rh)+,b
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28874,7 +29481,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28889,7 +29497,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2076: { // a,x:(r)- y:(rh)+n,y0
+	case 2076: { // a,x:(r)+n y:(rh),y0
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28902,7 +29510,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28917,7 +29526,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2077: { // a,x:(r)- y:(rh)-,y0
+	case 2077: { // a,x:(r)+n y:(rh)+n,y0
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28930,7 +29539,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28945,7 +29555,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2078: { // a,x:(r)- y:(rh)+,y0
+	case 2078: { // a,x:(r)+n y:(rh)-,y0
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28958,7 +29568,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -28973,7 +29584,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2079: { // a,x:(r)- y:(rh),y0
+	case 2079: { // a,x:(r)+n y:(rh)+,y0
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -28986,7 +29597,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29001,7 +29613,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2080: { // a,x:(r)- y:(rh)+n,y1
+	case 2080: { // a,x:(r)+n y:(rh),y1
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29014,7 +29626,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29029,7 +29642,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2081: { // a,x:(r)- y:(rh)-,y1
+	case 2081: { // a,x:(r)+n y:(rh)+n,y1
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29042,7 +29655,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29057,7 +29671,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2082: { // a,x:(r)- y:(rh)+,y1
+	case 2082: { // a,x:(r)+n y:(rh)-,y1
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29070,7 +29684,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29085,7 +29700,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2083: { // a,x:(r)- y:(rh),y1
+	case 2083: { // a,x:(r)+n y:(rh)+,y1
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29098,7 +29713,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29113,7 +29729,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2084: { // a,x:(r)- y:(rh)+n,a
+	case 2084: { // a,x:(r)+n y:(rh),a
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29126,7 +29742,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29141,7 +29758,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2085: { // a,x:(r)- y:(rh)-,a
+	case 2085: { // a,x:(r)+n y:(rh)+n,a
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29154,7 +29771,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29169,7 +29787,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2086: { // a,x:(r)- y:(rh)+,a
+	case 2086: { // a,x:(r)+n y:(rh)-,a
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29182,7 +29800,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29197,7 +29816,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2087: { // a,x:(r)- y:(rh),a
+	case 2087: { // a,x:(r)+n y:(rh)+,a
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29210,7 +29829,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29225,7 +29845,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2088: { // a,x:(r)- y:(rh)+n,b
+	case 2088: { // a,x:(r)+n y:(rh),b
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29238,7 +29858,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29253,7 +29874,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2089: { // a,x:(r)- y:(rh)-,b
+	case 2089: { // a,x:(r)+n y:(rh)+n,b
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29266,7 +29887,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29281,7 +29903,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2090: { // a,x:(r)- y:(rh)+,b
+	case 2090: { // a,x:(r)+n y:(rh)-,b
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29294,7 +29916,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29309,7 +29932,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2091: { // a,x:(r)- y:(rh),b
+	case 2091: { // a,x:(r)+n y:(rh)+,b
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29322,7 +29945,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29337,7 +29961,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2092: { // b,x:(r)- y:(rh)+n,y0
+	case 2092: { // b,x:(r)+n y:(rh),y0
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29350,7 +29974,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29365,7 +29990,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2093: { // b,x:(r)- y:(rh)-,y0
+	case 2093: { // b,x:(r)+n y:(rh)+n,y0
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29378,7 +30003,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29393,7 +30019,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2094: { // b,x:(r)- y:(rh)+,y0
+	case 2094: { // b,x:(r)+n y:(rh)-,y0
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29406,7 +30032,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29421,7 +30048,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2095: { // b,x:(r)- y:(rh),y0
+	case 2095: { // b,x:(r)+n y:(rh)+,y0
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29434,7 +30061,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29449,7 +30077,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2096: { // b,x:(r)- y:(rh)+n,y1
+	case 2096: { // b,x:(r)+n y:(rh),y1
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29462,7 +30090,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29477,7 +30106,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2097: { // b,x:(r)- y:(rh)-,y1
+	case 2097: { // b,x:(r)+n y:(rh)+n,y1
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29490,7 +30119,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29505,7 +30135,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2098: { // b,x:(r)- y:(rh)+,y1
+	case 2098: { // b,x:(r)+n y:(rh)-,y1
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29518,7 +30148,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29533,7 +30164,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2099: { // b,x:(r)- y:(rh),y1
+	case 2099: { // b,x:(r)+n y:(rh)+,y1
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29546,7 +30177,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29561,7 +30193,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2100: { // b,x:(r)- y:(rh)+n,a
+	case 2100: { // b,x:(r)+n y:(rh),a
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29574,7 +30206,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29589,7 +30222,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2101: { // b,x:(r)- y:(rh)-,a
+	case 2101: { // b,x:(r)+n y:(rh)+n,a
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29602,7 +30235,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29617,7 +30251,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2102: { // b,x:(r)- y:(rh)+,a
+	case 2102: { // b,x:(r)+n y:(rh)-,a
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29630,7 +30264,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29645,7 +30280,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2103: { // b,x:(r)- y:(rh),a
+	case 2103: { // b,x:(r)+n y:(rh)+,a
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29658,7 +30293,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29673,7 +30309,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2104: { // b,x:(r)- y:(rh)+n,b
+	case 2104: { // b,x:(r)+n y:(rh),b
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29686,7 +30322,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29701,7 +30338,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2105: { // b,x:(r)- y:(rh)-,b
+	case 2105: { // b,x:(r)+n y:(rh)+n,b
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29714,7 +30351,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29729,7 +30367,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2106: { // b,x:(r)- y:(rh)+,b
+	case 2106: { // b,x:(r)+n y:(rh)-,b
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29742,7 +30380,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29757,7 +30396,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2107: { // b,x:(r)- y:(rh),b
+	case 2107: { // b,x:(r)+n y:(rh)+,b
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29770,7 +30409,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29785,7 +30425,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2108: { // x0,x:(r)+ y:(rh)+n,y0
+	case 2108: { // x0,x:(r)- y:(rh),y0
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29798,7 +30438,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29813,7 +30454,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2109: { // x0,x:(r)+ y:(rh)-,y0
+	case 2109: { // x0,x:(r)- y:(rh)+n,y0
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29826,7 +30467,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29841,7 +30483,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2110: { // x0,x:(r)+ y:(rh)+,y0
+	case 2110: { // x0,x:(r)- y:(rh)-,y0
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29854,7 +30496,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29869,7 +30512,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2111: { // x0,x:(r)+ y:(rh),y0
+	case 2111: { // x0,x:(r)- y:(rh)+,y0
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29882,7 +30525,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29897,7 +30541,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2112: { // x0,x:(r)+ y:(rh)+n,y1
+	case 2112: { // x0,x:(r)- y:(rh),y1
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29910,7 +30554,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29925,7 +30570,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2113: { // x0,x:(r)+ y:(rh)-,y1
+	case 2113: { // x0,x:(r)- y:(rh)+n,y1
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29938,7 +30583,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29953,7 +30599,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2114: { // x0,x:(r)+ y:(rh)+,y1
+	case 2114: { // x0,x:(r)- y:(rh)-,y1
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29966,7 +30612,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -29981,7 +30628,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2115: { // x0,x:(r)+ y:(rh),y1
+	case 2115: { // x0,x:(r)- y:(rh)+,y1
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -29994,7 +30641,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30009,7 +30657,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2116: { // x0,x:(r)+ y:(rh)+n,a
+	case 2116: { // x0,x:(r)- y:(rh),a
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30022,7 +30670,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30037,7 +30686,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2117: { // x0,x:(r)+ y:(rh)-,a
+	case 2117: { // x0,x:(r)- y:(rh)+n,a
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30050,7 +30699,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30065,7 +30715,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2118: { // x0,x:(r)+ y:(rh)+,a
+	case 2118: { // x0,x:(r)- y:(rh)-,a
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30078,7 +30728,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30093,7 +30744,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2119: { // x0,x:(r)+ y:(rh),a
+	case 2119: { // x0,x:(r)- y:(rh)+,a
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30106,7 +30757,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30121,7 +30773,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2120: { // x0,x:(r)+ y:(rh)+n,b
+	case 2120: { // x0,x:(r)- y:(rh),b
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30134,7 +30786,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30149,7 +30802,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2121: { // x0,x:(r)+ y:(rh)-,b
+	case 2121: { // x0,x:(r)- y:(rh)+n,b
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30162,7 +30815,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30177,7 +30831,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2122: { // x0,x:(r)+ y:(rh)+,b
+	case 2122: { // x0,x:(r)- y:(rh)-,b
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30190,7 +30844,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30205,7 +30860,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2123: { // x0,x:(r)+ y:(rh),b
+	case 2123: { // x0,x:(r)- y:(rh)+,b
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30218,7 +30873,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30233,7 +30889,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2124: { // x1,x:(r)+ y:(rh)+n,y0
+	case 2124: { // x1,x:(r)- y:(rh),y0
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30246,7 +30902,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30261,7 +30918,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2125: { // x1,x:(r)+ y:(rh)-,y0
+	case 2125: { // x1,x:(r)- y:(rh)+n,y0
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30274,7 +30931,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30289,7 +30947,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2126: { // x1,x:(r)+ y:(rh)+,y0
+	case 2126: { // x1,x:(r)- y:(rh)-,y0
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30302,7 +30960,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30317,7 +30976,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2127: { // x1,x:(r)+ y:(rh),y0
+	case 2127: { // x1,x:(r)- y:(rh)+,y0
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30330,7 +30989,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30345,7 +31005,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2128: { // x1,x:(r)+ y:(rh)+n,y1
+	case 2128: { // x1,x:(r)- y:(rh),y1
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30358,7 +31018,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30373,7 +31034,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2129: { // x1,x:(r)+ y:(rh)-,y1
+	case 2129: { // x1,x:(r)- y:(rh)+n,y1
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30386,7 +31047,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30401,7 +31063,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2130: { // x1,x:(r)+ y:(rh)+,y1
+	case 2130: { // x1,x:(r)- y:(rh)-,y1
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30414,7 +31076,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30429,7 +31092,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2131: { // x1,x:(r)+ y:(rh),y1
+	case 2131: { // x1,x:(r)- y:(rh)+,y1
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30442,7 +31105,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30457,7 +31121,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2132: { // x1,x:(r)+ y:(rh)+n,a
+	case 2132: { // x1,x:(r)- y:(rh),a
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30470,7 +31134,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30485,7 +31150,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2133: { // x1,x:(r)+ y:(rh)-,a
+	case 2133: { // x1,x:(r)- y:(rh)+n,a
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30498,7 +31163,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30513,7 +31179,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2134: { // x1,x:(r)+ y:(rh)+,a
+	case 2134: { // x1,x:(r)- y:(rh)-,a
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30526,7 +31192,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30541,7 +31208,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2135: { // x1,x:(r)+ y:(rh),a
+	case 2135: { // x1,x:(r)- y:(rh)+,a
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30554,7 +31221,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30569,7 +31237,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2136: { // x1,x:(r)+ y:(rh)+n,b
+	case 2136: { // x1,x:(r)- y:(rh),b
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30582,7 +31250,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30597,7 +31266,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2137: { // x1,x:(r)+ y:(rh)-,b
+	case 2137: { // x1,x:(r)- y:(rh)+n,b
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30610,7 +31279,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30625,7 +31295,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2138: { // x1,x:(r)+ y:(rh)+,b
+	case 2138: { // x1,x:(r)- y:(rh)-,b
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30638,7 +31308,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30653,7 +31324,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2139: { // x1,x:(r)+ y:(rh),b
+	case 2139: { // x1,x:(r)- y:(rh)+,b
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30666,7 +31337,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30681,7 +31353,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2140: { // a,x:(r)+ y:(rh)+n,y0
+	case 2140: { // a,x:(r)- y:(rh),y0
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30694,7 +31366,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30709,7 +31382,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2141: { // a,x:(r)+ y:(rh)-,y0
+	case 2141: { // a,x:(r)- y:(rh)+n,y0
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30722,7 +31395,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30737,7 +31411,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2142: { // a,x:(r)+ y:(rh)+,y0
+	case 2142: { // a,x:(r)- y:(rh)-,y0
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30750,7 +31424,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30765,7 +31440,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2143: { // a,x:(r)+ y:(rh),y0
+	case 2143: { // a,x:(r)- y:(rh)+,y0
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30778,7 +31453,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30793,7 +31469,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2144: { // a,x:(r)+ y:(rh)+n,y1
+	case 2144: { // a,x:(r)- y:(rh),y1
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30806,7 +31482,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30821,7 +31498,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2145: { // a,x:(r)+ y:(rh)-,y1
+	case 2145: { // a,x:(r)- y:(rh)+n,y1
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30834,7 +31511,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30849,7 +31527,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2146: { // a,x:(r)+ y:(rh)+,y1
+	case 2146: { // a,x:(r)- y:(rh)-,y1
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30862,7 +31540,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30877,7 +31556,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2147: { // a,x:(r)+ y:(rh),y1
+	case 2147: { // a,x:(r)- y:(rh)+,y1
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30890,7 +31569,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30905,7 +31585,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2148: { // a,x:(r)+ y:(rh)+n,a
+	case 2148: { // a,x:(r)- y:(rh),a
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30918,7 +31598,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30933,7 +31614,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2149: { // a,x:(r)+ y:(rh)-,a
+	case 2149: { // a,x:(r)- y:(rh)+n,a
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30946,7 +31627,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30961,7 +31643,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2150: { // a,x:(r)+ y:(rh)+,a
+	case 2150: { // a,x:(r)- y:(rh)-,a
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -30974,7 +31656,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -30989,7 +31672,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2151: { // a,x:(r)+ y:(rh),a
+	case 2151: { // a,x:(r)- y:(rh)+,a
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31002,7 +31685,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31017,7 +31701,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2152: { // a,x:(r)+ y:(rh)+n,b
+	case 2152: { // a,x:(r)- y:(rh),b
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31030,7 +31714,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31045,7 +31730,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2153: { // a,x:(r)+ y:(rh)-,b
+	case 2153: { // a,x:(r)- y:(rh)+n,b
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31058,7 +31743,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31073,7 +31759,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2154: { // a,x:(r)+ y:(rh)+,b
+	case 2154: { // a,x:(r)- y:(rh)-,b
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31086,7 +31772,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31101,7 +31788,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2155: { // a,x:(r)+ y:(rh),b
+	case 2155: { // a,x:(r)- y:(rh)+,b
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31114,7 +31801,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31129,7 +31817,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2156: { // b,x:(r)+ y:(rh)+n,y0
+	case 2156: { // b,x:(r)- y:(rh),y0
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31142,7 +31830,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31157,7 +31846,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2157: { // b,x:(r)+ y:(rh)-,y0
+	case 2157: { // b,x:(r)- y:(rh)+n,y0
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31170,7 +31859,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31185,7 +31875,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2158: { // b,x:(r)+ y:(rh)+,y0
+	case 2158: { // b,x:(r)- y:(rh)-,y0
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31198,7 +31888,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31213,7 +31904,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2159: { // b,x:(r)+ y:(rh),y0
+	case 2159: { // b,x:(r)- y:(rh)+,y0
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31226,7 +31917,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31241,7 +31933,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2160: { // b,x:(r)+ y:(rh)+n,y1
+	case 2160: { // b,x:(r)- y:(rh),y1
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31254,7 +31946,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31269,7 +31962,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2161: { // b,x:(r)+ y:(rh)-,y1
+	case 2161: { // b,x:(r)- y:(rh)+n,y1
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31282,7 +31975,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31297,7 +31991,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2162: { // b,x:(r)+ y:(rh)+,y1
+	case 2162: { // b,x:(r)- y:(rh)-,y1
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31310,7 +32004,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31325,7 +32020,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2163: { // b,x:(r)+ y:(rh),y1
+	case 2163: { // b,x:(r)- y:(rh)+,y1
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31338,7 +32033,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31353,7 +32049,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2164: { // b,x:(r)+ y:(rh)+n,a
+	case 2164: { // b,x:(r)- y:(rh),a
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31366,7 +32062,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31381,7 +32078,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2165: { // b,x:(r)+ y:(rh)-,a
+	case 2165: { // b,x:(r)- y:(rh)+n,a
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31394,7 +32091,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31409,7 +32107,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2166: { // b,x:(r)+ y:(rh)+,a
+	case 2166: { // b,x:(r)- y:(rh)-,a
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31422,7 +32120,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31437,7 +32136,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2167: { // b,x:(r)+ y:(rh),a
+	case 2167: { // b,x:(r)- y:(rh)+,a
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31450,7 +32149,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31465,7 +32165,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2168: { // b,x:(r)+ y:(rh)+n,b
+	case 2168: { // b,x:(r)- y:(rh),b
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31478,7 +32178,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31493,7 +32194,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2169: { // b,x:(r)+ y:(rh)-,b
+	case 2169: { // b,x:(r)- y:(rh)+n,b
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31506,7 +32207,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31521,7 +32223,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2170: { // b,x:(r)+ y:(rh)+,b
+	case 2170: { // b,x:(r)- y:(rh)-,b
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31534,7 +32236,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31549,7 +32252,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2171: { // b,x:(r)+ y:(rh),b
+	case 2171: { // b,x:(r)- y:(rh)+,b
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31562,7 +32265,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31577,7 +32281,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2172: { // x0,x:(r) y:(rh)+n,y0
+	case 2172: { // x0,x:(r)+ y:(rh),y0
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31590,7 +32294,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31605,7 +32310,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2173: { // x0,x:(r) y:(rh)-,y0
+	case 2173: { // x0,x:(r)+ y:(rh)+n,y0
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31618,7 +32323,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31633,7 +32339,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2174: { // x0,x:(r) y:(rh)+,y0
+	case 2174: { // x0,x:(r)+ y:(rh)-,y0
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31646,7 +32352,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31661,7 +32368,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2175: { // x0,x:(r) y:(rh),y0
+	case 2175: { // x0,x:(r)+ y:(rh)+,y0
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31674,7 +32381,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31689,7 +32397,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2176: { // x0,x:(r) y:(rh)+n,y1
+	case 2176: { // x0,x:(r)+ y:(rh),y1
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31702,7 +32410,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31717,7 +32426,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2177: { // x0,x:(r) y:(rh)-,y1
+	case 2177: { // x0,x:(r)+ y:(rh)+n,y1
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31730,7 +32439,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31745,7 +32455,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2178: { // x0,x:(r) y:(rh)+,y1
+	case 2178: { // x0,x:(r)+ y:(rh)-,y1
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31758,7 +32468,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31773,7 +32484,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2179: { // x0,x:(r) y:(rh),y1
+	case 2179: { // x0,x:(r)+ y:(rh)+,y1
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31786,7 +32497,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31801,7 +32513,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2180: { // x0,x:(r) y:(rh)+n,a
+	case 2180: { // x0,x:(r)+ y:(rh),a
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31814,7 +32526,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31829,7 +32542,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2181: { // x0,x:(r) y:(rh)-,a
+	case 2181: { // x0,x:(r)+ y:(rh)+n,a
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31842,7 +32555,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31857,7 +32571,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2182: { // x0,x:(r) y:(rh)+,a
+	case 2182: { // x0,x:(r)+ y:(rh)-,a
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31870,7 +32584,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31885,7 +32600,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2183: { // x0,x:(r) y:(rh),a
+	case 2183: { // x0,x:(r)+ y:(rh)+,a
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31898,7 +32613,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31913,7 +32629,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2184: { // x0,x:(r) y:(rh)+n,b
+	case 2184: { // x0,x:(r)+ y:(rh),b
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31926,7 +32642,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31941,7 +32658,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2185: { // x0,x:(r) y:(rh)-,b
+	case 2185: { // x0,x:(r)+ y:(rh)+n,b
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31954,7 +32671,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31969,7 +32687,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2186: { // x0,x:(r) y:(rh)+,b
+	case 2186: { // x0,x:(r)+ y:(rh)-,b
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -31982,7 +32700,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -31997,7 +32716,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2187: { // x0,x:(r) y:(rh),b
+	case 2187: { // x0,x:(r)+ y:(rh)+,b
 		u32 s1 = get_x0();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32010,7 +32729,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32025,7 +32745,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2188: { // x1,x:(r) y:(rh)+n,y0
+	case 2188: { // x1,x:(r)+ y:(rh),y0
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32038,7 +32758,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32053,7 +32774,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2189: { // x1,x:(r) y:(rh)-,y0
+	case 2189: { // x1,x:(r)+ y:(rh)+n,y0
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32066,7 +32787,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32081,7 +32803,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2190: { // x1,x:(r) y:(rh)+,y0
+	case 2190: { // x1,x:(r)+ y:(rh)-,y0
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32094,7 +32816,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32109,7 +32832,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2191: { // x1,x:(r) y:(rh),y0
+	case 2191: { // x1,x:(r)+ y:(rh)+,y0
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32122,7 +32845,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32137,7 +32861,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2192: { // x1,x:(r) y:(rh)+n,y1
+	case 2192: { // x1,x:(r)+ y:(rh),y1
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32150,7 +32874,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32165,7 +32890,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2193: { // x1,x:(r) y:(rh)-,y1
+	case 2193: { // x1,x:(r)+ y:(rh)+n,y1
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32178,7 +32903,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32193,7 +32919,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2194: { // x1,x:(r) y:(rh)+,y1
+	case 2194: { // x1,x:(r)+ y:(rh)-,y1
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32206,7 +32932,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32221,7 +32948,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2195: { // x1,x:(r) y:(rh),y1
+	case 2195: { // x1,x:(r)+ y:(rh)+,y1
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32234,7 +32961,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32249,7 +32977,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2196: { // x1,x:(r) y:(rh)+n,a
+	case 2196: { // x1,x:(r)+ y:(rh),a
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32262,7 +32990,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32277,7 +33006,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2197: { // x1,x:(r) y:(rh)-,a
+	case 2197: { // x1,x:(r)+ y:(rh)+n,a
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32290,7 +33019,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32305,7 +33035,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2198: { // x1,x:(r) y:(rh)+,a
+	case 2198: { // x1,x:(r)+ y:(rh)-,a
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32318,7 +33048,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32333,7 +33064,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2199: { // x1,x:(r) y:(rh),a
+	case 2199: { // x1,x:(r)+ y:(rh)+,a
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32346,7 +33077,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32361,7 +33093,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2200: { // x1,x:(r) y:(rh)+n,b
+	case 2200: { // x1,x:(r)+ y:(rh),b
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32374,7 +33106,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32389,7 +33122,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2201: { // x1,x:(r) y:(rh)-,b
+	case 2201: { // x1,x:(r)+ y:(rh)+n,b
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32402,7 +33135,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32417,7 +33151,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2202: { // x1,x:(r) y:(rh)+,b
+	case 2202: { // x1,x:(r)+ y:(rh)-,b
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32430,7 +33164,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32445,7 +33180,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2203: { // x1,x:(r) y:(rh),b
+	case 2203: { // x1,x:(r)+ y:(rh)+,b
 		u32 s1 = get_x1();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32458,7 +33193,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32473,7 +33209,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2204: { // a,x:(r) y:(rh)+n,y0
+	case 2204: { // a,x:(r)+ y:(rh),y0
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32486,7 +33222,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32501,7 +33238,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2205: { // a,x:(r) y:(rh)-,y0
+	case 2205: { // a,x:(r)+ y:(rh)+n,y0
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32514,7 +33251,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32529,7 +33267,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2206: { // a,x:(r) y:(rh)+,y0
+	case 2206: { // a,x:(r)+ y:(rh)-,y0
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32542,7 +33280,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32557,7 +33296,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2207: { // a,x:(r) y:(rh),y0
+	case 2207: { // a,x:(r)+ y:(rh)+,y0
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32570,7 +33309,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32585,7 +33325,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2208: { // a,x:(r) y:(rh)+n,y1
+	case 2208: { // a,x:(r)+ y:(rh),y1
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32598,7 +33338,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32613,7 +33354,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2209: { // a,x:(r) y:(rh)-,y1
+	case 2209: { // a,x:(r)+ y:(rh)+n,y1
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32626,7 +33367,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32641,7 +33383,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2210: { // a,x:(r) y:(rh)+,y1
+	case 2210: { // a,x:(r)+ y:(rh)-,y1
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32654,7 +33396,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32669,7 +33412,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2211: { // a,x:(r) y:(rh),y1
+	case 2211: { // a,x:(r)+ y:(rh)+,y1
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32682,7 +33425,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32697,7 +33441,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2212: { // a,x:(r) y:(rh)+n,a
+	case 2212: { // a,x:(r)+ y:(rh),a
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32710,7 +33454,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32725,7 +33470,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2213: { // a,x:(r) y:(rh)-,a
+	case 2213: { // a,x:(r)+ y:(rh)+n,a
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32738,7 +33483,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32753,7 +33499,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2214: { // a,x:(r) y:(rh)+,a
+	case 2214: { // a,x:(r)+ y:(rh)-,a
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32766,7 +33512,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32781,7 +33528,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2215: { // a,x:(r) y:(rh),a
+	case 2215: { // a,x:(r)+ y:(rh)+,a
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32794,7 +33541,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32809,7 +33557,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2216: { // a,x:(r) y:(rh)+n,b
+	case 2216: { // a,x:(r)+ y:(rh),b
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32822,7 +33570,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32837,7 +33586,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2217: { // a,x:(r) y:(rh)-,b
+	case 2217: { // a,x:(r)+ y:(rh)+n,b
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32850,7 +33599,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32865,7 +33615,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2218: { // a,x:(r) y:(rh)+,b
+	case 2218: { // a,x:(r)+ y:(rh)-,b
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32878,7 +33628,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32893,7 +33644,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2219: { // a,x:(r) y:(rh),b
+	case 2219: { // a,x:(r)+ y:(rh)+,b
 		u32 s1_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32906,7 +33657,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32921,7 +33673,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2220: { // b,x:(r) y:(rh)+n,y0
+	case 2220: { // b,x:(r)+ y:(rh),y0
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32934,7 +33686,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32949,7 +33702,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2221: { // b,x:(r) y:(rh)-,y0
+	case 2221: { // b,x:(r)+ y:(rh)+n,y0
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32962,7 +33715,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -32977,7 +33731,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2222: { // b,x:(r) y:(rh)+,y0
+	case 2222: { // b,x:(r)+ y:(rh)-,y0
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -32990,7 +33744,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33005,7 +33760,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2223: { // b,x:(r) y:(rh),y0
+	case 2223: { // b,x:(r)+ y:(rh)+,y0
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -33018,7 +33773,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33033,7 +33789,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y0(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2224: { // b,x:(r) y:(rh)+n,y1
+	case 2224: { // b,x:(r)+ y:(rh),y1
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -33046,7 +33802,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33061,7 +33818,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2225: { // b,x:(r) y:(rh)-,y1
+	case 2225: { // b,x:(r)+ y:(rh)+n,y1
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -33074,7 +33831,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33089,7 +33847,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2226: { // b,x:(r) y:(rh)+,y1
+	case 2226: { // b,x:(r)+ y:(rh)-,y1
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -33102,7 +33860,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33117,7 +33876,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2227: { // b,x:(r) y:(rh),y1
+	case 2227: { // b,x:(r)+ y:(rh)+,y1
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -33130,7 +33889,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33145,7 +33905,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_y1(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2228: { // b,x:(r) y:(rh)+n,a
+	case 2228: { // b,x:(r)+ y:(rh),a
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -33158,7 +33918,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33173,7 +33934,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2229: { // b,x:(r) y:(rh)-,a
+	case 2229: { // b,x:(r)+ y:(rh)+n,a
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -33186,7 +33947,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33201,7 +33963,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2230: { // b,x:(r) y:(rh)+,a
+	case 2230: { // b,x:(r)+ y:(rh)-,a
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -33214,7 +33976,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33229,7 +33992,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2231: { // b,x:(r) y:(rh),a
+	case 2231: { // b,x:(r)+ y:(rh)+,a
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -33242,7 +34005,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33257,7 +34021,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_ah(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2232: { // b,x:(r) y:(rh)+n,b
+	case 2232: { // b,x:(r)+ y:(rh),b
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -33270,7 +34034,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33285,7 +34050,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2233: { // b,x:(r) y:(rh)-,b
+	case 2233: { // b,x:(r)+ y:(rh)+n,b
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -33298,7 +34063,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33313,7 +34079,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2234: { // b,x:(r) y:(rh)+,b
+	case 2234: { // b,x:(r)+ y:(rh)-,b
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -33326,7 +34092,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33341,7 +34108,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2235: { // b,x:(r) y:(rh),b
+	case 2235: { // b,x:(r)+ y:(rh)+,b
 		u32 s1_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
 		u32 _mv_xea = get_r(_mv_xr);
@@ -33354,7 +34121,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33369,7 +34137,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		set_bh(m_y.read_dword(_mv_yea));
 		break;
 		}
-	case 2236: { // x0,x:(r)+n y0,y:(rh)+n
+	case 2236: { // x0,x:(r) y0,y:(rh)
 		u32 s1 = get_x0();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33383,7 +34151,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33398,7 +34167,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2237: { // x0,x:(r)+n y0,y:(rh)-
+	case 2237: { // x0,x:(r) y0,y:(rh)+n
 		u32 s1 = get_x0();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33412,7 +34181,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33427,7 +34197,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2238: { // x0,x:(r)+n y0,y:(rh)+
+	case 2238: { // x0,x:(r) y0,y:(rh)-
 		u32 s1 = get_x0();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33441,7 +34211,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33456,7 +34227,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2239: { // x0,x:(r)+n y0,y:(rh)
+	case 2239: { // x0,x:(r) y0,y:(rh)+
 		u32 s1 = get_x0();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33470,7 +34241,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33485,7 +34257,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2240: { // x0,x:(r)+n y1,y:(rh)+n
+	case 2240: { // x0,x:(r) y1,y:(rh)
 		u32 s1 = get_x0();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33499,7 +34271,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33514,7 +34287,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2241: { // x0,x:(r)+n y1,y:(rh)-
+	case 2241: { // x0,x:(r) y1,y:(rh)+n
 		u32 s1 = get_x0();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33528,7 +34301,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33543,7 +34317,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2242: { // x0,x:(r)+n y1,y:(rh)+
+	case 2242: { // x0,x:(r) y1,y:(rh)-
 		u32 s1 = get_x0();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33557,7 +34331,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33572,7 +34347,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2243: { // x0,x:(r)+n y1,y:(rh)
+	case 2243: { // x0,x:(r) y1,y:(rh)+
 		u32 s1 = get_x0();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33586,7 +34361,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33601,7 +34377,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2244: { // x0,x:(r)+n a,y:(rh)+n
+	case 2244: { // x0,x:(r) a,y:(rh)
 		u32 s1 = get_x0();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33615,7 +34391,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33630,7 +34407,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2245: { // x0,x:(r)+n a,y:(rh)-
+	case 2245: { // x0,x:(r) a,y:(rh)+n
 		u32 s1 = get_x0();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33644,7 +34421,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33659,7 +34437,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2246: { // x0,x:(r)+n a,y:(rh)+
+	case 2246: { // x0,x:(r) a,y:(rh)-
 		u32 s1 = get_x0();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33673,7 +34451,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33688,7 +34467,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2247: { // x0,x:(r)+n a,y:(rh)
+	case 2247: { // x0,x:(r) a,y:(rh)+
 		u32 s1 = get_x0();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33702,7 +34481,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33717,7 +34497,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2248: { // x0,x:(r)+n b,y:(rh)+n
+	case 2248: { // x0,x:(r) b,y:(rh)
 		u32 s1 = get_x0();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33731,7 +34511,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33746,7 +34527,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2249: { // x0,x:(r)+n b,y:(rh)-
+	case 2249: { // x0,x:(r) b,y:(rh)+n
 		u32 s1 = get_x0();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33760,7 +34541,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33775,7 +34557,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2250: { // x0,x:(r)+n b,y:(rh)+
+	case 2250: { // x0,x:(r) b,y:(rh)-
 		u32 s1 = get_x0();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33789,7 +34571,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33804,7 +34587,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2251: { // x0,x:(r)+n b,y:(rh)
+	case 2251: { // x0,x:(r) b,y:(rh)+
 		u32 s1 = get_x0();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33818,7 +34601,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33833,7 +34617,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2252: { // x1,x:(r)+n y0,y:(rh)+n
+	case 2252: { // x1,x:(r) y0,y:(rh)
 		u32 s1 = get_x1();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33847,7 +34631,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33862,7 +34647,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2253: { // x1,x:(r)+n y0,y:(rh)-
+	case 2253: { // x1,x:(r) y0,y:(rh)+n
 		u32 s1 = get_x1();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33876,7 +34661,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33891,7 +34677,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2254: { // x1,x:(r)+n y0,y:(rh)+
+	case 2254: { // x1,x:(r) y0,y:(rh)-
 		u32 s1 = get_x1();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33905,7 +34691,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33920,7 +34707,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2255: { // x1,x:(r)+n y0,y:(rh)
+	case 2255: { // x1,x:(r) y0,y:(rh)+
 		u32 s1 = get_x1();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33934,7 +34721,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33949,7 +34737,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2256: { // x1,x:(r)+n y1,y:(rh)+n
+	case 2256: { // x1,x:(r) y1,y:(rh)
 		u32 s1 = get_x1();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33963,7 +34751,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -33978,7 +34767,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2257: { // x1,x:(r)+n y1,y:(rh)-
+	case 2257: { // x1,x:(r) y1,y:(rh)+n
 		u32 s1 = get_x1();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -33992,7 +34781,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34007,7 +34797,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2258: { // x1,x:(r)+n y1,y:(rh)+
+	case 2258: { // x1,x:(r) y1,y:(rh)-
 		u32 s1 = get_x1();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34021,7 +34811,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34036,7 +34827,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2259: { // x1,x:(r)+n y1,y:(rh)
+	case 2259: { // x1,x:(r) y1,y:(rh)+
 		u32 s1 = get_x1();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34050,7 +34841,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34065,7 +34857,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2260: { // x1,x:(r)+n a,y:(rh)+n
+	case 2260: { // x1,x:(r) a,y:(rh)
 		u32 s1 = get_x1();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34079,7 +34871,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34094,7 +34887,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2261: { // x1,x:(r)+n a,y:(rh)-
+	case 2261: { // x1,x:(r) a,y:(rh)+n
 		u32 s1 = get_x1();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34108,7 +34901,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34123,7 +34917,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2262: { // x1,x:(r)+n a,y:(rh)+
+	case 2262: { // x1,x:(r) a,y:(rh)-
 		u32 s1 = get_x1();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34137,7 +34931,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34152,7 +34947,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2263: { // x1,x:(r)+n a,y:(rh)
+	case 2263: { // x1,x:(r) a,y:(rh)+
 		u32 s1 = get_x1();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34166,7 +34961,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34181,7 +34977,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2264: { // x1,x:(r)+n b,y:(rh)+n
+	case 2264: { // x1,x:(r) b,y:(rh)
 		u32 s1 = get_x1();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34195,7 +34991,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34210,7 +35007,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2265: { // x1,x:(r)+n b,y:(rh)-
+	case 2265: { // x1,x:(r) b,y:(rh)+n
 		u32 s1 = get_x1();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34224,7 +35021,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34239,7 +35037,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2266: { // x1,x:(r)+n b,y:(rh)+
+	case 2266: { // x1,x:(r) b,y:(rh)-
 		u32 s1 = get_x1();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34253,7 +35051,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34268,7 +35067,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2267: { // x1,x:(r)+n b,y:(rh)
+	case 2267: { // x1,x:(r) b,y:(rh)+
 		u32 s1 = get_x1();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34282,7 +35081,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34297,7 +35097,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2268: { // a,x:(r)+n y0,y:(rh)+n
+	case 2268: { // a,x:(r) y0,y:(rh)
 		u32 s1_h = get_ah();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34311,7 +35111,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34326,7 +35127,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2269: { // a,x:(r)+n y0,y:(rh)-
+	case 2269: { // a,x:(r) y0,y:(rh)+n
 		u32 s1_h = get_ah();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34340,7 +35141,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34355,7 +35157,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2270: { // a,x:(r)+n y0,y:(rh)+
+	case 2270: { // a,x:(r) y0,y:(rh)-
 		u32 s1_h = get_ah();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34369,7 +35171,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34384,7 +35187,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2271: { // a,x:(r)+n y0,y:(rh)
+	case 2271: { // a,x:(r) y0,y:(rh)+
 		u32 s1_h = get_ah();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34398,7 +35201,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34413,7 +35217,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2272: { // a,x:(r)+n y1,y:(rh)+n
+	case 2272: { // a,x:(r) y1,y:(rh)
 		u32 s1_h = get_ah();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34427,7 +35231,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34442,7 +35247,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2273: { // a,x:(r)+n y1,y:(rh)-
+	case 2273: { // a,x:(r) y1,y:(rh)+n
 		u32 s1_h = get_ah();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34456,7 +35261,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34471,7 +35277,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2274: { // a,x:(r)+n y1,y:(rh)+
+	case 2274: { // a,x:(r) y1,y:(rh)-
 		u32 s1_h = get_ah();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34485,7 +35291,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34500,7 +35307,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2275: { // a,x:(r)+n y1,y:(rh)
+	case 2275: { // a,x:(r) y1,y:(rh)+
 		u32 s1_h = get_ah();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34514,7 +35321,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34529,7 +35337,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2276: { // a,x:(r)+n a,y:(rh)+n
+	case 2276: { // a,x:(r) a,y:(rh)
 		u32 s1_h = get_ah();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34543,7 +35351,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34558,7 +35367,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2277: { // a,x:(r)+n a,y:(rh)-
+	case 2277: { // a,x:(r) a,y:(rh)+n
 		u32 s1_h = get_ah();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34572,7 +35381,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34587,7 +35397,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2278: { // a,x:(r)+n a,y:(rh)+
+	case 2278: { // a,x:(r) a,y:(rh)-
 		u32 s1_h = get_ah();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34601,7 +35411,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34616,7 +35427,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2279: { // a,x:(r)+n a,y:(rh)
+	case 2279: { // a,x:(r) a,y:(rh)+
 		u32 s1_h = get_ah();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34630,7 +35441,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34645,7 +35457,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2280: { // a,x:(r)+n b,y:(rh)+n
+	case 2280: { // a,x:(r) b,y:(rh)
 		u32 s1_h = get_ah();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34659,7 +35471,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34674,7 +35487,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2281: { // a,x:(r)+n b,y:(rh)-
+	case 2281: { // a,x:(r) b,y:(rh)+n
 		u32 s1_h = get_ah();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34688,7 +35501,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34703,7 +35517,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2282: { // a,x:(r)+n b,y:(rh)+
+	case 2282: { // a,x:(r) b,y:(rh)-
 		u32 s1_h = get_ah();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34717,7 +35531,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34732,7 +35547,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2283: { // a,x:(r)+n b,y:(rh)
+	case 2283: { // a,x:(r) b,y:(rh)+
 		u32 s1_h = get_ah();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34746,7 +35561,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34761,7 +35577,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2284: { // b,x:(r)+n y0,y:(rh)+n
+	case 2284: { // b,x:(r) y0,y:(rh)
 		u32 s1_h = get_bh();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34775,7 +35591,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34790,7 +35607,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2285: { // b,x:(r)+n y0,y:(rh)-
+	case 2285: { // b,x:(r) y0,y:(rh)+n
 		u32 s1_h = get_bh();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34804,7 +35621,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34819,7 +35637,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2286: { // b,x:(r)+n y0,y:(rh)+
+	case 2286: { // b,x:(r) y0,y:(rh)-
 		u32 s1_h = get_bh();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34833,7 +35651,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34848,7 +35667,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2287: { // b,x:(r)+n y0,y:(rh)
+	case 2287: { // b,x:(r) y0,y:(rh)+
 		u32 s1_h = get_bh();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34862,7 +35681,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34877,7 +35697,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2288: { // b,x:(r)+n y1,y:(rh)+n
+	case 2288: { // b,x:(r) y1,y:(rh)
 		u32 s1_h = get_bh();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34891,7 +35711,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34906,7 +35727,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2289: { // b,x:(r)+n y1,y:(rh)-
+	case 2289: { // b,x:(r) y1,y:(rh)+n
 		u32 s1_h = get_bh();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34920,7 +35741,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34935,7 +35757,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2290: { // b,x:(r)+n y1,y:(rh)+
+	case 2290: { // b,x:(r) y1,y:(rh)-
 		u32 s1_h = get_bh();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34949,7 +35771,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34964,7 +35787,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2291: { // b,x:(r)+n y1,y:(rh)
+	case 2291: { // b,x:(r) y1,y:(rh)+
 		u32 s1_h = get_bh();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -34978,7 +35801,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -34993,7 +35817,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2292: { // b,x:(r)+n a,y:(rh)+n
+	case 2292: { // b,x:(r) a,y:(rh)
 		u32 s1_h = get_bh();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35007,7 +35831,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35022,7 +35847,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2293: { // b,x:(r)+n a,y:(rh)-
+	case 2293: { // b,x:(r) a,y:(rh)+n
 		u32 s1_h = get_bh();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35036,7 +35861,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35051,7 +35877,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2294: { // b,x:(r)+n a,y:(rh)+
+	case 2294: { // b,x:(r) a,y:(rh)-
 		u32 s1_h = get_bh();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35065,7 +35891,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35080,7 +35907,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2295: { // b,x:(r)+n a,y:(rh)
+	case 2295: { // b,x:(r) a,y:(rh)+
 		u32 s1_h = get_bh();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35094,7 +35921,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35109,7 +35937,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2296: { // b,x:(r)+n b,y:(rh)+n
+	case 2296: { // b,x:(r) b,y:(rh)
 		u32 s1_h = get_bh();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35123,7 +35951,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35138,7 +35967,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2297: { // b,x:(r)+n b,y:(rh)-
+	case 2297: { // b,x:(r) b,y:(rh)+n
 		u32 s1_h = get_bh();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35152,7 +35981,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35167,7 +35997,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2298: { // b,x:(r)+n b,y:(rh)+
+	case 2298: { // b,x:(r) b,y:(rh)-
 		u32 s1_h = get_bh();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35181,7 +36011,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35196,7 +36027,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2299: { // b,x:(r)+n b,y:(rh)
+	case 2299: { // b,x:(r) b,y:(rh)+
 		u32 s1_h = get_bh();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35210,7 +36041,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35225,7 +36057,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2300: { // x0,x:(r)- y0,y:(rh)+n
+	case 2300: { // x0,x:(r)+n y0,y:(rh)
 		u32 s1 = get_x0();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35239,7 +36071,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35254,7 +36087,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2301: { // x0,x:(r)- y0,y:(rh)-
+	case 2301: { // x0,x:(r)+n y0,y:(rh)+n
 		u32 s1 = get_x0();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35268,7 +36101,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35283,7 +36117,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2302: { // x0,x:(r)- y0,y:(rh)+
+	case 2302: { // x0,x:(r)+n y0,y:(rh)-
 		u32 s1 = get_x0();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35297,7 +36131,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35312,7 +36147,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2303: { // x0,x:(r)- y0,y:(rh)
+	case 2303: { // x0,x:(r)+n y0,y:(rh)+
 		u32 s1 = get_x0();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35326,7 +36161,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35341,7 +36177,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2304: { // x0,x:(r)- y1,y:(rh)+n
+	case 2304: { // x0,x:(r)+n y1,y:(rh)
 		u32 s1 = get_x0();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35355,7 +36191,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35370,7 +36207,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2305: { // x0,x:(r)- y1,y:(rh)-
+	case 2305: { // x0,x:(r)+n y1,y:(rh)+n
 		u32 s1 = get_x0();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35384,7 +36221,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35399,7 +36237,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2306: { // x0,x:(r)- y1,y:(rh)+
+	case 2306: { // x0,x:(r)+n y1,y:(rh)-
 		u32 s1 = get_x0();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35413,7 +36251,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35428,7 +36267,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2307: { // x0,x:(r)- y1,y:(rh)
+	case 2307: { // x0,x:(r)+n y1,y:(rh)+
 		u32 s1 = get_x0();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35442,7 +36281,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35457,7 +36297,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2308: { // x0,x:(r)- a,y:(rh)+n
+	case 2308: { // x0,x:(r)+n a,y:(rh)
 		u32 s1 = get_x0();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35471,7 +36311,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35486,7 +36327,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2309: { // x0,x:(r)- a,y:(rh)-
+	case 2309: { // x0,x:(r)+n a,y:(rh)+n
 		u32 s1 = get_x0();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35500,7 +36341,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35515,7 +36357,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2310: { // x0,x:(r)- a,y:(rh)+
+	case 2310: { // x0,x:(r)+n a,y:(rh)-
 		u32 s1 = get_x0();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35529,7 +36371,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35544,7 +36387,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2311: { // x0,x:(r)- a,y:(rh)
+	case 2311: { // x0,x:(r)+n a,y:(rh)+
 		u32 s1 = get_x0();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35558,7 +36401,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35573,7 +36417,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2312: { // x0,x:(r)- b,y:(rh)+n
+	case 2312: { // x0,x:(r)+n b,y:(rh)
 		u32 s1 = get_x0();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35587,7 +36431,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35602,7 +36447,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2313: { // x0,x:(r)- b,y:(rh)-
+	case 2313: { // x0,x:(r)+n b,y:(rh)+n
 		u32 s1 = get_x0();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35616,7 +36461,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35631,7 +36477,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2314: { // x0,x:(r)- b,y:(rh)+
+	case 2314: { // x0,x:(r)+n b,y:(rh)-
 		u32 s1 = get_x0();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35645,7 +36491,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35660,7 +36507,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2315: { // x0,x:(r)- b,y:(rh)
+	case 2315: { // x0,x:(r)+n b,y:(rh)+
 		u32 s1 = get_x0();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35674,7 +36521,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35689,7 +36537,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2316: { // x1,x:(r)- y0,y:(rh)+n
+	case 2316: { // x1,x:(r)+n y0,y:(rh)
 		u32 s1 = get_x1();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35703,7 +36551,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35718,7 +36567,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2317: { // x1,x:(r)- y0,y:(rh)-
+	case 2317: { // x1,x:(r)+n y0,y:(rh)+n
 		u32 s1 = get_x1();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35732,7 +36581,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35747,7 +36597,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2318: { // x1,x:(r)- y0,y:(rh)+
+	case 2318: { // x1,x:(r)+n y0,y:(rh)-
 		u32 s1 = get_x1();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35761,7 +36611,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35776,7 +36627,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2319: { // x1,x:(r)- y0,y:(rh)
+	case 2319: { // x1,x:(r)+n y0,y:(rh)+
 		u32 s1 = get_x1();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35790,7 +36641,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35805,7 +36657,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2320: { // x1,x:(r)- y1,y:(rh)+n
+	case 2320: { // x1,x:(r)+n y1,y:(rh)
 		u32 s1 = get_x1();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35819,7 +36671,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35834,7 +36687,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2321: { // x1,x:(r)- y1,y:(rh)-
+	case 2321: { // x1,x:(r)+n y1,y:(rh)+n
 		u32 s1 = get_x1();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35848,7 +36701,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35863,7 +36717,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2322: { // x1,x:(r)- y1,y:(rh)+
+	case 2322: { // x1,x:(r)+n y1,y:(rh)-
 		u32 s1 = get_x1();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35877,7 +36731,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35892,7 +36747,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2323: { // x1,x:(r)- y1,y:(rh)
+	case 2323: { // x1,x:(r)+n y1,y:(rh)+
 		u32 s1 = get_x1();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35906,7 +36761,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35921,7 +36777,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2324: { // x1,x:(r)- a,y:(rh)+n
+	case 2324: { // x1,x:(r)+n a,y:(rh)
 		u32 s1 = get_x1();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35935,7 +36791,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35950,7 +36807,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2325: { // x1,x:(r)- a,y:(rh)-
+	case 2325: { // x1,x:(r)+n a,y:(rh)+n
 		u32 s1 = get_x1();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35964,7 +36821,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -35979,7 +36837,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2326: { // x1,x:(r)- a,y:(rh)+
+	case 2326: { // x1,x:(r)+n a,y:(rh)-
 		u32 s1 = get_x1();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -35993,7 +36851,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36008,7 +36867,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2327: { // x1,x:(r)- a,y:(rh)
+	case 2327: { // x1,x:(r)+n a,y:(rh)+
 		u32 s1 = get_x1();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36022,7 +36881,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36037,7 +36897,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2328: { // x1,x:(r)- b,y:(rh)+n
+	case 2328: { // x1,x:(r)+n b,y:(rh)
 		u32 s1 = get_x1();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36051,7 +36911,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36066,7 +36927,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2329: { // x1,x:(r)- b,y:(rh)-
+	case 2329: { // x1,x:(r)+n b,y:(rh)+n
 		u32 s1 = get_x1();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36080,7 +36941,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36095,7 +36957,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2330: { // x1,x:(r)- b,y:(rh)+
+	case 2330: { // x1,x:(r)+n b,y:(rh)-
 		u32 s1 = get_x1();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36109,7 +36971,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36124,7 +36987,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2331: { // x1,x:(r)- b,y:(rh)
+	case 2331: { // x1,x:(r)+n b,y:(rh)+
 		u32 s1 = get_x1();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36138,7 +37001,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36153,7 +37017,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2332: { // a,x:(r)- y0,y:(rh)+n
+	case 2332: { // a,x:(r)+n y0,y:(rh)
 		u32 s1_h = get_ah();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36167,7 +37031,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36182,7 +37047,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2333: { // a,x:(r)- y0,y:(rh)-
+	case 2333: { // a,x:(r)+n y0,y:(rh)+n
 		u32 s1_h = get_ah();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36196,7 +37061,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36211,7 +37077,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2334: { // a,x:(r)- y0,y:(rh)+
+	case 2334: { // a,x:(r)+n y0,y:(rh)-
 		u32 s1_h = get_ah();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36225,7 +37091,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36240,7 +37107,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2335: { // a,x:(r)- y0,y:(rh)
+	case 2335: { // a,x:(r)+n y0,y:(rh)+
 		u32 s1_h = get_ah();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36254,7 +37121,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36269,7 +37137,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2336: { // a,x:(r)- y1,y:(rh)+n
+	case 2336: { // a,x:(r)+n y1,y:(rh)
 		u32 s1_h = get_ah();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36283,7 +37151,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36298,7 +37167,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2337: { // a,x:(r)- y1,y:(rh)-
+	case 2337: { // a,x:(r)+n y1,y:(rh)+n
 		u32 s1_h = get_ah();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36312,7 +37181,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36327,7 +37197,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2338: { // a,x:(r)- y1,y:(rh)+
+	case 2338: { // a,x:(r)+n y1,y:(rh)-
 		u32 s1_h = get_ah();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36341,7 +37211,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36356,7 +37227,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2339: { // a,x:(r)- y1,y:(rh)
+	case 2339: { // a,x:(r)+n y1,y:(rh)+
 		u32 s1_h = get_ah();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36370,7 +37241,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36385,7 +37257,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2340: { // a,x:(r)- a,y:(rh)+n
+	case 2340: { // a,x:(r)+n a,y:(rh)
 		u32 s1_h = get_ah();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36399,7 +37271,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36414,7 +37287,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2341: { // a,x:(r)- a,y:(rh)-
+	case 2341: { // a,x:(r)+n a,y:(rh)+n
 		u32 s1_h = get_ah();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36428,7 +37301,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36443,7 +37317,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2342: { // a,x:(r)- a,y:(rh)+
+	case 2342: { // a,x:(r)+n a,y:(rh)-
 		u32 s1_h = get_ah();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36457,7 +37331,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36472,7 +37347,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2343: { // a,x:(r)- a,y:(rh)
+	case 2343: { // a,x:(r)+n a,y:(rh)+
 		u32 s1_h = get_ah();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36486,7 +37361,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36501,7 +37377,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2344: { // a,x:(r)- b,y:(rh)+n
+	case 2344: { // a,x:(r)+n b,y:(rh)
 		u32 s1_h = get_ah();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36515,7 +37391,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36530,7 +37407,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2345: { // a,x:(r)- b,y:(rh)-
+	case 2345: { // a,x:(r)+n b,y:(rh)+n
 		u32 s1_h = get_ah();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36544,7 +37421,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36559,7 +37437,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2346: { // a,x:(r)- b,y:(rh)+
+	case 2346: { // a,x:(r)+n b,y:(rh)-
 		u32 s1_h = get_ah();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36573,7 +37451,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36588,7 +37467,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2347: { // a,x:(r)- b,y:(rh)
+	case 2347: { // a,x:(r)+n b,y:(rh)+
 		u32 s1_h = get_ah();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36602,7 +37481,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36617,7 +37497,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2348: { // b,x:(r)- y0,y:(rh)+n
+	case 2348: { // b,x:(r)+n y0,y:(rh)
 		u32 s1_h = get_bh();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36631,7 +37511,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36646,7 +37527,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2349: { // b,x:(r)- y0,y:(rh)-
+	case 2349: { // b,x:(r)+n y0,y:(rh)+n
 		u32 s1_h = get_bh();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36660,7 +37541,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36675,7 +37557,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2350: { // b,x:(r)- y0,y:(rh)+
+	case 2350: { // b,x:(r)+n y0,y:(rh)-
 		u32 s1_h = get_bh();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36689,7 +37571,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36704,7 +37587,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2351: { // b,x:(r)- y0,y:(rh)
+	case 2351: { // b,x:(r)+n y0,y:(rh)+
 		u32 s1_h = get_bh();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36718,7 +37601,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36733,7 +37617,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2352: { // b,x:(r)- y1,y:(rh)+n
+	case 2352: { // b,x:(r)+n y1,y:(rh)
 		u32 s1_h = get_bh();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36747,7 +37631,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36762,7 +37647,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2353: { // b,x:(r)- y1,y:(rh)-
+	case 2353: { // b,x:(r)+n y1,y:(rh)+n
 		u32 s1_h = get_bh();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36776,7 +37661,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36791,7 +37677,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2354: { // b,x:(r)- y1,y:(rh)+
+	case 2354: { // b,x:(r)+n y1,y:(rh)-
 		u32 s1_h = get_bh();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36805,7 +37691,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36820,7 +37707,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2355: { // b,x:(r)- y1,y:(rh)
+	case 2355: { // b,x:(r)+n y1,y:(rh)+
 		u32 s1_h = get_bh();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36834,7 +37721,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36849,7 +37737,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2356: { // b,x:(r)- a,y:(rh)+n
+	case 2356: { // b,x:(r)+n a,y:(rh)
 		u32 s1_h = get_bh();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36863,7 +37751,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36878,7 +37767,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2357: { // b,x:(r)- a,y:(rh)-
+	case 2357: { // b,x:(r)+n a,y:(rh)+n
 		u32 s1_h = get_bh();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36892,7 +37781,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36907,7 +37797,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2358: { // b,x:(r)- a,y:(rh)+
+	case 2358: { // b,x:(r)+n a,y:(rh)-
 		u32 s1_h = get_bh();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36921,7 +37811,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36936,7 +37827,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2359: { // b,x:(r)- a,y:(rh)
+	case 2359: { // b,x:(r)+n a,y:(rh)+
 		u32 s1_h = get_bh();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36950,7 +37841,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36965,7 +37857,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2360: { // b,x:(r)- b,y:(rh)+n
+	case 2360: { // b,x:(r)+n b,y:(rh)
 		u32 s1_h = get_bh();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -36979,7 +37871,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -36994,7 +37887,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2361: { // b,x:(r)- b,y:(rh)-
+	case 2361: { // b,x:(r)+n b,y:(rh)+n
 		u32 s1_h = get_bh();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37008,7 +37901,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37023,7 +37917,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2362: { // b,x:(r)- b,y:(rh)+
+	case 2362: { // b,x:(r)+n b,y:(rh)-
 		u32 s1_h = get_bh();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37037,7 +37931,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37052,7 +37947,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2363: { // b,x:(r)- b,y:(rh)
+	case 2363: { // b,x:(r)+n b,y:(rh)+
 		u32 s1_h = get_bh();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37066,7 +37961,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37081,7 +37977,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2364: { // x0,x:(r)+ y0,y:(rh)+n
+	case 2364: { // x0,x:(r)- y0,y:(rh)
 		u32 s1 = get_x0();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37095,7 +37991,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37110,7 +38007,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2365: { // x0,x:(r)+ y0,y:(rh)-
+	case 2365: { // x0,x:(r)- y0,y:(rh)+n
 		u32 s1 = get_x0();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37124,7 +38021,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37139,7 +38037,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2366: { // x0,x:(r)+ y0,y:(rh)+
+	case 2366: { // x0,x:(r)- y0,y:(rh)-
 		u32 s1 = get_x0();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37153,7 +38051,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37168,7 +38067,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2367: { // x0,x:(r)+ y0,y:(rh)
+	case 2367: { // x0,x:(r)- y0,y:(rh)+
 		u32 s1 = get_x0();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37182,7 +38081,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37197,7 +38097,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2368: { // x0,x:(r)+ y1,y:(rh)+n
+	case 2368: { // x0,x:(r)- y1,y:(rh)
 		u32 s1 = get_x0();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37211,7 +38111,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37226,7 +38127,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2369: { // x0,x:(r)+ y1,y:(rh)-
+	case 2369: { // x0,x:(r)- y1,y:(rh)+n
 		u32 s1 = get_x0();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37240,7 +38141,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37255,7 +38157,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2370: { // x0,x:(r)+ y1,y:(rh)+
+	case 2370: { // x0,x:(r)- y1,y:(rh)-
 		u32 s1 = get_x0();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37269,7 +38171,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37284,7 +38187,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2371: { // x0,x:(r)+ y1,y:(rh)
+	case 2371: { // x0,x:(r)- y1,y:(rh)+
 		u32 s1 = get_x0();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37298,7 +38201,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37313,7 +38217,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2372: { // x0,x:(r)+ a,y:(rh)+n
+	case 2372: { // x0,x:(r)- a,y:(rh)
 		u32 s1 = get_x0();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37327,7 +38231,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37342,7 +38247,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2373: { // x0,x:(r)+ a,y:(rh)-
+	case 2373: { // x0,x:(r)- a,y:(rh)+n
 		u32 s1 = get_x0();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37356,7 +38261,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37371,7 +38277,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2374: { // x0,x:(r)+ a,y:(rh)+
+	case 2374: { // x0,x:(r)- a,y:(rh)-
 		u32 s1 = get_x0();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37385,7 +38291,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37400,7 +38307,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2375: { // x0,x:(r)+ a,y:(rh)
+	case 2375: { // x0,x:(r)- a,y:(rh)+
 		u32 s1 = get_x0();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37414,7 +38321,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37429,7 +38337,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2376: { // x0,x:(r)+ b,y:(rh)+n
+	case 2376: { // x0,x:(r)- b,y:(rh)
 		u32 s1 = get_x0();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37443,7 +38351,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37458,7 +38367,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2377: { // x0,x:(r)+ b,y:(rh)-
+	case 2377: { // x0,x:(r)- b,y:(rh)+n
 		u32 s1 = get_x0();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37472,7 +38381,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37487,7 +38397,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2378: { // x0,x:(r)+ b,y:(rh)+
+	case 2378: { // x0,x:(r)- b,y:(rh)-
 		u32 s1 = get_x0();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37501,7 +38411,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37516,7 +38427,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2379: { // x0,x:(r)+ b,y:(rh)
+	case 2379: { // x0,x:(r)- b,y:(rh)+
 		u32 s1 = get_x0();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37530,7 +38441,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37545,7 +38457,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2380: { // x1,x:(r)+ y0,y:(rh)+n
+	case 2380: { // x1,x:(r)- y0,y:(rh)
 		u32 s1 = get_x1();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37559,7 +38471,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37574,7 +38487,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2381: { // x1,x:(r)+ y0,y:(rh)-
+	case 2381: { // x1,x:(r)- y0,y:(rh)+n
 		u32 s1 = get_x1();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37588,7 +38501,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37603,7 +38517,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2382: { // x1,x:(r)+ y0,y:(rh)+
+	case 2382: { // x1,x:(r)- y0,y:(rh)-
 		u32 s1 = get_x1();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37617,7 +38531,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37632,7 +38547,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2383: { // x1,x:(r)+ y0,y:(rh)
+	case 2383: { // x1,x:(r)- y0,y:(rh)+
 		u32 s1 = get_x1();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37646,7 +38561,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37661,7 +38577,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2384: { // x1,x:(r)+ y1,y:(rh)+n
+	case 2384: { // x1,x:(r)- y1,y:(rh)
 		u32 s1 = get_x1();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37675,7 +38591,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37690,7 +38607,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2385: { // x1,x:(r)+ y1,y:(rh)-
+	case 2385: { // x1,x:(r)- y1,y:(rh)+n
 		u32 s1 = get_x1();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37704,7 +38621,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37719,7 +38637,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2386: { // x1,x:(r)+ y1,y:(rh)+
+	case 2386: { // x1,x:(r)- y1,y:(rh)-
 		u32 s1 = get_x1();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37733,7 +38651,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37748,7 +38667,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2387: { // x1,x:(r)+ y1,y:(rh)
+	case 2387: { // x1,x:(r)- y1,y:(rh)+
 		u32 s1 = get_x1();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37762,7 +38681,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37777,7 +38697,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2388: { // x1,x:(r)+ a,y:(rh)+n
+	case 2388: { // x1,x:(r)- a,y:(rh)
 		u32 s1 = get_x1();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37791,7 +38711,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37806,7 +38727,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2389: { // x1,x:(r)+ a,y:(rh)-
+	case 2389: { // x1,x:(r)- a,y:(rh)+n
 		u32 s1 = get_x1();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37820,7 +38741,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37835,7 +38757,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2390: { // x1,x:(r)+ a,y:(rh)+
+	case 2390: { // x1,x:(r)- a,y:(rh)-
 		u32 s1 = get_x1();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37849,7 +38771,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37864,7 +38787,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2391: { // x1,x:(r)+ a,y:(rh)
+	case 2391: { // x1,x:(r)- a,y:(rh)+
 		u32 s1 = get_x1();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37878,7 +38801,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37893,7 +38817,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2392: { // x1,x:(r)+ b,y:(rh)+n
+	case 2392: { // x1,x:(r)- b,y:(rh)
 		u32 s1 = get_x1();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37907,7 +38831,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37922,7 +38847,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2393: { // x1,x:(r)+ b,y:(rh)-
+	case 2393: { // x1,x:(r)- b,y:(rh)+n
 		u32 s1 = get_x1();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37936,7 +38861,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37951,7 +38877,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2394: { // x1,x:(r)+ b,y:(rh)+
+	case 2394: { // x1,x:(r)- b,y:(rh)-
 		u32 s1 = get_x1();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37965,7 +38891,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -37980,7 +38907,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2395: { // x1,x:(r)+ b,y:(rh)
+	case 2395: { // x1,x:(r)- b,y:(rh)+
 		u32 s1 = get_x1();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -37994,7 +38921,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38009,7 +38937,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2396: { // a,x:(r)+ y0,y:(rh)+n
+	case 2396: { // a,x:(r)- y0,y:(rh)
 		u32 s1_h = get_ah();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38023,7 +38951,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38038,7 +38967,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2397: { // a,x:(r)+ y0,y:(rh)-
+	case 2397: { // a,x:(r)- y0,y:(rh)+n
 		u32 s1_h = get_ah();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38052,7 +38981,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38067,7 +38997,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2398: { // a,x:(r)+ y0,y:(rh)+
+	case 2398: { // a,x:(r)- y0,y:(rh)-
 		u32 s1_h = get_ah();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38081,7 +39011,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38096,7 +39027,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2399: { // a,x:(r)+ y0,y:(rh)
+	case 2399: { // a,x:(r)- y0,y:(rh)+
 		u32 s1_h = get_ah();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38110,7 +39041,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38125,7 +39057,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2400: { // a,x:(r)+ y1,y:(rh)+n
+	case 2400: { // a,x:(r)- y1,y:(rh)
 		u32 s1_h = get_ah();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38139,7 +39071,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38154,7 +39087,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2401: { // a,x:(r)+ y1,y:(rh)-
+	case 2401: { // a,x:(r)- y1,y:(rh)+n
 		u32 s1_h = get_ah();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38168,7 +39101,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38183,7 +39117,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2402: { // a,x:(r)+ y1,y:(rh)+
+	case 2402: { // a,x:(r)- y1,y:(rh)-
 		u32 s1_h = get_ah();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38197,7 +39131,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38212,7 +39147,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2403: { // a,x:(r)+ y1,y:(rh)
+	case 2403: { // a,x:(r)- y1,y:(rh)+
 		u32 s1_h = get_ah();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38226,7 +39161,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38241,7 +39177,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2404: { // a,x:(r)+ a,y:(rh)+n
+	case 2404: { // a,x:(r)- a,y:(rh)
 		u32 s1_h = get_ah();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38255,7 +39191,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38270,7 +39207,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2405: { // a,x:(r)+ a,y:(rh)-
+	case 2405: { // a,x:(r)- a,y:(rh)+n
 		u32 s1_h = get_ah();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38284,7 +39221,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38299,7 +39237,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2406: { // a,x:(r)+ a,y:(rh)+
+	case 2406: { // a,x:(r)- a,y:(rh)-
 		u32 s1_h = get_ah();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38313,7 +39251,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38328,7 +39267,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2407: { // a,x:(r)+ a,y:(rh)
+	case 2407: { // a,x:(r)- a,y:(rh)+
 		u32 s1_h = get_ah();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38342,7 +39281,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38357,7 +39297,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2408: { // a,x:(r)+ b,y:(rh)+n
+	case 2408: { // a,x:(r)- b,y:(rh)
 		u32 s1_h = get_ah();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38371,7 +39311,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38386,7 +39327,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2409: { // a,x:(r)+ b,y:(rh)-
+	case 2409: { // a,x:(r)- b,y:(rh)+n
 		u32 s1_h = get_ah();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38400,7 +39341,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38415,7 +39357,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2410: { // a,x:(r)+ b,y:(rh)+
+	case 2410: { // a,x:(r)- b,y:(rh)-
 		u32 s1_h = get_ah();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38429,7 +39371,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38444,7 +39387,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2411: { // a,x:(r)+ b,y:(rh)
+	case 2411: { // a,x:(r)- b,y:(rh)+
 		u32 s1_h = get_ah();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38458,7 +39401,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38473,7 +39417,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2412: { // b,x:(r)+ y0,y:(rh)+n
+	case 2412: { // b,x:(r)- y0,y:(rh)
 		u32 s1_h = get_bh();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38487,7 +39431,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38502,7 +39447,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2413: { // b,x:(r)+ y0,y:(rh)-
+	case 2413: { // b,x:(r)- y0,y:(rh)+n
 		u32 s1_h = get_bh();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38516,7 +39461,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38531,7 +39477,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2414: { // b,x:(r)+ y0,y:(rh)+
+	case 2414: { // b,x:(r)- y0,y:(rh)-
 		u32 s1_h = get_bh();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38545,7 +39491,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38560,7 +39507,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2415: { // b,x:(r)+ y0,y:(rh)
+	case 2415: { // b,x:(r)- y0,y:(rh)+
 		u32 s1_h = get_bh();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38574,7 +39521,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38589,7 +39537,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2416: { // b,x:(r)+ y1,y:(rh)+n
+	case 2416: { // b,x:(r)- y1,y:(rh)
 		u32 s1_h = get_bh();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38603,7 +39551,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38618,7 +39567,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2417: { // b,x:(r)+ y1,y:(rh)-
+	case 2417: { // b,x:(r)- y1,y:(rh)+n
 		u32 s1_h = get_bh();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38632,7 +39581,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38647,7 +39597,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2418: { // b,x:(r)+ y1,y:(rh)+
+	case 2418: { // b,x:(r)- y1,y:(rh)-
 		u32 s1_h = get_bh();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38661,7 +39611,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38676,7 +39627,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2419: { // b,x:(r)+ y1,y:(rh)
+	case 2419: { // b,x:(r)- y1,y:(rh)+
 		u32 s1_h = get_bh();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38690,7 +39641,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38705,7 +39657,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2420: { // b,x:(r)+ a,y:(rh)+n
+	case 2420: { // b,x:(r)- a,y:(rh)
 		u32 s1_h = get_bh();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38719,7 +39671,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38734,7 +39687,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2421: { // b,x:(r)+ a,y:(rh)-
+	case 2421: { // b,x:(r)- a,y:(rh)+n
 		u32 s1_h = get_bh();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38748,7 +39701,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38763,7 +39717,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2422: { // b,x:(r)+ a,y:(rh)+
+	case 2422: { // b,x:(r)- a,y:(rh)-
 		u32 s1_h = get_bh();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38777,7 +39731,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38792,7 +39747,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2423: { // b,x:(r)+ a,y:(rh)
+	case 2423: { // b,x:(r)- a,y:(rh)+
 		u32 s1_h = get_bh();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38806,7 +39761,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38821,7 +39777,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2424: { // b,x:(r)+ b,y:(rh)+n
+	case 2424: { // b,x:(r)- b,y:(rh)
 		u32 s1_h = get_bh();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38835,7 +39791,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38850,7 +39807,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2425: { // b,x:(r)+ b,y:(rh)-
+	case 2425: { // b,x:(r)- b,y:(rh)+n
 		u32 s1_h = get_bh();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38864,7 +39821,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38879,7 +39837,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2426: { // b,x:(r)+ b,y:(rh)+
+	case 2426: { // b,x:(r)- b,y:(rh)-
 		u32 s1_h = get_bh();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38893,7 +39851,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38908,7 +39867,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2427: { // b,x:(r)+ b,y:(rh)
+	case 2427: { // b,x:(r)- b,y:(rh)+
 		u32 s1_h = get_bh();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38922,7 +39881,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38937,7 +39897,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2428: { // x0,x:(r) y0,y:(rh)+n
+	case 2428: { // x0,x:(r)+ y0,y:(rh)
 		u32 s1 = get_x0();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38951,7 +39911,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38966,7 +39927,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2429: { // x0,x:(r) y0,y:(rh)-
+	case 2429: { // x0,x:(r)+ y0,y:(rh)+n
 		u32 s1 = get_x0();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -38980,7 +39941,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -38995,7 +39957,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2430: { // x0,x:(r) y0,y:(rh)+
+	case 2430: { // x0,x:(r)+ y0,y:(rh)-
 		u32 s1 = get_x0();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39009,7 +39971,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39024,7 +39987,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2431: { // x0,x:(r) y0,y:(rh)
+	case 2431: { // x0,x:(r)+ y0,y:(rh)+
 		u32 s1 = get_x0();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39038,7 +40001,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39053,7 +40017,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2432: { // x0,x:(r) y1,y:(rh)+n
+	case 2432: { // x0,x:(r)+ y1,y:(rh)
 		u32 s1 = get_x0();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39067,7 +40031,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39082,7 +40047,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2433: { // x0,x:(r) y1,y:(rh)-
+	case 2433: { // x0,x:(r)+ y1,y:(rh)+n
 		u32 s1 = get_x0();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39096,7 +40061,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39111,7 +40077,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2434: { // x0,x:(r) y1,y:(rh)+
+	case 2434: { // x0,x:(r)+ y1,y:(rh)-
 		u32 s1 = get_x0();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39125,7 +40091,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39140,7 +40107,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2435: { // x0,x:(r) y1,y:(rh)
+	case 2435: { // x0,x:(r)+ y1,y:(rh)+
 		u32 s1 = get_x0();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39154,7 +40121,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39169,7 +40137,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2436: { // x0,x:(r) a,y:(rh)+n
+	case 2436: { // x0,x:(r)+ a,y:(rh)
 		u32 s1 = get_x0();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39183,7 +40151,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39198,7 +40167,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2437: { // x0,x:(r) a,y:(rh)-
+	case 2437: { // x0,x:(r)+ a,y:(rh)+n
 		u32 s1 = get_x0();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39212,7 +40181,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39227,7 +40197,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2438: { // x0,x:(r) a,y:(rh)+
+	case 2438: { // x0,x:(r)+ a,y:(rh)-
 		u32 s1 = get_x0();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39241,7 +40211,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39256,7 +40227,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2439: { // x0,x:(r) a,y:(rh)
+	case 2439: { // x0,x:(r)+ a,y:(rh)+
 		u32 s1 = get_x0();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39270,7 +40241,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39285,7 +40257,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2440: { // x0,x:(r) b,y:(rh)+n
+	case 2440: { // x0,x:(r)+ b,y:(rh)
 		u32 s1 = get_x0();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39299,7 +40271,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39314,7 +40287,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2441: { // x0,x:(r) b,y:(rh)-
+	case 2441: { // x0,x:(r)+ b,y:(rh)+n
 		u32 s1 = get_x0();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39328,7 +40301,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39343,7 +40317,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2442: { // x0,x:(r) b,y:(rh)+
+	case 2442: { // x0,x:(r)+ b,y:(rh)-
 		u32 s1 = get_x0();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39357,7 +40331,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39372,7 +40347,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2443: { // x0,x:(r) b,y:(rh)
+	case 2443: { // x0,x:(r)+ b,y:(rh)+
 		u32 s1 = get_x0();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39386,7 +40361,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39401,7 +40377,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2444: { // x1,x:(r) y0,y:(rh)+n
+	case 2444: { // x1,x:(r)+ y0,y:(rh)
 		u32 s1 = get_x1();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39415,7 +40391,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39430,7 +40407,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2445: { // x1,x:(r) y0,y:(rh)-
+	case 2445: { // x1,x:(r)+ y0,y:(rh)+n
 		u32 s1 = get_x1();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39444,7 +40421,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39459,7 +40437,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2446: { // x1,x:(r) y0,y:(rh)+
+	case 2446: { // x1,x:(r)+ y0,y:(rh)-
 		u32 s1 = get_x1();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39473,7 +40451,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39488,7 +40467,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2447: { // x1,x:(r) y0,y:(rh)
+	case 2447: { // x1,x:(r)+ y0,y:(rh)+
 		u32 s1 = get_x1();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39502,7 +40481,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39517,7 +40497,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2448: { // x1,x:(r) y1,y:(rh)+n
+	case 2448: { // x1,x:(r)+ y1,y:(rh)
 		u32 s1 = get_x1();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39531,7 +40511,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39546,7 +40527,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2449: { // x1,x:(r) y1,y:(rh)-
+	case 2449: { // x1,x:(r)+ y1,y:(rh)+n
 		u32 s1 = get_x1();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39560,7 +40541,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39575,7 +40557,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2450: { // x1,x:(r) y1,y:(rh)+
+	case 2450: { // x1,x:(r)+ y1,y:(rh)-
 		u32 s1 = get_x1();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39589,7 +40571,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39604,7 +40587,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2451: { // x1,x:(r) y1,y:(rh)
+	case 2451: { // x1,x:(r)+ y1,y:(rh)+
 		u32 s1 = get_x1();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39618,7 +40601,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39633,7 +40617,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2452: { // x1,x:(r) a,y:(rh)+n
+	case 2452: { // x1,x:(r)+ a,y:(rh)
 		u32 s1 = get_x1();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39647,7 +40631,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39662,7 +40647,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2453: { // x1,x:(r) a,y:(rh)-
+	case 2453: { // x1,x:(r)+ a,y:(rh)+n
 		u32 s1 = get_x1();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39676,7 +40661,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39691,7 +40677,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2454: { // x1,x:(r) a,y:(rh)+
+	case 2454: { // x1,x:(r)+ a,y:(rh)-
 		u32 s1 = get_x1();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39705,7 +40691,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39720,7 +40707,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2455: { // x1,x:(r) a,y:(rh)
+	case 2455: { // x1,x:(r)+ a,y:(rh)+
 		u32 s1 = get_x1();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39734,7 +40721,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39749,7 +40737,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2456: { // x1,x:(r) b,y:(rh)+n
+	case 2456: { // x1,x:(r)+ b,y:(rh)
 		u32 s1 = get_x1();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39763,7 +40751,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39778,7 +40767,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2457: { // x1,x:(r) b,y:(rh)-
+	case 2457: { // x1,x:(r)+ b,y:(rh)+n
 		u32 s1 = get_x1();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39792,7 +40781,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39807,7 +40797,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2458: { // x1,x:(r) b,y:(rh)+
+	case 2458: { // x1,x:(r)+ b,y:(rh)-
 		u32 s1 = get_x1();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39821,7 +40811,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39836,7 +40827,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2459: { // x1,x:(r) b,y:(rh)
+	case 2459: { // x1,x:(r)+ b,y:(rh)+
 		u32 s1 = get_x1();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39850,7 +40841,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39865,7 +40857,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2460: { // a,x:(r) y0,y:(rh)+n
+	case 2460: { // a,x:(r)+ y0,y:(rh)
 		u32 s1_h = get_ah();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39879,7 +40871,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39894,7 +40887,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2461: { // a,x:(r) y0,y:(rh)-
+	case 2461: { // a,x:(r)+ y0,y:(rh)+n
 		u32 s1_h = get_ah();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39908,7 +40901,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39923,7 +40917,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2462: { // a,x:(r) y0,y:(rh)+
+	case 2462: { // a,x:(r)+ y0,y:(rh)-
 		u32 s1_h = get_ah();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39937,7 +40931,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39952,7 +40947,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2463: { // a,x:(r) y0,y:(rh)
+	case 2463: { // a,x:(r)+ y0,y:(rh)+
 		u32 s1_h = get_ah();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39966,7 +40961,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -39981,7 +40977,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2464: { // a,x:(r) y1,y:(rh)+n
+	case 2464: { // a,x:(r)+ y1,y:(rh)
 		u32 s1_h = get_ah();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -39995,7 +40991,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40010,7 +41007,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2465: { // a,x:(r) y1,y:(rh)-
+	case 2465: { // a,x:(r)+ y1,y:(rh)+n
 		u32 s1_h = get_ah();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40024,7 +41021,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40039,7 +41037,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2466: { // a,x:(r) y1,y:(rh)+
+	case 2466: { // a,x:(r)+ y1,y:(rh)-
 		u32 s1_h = get_ah();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40053,7 +41051,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40068,7 +41067,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2467: { // a,x:(r) y1,y:(rh)
+	case 2467: { // a,x:(r)+ y1,y:(rh)+
 		u32 s1_h = get_ah();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40082,7 +41081,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40097,7 +41097,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2468: { // a,x:(r) a,y:(rh)+n
+	case 2468: { // a,x:(r)+ a,y:(rh)
 		u32 s1_h = get_ah();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40111,7 +41111,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40126,7 +41127,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2469: { // a,x:(r) a,y:(rh)-
+	case 2469: { // a,x:(r)+ a,y:(rh)+n
 		u32 s1_h = get_ah();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40140,7 +41141,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40155,7 +41157,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2470: { // a,x:(r) a,y:(rh)+
+	case 2470: { // a,x:(r)+ a,y:(rh)-
 		u32 s1_h = get_ah();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40169,7 +41171,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40184,7 +41187,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2471: { // a,x:(r) a,y:(rh)
+	case 2471: { // a,x:(r)+ a,y:(rh)+
 		u32 s1_h = get_ah();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40198,7 +41201,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40213,7 +41217,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2472: { // a,x:(r) b,y:(rh)+n
+	case 2472: { // a,x:(r)+ b,y:(rh)
 		u32 s1_h = get_ah();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40227,7 +41231,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40242,7 +41247,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2473: { // a,x:(r) b,y:(rh)-
+	case 2473: { // a,x:(r)+ b,y:(rh)+n
 		u32 s1_h = get_ah();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40256,7 +41261,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40271,7 +41277,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2474: { // a,x:(r) b,y:(rh)+
+	case 2474: { // a,x:(r)+ b,y:(rh)-
 		u32 s1_h = get_ah();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40285,7 +41291,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40300,7 +41307,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2475: { // a,x:(r) b,y:(rh)
+	case 2475: { // a,x:(r)+ b,y:(rh)+
 		u32 s1_h = get_ah();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40314,7 +41321,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40329,7 +41337,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2476: { // b,x:(r) y0,y:(rh)+n
+	case 2476: { // b,x:(r)+ y0,y:(rh)
 		u32 s1_h = get_bh();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40343,7 +41351,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40358,7 +41367,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2477: { // b,x:(r) y0,y:(rh)-
+	case 2477: { // b,x:(r)+ y0,y:(rh)+n
 		u32 s1_h = get_bh();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40372,7 +41381,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40387,7 +41397,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2478: { // b,x:(r) y0,y:(rh)+
+	case 2478: { // b,x:(r)+ y0,y:(rh)-
 		u32 s1_h = get_bh();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40401,7 +41411,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40416,7 +41427,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2479: { // b,x:(r) y0,y:(rh)
+	case 2479: { // b,x:(r)+ y0,y:(rh)+
 		u32 s1_h = get_bh();
 		u32 s2 = get_y0();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40430,7 +41441,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40445,7 +41457,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2480: { // b,x:(r) y1,y:(rh)+n
+	case 2480: { // b,x:(r)+ y1,y:(rh)
 		u32 s1_h = get_bh();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40459,7 +41471,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40474,7 +41487,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2481: { // b,x:(r) y1,y:(rh)-
+	case 2481: { // b,x:(r)+ y1,y:(rh)+n
 		u32 s1_h = get_bh();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40488,7 +41501,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40503,7 +41517,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2482: { // b,x:(r) y1,y:(rh)+
+	case 2482: { // b,x:(r)+ y1,y:(rh)-
 		u32 s1_h = get_bh();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40517,7 +41531,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40532,7 +41547,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2483: { // b,x:(r) y1,y:(rh)
+	case 2483: { // b,x:(r)+ y1,y:(rh)+
 		u32 s1_h = get_bh();
 		u32 s2 = get_y1();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40546,7 +41561,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40561,7 +41577,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
-	case 2484: { // b,x:(r) a,y:(rh)+n
+	case 2484: { // b,x:(r)+ a,y:(rh)
 		u32 s1_h = get_bh();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40575,7 +41591,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40590,7 +41607,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2485: { // b,x:(r) a,y:(rh)-
+	case 2485: { // b,x:(r)+ a,y:(rh)+n
 		u32 s1_h = get_bh();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40604,7 +41621,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40619,7 +41637,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2486: { // b,x:(r) a,y:(rh)+
+	case 2486: { // b,x:(r)+ a,y:(rh)-
 		u32 s1_h = get_bh();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40633,7 +41651,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40648,7 +41667,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2487: { // b,x:(r) a,y:(rh)
+	case 2487: { // b,x:(r)+ a,y:(rh)+
 		u32 s1_h = get_bh();
 		u32 s2_h = get_ah();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40662,7 +41681,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40677,7 +41697,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2488: { // b,x:(r) b,y:(rh)+n
+	case 2488: { // b,x:(r)+ b,y:(rh)
 		u32 s1_h = get_bh();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40691,7 +41711,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40706,7 +41727,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2489: { // b,x:(r) b,y:(rh)-
+	case 2489: { // b,x:(r)+ b,y:(rh)+n
 		u32 s1_h = get_bh();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40720,7 +41741,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40735,7 +41757,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2490: { // b,x:(r) b,y:(rh)+
+	case 2490: { // b,x:(r)+ b,y:(rh)-
 		u32 s1_h = get_bh();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40749,7 +41771,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -40764,7 +41787,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
-	case 2491: { // b,x:(r) b,y:(rh)
+	case 2491: { // b,x:(r)+ b,y:(rh)+
 		u32 s1_h = get_bh();
 		u32 s2_h = get_bh();
 		int _mv_xr = BIT(opcode, 8, 3);
@@ -40778,7 +41801,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_xmm == 3)
 		add_r(_mv_xr, 1);
 		}
-		int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+		// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+		int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 		u32 _mv_yea = get_r(_mv_yr);
 		{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -49071,3076 +50095,3076 @@ void dsp563xx_device::execute_post_move(u16 kmove, u32 opcode, u32 exv)
 		m_y.write_dword(aa, m_tmp2);
 		break;
 		}
-	case 1468: { // x:(r)+n,x0 y:(rh)+n,y0
+	case 1468: { // x:(r),x0 y:(rh),y0
 		break;
 		}
-	case 1469: { // x:(r)+n,x0 y:(rh)-,y0
+	case 1469: { // x:(r),x0 y:(rh)+n,y0
 		break;
 		}
-	case 1470: { // x:(r)+n,x0 y:(rh)+,y0
+	case 1470: { // x:(r),x0 y:(rh)-,y0
 		break;
 		}
-	case 1471: { // x:(r)+n,x0 y:(rh),y0
+	case 1471: { // x:(r),x0 y:(rh)+,y0
 		break;
 		}
-	case 1472: { // x:(r)+n,x0 y:(rh)+n,y1
+	case 1472: { // x:(r),x0 y:(rh),y1
 		break;
 		}
-	case 1473: { // x:(r)+n,x0 y:(rh)-,y1
+	case 1473: { // x:(r),x0 y:(rh)+n,y1
 		break;
 		}
-	case 1474: { // x:(r)+n,x0 y:(rh)+,y1
+	case 1474: { // x:(r),x0 y:(rh)-,y1
 		break;
 		}
-	case 1475: { // x:(r)+n,x0 y:(rh),y1
+	case 1475: { // x:(r),x0 y:(rh)+,y1
 		break;
 		}
-	case 1476: { // x:(r)+n,x0 y:(rh)+n,a
+	case 1476: { // x:(r),x0 y:(rh),a
 		break;
 		}
-	case 1477: { // x:(r)+n,x0 y:(rh)-,a
+	case 1477: { // x:(r),x0 y:(rh)+n,a
 		break;
 		}
-	case 1478: { // x:(r)+n,x0 y:(rh)+,a
+	case 1478: { // x:(r),x0 y:(rh)-,a
 		break;
 		}
-	case 1479: { // x:(r)+n,x0 y:(rh),a
+	case 1479: { // x:(r),x0 y:(rh)+,a
 		break;
 		}
-	case 1480: { // x:(r)+n,x0 y:(rh)+n,b
+	case 1480: { // x:(r),x0 y:(rh),b
 		break;
 		}
-	case 1481: { // x:(r)+n,x0 y:(rh)-,b
+	case 1481: { // x:(r),x0 y:(rh)+n,b
 		break;
 		}
-	case 1482: { // x:(r)+n,x0 y:(rh)+,b
+	case 1482: { // x:(r),x0 y:(rh)-,b
 		break;
 		}
-	case 1483: { // x:(r)+n,x0 y:(rh),b
+	case 1483: { // x:(r),x0 y:(rh)+,b
 		break;
 		}
-	case 1484: { // x:(r)+n,x1 y:(rh)+n,y0
+	case 1484: { // x:(r),x1 y:(rh),y0
 		break;
 		}
-	case 1485: { // x:(r)+n,x1 y:(rh)-,y0
+	case 1485: { // x:(r),x1 y:(rh)+n,y0
 		break;
 		}
-	case 1486: { // x:(r)+n,x1 y:(rh)+,y0
+	case 1486: { // x:(r),x1 y:(rh)-,y0
 		break;
 		}
-	case 1487: { // x:(r)+n,x1 y:(rh),y0
+	case 1487: { // x:(r),x1 y:(rh)+,y0
 		break;
 		}
-	case 1488: { // x:(r)+n,x1 y:(rh)+n,y1
+	case 1488: { // x:(r),x1 y:(rh),y1
 		break;
 		}
-	case 1489: { // x:(r)+n,x1 y:(rh)-,y1
+	case 1489: { // x:(r),x1 y:(rh)+n,y1
 		break;
 		}
-	case 1490: { // x:(r)+n,x1 y:(rh)+,y1
+	case 1490: { // x:(r),x1 y:(rh)-,y1
 		break;
 		}
-	case 1491: { // x:(r)+n,x1 y:(rh),y1
+	case 1491: { // x:(r),x1 y:(rh)+,y1
 		break;
 		}
-	case 1492: { // x:(r)+n,x1 y:(rh)+n,a
+	case 1492: { // x:(r),x1 y:(rh),a
 		break;
 		}
-	case 1493: { // x:(r)+n,x1 y:(rh)-,a
+	case 1493: { // x:(r),x1 y:(rh)+n,a
 		break;
 		}
-	case 1494: { // x:(r)+n,x1 y:(rh)+,a
+	case 1494: { // x:(r),x1 y:(rh)-,a
 		break;
 		}
-	case 1495: { // x:(r)+n,x1 y:(rh),a
+	case 1495: { // x:(r),x1 y:(rh)+,a
 		break;
 		}
-	case 1496: { // x:(r)+n,x1 y:(rh)+n,b
+	case 1496: { // x:(r),x1 y:(rh),b
 		break;
 		}
-	case 1497: { // x:(r)+n,x1 y:(rh)-,b
+	case 1497: { // x:(r),x1 y:(rh)+n,b
 		break;
 		}
-	case 1498: { // x:(r)+n,x1 y:(rh)+,b
+	case 1498: { // x:(r),x1 y:(rh)-,b
 		break;
 		}
-	case 1499: { // x:(r)+n,x1 y:(rh),b
+	case 1499: { // x:(r),x1 y:(rh)+,b
 		break;
 		}
-	case 1500: { // x:(r)+n,a y:(rh)+n,y0
+	case 1500: { // x:(r),a y:(rh),y0
 		break;
 		}
-	case 1501: { // x:(r)+n,a y:(rh)-,y0
+	case 1501: { // x:(r),a y:(rh)+n,y0
 		break;
 		}
-	case 1502: { // x:(r)+n,a y:(rh)+,y0
+	case 1502: { // x:(r),a y:(rh)-,y0
 		break;
 		}
-	case 1503: { // x:(r)+n,a y:(rh),y0
+	case 1503: { // x:(r),a y:(rh)+,y0
 		break;
 		}
-	case 1504: { // x:(r)+n,a y:(rh)+n,y1
+	case 1504: { // x:(r),a y:(rh),y1
 		break;
 		}
-	case 1505: { // x:(r)+n,a y:(rh)-,y1
+	case 1505: { // x:(r),a y:(rh)+n,y1
 		break;
 		}
-	case 1506: { // x:(r)+n,a y:(rh)+,y1
+	case 1506: { // x:(r),a y:(rh)-,y1
 		break;
 		}
-	case 1507: { // x:(r)+n,a y:(rh),y1
+	case 1507: { // x:(r),a y:(rh)+,y1
 		break;
 		}
-	case 1508: { // x:(r)+n,a y:(rh)+n,a
+	case 1508: { // x:(r),a y:(rh),a
 		break;
 		}
-	case 1509: { // x:(r)+n,a y:(rh)-,a
+	case 1509: { // x:(r),a y:(rh)+n,a
 		break;
 		}
-	case 1510: { // x:(r)+n,a y:(rh)+,a
+	case 1510: { // x:(r),a y:(rh)-,a
 		break;
 		}
-	case 1511: { // x:(r)+n,a y:(rh),a
+	case 1511: { // x:(r),a y:(rh)+,a
 		break;
 		}
-	case 1512: { // x:(r)+n,a y:(rh)+n,b
+	case 1512: { // x:(r),a y:(rh),b
 		break;
 		}
-	case 1513: { // x:(r)+n,a y:(rh)-,b
+	case 1513: { // x:(r),a y:(rh)+n,b
 		break;
 		}
-	case 1514: { // x:(r)+n,a y:(rh)+,b
+	case 1514: { // x:(r),a y:(rh)-,b
 		break;
 		}
-	case 1515: { // x:(r)+n,a y:(rh),b
+	case 1515: { // x:(r),a y:(rh)+,b
 		break;
 		}
-	case 1516: { // x:(r)+n,b y:(rh)+n,y0
+	case 1516: { // x:(r),b y:(rh),y0
 		break;
 		}
-	case 1517: { // x:(r)+n,b y:(rh)-,y0
+	case 1517: { // x:(r),b y:(rh)+n,y0
 		break;
 		}
-	case 1518: { // x:(r)+n,b y:(rh)+,y0
+	case 1518: { // x:(r),b y:(rh)-,y0
 		break;
 		}
-	case 1519: { // x:(r)+n,b y:(rh),y0
+	case 1519: { // x:(r),b y:(rh)+,y0
 		break;
 		}
-	case 1520: { // x:(r)+n,b y:(rh)+n,y1
+	case 1520: { // x:(r),b y:(rh),y1
 		break;
 		}
-	case 1521: { // x:(r)+n,b y:(rh)-,y1
+	case 1521: { // x:(r),b y:(rh)+n,y1
 		break;
 		}
-	case 1522: { // x:(r)+n,b y:(rh)+,y1
+	case 1522: { // x:(r),b y:(rh)-,y1
 		break;
 		}
-	case 1523: { // x:(r)+n,b y:(rh),y1
+	case 1523: { // x:(r),b y:(rh)+,y1
 		break;
 		}
-	case 1524: { // x:(r)+n,b y:(rh)+n,a
+	case 1524: { // x:(r),b y:(rh),a
 		break;
 		}
-	case 1525: { // x:(r)+n,b y:(rh)-,a
+	case 1525: { // x:(r),b y:(rh)+n,a
 		break;
 		}
-	case 1526: { // x:(r)+n,b y:(rh)+,a
+	case 1526: { // x:(r),b y:(rh)-,a
 		break;
 		}
-	case 1527: { // x:(r)+n,b y:(rh),a
+	case 1527: { // x:(r),b y:(rh)+,a
 		break;
 		}
-	case 1528: { // x:(r)+n,b y:(rh)+n,b
+	case 1528: { // x:(r),b y:(rh),b
 		break;
 		}
-	case 1529: { // x:(r)+n,b y:(rh)-,b
+	case 1529: { // x:(r),b y:(rh)+n,b
 		break;
 		}
-	case 1530: { // x:(r)+n,b y:(rh)+,b
+	case 1530: { // x:(r),b y:(rh)-,b
 		break;
 		}
-	case 1531: { // x:(r)+n,b y:(rh),b
+	case 1531: { // x:(r),b y:(rh)+,b
 		break;
 		}
-	case 1532: { // x:(r)-,x0 y:(rh)+n,y0
+	case 1532: { // x:(r)+n,x0 y:(rh),y0
 		break;
 		}
-	case 1533: { // x:(r)-,x0 y:(rh)-,y0
+	case 1533: { // x:(r)+n,x0 y:(rh)+n,y0
 		break;
 		}
-	case 1534: { // x:(r)-,x0 y:(rh)+,y0
+	case 1534: { // x:(r)+n,x0 y:(rh)-,y0
 		break;
 		}
-	case 1535: { // x:(r)-,x0 y:(rh),y0
+	case 1535: { // x:(r)+n,x0 y:(rh)+,y0
 		break;
 		}
-	case 1536: { // x:(r)-,x0 y:(rh)+n,y1
+	case 1536: { // x:(r)+n,x0 y:(rh),y1
 		break;
 		}
-	case 1537: { // x:(r)-,x0 y:(rh)-,y1
+	case 1537: { // x:(r)+n,x0 y:(rh)+n,y1
 		break;
 		}
-	case 1538: { // x:(r)-,x0 y:(rh)+,y1
+	case 1538: { // x:(r)+n,x0 y:(rh)-,y1
 		break;
 		}
-	case 1539: { // x:(r)-,x0 y:(rh),y1
+	case 1539: { // x:(r)+n,x0 y:(rh)+,y1
 		break;
 		}
-	case 1540: { // x:(r)-,x0 y:(rh)+n,a
+	case 1540: { // x:(r)+n,x0 y:(rh),a
 		break;
 		}
-	case 1541: { // x:(r)-,x0 y:(rh)-,a
+	case 1541: { // x:(r)+n,x0 y:(rh)+n,a
 		break;
 		}
-	case 1542: { // x:(r)-,x0 y:(rh)+,a
+	case 1542: { // x:(r)+n,x0 y:(rh)-,a
 		break;
 		}
-	case 1543: { // x:(r)-,x0 y:(rh),a
+	case 1543: { // x:(r)+n,x0 y:(rh)+,a
 		break;
 		}
-	case 1544: { // x:(r)-,x0 y:(rh)+n,b
+	case 1544: { // x:(r)+n,x0 y:(rh),b
 		break;
 		}
-	case 1545: { // x:(r)-,x0 y:(rh)-,b
+	case 1545: { // x:(r)+n,x0 y:(rh)+n,b
 		break;
 		}
-	case 1546: { // x:(r)-,x0 y:(rh)+,b
+	case 1546: { // x:(r)+n,x0 y:(rh)-,b
 		break;
 		}
-	case 1547: { // x:(r)-,x0 y:(rh),b
+	case 1547: { // x:(r)+n,x0 y:(rh)+,b
 		break;
 		}
-	case 1548: { // x:(r)-,x1 y:(rh)+n,y0
+	case 1548: { // x:(r)+n,x1 y:(rh),y0
 		break;
 		}
-	case 1549: { // x:(r)-,x1 y:(rh)-,y0
+	case 1549: { // x:(r)+n,x1 y:(rh)+n,y0
 		break;
 		}
-	case 1550: { // x:(r)-,x1 y:(rh)+,y0
+	case 1550: { // x:(r)+n,x1 y:(rh)-,y0
 		break;
 		}
-	case 1551: { // x:(r)-,x1 y:(rh),y0
+	case 1551: { // x:(r)+n,x1 y:(rh)+,y0
 		break;
 		}
-	case 1552: { // x:(r)-,x1 y:(rh)+n,y1
+	case 1552: { // x:(r)+n,x1 y:(rh),y1
 		break;
 		}
-	case 1553: { // x:(r)-,x1 y:(rh)-,y1
+	case 1553: { // x:(r)+n,x1 y:(rh)+n,y1
 		break;
 		}
-	case 1554: { // x:(r)-,x1 y:(rh)+,y1
+	case 1554: { // x:(r)+n,x1 y:(rh)-,y1
 		break;
 		}
-	case 1555: { // x:(r)-,x1 y:(rh),y1
+	case 1555: { // x:(r)+n,x1 y:(rh)+,y1
 		break;
 		}
-	case 1556: { // x:(r)-,x1 y:(rh)+n,a
+	case 1556: { // x:(r)+n,x1 y:(rh),a
 		break;
 		}
-	case 1557: { // x:(r)-,x1 y:(rh)-,a
+	case 1557: { // x:(r)+n,x1 y:(rh)+n,a
 		break;
 		}
-	case 1558: { // x:(r)-,x1 y:(rh)+,a
+	case 1558: { // x:(r)+n,x1 y:(rh)-,a
 		break;
 		}
-	case 1559: { // x:(r)-,x1 y:(rh),a
+	case 1559: { // x:(r)+n,x1 y:(rh)+,a
 		break;
 		}
-	case 1560: { // x:(r)-,x1 y:(rh)+n,b
+	case 1560: { // x:(r)+n,x1 y:(rh),b
 		break;
 		}
-	case 1561: { // x:(r)-,x1 y:(rh)-,b
+	case 1561: { // x:(r)+n,x1 y:(rh)+n,b
 		break;
 		}
-	case 1562: { // x:(r)-,x1 y:(rh)+,b
+	case 1562: { // x:(r)+n,x1 y:(rh)-,b
 		break;
 		}
-	case 1563: { // x:(r)-,x1 y:(rh),b
+	case 1563: { // x:(r)+n,x1 y:(rh)+,b
 		break;
 		}
-	case 1564: { // x:(r)-,a y:(rh)+n,y0
+	case 1564: { // x:(r)+n,a y:(rh),y0
 		break;
 		}
-	case 1565: { // x:(r)-,a y:(rh)-,y0
+	case 1565: { // x:(r)+n,a y:(rh)+n,y0
 		break;
 		}
-	case 1566: { // x:(r)-,a y:(rh)+,y0
+	case 1566: { // x:(r)+n,a y:(rh)-,y0
 		break;
 		}
-	case 1567: { // x:(r)-,a y:(rh),y0
+	case 1567: { // x:(r)+n,a y:(rh)+,y0
 		break;
 		}
-	case 1568: { // x:(r)-,a y:(rh)+n,y1
+	case 1568: { // x:(r)+n,a y:(rh),y1
 		break;
 		}
-	case 1569: { // x:(r)-,a y:(rh)-,y1
+	case 1569: { // x:(r)+n,a y:(rh)+n,y1
 		break;
 		}
-	case 1570: { // x:(r)-,a y:(rh)+,y1
+	case 1570: { // x:(r)+n,a y:(rh)-,y1
 		break;
 		}
-	case 1571: { // x:(r)-,a y:(rh),y1
+	case 1571: { // x:(r)+n,a y:(rh)+,y1
 		break;
 		}
-	case 1572: { // x:(r)-,a y:(rh)+n,a
+	case 1572: { // x:(r)+n,a y:(rh),a
 		break;
 		}
-	case 1573: { // x:(r)-,a y:(rh)-,a
+	case 1573: { // x:(r)+n,a y:(rh)+n,a
 		break;
 		}
-	case 1574: { // x:(r)-,a y:(rh)+,a
+	case 1574: { // x:(r)+n,a y:(rh)-,a
 		break;
 		}
-	case 1575: { // x:(r)-,a y:(rh),a
+	case 1575: { // x:(r)+n,a y:(rh)+,a
 		break;
 		}
-	case 1576: { // x:(r)-,a y:(rh)+n,b
+	case 1576: { // x:(r)+n,a y:(rh),b
 		break;
 		}
-	case 1577: { // x:(r)-,a y:(rh)-,b
+	case 1577: { // x:(r)+n,a y:(rh)+n,b
 		break;
 		}
-	case 1578: { // x:(r)-,a y:(rh)+,b
+	case 1578: { // x:(r)+n,a y:(rh)-,b
 		break;
 		}
-	case 1579: { // x:(r)-,a y:(rh),b
+	case 1579: { // x:(r)+n,a y:(rh)+,b
 		break;
 		}
-	case 1580: { // x:(r)-,b y:(rh)+n,y0
+	case 1580: { // x:(r)+n,b y:(rh),y0
 		break;
 		}
-	case 1581: { // x:(r)-,b y:(rh)-,y0
+	case 1581: { // x:(r)+n,b y:(rh)+n,y0
 		break;
 		}
-	case 1582: { // x:(r)-,b y:(rh)+,y0
+	case 1582: { // x:(r)+n,b y:(rh)-,y0
 		break;
 		}
-	case 1583: { // x:(r)-,b y:(rh),y0
+	case 1583: { // x:(r)+n,b y:(rh)+,y0
 		break;
 		}
-	case 1584: { // x:(r)-,b y:(rh)+n,y1
+	case 1584: { // x:(r)+n,b y:(rh),y1
 		break;
 		}
-	case 1585: { // x:(r)-,b y:(rh)-,y1
+	case 1585: { // x:(r)+n,b y:(rh)+n,y1
 		break;
 		}
-	case 1586: { // x:(r)-,b y:(rh)+,y1
+	case 1586: { // x:(r)+n,b y:(rh)-,y1
 		break;
 		}
-	case 1587: { // x:(r)-,b y:(rh),y1
+	case 1587: { // x:(r)+n,b y:(rh)+,y1
 		break;
 		}
-	case 1588: { // x:(r)-,b y:(rh)+n,a
+	case 1588: { // x:(r)+n,b y:(rh),a
 		break;
 		}
-	case 1589: { // x:(r)-,b y:(rh)-,a
+	case 1589: { // x:(r)+n,b y:(rh)+n,a
 		break;
 		}
-	case 1590: { // x:(r)-,b y:(rh)+,a
+	case 1590: { // x:(r)+n,b y:(rh)-,a
 		break;
 		}
-	case 1591: { // x:(r)-,b y:(rh),a
+	case 1591: { // x:(r)+n,b y:(rh)+,a
 		break;
 		}
-	case 1592: { // x:(r)-,b y:(rh)+n,b
+	case 1592: { // x:(r)+n,b y:(rh),b
 		break;
 		}
-	case 1593: { // x:(r)-,b y:(rh)-,b
+	case 1593: { // x:(r)+n,b y:(rh)+n,b
 		break;
 		}
-	case 1594: { // x:(r)-,b y:(rh)+,b
+	case 1594: { // x:(r)+n,b y:(rh)-,b
 		break;
 		}
-	case 1595: { // x:(r)-,b y:(rh),b
+	case 1595: { // x:(r)+n,b y:(rh)+,b
 		break;
 		}
-	case 1596: { // x:(r)+,x0 y:(rh)+n,y0
+	case 1596: { // x:(r)-,x0 y:(rh),y0
 		break;
 		}
-	case 1597: { // x:(r)+,x0 y:(rh)-,y0
+	case 1597: { // x:(r)-,x0 y:(rh)+n,y0
 		break;
 		}
-	case 1598: { // x:(r)+,x0 y:(rh)+,y0
+	case 1598: { // x:(r)-,x0 y:(rh)-,y0
 		break;
 		}
-	case 1599: { // x:(r)+,x0 y:(rh),y0
+	case 1599: { // x:(r)-,x0 y:(rh)+,y0
 		break;
 		}
-	case 1600: { // x:(r)+,x0 y:(rh)+n,y1
+	case 1600: { // x:(r)-,x0 y:(rh),y1
 		break;
 		}
-	case 1601: { // x:(r)+,x0 y:(rh)-,y1
+	case 1601: { // x:(r)-,x0 y:(rh)+n,y1
 		break;
 		}
-	case 1602: { // x:(r)+,x0 y:(rh)+,y1
+	case 1602: { // x:(r)-,x0 y:(rh)-,y1
 		break;
 		}
-	case 1603: { // x:(r)+,x0 y:(rh),y1
+	case 1603: { // x:(r)-,x0 y:(rh)+,y1
 		break;
 		}
-	case 1604: { // x:(r)+,x0 y:(rh)+n,a
+	case 1604: { // x:(r)-,x0 y:(rh),a
 		break;
 		}
-	case 1605: { // x:(r)+,x0 y:(rh)-,a
+	case 1605: { // x:(r)-,x0 y:(rh)+n,a
 		break;
 		}
-	case 1606: { // x:(r)+,x0 y:(rh)+,a
+	case 1606: { // x:(r)-,x0 y:(rh)-,a
 		break;
 		}
-	case 1607: { // x:(r)+,x0 y:(rh),a
+	case 1607: { // x:(r)-,x0 y:(rh)+,a
 		break;
 		}
-	case 1608: { // x:(r)+,x0 y:(rh)+n,b
+	case 1608: { // x:(r)-,x0 y:(rh),b
 		break;
 		}
-	case 1609: { // x:(r)+,x0 y:(rh)-,b
+	case 1609: { // x:(r)-,x0 y:(rh)+n,b
 		break;
 		}
-	case 1610: { // x:(r)+,x0 y:(rh)+,b
+	case 1610: { // x:(r)-,x0 y:(rh)-,b
 		break;
 		}
-	case 1611: { // x:(r)+,x0 y:(rh),b
+	case 1611: { // x:(r)-,x0 y:(rh)+,b
 		break;
 		}
-	case 1612: { // x:(r)+,x1 y:(rh)+n,y0
+	case 1612: { // x:(r)-,x1 y:(rh),y0
 		break;
 		}
-	case 1613: { // x:(r)+,x1 y:(rh)-,y0
+	case 1613: { // x:(r)-,x1 y:(rh)+n,y0
 		break;
 		}
-	case 1614: { // x:(r)+,x1 y:(rh)+,y0
+	case 1614: { // x:(r)-,x1 y:(rh)-,y0
 		break;
 		}
-	case 1615: { // x:(r)+,x1 y:(rh),y0
+	case 1615: { // x:(r)-,x1 y:(rh)+,y0
 		break;
 		}
-	case 1616: { // x:(r)+,x1 y:(rh)+n,y1
+	case 1616: { // x:(r)-,x1 y:(rh),y1
 		break;
 		}
-	case 1617: { // x:(r)+,x1 y:(rh)-,y1
+	case 1617: { // x:(r)-,x1 y:(rh)+n,y1
 		break;
 		}
-	case 1618: { // x:(r)+,x1 y:(rh)+,y1
+	case 1618: { // x:(r)-,x1 y:(rh)-,y1
 		break;
 		}
-	case 1619: { // x:(r)+,x1 y:(rh),y1
+	case 1619: { // x:(r)-,x1 y:(rh)+,y1
 		break;
 		}
-	case 1620: { // x:(r)+,x1 y:(rh)+n,a
+	case 1620: { // x:(r)-,x1 y:(rh),a
 		break;
 		}
-	case 1621: { // x:(r)+,x1 y:(rh)-,a
+	case 1621: { // x:(r)-,x1 y:(rh)+n,a
 		break;
 		}
-	case 1622: { // x:(r)+,x1 y:(rh)+,a
+	case 1622: { // x:(r)-,x1 y:(rh)-,a
 		break;
 		}
-	case 1623: { // x:(r)+,x1 y:(rh),a
+	case 1623: { // x:(r)-,x1 y:(rh)+,a
 		break;
 		}
-	case 1624: { // x:(r)+,x1 y:(rh)+n,b
+	case 1624: { // x:(r)-,x1 y:(rh),b
 		break;
 		}
-	case 1625: { // x:(r)+,x1 y:(rh)-,b
+	case 1625: { // x:(r)-,x1 y:(rh)+n,b
 		break;
 		}
-	case 1626: { // x:(r)+,x1 y:(rh)+,b
+	case 1626: { // x:(r)-,x1 y:(rh)-,b
 		break;
 		}
-	case 1627: { // x:(r)+,x1 y:(rh),b
+	case 1627: { // x:(r)-,x1 y:(rh)+,b
 		break;
 		}
-	case 1628: { // x:(r)+,a y:(rh)+n,y0
+	case 1628: { // x:(r)-,a y:(rh),y0
 		break;
 		}
-	case 1629: { // x:(r)+,a y:(rh)-,y0
+	case 1629: { // x:(r)-,a y:(rh)+n,y0
 		break;
 		}
-	case 1630: { // x:(r)+,a y:(rh)+,y0
+	case 1630: { // x:(r)-,a y:(rh)-,y0
 		break;
 		}
-	case 1631: { // x:(r)+,a y:(rh),y0
+	case 1631: { // x:(r)-,a y:(rh)+,y0
 		break;
 		}
-	case 1632: { // x:(r)+,a y:(rh)+n,y1
+	case 1632: { // x:(r)-,a y:(rh),y1
 		break;
 		}
-	case 1633: { // x:(r)+,a y:(rh)-,y1
+	case 1633: { // x:(r)-,a y:(rh)+n,y1
 		break;
 		}
-	case 1634: { // x:(r)+,a y:(rh)+,y1
+	case 1634: { // x:(r)-,a y:(rh)-,y1
 		break;
 		}
-	case 1635: { // x:(r)+,a y:(rh),y1
+	case 1635: { // x:(r)-,a y:(rh)+,y1
 		break;
 		}
-	case 1636: { // x:(r)+,a y:(rh)+n,a
+	case 1636: { // x:(r)-,a y:(rh),a
 		break;
 		}
-	case 1637: { // x:(r)+,a y:(rh)-,a
+	case 1637: { // x:(r)-,a y:(rh)+n,a
 		break;
 		}
-	case 1638: { // x:(r)+,a y:(rh)+,a
+	case 1638: { // x:(r)-,a y:(rh)-,a
 		break;
 		}
-	case 1639: { // x:(r)+,a y:(rh),a
+	case 1639: { // x:(r)-,a y:(rh)+,a
 		break;
 		}
-	case 1640: { // x:(r)+,a y:(rh)+n,b
+	case 1640: { // x:(r)-,a y:(rh),b
 		break;
 		}
-	case 1641: { // x:(r)+,a y:(rh)-,b
+	case 1641: { // x:(r)-,a y:(rh)+n,b
 		break;
 		}
-	case 1642: { // x:(r)+,a y:(rh)+,b
+	case 1642: { // x:(r)-,a y:(rh)-,b
 		break;
 		}
-	case 1643: { // x:(r)+,a y:(rh),b
+	case 1643: { // x:(r)-,a y:(rh)+,b
 		break;
 		}
-	case 1644: { // x:(r)+,b y:(rh)+n,y0
+	case 1644: { // x:(r)-,b y:(rh),y0
 		break;
 		}
-	case 1645: { // x:(r)+,b y:(rh)-,y0
+	case 1645: { // x:(r)-,b y:(rh)+n,y0
 		break;
 		}
-	case 1646: { // x:(r)+,b y:(rh)+,y0
+	case 1646: { // x:(r)-,b y:(rh)-,y0
 		break;
 		}
-	case 1647: { // x:(r)+,b y:(rh),y0
+	case 1647: { // x:(r)-,b y:(rh)+,y0
 		break;
 		}
-	case 1648: { // x:(r)+,b y:(rh)+n,y1
+	case 1648: { // x:(r)-,b y:(rh),y1
 		break;
 		}
-	case 1649: { // x:(r)+,b y:(rh)-,y1
+	case 1649: { // x:(r)-,b y:(rh)+n,y1
 		break;
 		}
-	case 1650: { // x:(r)+,b y:(rh)+,y1
+	case 1650: { // x:(r)-,b y:(rh)-,y1
 		break;
 		}
-	case 1651: { // x:(r)+,b y:(rh),y1
+	case 1651: { // x:(r)-,b y:(rh)+,y1
 		break;
 		}
-	case 1652: { // x:(r)+,b y:(rh)+n,a
+	case 1652: { // x:(r)-,b y:(rh),a
 		break;
 		}
-	case 1653: { // x:(r)+,b y:(rh)-,a
+	case 1653: { // x:(r)-,b y:(rh)+n,a
 		break;
 		}
-	case 1654: { // x:(r)+,b y:(rh)+,a
+	case 1654: { // x:(r)-,b y:(rh)-,a
 		break;
 		}
-	case 1655: { // x:(r)+,b y:(rh),a
+	case 1655: { // x:(r)-,b y:(rh)+,a
 		break;
 		}
-	case 1656: { // x:(r)+,b y:(rh)+n,b
+	case 1656: { // x:(r)-,b y:(rh),b
 		break;
 		}
-	case 1657: { // x:(r)+,b y:(rh)-,b
+	case 1657: { // x:(r)-,b y:(rh)+n,b
 		break;
 		}
-	case 1658: { // x:(r)+,b y:(rh)+,b
+	case 1658: { // x:(r)-,b y:(rh)-,b
 		break;
 		}
-	case 1659: { // x:(r)+,b y:(rh),b
+	case 1659: { // x:(r)-,b y:(rh)+,b
 		break;
 		}
-	case 1660: { // x:(r),x0 y:(rh)+n,y0
+	case 1660: { // x:(r)+,x0 y:(rh),y0
 		break;
 		}
-	case 1661: { // x:(r),x0 y:(rh)-,y0
+	case 1661: { // x:(r)+,x0 y:(rh)+n,y0
 		break;
 		}
-	case 1662: { // x:(r),x0 y:(rh)+,y0
+	case 1662: { // x:(r)+,x0 y:(rh)-,y0
 		break;
 		}
-	case 1663: { // x:(r),x0 y:(rh),y0
+	case 1663: { // x:(r)+,x0 y:(rh)+,y0
 		break;
 		}
-	case 1664: { // x:(r),x0 y:(rh)+n,y1
+	case 1664: { // x:(r)+,x0 y:(rh),y1
 		break;
 		}
-	case 1665: { // x:(r),x0 y:(rh)-,y1
+	case 1665: { // x:(r)+,x0 y:(rh)+n,y1
 		break;
 		}
-	case 1666: { // x:(r),x0 y:(rh)+,y1
+	case 1666: { // x:(r)+,x0 y:(rh)-,y1
 		break;
 		}
-	case 1667: { // x:(r),x0 y:(rh),y1
+	case 1667: { // x:(r)+,x0 y:(rh)+,y1
 		break;
 		}
-	case 1668: { // x:(r),x0 y:(rh)+n,a
+	case 1668: { // x:(r)+,x0 y:(rh),a
 		break;
 		}
-	case 1669: { // x:(r),x0 y:(rh)-,a
+	case 1669: { // x:(r)+,x0 y:(rh)+n,a
 		break;
 		}
-	case 1670: { // x:(r),x0 y:(rh)+,a
+	case 1670: { // x:(r)+,x0 y:(rh)-,a
 		break;
 		}
-	case 1671: { // x:(r),x0 y:(rh),a
+	case 1671: { // x:(r)+,x0 y:(rh)+,a
 		break;
 		}
-	case 1672: { // x:(r),x0 y:(rh)+n,b
+	case 1672: { // x:(r)+,x0 y:(rh),b
 		break;
 		}
-	case 1673: { // x:(r),x0 y:(rh)-,b
+	case 1673: { // x:(r)+,x0 y:(rh)+n,b
 		break;
 		}
-	case 1674: { // x:(r),x0 y:(rh)+,b
+	case 1674: { // x:(r)+,x0 y:(rh)-,b
 		break;
 		}
-	case 1675: { // x:(r),x0 y:(rh),b
+	case 1675: { // x:(r)+,x0 y:(rh)+,b
 		break;
 		}
-	case 1676: { // x:(r),x1 y:(rh)+n,y0
+	case 1676: { // x:(r)+,x1 y:(rh),y0
 		break;
 		}
-	case 1677: { // x:(r),x1 y:(rh)-,y0
+	case 1677: { // x:(r)+,x1 y:(rh)+n,y0
 		break;
 		}
-	case 1678: { // x:(r),x1 y:(rh)+,y0
+	case 1678: { // x:(r)+,x1 y:(rh)-,y0
 		break;
 		}
-	case 1679: { // x:(r),x1 y:(rh),y0
+	case 1679: { // x:(r)+,x1 y:(rh)+,y0
 		break;
 		}
-	case 1680: { // x:(r),x1 y:(rh)+n,y1
+	case 1680: { // x:(r)+,x1 y:(rh),y1
 		break;
 		}
-	case 1681: { // x:(r),x1 y:(rh)-,y1
+	case 1681: { // x:(r)+,x1 y:(rh)+n,y1
 		break;
 		}
-	case 1682: { // x:(r),x1 y:(rh)+,y1
+	case 1682: { // x:(r)+,x1 y:(rh)-,y1
 		break;
 		}
-	case 1683: { // x:(r),x1 y:(rh),y1
+	case 1683: { // x:(r)+,x1 y:(rh)+,y1
 		break;
 		}
-	case 1684: { // x:(r),x1 y:(rh)+n,a
+	case 1684: { // x:(r)+,x1 y:(rh),a
 		break;
 		}
-	case 1685: { // x:(r),x1 y:(rh)-,a
+	case 1685: { // x:(r)+,x1 y:(rh)+n,a
 		break;
 		}
-	case 1686: { // x:(r),x1 y:(rh)+,a
+	case 1686: { // x:(r)+,x1 y:(rh)-,a
 		break;
 		}
-	case 1687: { // x:(r),x1 y:(rh),a
+	case 1687: { // x:(r)+,x1 y:(rh)+,a
 		break;
 		}
-	case 1688: { // x:(r),x1 y:(rh)+n,b
+	case 1688: { // x:(r)+,x1 y:(rh),b
 		break;
 		}
-	case 1689: { // x:(r),x1 y:(rh)-,b
+	case 1689: { // x:(r)+,x1 y:(rh)+n,b
 		break;
 		}
-	case 1690: { // x:(r),x1 y:(rh)+,b
+	case 1690: { // x:(r)+,x1 y:(rh)-,b
 		break;
 		}
-	case 1691: { // x:(r),x1 y:(rh),b
+	case 1691: { // x:(r)+,x1 y:(rh)+,b
 		break;
 		}
-	case 1692: { // x:(r),a y:(rh)+n,y0
+	case 1692: { // x:(r)+,a y:(rh),y0
 		break;
 		}
-	case 1693: { // x:(r),a y:(rh)-,y0
+	case 1693: { // x:(r)+,a y:(rh)+n,y0
 		break;
 		}
-	case 1694: { // x:(r),a y:(rh)+,y0
+	case 1694: { // x:(r)+,a y:(rh)-,y0
 		break;
 		}
-	case 1695: { // x:(r),a y:(rh),y0
+	case 1695: { // x:(r)+,a y:(rh)+,y0
 		break;
 		}
-	case 1696: { // x:(r),a y:(rh)+n,y1
+	case 1696: { // x:(r)+,a y:(rh),y1
 		break;
 		}
-	case 1697: { // x:(r),a y:(rh)-,y1
+	case 1697: { // x:(r)+,a y:(rh)+n,y1
 		break;
 		}
-	case 1698: { // x:(r),a y:(rh)+,y1
+	case 1698: { // x:(r)+,a y:(rh)-,y1
 		break;
 		}
-	case 1699: { // x:(r),a y:(rh),y1
+	case 1699: { // x:(r)+,a y:(rh)+,y1
 		break;
 		}
-	case 1700: { // x:(r),a y:(rh)+n,a
+	case 1700: { // x:(r)+,a y:(rh),a
 		break;
 		}
-	case 1701: { // x:(r),a y:(rh)-,a
+	case 1701: { // x:(r)+,a y:(rh)+n,a
 		break;
 		}
-	case 1702: { // x:(r),a y:(rh)+,a
+	case 1702: { // x:(r)+,a y:(rh)-,a
 		break;
 		}
-	case 1703: { // x:(r),a y:(rh),a
+	case 1703: { // x:(r)+,a y:(rh)+,a
 		break;
 		}
-	case 1704: { // x:(r),a y:(rh)+n,b
+	case 1704: { // x:(r)+,a y:(rh),b
 		break;
 		}
-	case 1705: { // x:(r),a y:(rh)-,b
+	case 1705: { // x:(r)+,a y:(rh)+n,b
 		break;
 		}
-	case 1706: { // x:(r),a y:(rh)+,b
+	case 1706: { // x:(r)+,a y:(rh)-,b
 		break;
 		}
-	case 1707: { // x:(r),a y:(rh),b
+	case 1707: { // x:(r)+,a y:(rh)+,b
 		break;
 		}
-	case 1708: { // x:(r),b y:(rh)+n,y0
+	case 1708: { // x:(r)+,b y:(rh),y0
 		break;
 		}
-	case 1709: { // x:(r),b y:(rh)-,y0
+	case 1709: { // x:(r)+,b y:(rh)+n,y0
 		break;
 		}
-	case 1710: { // x:(r),b y:(rh)+,y0
+	case 1710: { // x:(r)+,b y:(rh)-,y0
 		break;
 		}
-	case 1711: { // x:(r),b y:(rh),y0
+	case 1711: { // x:(r)+,b y:(rh)+,y0
 		break;
 		}
-	case 1712: { // x:(r),b y:(rh)+n,y1
+	case 1712: { // x:(r)+,b y:(rh),y1
 		break;
 		}
-	case 1713: { // x:(r),b y:(rh)-,y1
+	case 1713: { // x:(r)+,b y:(rh)+n,y1
 		break;
 		}
-	case 1714: { // x:(r),b y:(rh)+,y1
+	case 1714: { // x:(r)+,b y:(rh)-,y1
 		break;
 		}
-	case 1715: { // x:(r),b y:(rh),y1
+	case 1715: { // x:(r)+,b y:(rh)+,y1
 		break;
 		}
-	case 1716: { // x:(r),b y:(rh)+n,a
+	case 1716: { // x:(r)+,b y:(rh),a
 		break;
 		}
-	case 1717: { // x:(r),b y:(rh)-,a
+	case 1717: { // x:(r)+,b y:(rh)+n,a
 		break;
 		}
-	case 1718: { // x:(r),b y:(rh)+,a
+	case 1718: { // x:(r)+,b y:(rh)-,a
 		break;
 		}
-	case 1719: { // x:(r),b y:(rh),a
+	case 1719: { // x:(r)+,b y:(rh)+,a
 		break;
 		}
-	case 1720: { // x:(r),b y:(rh)+n,b
+	case 1720: { // x:(r)+,b y:(rh),b
 		break;
 		}
-	case 1721: { // x:(r),b y:(rh)-,b
+	case 1721: { // x:(r)+,b y:(rh)+n,b
 		break;
 		}
-	case 1722: { // x:(r),b y:(rh)+,b
+	case 1722: { // x:(r)+,b y:(rh)-,b
 		break;
 		}
-	case 1723: { // x:(r),b y:(rh),b
+	case 1723: { // x:(r)+,b y:(rh)+,b
 		break;
 		}
-	case 1724: { // x:(r)+n,x0 y0,y:(rh)+n
+	case 1724: { // x:(r),x0 y0,y:(rh)
 		break;
 		}
-	case 1725: { // x:(r)+n,x0 y0,y:(rh)-
+	case 1725: { // x:(r),x0 y0,y:(rh)+n
 		break;
 		}
-	case 1726: { // x:(r)+n,x0 y0,y:(rh)+
+	case 1726: { // x:(r),x0 y0,y:(rh)-
 		break;
 		}
-	case 1727: { // x:(r)+n,x0 y0,y:(rh)
+	case 1727: { // x:(r),x0 y0,y:(rh)+
 		break;
 		}
-	case 1728: { // x:(r)+n,x0 y1,y:(rh)+n
+	case 1728: { // x:(r),x0 y1,y:(rh)
 		break;
 		}
-	case 1729: { // x:(r)+n,x0 y1,y:(rh)-
+	case 1729: { // x:(r),x0 y1,y:(rh)+n
 		break;
 		}
-	case 1730: { // x:(r)+n,x0 y1,y:(rh)+
+	case 1730: { // x:(r),x0 y1,y:(rh)-
 		break;
 		}
-	case 1731: { // x:(r)+n,x0 y1,y:(rh)
+	case 1731: { // x:(r),x0 y1,y:(rh)+
 		break;
 		}
-	case 1732: { // x:(r)+n,x0 a,y:(rh)+n
+	case 1732: { // x:(r),x0 a,y:(rh)
 		break;
 		}
-	case 1733: { // x:(r)+n,x0 a,y:(rh)-
+	case 1733: { // x:(r),x0 a,y:(rh)+n
 		break;
 		}
-	case 1734: { // x:(r)+n,x0 a,y:(rh)+
+	case 1734: { // x:(r),x0 a,y:(rh)-
 		break;
 		}
-	case 1735: { // x:(r)+n,x0 a,y:(rh)
+	case 1735: { // x:(r),x0 a,y:(rh)+
 		break;
 		}
-	case 1736: { // x:(r)+n,x0 b,y:(rh)+n
+	case 1736: { // x:(r),x0 b,y:(rh)
 		break;
 		}
-	case 1737: { // x:(r)+n,x0 b,y:(rh)-
+	case 1737: { // x:(r),x0 b,y:(rh)+n
 		break;
 		}
-	case 1738: { // x:(r)+n,x0 b,y:(rh)+
+	case 1738: { // x:(r),x0 b,y:(rh)-
 		break;
 		}
-	case 1739: { // x:(r)+n,x0 b,y:(rh)
+	case 1739: { // x:(r),x0 b,y:(rh)+
 		break;
 		}
-	case 1740: { // x:(r)+n,x1 y0,y:(rh)+n
+	case 1740: { // x:(r),x1 y0,y:(rh)
 		break;
 		}
-	case 1741: { // x:(r)+n,x1 y0,y:(rh)-
+	case 1741: { // x:(r),x1 y0,y:(rh)+n
 		break;
 		}
-	case 1742: { // x:(r)+n,x1 y0,y:(rh)+
+	case 1742: { // x:(r),x1 y0,y:(rh)-
 		break;
 		}
-	case 1743: { // x:(r)+n,x1 y0,y:(rh)
+	case 1743: { // x:(r),x1 y0,y:(rh)+
 		break;
 		}
-	case 1744: { // x:(r)+n,x1 y1,y:(rh)+n
+	case 1744: { // x:(r),x1 y1,y:(rh)
 		break;
 		}
-	case 1745: { // x:(r)+n,x1 y1,y:(rh)-
+	case 1745: { // x:(r),x1 y1,y:(rh)+n
 		break;
 		}
-	case 1746: { // x:(r)+n,x1 y1,y:(rh)+
+	case 1746: { // x:(r),x1 y1,y:(rh)-
 		break;
 		}
-	case 1747: { // x:(r)+n,x1 y1,y:(rh)
+	case 1747: { // x:(r),x1 y1,y:(rh)+
 		break;
 		}
-	case 1748: { // x:(r)+n,x1 a,y:(rh)+n
+	case 1748: { // x:(r),x1 a,y:(rh)
 		break;
 		}
-	case 1749: { // x:(r)+n,x1 a,y:(rh)-
+	case 1749: { // x:(r),x1 a,y:(rh)+n
 		break;
 		}
-	case 1750: { // x:(r)+n,x1 a,y:(rh)+
+	case 1750: { // x:(r),x1 a,y:(rh)-
 		break;
 		}
-	case 1751: { // x:(r)+n,x1 a,y:(rh)
+	case 1751: { // x:(r),x1 a,y:(rh)+
 		break;
 		}
-	case 1752: { // x:(r)+n,x1 b,y:(rh)+n
+	case 1752: { // x:(r),x1 b,y:(rh)
 		break;
 		}
-	case 1753: { // x:(r)+n,x1 b,y:(rh)-
+	case 1753: { // x:(r),x1 b,y:(rh)+n
 		break;
 		}
-	case 1754: { // x:(r)+n,x1 b,y:(rh)+
+	case 1754: { // x:(r),x1 b,y:(rh)-
 		break;
 		}
-	case 1755: { // x:(r)+n,x1 b,y:(rh)
+	case 1755: { // x:(r),x1 b,y:(rh)+
 		break;
 		}
-	case 1756: { // x:(r)+n,a y0,y:(rh)+n
+	case 1756: { // x:(r),a y0,y:(rh)
 		break;
 		}
-	case 1757: { // x:(r)+n,a y0,y:(rh)-
+	case 1757: { // x:(r),a y0,y:(rh)+n
 		break;
 		}
-	case 1758: { // x:(r)+n,a y0,y:(rh)+
+	case 1758: { // x:(r),a y0,y:(rh)-
 		break;
 		}
-	case 1759: { // x:(r)+n,a y0,y:(rh)
+	case 1759: { // x:(r),a y0,y:(rh)+
 		break;
 		}
-	case 1760: { // x:(r)+n,a y1,y:(rh)+n
+	case 1760: { // x:(r),a y1,y:(rh)
 		break;
 		}
-	case 1761: { // x:(r)+n,a y1,y:(rh)-
+	case 1761: { // x:(r),a y1,y:(rh)+n
 		break;
 		}
-	case 1762: { // x:(r)+n,a y1,y:(rh)+
+	case 1762: { // x:(r),a y1,y:(rh)-
 		break;
 		}
-	case 1763: { // x:(r)+n,a y1,y:(rh)
+	case 1763: { // x:(r),a y1,y:(rh)+
 		break;
 		}
-	case 1764: { // x:(r)+n,a a,y:(rh)+n
+	case 1764: { // x:(r),a a,y:(rh)
 		break;
 		}
-	case 1765: { // x:(r)+n,a a,y:(rh)-
+	case 1765: { // x:(r),a a,y:(rh)+n
 		break;
 		}
-	case 1766: { // x:(r)+n,a a,y:(rh)+
+	case 1766: { // x:(r),a a,y:(rh)-
 		break;
 		}
-	case 1767: { // x:(r)+n,a a,y:(rh)
+	case 1767: { // x:(r),a a,y:(rh)+
 		break;
 		}
-	case 1768: { // x:(r)+n,a b,y:(rh)+n
+	case 1768: { // x:(r),a b,y:(rh)
 		break;
 		}
-	case 1769: { // x:(r)+n,a b,y:(rh)-
+	case 1769: { // x:(r),a b,y:(rh)+n
 		break;
 		}
-	case 1770: { // x:(r)+n,a b,y:(rh)+
+	case 1770: { // x:(r),a b,y:(rh)-
 		break;
 		}
-	case 1771: { // x:(r)+n,a b,y:(rh)
+	case 1771: { // x:(r),a b,y:(rh)+
 		break;
 		}
-	case 1772: { // x:(r)+n,b y0,y:(rh)+n
+	case 1772: { // x:(r),b y0,y:(rh)
 		break;
 		}
-	case 1773: { // x:(r)+n,b y0,y:(rh)-
+	case 1773: { // x:(r),b y0,y:(rh)+n
 		break;
 		}
-	case 1774: { // x:(r)+n,b y0,y:(rh)+
+	case 1774: { // x:(r),b y0,y:(rh)-
 		break;
 		}
-	case 1775: { // x:(r)+n,b y0,y:(rh)
+	case 1775: { // x:(r),b y0,y:(rh)+
 		break;
 		}
-	case 1776: { // x:(r)+n,b y1,y:(rh)+n
+	case 1776: { // x:(r),b y1,y:(rh)
 		break;
 		}
-	case 1777: { // x:(r)+n,b y1,y:(rh)-
+	case 1777: { // x:(r),b y1,y:(rh)+n
 		break;
 		}
-	case 1778: { // x:(r)+n,b y1,y:(rh)+
+	case 1778: { // x:(r),b y1,y:(rh)-
 		break;
 		}
-	case 1779: { // x:(r)+n,b y1,y:(rh)
+	case 1779: { // x:(r),b y1,y:(rh)+
 		break;
 		}
-	case 1780: { // x:(r)+n,b a,y:(rh)+n
+	case 1780: { // x:(r),b a,y:(rh)
 		break;
 		}
-	case 1781: { // x:(r)+n,b a,y:(rh)-
+	case 1781: { // x:(r),b a,y:(rh)+n
 		break;
 		}
-	case 1782: { // x:(r)+n,b a,y:(rh)+
+	case 1782: { // x:(r),b a,y:(rh)-
 		break;
 		}
-	case 1783: { // x:(r)+n,b a,y:(rh)
+	case 1783: { // x:(r),b a,y:(rh)+
 		break;
 		}
-	case 1784: { // x:(r)+n,b b,y:(rh)+n
+	case 1784: { // x:(r),b b,y:(rh)
 		break;
 		}
-	case 1785: { // x:(r)+n,b b,y:(rh)-
+	case 1785: { // x:(r),b b,y:(rh)+n
 		break;
 		}
-	case 1786: { // x:(r)+n,b b,y:(rh)+
+	case 1786: { // x:(r),b b,y:(rh)-
 		break;
 		}
-	case 1787: { // x:(r)+n,b b,y:(rh)
+	case 1787: { // x:(r),b b,y:(rh)+
 		break;
 		}
-	case 1788: { // x:(r)-,x0 y0,y:(rh)+n
+	case 1788: { // x:(r)+n,x0 y0,y:(rh)
 		break;
 		}
-	case 1789: { // x:(r)-,x0 y0,y:(rh)-
+	case 1789: { // x:(r)+n,x0 y0,y:(rh)+n
 		break;
 		}
-	case 1790: { // x:(r)-,x0 y0,y:(rh)+
+	case 1790: { // x:(r)+n,x0 y0,y:(rh)-
 		break;
 		}
-	case 1791: { // x:(r)-,x0 y0,y:(rh)
+	case 1791: { // x:(r)+n,x0 y0,y:(rh)+
 		break;
 		}
-	case 1792: { // x:(r)-,x0 y1,y:(rh)+n
+	case 1792: { // x:(r)+n,x0 y1,y:(rh)
 		break;
 		}
-	case 1793: { // x:(r)-,x0 y1,y:(rh)-
+	case 1793: { // x:(r)+n,x0 y1,y:(rh)+n
 		break;
 		}
-	case 1794: { // x:(r)-,x0 y1,y:(rh)+
+	case 1794: { // x:(r)+n,x0 y1,y:(rh)-
 		break;
 		}
-	case 1795: { // x:(r)-,x0 y1,y:(rh)
+	case 1795: { // x:(r)+n,x0 y1,y:(rh)+
 		break;
 		}
-	case 1796: { // x:(r)-,x0 a,y:(rh)+n
+	case 1796: { // x:(r)+n,x0 a,y:(rh)
 		break;
 		}
-	case 1797: { // x:(r)-,x0 a,y:(rh)-
+	case 1797: { // x:(r)+n,x0 a,y:(rh)+n
 		break;
 		}
-	case 1798: { // x:(r)-,x0 a,y:(rh)+
+	case 1798: { // x:(r)+n,x0 a,y:(rh)-
 		break;
 		}
-	case 1799: { // x:(r)-,x0 a,y:(rh)
+	case 1799: { // x:(r)+n,x0 a,y:(rh)+
 		break;
 		}
-	case 1800: { // x:(r)-,x0 b,y:(rh)+n
+	case 1800: { // x:(r)+n,x0 b,y:(rh)
 		break;
 		}
-	case 1801: { // x:(r)-,x0 b,y:(rh)-
+	case 1801: { // x:(r)+n,x0 b,y:(rh)+n
 		break;
 		}
-	case 1802: { // x:(r)-,x0 b,y:(rh)+
+	case 1802: { // x:(r)+n,x0 b,y:(rh)-
 		break;
 		}
-	case 1803: { // x:(r)-,x0 b,y:(rh)
+	case 1803: { // x:(r)+n,x0 b,y:(rh)+
 		break;
 		}
-	case 1804: { // x:(r)-,x1 y0,y:(rh)+n
+	case 1804: { // x:(r)+n,x1 y0,y:(rh)
 		break;
 		}
-	case 1805: { // x:(r)-,x1 y0,y:(rh)-
+	case 1805: { // x:(r)+n,x1 y0,y:(rh)+n
 		break;
 		}
-	case 1806: { // x:(r)-,x1 y0,y:(rh)+
+	case 1806: { // x:(r)+n,x1 y0,y:(rh)-
 		break;
 		}
-	case 1807: { // x:(r)-,x1 y0,y:(rh)
+	case 1807: { // x:(r)+n,x1 y0,y:(rh)+
 		break;
 		}
-	case 1808: { // x:(r)-,x1 y1,y:(rh)+n
+	case 1808: { // x:(r)+n,x1 y1,y:(rh)
 		break;
 		}
-	case 1809: { // x:(r)-,x1 y1,y:(rh)-
+	case 1809: { // x:(r)+n,x1 y1,y:(rh)+n
 		break;
 		}
-	case 1810: { // x:(r)-,x1 y1,y:(rh)+
+	case 1810: { // x:(r)+n,x1 y1,y:(rh)-
 		break;
 		}
-	case 1811: { // x:(r)-,x1 y1,y:(rh)
+	case 1811: { // x:(r)+n,x1 y1,y:(rh)+
 		break;
 		}
-	case 1812: { // x:(r)-,x1 a,y:(rh)+n
+	case 1812: { // x:(r)+n,x1 a,y:(rh)
 		break;
 		}
-	case 1813: { // x:(r)-,x1 a,y:(rh)-
+	case 1813: { // x:(r)+n,x1 a,y:(rh)+n
 		break;
 		}
-	case 1814: { // x:(r)-,x1 a,y:(rh)+
+	case 1814: { // x:(r)+n,x1 a,y:(rh)-
 		break;
 		}
-	case 1815: { // x:(r)-,x1 a,y:(rh)
+	case 1815: { // x:(r)+n,x1 a,y:(rh)+
 		break;
 		}
-	case 1816: { // x:(r)-,x1 b,y:(rh)+n
+	case 1816: { // x:(r)+n,x1 b,y:(rh)
 		break;
 		}
-	case 1817: { // x:(r)-,x1 b,y:(rh)-
+	case 1817: { // x:(r)+n,x1 b,y:(rh)+n
 		break;
 		}
-	case 1818: { // x:(r)-,x1 b,y:(rh)+
+	case 1818: { // x:(r)+n,x1 b,y:(rh)-
 		break;
 		}
-	case 1819: { // x:(r)-,x1 b,y:(rh)
+	case 1819: { // x:(r)+n,x1 b,y:(rh)+
 		break;
 		}
-	case 1820: { // x:(r)-,a y0,y:(rh)+n
+	case 1820: { // x:(r)+n,a y0,y:(rh)
 		break;
 		}
-	case 1821: { // x:(r)-,a y0,y:(rh)-
+	case 1821: { // x:(r)+n,a y0,y:(rh)+n
 		break;
 		}
-	case 1822: { // x:(r)-,a y0,y:(rh)+
+	case 1822: { // x:(r)+n,a y0,y:(rh)-
 		break;
 		}
-	case 1823: { // x:(r)-,a y0,y:(rh)
+	case 1823: { // x:(r)+n,a y0,y:(rh)+
 		break;
 		}
-	case 1824: { // x:(r)-,a y1,y:(rh)+n
+	case 1824: { // x:(r)+n,a y1,y:(rh)
 		break;
 		}
-	case 1825: { // x:(r)-,a y1,y:(rh)-
+	case 1825: { // x:(r)+n,a y1,y:(rh)+n
 		break;
 		}
-	case 1826: { // x:(r)-,a y1,y:(rh)+
+	case 1826: { // x:(r)+n,a y1,y:(rh)-
 		break;
 		}
-	case 1827: { // x:(r)-,a y1,y:(rh)
+	case 1827: { // x:(r)+n,a y1,y:(rh)+
 		break;
 		}
-	case 1828: { // x:(r)-,a a,y:(rh)+n
+	case 1828: { // x:(r)+n,a a,y:(rh)
 		break;
 		}
-	case 1829: { // x:(r)-,a a,y:(rh)-
+	case 1829: { // x:(r)+n,a a,y:(rh)+n
 		break;
 		}
-	case 1830: { // x:(r)-,a a,y:(rh)+
+	case 1830: { // x:(r)+n,a a,y:(rh)-
 		break;
 		}
-	case 1831: { // x:(r)-,a a,y:(rh)
+	case 1831: { // x:(r)+n,a a,y:(rh)+
 		break;
 		}
-	case 1832: { // x:(r)-,a b,y:(rh)+n
+	case 1832: { // x:(r)+n,a b,y:(rh)
 		break;
 		}
-	case 1833: { // x:(r)-,a b,y:(rh)-
+	case 1833: { // x:(r)+n,a b,y:(rh)+n
 		break;
 		}
-	case 1834: { // x:(r)-,a b,y:(rh)+
+	case 1834: { // x:(r)+n,a b,y:(rh)-
 		break;
 		}
-	case 1835: { // x:(r)-,a b,y:(rh)
+	case 1835: { // x:(r)+n,a b,y:(rh)+
 		break;
 		}
-	case 1836: { // x:(r)-,b y0,y:(rh)+n
+	case 1836: { // x:(r)+n,b y0,y:(rh)
 		break;
 		}
-	case 1837: { // x:(r)-,b y0,y:(rh)-
+	case 1837: { // x:(r)+n,b y0,y:(rh)+n
 		break;
 		}
-	case 1838: { // x:(r)-,b y0,y:(rh)+
+	case 1838: { // x:(r)+n,b y0,y:(rh)-
 		break;
 		}
-	case 1839: { // x:(r)-,b y0,y:(rh)
+	case 1839: { // x:(r)+n,b y0,y:(rh)+
 		break;
 		}
-	case 1840: { // x:(r)-,b y1,y:(rh)+n
+	case 1840: { // x:(r)+n,b y1,y:(rh)
 		break;
 		}
-	case 1841: { // x:(r)-,b y1,y:(rh)-
+	case 1841: { // x:(r)+n,b y1,y:(rh)+n
 		break;
 		}
-	case 1842: { // x:(r)-,b y1,y:(rh)+
+	case 1842: { // x:(r)+n,b y1,y:(rh)-
 		break;
 		}
-	case 1843: { // x:(r)-,b y1,y:(rh)
+	case 1843: { // x:(r)+n,b y1,y:(rh)+
 		break;
 		}
-	case 1844: { // x:(r)-,b a,y:(rh)+n
+	case 1844: { // x:(r)+n,b a,y:(rh)
 		break;
 		}
-	case 1845: { // x:(r)-,b a,y:(rh)-
+	case 1845: { // x:(r)+n,b a,y:(rh)+n
 		break;
 		}
-	case 1846: { // x:(r)-,b a,y:(rh)+
+	case 1846: { // x:(r)+n,b a,y:(rh)-
 		break;
 		}
-	case 1847: { // x:(r)-,b a,y:(rh)
+	case 1847: { // x:(r)+n,b a,y:(rh)+
 		break;
 		}
-	case 1848: { // x:(r)-,b b,y:(rh)+n
+	case 1848: { // x:(r)+n,b b,y:(rh)
 		break;
 		}
-	case 1849: { // x:(r)-,b b,y:(rh)-
+	case 1849: { // x:(r)+n,b b,y:(rh)+n
 		break;
 		}
-	case 1850: { // x:(r)-,b b,y:(rh)+
+	case 1850: { // x:(r)+n,b b,y:(rh)-
 		break;
 		}
-	case 1851: { // x:(r)-,b b,y:(rh)
+	case 1851: { // x:(r)+n,b b,y:(rh)+
 		break;
 		}
-	case 1852: { // x:(r)+,x0 y0,y:(rh)+n
+	case 1852: { // x:(r)-,x0 y0,y:(rh)
 		break;
 		}
-	case 1853: { // x:(r)+,x0 y0,y:(rh)-
+	case 1853: { // x:(r)-,x0 y0,y:(rh)+n
 		break;
 		}
-	case 1854: { // x:(r)+,x0 y0,y:(rh)+
+	case 1854: { // x:(r)-,x0 y0,y:(rh)-
 		break;
 		}
-	case 1855: { // x:(r)+,x0 y0,y:(rh)
+	case 1855: { // x:(r)-,x0 y0,y:(rh)+
 		break;
 		}
-	case 1856: { // x:(r)+,x0 y1,y:(rh)+n
+	case 1856: { // x:(r)-,x0 y1,y:(rh)
 		break;
 		}
-	case 1857: { // x:(r)+,x0 y1,y:(rh)-
+	case 1857: { // x:(r)-,x0 y1,y:(rh)+n
 		break;
 		}
-	case 1858: { // x:(r)+,x0 y1,y:(rh)+
+	case 1858: { // x:(r)-,x0 y1,y:(rh)-
 		break;
 		}
-	case 1859: { // x:(r)+,x0 y1,y:(rh)
+	case 1859: { // x:(r)-,x0 y1,y:(rh)+
 		break;
 		}
-	case 1860: { // x:(r)+,x0 a,y:(rh)+n
+	case 1860: { // x:(r)-,x0 a,y:(rh)
 		break;
 		}
-	case 1861: { // x:(r)+,x0 a,y:(rh)-
+	case 1861: { // x:(r)-,x0 a,y:(rh)+n
 		break;
 		}
-	case 1862: { // x:(r)+,x0 a,y:(rh)+
+	case 1862: { // x:(r)-,x0 a,y:(rh)-
 		break;
 		}
-	case 1863: { // x:(r)+,x0 a,y:(rh)
+	case 1863: { // x:(r)-,x0 a,y:(rh)+
 		break;
 		}
-	case 1864: { // x:(r)+,x0 b,y:(rh)+n
+	case 1864: { // x:(r)-,x0 b,y:(rh)
 		break;
 		}
-	case 1865: { // x:(r)+,x0 b,y:(rh)-
+	case 1865: { // x:(r)-,x0 b,y:(rh)+n
 		break;
 		}
-	case 1866: { // x:(r)+,x0 b,y:(rh)+
+	case 1866: { // x:(r)-,x0 b,y:(rh)-
 		break;
 		}
-	case 1867: { // x:(r)+,x0 b,y:(rh)
+	case 1867: { // x:(r)-,x0 b,y:(rh)+
 		break;
 		}
-	case 1868: { // x:(r)+,x1 y0,y:(rh)+n
+	case 1868: { // x:(r)-,x1 y0,y:(rh)
 		break;
 		}
-	case 1869: { // x:(r)+,x1 y0,y:(rh)-
+	case 1869: { // x:(r)-,x1 y0,y:(rh)+n
 		break;
 		}
-	case 1870: { // x:(r)+,x1 y0,y:(rh)+
+	case 1870: { // x:(r)-,x1 y0,y:(rh)-
 		break;
 		}
-	case 1871: { // x:(r)+,x1 y0,y:(rh)
+	case 1871: { // x:(r)-,x1 y0,y:(rh)+
 		break;
 		}
-	case 1872: { // x:(r)+,x1 y1,y:(rh)+n
+	case 1872: { // x:(r)-,x1 y1,y:(rh)
 		break;
 		}
-	case 1873: { // x:(r)+,x1 y1,y:(rh)-
+	case 1873: { // x:(r)-,x1 y1,y:(rh)+n
 		break;
 		}
-	case 1874: { // x:(r)+,x1 y1,y:(rh)+
+	case 1874: { // x:(r)-,x1 y1,y:(rh)-
 		break;
 		}
-	case 1875: { // x:(r)+,x1 y1,y:(rh)
+	case 1875: { // x:(r)-,x1 y1,y:(rh)+
 		break;
 		}
-	case 1876: { // x:(r)+,x1 a,y:(rh)+n
+	case 1876: { // x:(r)-,x1 a,y:(rh)
 		break;
 		}
-	case 1877: { // x:(r)+,x1 a,y:(rh)-
+	case 1877: { // x:(r)-,x1 a,y:(rh)+n
 		break;
 		}
-	case 1878: { // x:(r)+,x1 a,y:(rh)+
+	case 1878: { // x:(r)-,x1 a,y:(rh)-
 		break;
 		}
-	case 1879: { // x:(r)+,x1 a,y:(rh)
+	case 1879: { // x:(r)-,x1 a,y:(rh)+
 		break;
 		}
-	case 1880: { // x:(r)+,x1 b,y:(rh)+n
+	case 1880: { // x:(r)-,x1 b,y:(rh)
 		break;
 		}
-	case 1881: { // x:(r)+,x1 b,y:(rh)-
+	case 1881: { // x:(r)-,x1 b,y:(rh)+n
 		break;
 		}
-	case 1882: { // x:(r)+,x1 b,y:(rh)+
+	case 1882: { // x:(r)-,x1 b,y:(rh)-
 		break;
 		}
-	case 1883: { // x:(r)+,x1 b,y:(rh)
+	case 1883: { // x:(r)-,x1 b,y:(rh)+
 		break;
 		}
-	case 1884: { // x:(r)+,a y0,y:(rh)+n
+	case 1884: { // x:(r)-,a y0,y:(rh)
 		break;
 		}
-	case 1885: { // x:(r)+,a y0,y:(rh)-
+	case 1885: { // x:(r)-,a y0,y:(rh)+n
 		break;
 		}
-	case 1886: { // x:(r)+,a y0,y:(rh)+
+	case 1886: { // x:(r)-,a y0,y:(rh)-
 		break;
 		}
-	case 1887: { // x:(r)+,a y0,y:(rh)
+	case 1887: { // x:(r)-,a y0,y:(rh)+
 		break;
 		}
-	case 1888: { // x:(r)+,a y1,y:(rh)+n
+	case 1888: { // x:(r)-,a y1,y:(rh)
 		break;
 		}
-	case 1889: { // x:(r)+,a y1,y:(rh)-
+	case 1889: { // x:(r)-,a y1,y:(rh)+n
 		break;
 		}
-	case 1890: { // x:(r)+,a y1,y:(rh)+
+	case 1890: { // x:(r)-,a y1,y:(rh)-
 		break;
 		}
-	case 1891: { // x:(r)+,a y1,y:(rh)
+	case 1891: { // x:(r)-,a y1,y:(rh)+
 		break;
 		}
-	case 1892: { // x:(r)+,a a,y:(rh)+n
+	case 1892: { // x:(r)-,a a,y:(rh)
 		break;
 		}
-	case 1893: { // x:(r)+,a a,y:(rh)-
+	case 1893: { // x:(r)-,a a,y:(rh)+n
 		break;
 		}
-	case 1894: { // x:(r)+,a a,y:(rh)+
+	case 1894: { // x:(r)-,a a,y:(rh)-
 		break;
 		}
-	case 1895: { // x:(r)+,a a,y:(rh)
+	case 1895: { // x:(r)-,a a,y:(rh)+
 		break;
 		}
-	case 1896: { // x:(r)+,a b,y:(rh)+n
+	case 1896: { // x:(r)-,a b,y:(rh)
 		break;
 		}
-	case 1897: { // x:(r)+,a b,y:(rh)-
+	case 1897: { // x:(r)-,a b,y:(rh)+n
 		break;
 		}
-	case 1898: { // x:(r)+,a b,y:(rh)+
+	case 1898: { // x:(r)-,a b,y:(rh)-
 		break;
 		}
-	case 1899: { // x:(r)+,a b,y:(rh)
+	case 1899: { // x:(r)-,a b,y:(rh)+
 		break;
 		}
-	case 1900: { // x:(r)+,b y0,y:(rh)+n
+	case 1900: { // x:(r)-,b y0,y:(rh)
 		break;
 		}
-	case 1901: { // x:(r)+,b y0,y:(rh)-
+	case 1901: { // x:(r)-,b y0,y:(rh)+n
 		break;
 		}
-	case 1902: { // x:(r)+,b y0,y:(rh)+
+	case 1902: { // x:(r)-,b y0,y:(rh)-
 		break;
 		}
-	case 1903: { // x:(r)+,b y0,y:(rh)
+	case 1903: { // x:(r)-,b y0,y:(rh)+
 		break;
 		}
-	case 1904: { // x:(r)+,b y1,y:(rh)+n
+	case 1904: { // x:(r)-,b y1,y:(rh)
 		break;
 		}
-	case 1905: { // x:(r)+,b y1,y:(rh)-
+	case 1905: { // x:(r)-,b y1,y:(rh)+n
 		break;
 		}
-	case 1906: { // x:(r)+,b y1,y:(rh)+
+	case 1906: { // x:(r)-,b y1,y:(rh)-
 		break;
 		}
-	case 1907: { // x:(r)+,b y1,y:(rh)
+	case 1907: { // x:(r)-,b y1,y:(rh)+
 		break;
 		}
-	case 1908: { // x:(r)+,b a,y:(rh)+n
+	case 1908: { // x:(r)-,b a,y:(rh)
 		break;
 		}
-	case 1909: { // x:(r)+,b a,y:(rh)-
+	case 1909: { // x:(r)-,b a,y:(rh)+n
 		break;
 		}
-	case 1910: { // x:(r)+,b a,y:(rh)+
+	case 1910: { // x:(r)-,b a,y:(rh)-
 		break;
 		}
-	case 1911: { // x:(r)+,b a,y:(rh)
+	case 1911: { // x:(r)-,b a,y:(rh)+
 		break;
 		}
-	case 1912: { // x:(r)+,b b,y:(rh)+n
+	case 1912: { // x:(r)-,b b,y:(rh)
 		break;
 		}
-	case 1913: { // x:(r)+,b b,y:(rh)-
+	case 1913: { // x:(r)-,b b,y:(rh)+n
 		break;
 		}
-	case 1914: { // x:(r)+,b b,y:(rh)+
+	case 1914: { // x:(r)-,b b,y:(rh)-
 		break;
 		}
-	case 1915: { // x:(r)+,b b,y:(rh)
+	case 1915: { // x:(r)-,b b,y:(rh)+
 		break;
 		}
-	case 1916: { // x:(r),x0 y0,y:(rh)+n
+	case 1916: { // x:(r)+,x0 y0,y:(rh)
 		break;
 		}
-	case 1917: { // x:(r),x0 y0,y:(rh)-
+	case 1917: { // x:(r)+,x0 y0,y:(rh)+n
 		break;
 		}
-	case 1918: { // x:(r),x0 y0,y:(rh)+
+	case 1918: { // x:(r)+,x0 y0,y:(rh)-
 		break;
 		}
-	case 1919: { // x:(r),x0 y0,y:(rh)
+	case 1919: { // x:(r)+,x0 y0,y:(rh)+
 		break;
 		}
-	case 1920: { // x:(r),x0 y1,y:(rh)+n
+	case 1920: { // x:(r)+,x0 y1,y:(rh)
 		break;
 		}
-	case 1921: { // x:(r),x0 y1,y:(rh)-
+	case 1921: { // x:(r)+,x0 y1,y:(rh)+n
 		break;
 		}
-	case 1922: { // x:(r),x0 y1,y:(rh)+
+	case 1922: { // x:(r)+,x0 y1,y:(rh)-
 		break;
 		}
-	case 1923: { // x:(r),x0 y1,y:(rh)
+	case 1923: { // x:(r)+,x0 y1,y:(rh)+
 		break;
 		}
-	case 1924: { // x:(r),x0 a,y:(rh)+n
+	case 1924: { // x:(r)+,x0 a,y:(rh)
 		break;
 		}
-	case 1925: { // x:(r),x0 a,y:(rh)-
+	case 1925: { // x:(r)+,x0 a,y:(rh)+n
 		break;
 		}
-	case 1926: { // x:(r),x0 a,y:(rh)+
+	case 1926: { // x:(r)+,x0 a,y:(rh)-
 		break;
 		}
-	case 1927: { // x:(r),x0 a,y:(rh)
+	case 1927: { // x:(r)+,x0 a,y:(rh)+
 		break;
 		}
-	case 1928: { // x:(r),x0 b,y:(rh)+n
+	case 1928: { // x:(r)+,x0 b,y:(rh)
 		break;
 		}
-	case 1929: { // x:(r),x0 b,y:(rh)-
+	case 1929: { // x:(r)+,x0 b,y:(rh)+n
 		break;
 		}
-	case 1930: { // x:(r),x0 b,y:(rh)+
+	case 1930: { // x:(r)+,x0 b,y:(rh)-
 		break;
 		}
-	case 1931: { // x:(r),x0 b,y:(rh)
+	case 1931: { // x:(r)+,x0 b,y:(rh)+
 		break;
 		}
-	case 1932: { // x:(r),x1 y0,y:(rh)+n
+	case 1932: { // x:(r)+,x1 y0,y:(rh)
 		break;
 		}
-	case 1933: { // x:(r),x1 y0,y:(rh)-
+	case 1933: { // x:(r)+,x1 y0,y:(rh)+n
 		break;
 		}
-	case 1934: { // x:(r),x1 y0,y:(rh)+
+	case 1934: { // x:(r)+,x1 y0,y:(rh)-
 		break;
 		}
-	case 1935: { // x:(r),x1 y0,y:(rh)
+	case 1935: { // x:(r)+,x1 y0,y:(rh)+
 		break;
 		}
-	case 1936: { // x:(r),x1 y1,y:(rh)+n
+	case 1936: { // x:(r)+,x1 y1,y:(rh)
 		break;
 		}
-	case 1937: { // x:(r),x1 y1,y:(rh)-
+	case 1937: { // x:(r)+,x1 y1,y:(rh)+n
 		break;
 		}
-	case 1938: { // x:(r),x1 y1,y:(rh)+
+	case 1938: { // x:(r)+,x1 y1,y:(rh)-
 		break;
 		}
-	case 1939: { // x:(r),x1 y1,y:(rh)
+	case 1939: { // x:(r)+,x1 y1,y:(rh)+
 		break;
 		}
-	case 1940: { // x:(r),x1 a,y:(rh)+n
+	case 1940: { // x:(r)+,x1 a,y:(rh)
 		break;
 		}
-	case 1941: { // x:(r),x1 a,y:(rh)-
+	case 1941: { // x:(r)+,x1 a,y:(rh)+n
 		break;
 		}
-	case 1942: { // x:(r),x1 a,y:(rh)+
+	case 1942: { // x:(r)+,x1 a,y:(rh)-
 		break;
 		}
-	case 1943: { // x:(r),x1 a,y:(rh)
+	case 1943: { // x:(r)+,x1 a,y:(rh)+
 		break;
 		}
-	case 1944: { // x:(r),x1 b,y:(rh)+n
+	case 1944: { // x:(r)+,x1 b,y:(rh)
 		break;
 		}
-	case 1945: { // x:(r),x1 b,y:(rh)-
+	case 1945: { // x:(r)+,x1 b,y:(rh)+n
 		break;
 		}
-	case 1946: { // x:(r),x1 b,y:(rh)+
+	case 1946: { // x:(r)+,x1 b,y:(rh)-
 		break;
 		}
-	case 1947: { // x:(r),x1 b,y:(rh)
+	case 1947: { // x:(r)+,x1 b,y:(rh)+
 		break;
 		}
-	case 1948: { // x:(r),a y0,y:(rh)+n
+	case 1948: { // x:(r)+,a y0,y:(rh)
 		break;
 		}
-	case 1949: { // x:(r),a y0,y:(rh)-
+	case 1949: { // x:(r)+,a y0,y:(rh)+n
 		break;
 		}
-	case 1950: { // x:(r),a y0,y:(rh)+
+	case 1950: { // x:(r)+,a y0,y:(rh)-
 		break;
 		}
-	case 1951: { // x:(r),a y0,y:(rh)
+	case 1951: { // x:(r)+,a y0,y:(rh)+
 		break;
 		}
-	case 1952: { // x:(r),a y1,y:(rh)+n
+	case 1952: { // x:(r)+,a y1,y:(rh)
 		break;
 		}
-	case 1953: { // x:(r),a y1,y:(rh)-
+	case 1953: { // x:(r)+,a y1,y:(rh)+n
 		break;
 		}
-	case 1954: { // x:(r),a y1,y:(rh)+
+	case 1954: { // x:(r)+,a y1,y:(rh)-
 		break;
 		}
-	case 1955: { // x:(r),a y1,y:(rh)
+	case 1955: { // x:(r)+,a y1,y:(rh)+
 		break;
 		}
-	case 1956: { // x:(r),a a,y:(rh)+n
+	case 1956: { // x:(r)+,a a,y:(rh)
 		break;
 		}
-	case 1957: { // x:(r),a a,y:(rh)-
+	case 1957: { // x:(r)+,a a,y:(rh)+n
 		break;
 		}
-	case 1958: { // x:(r),a a,y:(rh)+
+	case 1958: { // x:(r)+,a a,y:(rh)-
 		break;
 		}
-	case 1959: { // x:(r),a a,y:(rh)
+	case 1959: { // x:(r)+,a a,y:(rh)+
 		break;
 		}
-	case 1960: { // x:(r),a b,y:(rh)+n
+	case 1960: { // x:(r)+,a b,y:(rh)
 		break;
 		}
-	case 1961: { // x:(r),a b,y:(rh)-
+	case 1961: { // x:(r)+,a b,y:(rh)+n
 		break;
 		}
-	case 1962: { // x:(r),a b,y:(rh)+
+	case 1962: { // x:(r)+,a b,y:(rh)-
 		break;
 		}
-	case 1963: { // x:(r),a b,y:(rh)
+	case 1963: { // x:(r)+,a b,y:(rh)+
 		break;
 		}
-	case 1964: { // x:(r),b y0,y:(rh)+n
+	case 1964: { // x:(r)+,b y0,y:(rh)
 		break;
 		}
-	case 1965: { // x:(r),b y0,y:(rh)-
+	case 1965: { // x:(r)+,b y0,y:(rh)+n
 		break;
 		}
-	case 1966: { // x:(r),b y0,y:(rh)+
+	case 1966: { // x:(r)+,b y0,y:(rh)-
 		break;
 		}
-	case 1967: { // x:(r),b y0,y:(rh)
+	case 1967: { // x:(r)+,b y0,y:(rh)+
 		break;
 		}
-	case 1968: { // x:(r),b y1,y:(rh)+n
+	case 1968: { // x:(r)+,b y1,y:(rh)
 		break;
 		}
-	case 1969: { // x:(r),b y1,y:(rh)-
+	case 1969: { // x:(r)+,b y1,y:(rh)+n
 		break;
 		}
-	case 1970: { // x:(r),b y1,y:(rh)+
+	case 1970: { // x:(r)+,b y1,y:(rh)-
 		break;
 		}
-	case 1971: { // x:(r),b y1,y:(rh)
+	case 1971: { // x:(r)+,b y1,y:(rh)+
 		break;
 		}
-	case 1972: { // x:(r),b a,y:(rh)+n
+	case 1972: { // x:(r)+,b a,y:(rh)
 		break;
 		}
-	case 1973: { // x:(r),b a,y:(rh)-
+	case 1973: { // x:(r)+,b a,y:(rh)+n
 		break;
 		}
-	case 1974: { // x:(r),b a,y:(rh)+
+	case 1974: { // x:(r)+,b a,y:(rh)-
 		break;
 		}
-	case 1975: { // x:(r),b a,y:(rh)
+	case 1975: { // x:(r)+,b a,y:(rh)+
 		break;
 		}
-	case 1976: { // x:(r),b b,y:(rh)+n
+	case 1976: { // x:(r)+,b b,y:(rh)
 		break;
 		}
-	case 1977: { // x:(r),b b,y:(rh)-
+	case 1977: { // x:(r)+,b b,y:(rh)+n
 		break;
 		}
-	case 1978: { // x:(r),b b,y:(rh)+
+	case 1978: { // x:(r)+,b b,y:(rh)-
 		break;
 		}
-	case 1979: { // x:(r),b b,y:(rh)
+	case 1979: { // x:(r)+,b b,y:(rh)+
 		break;
 		}
-	case 1980: { // x0,x:(r)+n y:(rh)+n,y0
+	case 1980: { // x0,x:(r) y:(rh),y0
 		break;
 		}
-	case 1981: { // x0,x:(r)+n y:(rh)-,y0
+	case 1981: { // x0,x:(r) y:(rh)+n,y0
 		break;
 		}
-	case 1982: { // x0,x:(r)+n y:(rh)+,y0
+	case 1982: { // x0,x:(r) y:(rh)-,y0
 		break;
 		}
-	case 1983: { // x0,x:(r)+n y:(rh),y0
+	case 1983: { // x0,x:(r) y:(rh)+,y0
 		break;
 		}
-	case 1984: { // x0,x:(r)+n y:(rh)+n,y1
+	case 1984: { // x0,x:(r) y:(rh),y1
 		break;
 		}
-	case 1985: { // x0,x:(r)+n y:(rh)-,y1
+	case 1985: { // x0,x:(r) y:(rh)+n,y1
 		break;
 		}
-	case 1986: { // x0,x:(r)+n y:(rh)+,y1
+	case 1986: { // x0,x:(r) y:(rh)-,y1
 		break;
 		}
-	case 1987: { // x0,x:(r)+n y:(rh),y1
+	case 1987: { // x0,x:(r) y:(rh)+,y1
 		break;
 		}
-	case 1988: { // x0,x:(r)+n y:(rh)+n,a
+	case 1988: { // x0,x:(r) y:(rh),a
 		break;
 		}
-	case 1989: { // x0,x:(r)+n y:(rh)-,a
+	case 1989: { // x0,x:(r) y:(rh)+n,a
 		break;
 		}
-	case 1990: { // x0,x:(r)+n y:(rh)+,a
+	case 1990: { // x0,x:(r) y:(rh)-,a
 		break;
 		}
-	case 1991: { // x0,x:(r)+n y:(rh),a
+	case 1991: { // x0,x:(r) y:(rh)+,a
 		break;
 		}
-	case 1992: { // x0,x:(r)+n y:(rh)+n,b
+	case 1992: { // x0,x:(r) y:(rh),b
 		break;
 		}
-	case 1993: { // x0,x:(r)+n y:(rh)-,b
+	case 1993: { // x0,x:(r) y:(rh)+n,b
 		break;
 		}
-	case 1994: { // x0,x:(r)+n y:(rh)+,b
+	case 1994: { // x0,x:(r) y:(rh)-,b
 		break;
 		}
-	case 1995: { // x0,x:(r)+n y:(rh),b
+	case 1995: { // x0,x:(r) y:(rh)+,b
 		break;
 		}
-	case 1996: { // x1,x:(r)+n y:(rh)+n,y0
+	case 1996: { // x1,x:(r) y:(rh),y0
 		break;
 		}
-	case 1997: { // x1,x:(r)+n y:(rh)-,y0
+	case 1997: { // x1,x:(r) y:(rh)+n,y0
 		break;
 		}
-	case 1998: { // x1,x:(r)+n y:(rh)+,y0
+	case 1998: { // x1,x:(r) y:(rh)-,y0
 		break;
 		}
-	case 1999: { // x1,x:(r)+n y:(rh),y0
+	case 1999: { // x1,x:(r) y:(rh)+,y0
 		break;
 		}
-	case 2000: { // x1,x:(r)+n y:(rh)+n,y1
+	case 2000: { // x1,x:(r) y:(rh),y1
 		break;
 		}
-	case 2001: { // x1,x:(r)+n y:(rh)-,y1
+	case 2001: { // x1,x:(r) y:(rh)+n,y1
 		break;
 		}
-	case 2002: { // x1,x:(r)+n y:(rh)+,y1
+	case 2002: { // x1,x:(r) y:(rh)-,y1
 		break;
 		}
-	case 2003: { // x1,x:(r)+n y:(rh),y1
+	case 2003: { // x1,x:(r) y:(rh)+,y1
 		break;
 		}
-	case 2004: { // x1,x:(r)+n y:(rh)+n,a
+	case 2004: { // x1,x:(r) y:(rh),a
 		break;
 		}
-	case 2005: { // x1,x:(r)+n y:(rh)-,a
+	case 2005: { // x1,x:(r) y:(rh)+n,a
 		break;
 		}
-	case 2006: { // x1,x:(r)+n y:(rh)+,a
+	case 2006: { // x1,x:(r) y:(rh)-,a
 		break;
 		}
-	case 2007: { // x1,x:(r)+n y:(rh),a
+	case 2007: { // x1,x:(r) y:(rh)+,a
 		break;
 		}
-	case 2008: { // x1,x:(r)+n y:(rh)+n,b
+	case 2008: { // x1,x:(r) y:(rh),b
 		break;
 		}
-	case 2009: { // x1,x:(r)+n y:(rh)-,b
+	case 2009: { // x1,x:(r) y:(rh)+n,b
 		break;
 		}
-	case 2010: { // x1,x:(r)+n y:(rh)+,b
+	case 2010: { // x1,x:(r) y:(rh)-,b
 		break;
 		}
-	case 2011: { // x1,x:(r)+n y:(rh),b
+	case 2011: { // x1,x:(r) y:(rh)+,b
 		break;
 		}
-	case 2012: { // a,x:(r)+n y:(rh)+n,y0
+	case 2012: { // a,x:(r) y:(rh),y0
 		break;
 		}
-	case 2013: { // a,x:(r)+n y:(rh)-,y0
+	case 2013: { // a,x:(r) y:(rh)+n,y0
 		break;
 		}
-	case 2014: { // a,x:(r)+n y:(rh)+,y0
+	case 2014: { // a,x:(r) y:(rh)-,y0
 		break;
 		}
-	case 2015: { // a,x:(r)+n y:(rh),y0
+	case 2015: { // a,x:(r) y:(rh)+,y0
 		break;
 		}
-	case 2016: { // a,x:(r)+n y:(rh)+n,y1
+	case 2016: { // a,x:(r) y:(rh),y1
 		break;
 		}
-	case 2017: { // a,x:(r)+n y:(rh)-,y1
+	case 2017: { // a,x:(r) y:(rh)+n,y1
 		break;
 		}
-	case 2018: { // a,x:(r)+n y:(rh)+,y1
+	case 2018: { // a,x:(r) y:(rh)-,y1
 		break;
 		}
-	case 2019: { // a,x:(r)+n y:(rh),y1
+	case 2019: { // a,x:(r) y:(rh)+,y1
 		break;
 		}
-	case 2020: { // a,x:(r)+n y:(rh)+n,a
+	case 2020: { // a,x:(r) y:(rh),a
 		break;
 		}
-	case 2021: { // a,x:(r)+n y:(rh)-,a
+	case 2021: { // a,x:(r) y:(rh)+n,a
 		break;
 		}
-	case 2022: { // a,x:(r)+n y:(rh)+,a
+	case 2022: { // a,x:(r) y:(rh)-,a
 		break;
 		}
-	case 2023: { // a,x:(r)+n y:(rh),a
+	case 2023: { // a,x:(r) y:(rh)+,a
 		break;
 		}
-	case 2024: { // a,x:(r)+n y:(rh)+n,b
+	case 2024: { // a,x:(r) y:(rh),b
 		break;
 		}
-	case 2025: { // a,x:(r)+n y:(rh)-,b
+	case 2025: { // a,x:(r) y:(rh)+n,b
 		break;
 		}
-	case 2026: { // a,x:(r)+n y:(rh)+,b
+	case 2026: { // a,x:(r) y:(rh)-,b
 		break;
 		}
-	case 2027: { // a,x:(r)+n y:(rh),b
+	case 2027: { // a,x:(r) y:(rh)+,b
 		break;
 		}
-	case 2028: { // b,x:(r)+n y:(rh)+n,y0
+	case 2028: { // b,x:(r) y:(rh),y0
 		break;
 		}
-	case 2029: { // b,x:(r)+n y:(rh)-,y0
+	case 2029: { // b,x:(r) y:(rh)+n,y0
 		break;
 		}
-	case 2030: { // b,x:(r)+n y:(rh)+,y0
+	case 2030: { // b,x:(r) y:(rh)-,y0
 		break;
 		}
-	case 2031: { // b,x:(r)+n y:(rh),y0
+	case 2031: { // b,x:(r) y:(rh)+,y0
 		break;
 		}
-	case 2032: { // b,x:(r)+n y:(rh)+n,y1
+	case 2032: { // b,x:(r) y:(rh),y1
 		break;
 		}
-	case 2033: { // b,x:(r)+n y:(rh)-,y1
+	case 2033: { // b,x:(r) y:(rh)+n,y1
 		break;
 		}
-	case 2034: { // b,x:(r)+n y:(rh)+,y1
+	case 2034: { // b,x:(r) y:(rh)-,y1
 		break;
 		}
-	case 2035: { // b,x:(r)+n y:(rh),y1
+	case 2035: { // b,x:(r) y:(rh)+,y1
 		break;
 		}
-	case 2036: { // b,x:(r)+n y:(rh)+n,a
+	case 2036: { // b,x:(r) y:(rh),a
 		break;
 		}
-	case 2037: { // b,x:(r)+n y:(rh)-,a
+	case 2037: { // b,x:(r) y:(rh)+n,a
 		break;
 		}
-	case 2038: { // b,x:(r)+n y:(rh)+,a
+	case 2038: { // b,x:(r) y:(rh)-,a
 		break;
 		}
-	case 2039: { // b,x:(r)+n y:(rh),a
+	case 2039: { // b,x:(r) y:(rh)+,a
 		break;
 		}
-	case 2040: { // b,x:(r)+n y:(rh)+n,b
+	case 2040: { // b,x:(r) y:(rh),b
 		break;
 		}
-	case 2041: { // b,x:(r)+n y:(rh)-,b
+	case 2041: { // b,x:(r) y:(rh)+n,b
 		break;
 		}
-	case 2042: { // b,x:(r)+n y:(rh)+,b
+	case 2042: { // b,x:(r) y:(rh)-,b
 		break;
 		}
-	case 2043: { // b,x:(r)+n y:(rh),b
+	case 2043: { // b,x:(r) y:(rh)+,b
 		break;
 		}
-	case 2044: { // x0,x:(r)- y:(rh)+n,y0
+	case 2044: { // x0,x:(r)+n y:(rh),y0
 		break;
 		}
-	case 2045: { // x0,x:(r)- y:(rh)-,y0
+	case 2045: { // x0,x:(r)+n y:(rh)+n,y0
 		break;
 		}
-	case 2046: { // x0,x:(r)- y:(rh)+,y0
+	case 2046: { // x0,x:(r)+n y:(rh)-,y0
 		break;
 		}
-	case 2047: { // x0,x:(r)- y:(rh),y0
+	case 2047: { // x0,x:(r)+n y:(rh)+,y0
 		break;
 		}
-	case 2048: { // x0,x:(r)- y:(rh)+n,y1
+	case 2048: { // x0,x:(r)+n y:(rh),y1
 		break;
 		}
-	case 2049: { // x0,x:(r)- y:(rh)-,y1
+	case 2049: { // x0,x:(r)+n y:(rh)+n,y1
 		break;
 		}
-	case 2050: { // x0,x:(r)- y:(rh)+,y1
+	case 2050: { // x0,x:(r)+n y:(rh)-,y1
 		break;
 		}
-	case 2051: { // x0,x:(r)- y:(rh),y1
+	case 2051: { // x0,x:(r)+n y:(rh)+,y1
 		break;
 		}
-	case 2052: { // x0,x:(r)- y:(rh)+n,a
+	case 2052: { // x0,x:(r)+n y:(rh),a
 		break;
 		}
-	case 2053: { // x0,x:(r)- y:(rh)-,a
+	case 2053: { // x0,x:(r)+n y:(rh)+n,a
 		break;
 		}
-	case 2054: { // x0,x:(r)- y:(rh)+,a
+	case 2054: { // x0,x:(r)+n y:(rh)-,a
 		break;
 		}
-	case 2055: { // x0,x:(r)- y:(rh),a
+	case 2055: { // x0,x:(r)+n y:(rh)+,a
 		break;
 		}
-	case 2056: { // x0,x:(r)- y:(rh)+n,b
+	case 2056: { // x0,x:(r)+n y:(rh),b
 		break;
 		}
-	case 2057: { // x0,x:(r)- y:(rh)-,b
+	case 2057: { // x0,x:(r)+n y:(rh)+n,b
 		break;
 		}
-	case 2058: { // x0,x:(r)- y:(rh)+,b
+	case 2058: { // x0,x:(r)+n y:(rh)-,b
 		break;
 		}
-	case 2059: { // x0,x:(r)- y:(rh),b
+	case 2059: { // x0,x:(r)+n y:(rh)+,b
 		break;
 		}
-	case 2060: { // x1,x:(r)- y:(rh)+n,y0
+	case 2060: { // x1,x:(r)+n y:(rh),y0
 		break;
 		}
-	case 2061: { // x1,x:(r)- y:(rh)-,y0
+	case 2061: { // x1,x:(r)+n y:(rh)+n,y0
 		break;
 		}
-	case 2062: { // x1,x:(r)- y:(rh)+,y0
+	case 2062: { // x1,x:(r)+n y:(rh)-,y0
 		break;
 		}
-	case 2063: { // x1,x:(r)- y:(rh),y0
+	case 2063: { // x1,x:(r)+n y:(rh)+,y0
 		break;
 		}
-	case 2064: { // x1,x:(r)- y:(rh)+n,y1
+	case 2064: { // x1,x:(r)+n y:(rh),y1
 		break;
 		}
-	case 2065: { // x1,x:(r)- y:(rh)-,y1
+	case 2065: { // x1,x:(r)+n y:(rh)+n,y1
 		break;
 		}
-	case 2066: { // x1,x:(r)- y:(rh)+,y1
+	case 2066: { // x1,x:(r)+n y:(rh)-,y1
 		break;
 		}
-	case 2067: { // x1,x:(r)- y:(rh),y1
+	case 2067: { // x1,x:(r)+n y:(rh)+,y1
 		break;
 		}
-	case 2068: { // x1,x:(r)- y:(rh)+n,a
+	case 2068: { // x1,x:(r)+n y:(rh),a
 		break;
 		}
-	case 2069: { // x1,x:(r)- y:(rh)-,a
+	case 2069: { // x1,x:(r)+n y:(rh)+n,a
 		break;
 		}
-	case 2070: { // x1,x:(r)- y:(rh)+,a
+	case 2070: { // x1,x:(r)+n y:(rh)-,a
 		break;
 		}
-	case 2071: { // x1,x:(r)- y:(rh),a
+	case 2071: { // x1,x:(r)+n y:(rh)+,a
 		break;
 		}
-	case 2072: { // x1,x:(r)- y:(rh)+n,b
+	case 2072: { // x1,x:(r)+n y:(rh),b
 		break;
 		}
-	case 2073: { // x1,x:(r)- y:(rh)-,b
+	case 2073: { // x1,x:(r)+n y:(rh)+n,b
 		break;
 		}
-	case 2074: { // x1,x:(r)- y:(rh)+,b
+	case 2074: { // x1,x:(r)+n y:(rh)-,b
 		break;
 		}
-	case 2075: { // x1,x:(r)- y:(rh),b
+	case 2075: { // x1,x:(r)+n y:(rh)+,b
 		break;
 		}
-	case 2076: { // a,x:(r)- y:(rh)+n,y0
+	case 2076: { // a,x:(r)+n y:(rh),y0
 		break;
 		}
-	case 2077: { // a,x:(r)- y:(rh)-,y0
+	case 2077: { // a,x:(r)+n y:(rh)+n,y0
 		break;
 		}
-	case 2078: { // a,x:(r)- y:(rh)+,y0
+	case 2078: { // a,x:(r)+n y:(rh)-,y0
 		break;
 		}
-	case 2079: { // a,x:(r)- y:(rh),y0
+	case 2079: { // a,x:(r)+n y:(rh)+,y0
 		break;
 		}
-	case 2080: { // a,x:(r)- y:(rh)+n,y1
+	case 2080: { // a,x:(r)+n y:(rh),y1
 		break;
 		}
-	case 2081: { // a,x:(r)- y:(rh)-,y1
+	case 2081: { // a,x:(r)+n y:(rh)+n,y1
 		break;
 		}
-	case 2082: { // a,x:(r)- y:(rh)+,y1
+	case 2082: { // a,x:(r)+n y:(rh)-,y1
 		break;
 		}
-	case 2083: { // a,x:(r)- y:(rh),y1
+	case 2083: { // a,x:(r)+n y:(rh)+,y1
 		break;
 		}
-	case 2084: { // a,x:(r)- y:(rh)+n,a
+	case 2084: { // a,x:(r)+n y:(rh),a
 		break;
 		}
-	case 2085: { // a,x:(r)- y:(rh)-,a
+	case 2085: { // a,x:(r)+n y:(rh)+n,a
 		break;
 		}
-	case 2086: { // a,x:(r)- y:(rh)+,a
+	case 2086: { // a,x:(r)+n y:(rh)-,a
 		break;
 		}
-	case 2087: { // a,x:(r)- y:(rh),a
+	case 2087: { // a,x:(r)+n y:(rh)+,a
 		break;
 		}
-	case 2088: { // a,x:(r)- y:(rh)+n,b
+	case 2088: { // a,x:(r)+n y:(rh),b
 		break;
 		}
-	case 2089: { // a,x:(r)- y:(rh)-,b
+	case 2089: { // a,x:(r)+n y:(rh)+n,b
 		break;
 		}
-	case 2090: { // a,x:(r)- y:(rh)+,b
+	case 2090: { // a,x:(r)+n y:(rh)-,b
 		break;
 		}
-	case 2091: { // a,x:(r)- y:(rh),b
+	case 2091: { // a,x:(r)+n y:(rh)+,b
 		break;
 		}
-	case 2092: { // b,x:(r)- y:(rh)+n,y0
+	case 2092: { // b,x:(r)+n y:(rh),y0
 		break;
 		}
-	case 2093: { // b,x:(r)- y:(rh)-,y0
+	case 2093: { // b,x:(r)+n y:(rh)+n,y0
 		break;
 		}
-	case 2094: { // b,x:(r)- y:(rh)+,y0
+	case 2094: { // b,x:(r)+n y:(rh)-,y0
 		break;
 		}
-	case 2095: { // b,x:(r)- y:(rh),y0
+	case 2095: { // b,x:(r)+n y:(rh)+,y0
 		break;
 		}
-	case 2096: { // b,x:(r)- y:(rh)+n,y1
+	case 2096: { // b,x:(r)+n y:(rh),y1
 		break;
 		}
-	case 2097: { // b,x:(r)- y:(rh)-,y1
+	case 2097: { // b,x:(r)+n y:(rh)+n,y1
 		break;
 		}
-	case 2098: { // b,x:(r)- y:(rh)+,y1
+	case 2098: { // b,x:(r)+n y:(rh)-,y1
 		break;
 		}
-	case 2099: { // b,x:(r)- y:(rh),y1
+	case 2099: { // b,x:(r)+n y:(rh)+,y1
 		break;
 		}
-	case 2100: { // b,x:(r)- y:(rh)+n,a
+	case 2100: { // b,x:(r)+n y:(rh),a
 		break;
 		}
-	case 2101: { // b,x:(r)- y:(rh)-,a
+	case 2101: { // b,x:(r)+n y:(rh)+n,a
 		break;
 		}
-	case 2102: { // b,x:(r)- y:(rh)+,a
+	case 2102: { // b,x:(r)+n y:(rh)-,a
 		break;
 		}
-	case 2103: { // b,x:(r)- y:(rh),a
+	case 2103: { // b,x:(r)+n y:(rh)+,a
 		break;
 		}
-	case 2104: { // b,x:(r)- y:(rh)+n,b
+	case 2104: { // b,x:(r)+n y:(rh),b
 		break;
 		}
-	case 2105: { // b,x:(r)- y:(rh)-,b
+	case 2105: { // b,x:(r)+n y:(rh)+n,b
 		break;
 		}
-	case 2106: { // b,x:(r)- y:(rh)+,b
+	case 2106: { // b,x:(r)+n y:(rh)-,b
 		break;
 		}
-	case 2107: { // b,x:(r)- y:(rh),b
+	case 2107: { // b,x:(r)+n y:(rh)+,b
 		break;
 		}
-	case 2108: { // x0,x:(r)+ y:(rh)+n,y0
+	case 2108: { // x0,x:(r)- y:(rh),y0
 		break;
 		}
-	case 2109: { // x0,x:(r)+ y:(rh)-,y0
+	case 2109: { // x0,x:(r)- y:(rh)+n,y0
 		break;
 		}
-	case 2110: { // x0,x:(r)+ y:(rh)+,y0
+	case 2110: { // x0,x:(r)- y:(rh)-,y0
 		break;
 		}
-	case 2111: { // x0,x:(r)+ y:(rh),y0
+	case 2111: { // x0,x:(r)- y:(rh)+,y0
 		break;
 		}
-	case 2112: { // x0,x:(r)+ y:(rh)+n,y1
+	case 2112: { // x0,x:(r)- y:(rh),y1
 		break;
 		}
-	case 2113: { // x0,x:(r)+ y:(rh)-,y1
+	case 2113: { // x0,x:(r)- y:(rh)+n,y1
 		break;
 		}
-	case 2114: { // x0,x:(r)+ y:(rh)+,y1
+	case 2114: { // x0,x:(r)- y:(rh)-,y1
 		break;
 		}
-	case 2115: { // x0,x:(r)+ y:(rh),y1
+	case 2115: { // x0,x:(r)- y:(rh)+,y1
 		break;
 		}
-	case 2116: { // x0,x:(r)+ y:(rh)+n,a
+	case 2116: { // x0,x:(r)- y:(rh),a
 		break;
 		}
-	case 2117: { // x0,x:(r)+ y:(rh)-,a
+	case 2117: { // x0,x:(r)- y:(rh)+n,a
 		break;
 		}
-	case 2118: { // x0,x:(r)+ y:(rh)+,a
+	case 2118: { // x0,x:(r)- y:(rh)-,a
 		break;
 		}
-	case 2119: { // x0,x:(r)+ y:(rh),a
+	case 2119: { // x0,x:(r)- y:(rh)+,a
 		break;
 		}
-	case 2120: { // x0,x:(r)+ y:(rh)+n,b
+	case 2120: { // x0,x:(r)- y:(rh),b
 		break;
 		}
-	case 2121: { // x0,x:(r)+ y:(rh)-,b
+	case 2121: { // x0,x:(r)- y:(rh)+n,b
 		break;
 		}
-	case 2122: { // x0,x:(r)+ y:(rh)+,b
+	case 2122: { // x0,x:(r)- y:(rh)-,b
 		break;
 		}
-	case 2123: { // x0,x:(r)+ y:(rh),b
+	case 2123: { // x0,x:(r)- y:(rh)+,b
 		break;
 		}
-	case 2124: { // x1,x:(r)+ y:(rh)+n,y0
+	case 2124: { // x1,x:(r)- y:(rh),y0
 		break;
 		}
-	case 2125: { // x1,x:(r)+ y:(rh)-,y0
+	case 2125: { // x1,x:(r)- y:(rh)+n,y0
 		break;
 		}
-	case 2126: { // x1,x:(r)+ y:(rh)+,y0
+	case 2126: { // x1,x:(r)- y:(rh)-,y0
 		break;
 		}
-	case 2127: { // x1,x:(r)+ y:(rh),y0
+	case 2127: { // x1,x:(r)- y:(rh)+,y0
 		break;
 		}
-	case 2128: { // x1,x:(r)+ y:(rh)+n,y1
+	case 2128: { // x1,x:(r)- y:(rh),y1
 		break;
 		}
-	case 2129: { // x1,x:(r)+ y:(rh)-,y1
+	case 2129: { // x1,x:(r)- y:(rh)+n,y1
 		break;
 		}
-	case 2130: { // x1,x:(r)+ y:(rh)+,y1
+	case 2130: { // x1,x:(r)- y:(rh)-,y1
 		break;
 		}
-	case 2131: { // x1,x:(r)+ y:(rh),y1
+	case 2131: { // x1,x:(r)- y:(rh)+,y1
 		break;
 		}
-	case 2132: { // x1,x:(r)+ y:(rh)+n,a
+	case 2132: { // x1,x:(r)- y:(rh),a
 		break;
 		}
-	case 2133: { // x1,x:(r)+ y:(rh)-,a
+	case 2133: { // x1,x:(r)- y:(rh)+n,a
 		break;
 		}
-	case 2134: { // x1,x:(r)+ y:(rh)+,a
+	case 2134: { // x1,x:(r)- y:(rh)-,a
 		break;
 		}
-	case 2135: { // x1,x:(r)+ y:(rh),a
+	case 2135: { // x1,x:(r)- y:(rh)+,a
 		break;
 		}
-	case 2136: { // x1,x:(r)+ y:(rh)+n,b
+	case 2136: { // x1,x:(r)- y:(rh),b
 		break;
 		}
-	case 2137: { // x1,x:(r)+ y:(rh)-,b
+	case 2137: { // x1,x:(r)- y:(rh)+n,b
 		break;
 		}
-	case 2138: { // x1,x:(r)+ y:(rh)+,b
+	case 2138: { // x1,x:(r)- y:(rh)-,b
 		break;
 		}
-	case 2139: { // x1,x:(r)+ y:(rh),b
+	case 2139: { // x1,x:(r)- y:(rh)+,b
 		break;
 		}
-	case 2140: { // a,x:(r)+ y:(rh)+n,y0
+	case 2140: { // a,x:(r)- y:(rh),y0
 		break;
 		}
-	case 2141: { // a,x:(r)+ y:(rh)-,y0
+	case 2141: { // a,x:(r)- y:(rh)+n,y0
 		break;
 		}
-	case 2142: { // a,x:(r)+ y:(rh)+,y0
+	case 2142: { // a,x:(r)- y:(rh)-,y0
 		break;
 		}
-	case 2143: { // a,x:(r)+ y:(rh),y0
+	case 2143: { // a,x:(r)- y:(rh)+,y0
 		break;
 		}
-	case 2144: { // a,x:(r)+ y:(rh)+n,y1
+	case 2144: { // a,x:(r)- y:(rh),y1
 		break;
 		}
-	case 2145: { // a,x:(r)+ y:(rh)-,y1
+	case 2145: { // a,x:(r)- y:(rh)+n,y1
 		break;
 		}
-	case 2146: { // a,x:(r)+ y:(rh)+,y1
+	case 2146: { // a,x:(r)- y:(rh)-,y1
 		break;
 		}
-	case 2147: { // a,x:(r)+ y:(rh),y1
+	case 2147: { // a,x:(r)- y:(rh)+,y1
 		break;
 		}
-	case 2148: { // a,x:(r)+ y:(rh)+n,a
+	case 2148: { // a,x:(r)- y:(rh),a
 		break;
 		}
-	case 2149: { // a,x:(r)+ y:(rh)-,a
+	case 2149: { // a,x:(r)- y:(rh)+n,a
 		break;
 		}
-	case 2150: { // a,x:(r)+ y:(rh)+,a
+	case 2150: { // a,x:(r)- y:(rh)-,a
 		break;
 		}
-	case 2151: { // a,x:(r)+ y:(rh),a
+	case 2151: { // a,x:(r)- y:(rh)+,a
 		break;
 		}
-	case 2152: { // a,x:(r)+ y:(rh)+n,b
+	case 2152: { // a,x:(r)- y:(rh),b
 		break;
 		}
-	case 2153: { // a,x:(r)+ y:(rh)-,b
+	case 2153: { // a,x:(r)- y:(rh)+n,b
 		break;
 		}
-	case 2154: { // a,x:(r)+ y:(rh)+,b
+	case 2154: { // a,x:(r)- y:(rh)-,b
 		break;
 		}
-	case 2155: { // a,x:(r)+ y:(rh),b
+	case 2155: { // a,x:(r)- y:(rh)+,b
 		break;
 		}
-	case 2156: { // b,x:(r)+ y:(rh)+n,y0
+	case 2156: { // b,x:(r)- y:(rh),y0
 		break;
 		}
-	case 2157: { // b,x:(r)+ y:(rh)-,y0
+	case 2157: { // b,x:(r)- y:(rh)+n,y0
 		break;
 		}
-	case 2158: { // b,x:(r)+ y:(rh)+,y0
+	case 2158: { // b,x:(r)- y:(rh)-,y0
 		break;
 		}
-	case 2159: { // b,x:(r)+ y:(rh),y0
+	case 2159: { // b,x:(r)- y:(rh)+,y0
 		break;
 		}
-	case 2160: { // b,x:(r)+ y:(rh)+n,y1
+	case 2160: { // b,x:(r)- y:(rh),y1
 		break;
 		}
-	case 2161: { // b,x:(r)+ y:(rh)-,y1
+	case 2161: { // b,x:(r)- y:(rh)+n,y1
 		break;
 		}
-	case 2162: { // b,x:(r)+ y:(rh)+,y1
+	case 2162: { // b,x:(r)- y:(rh)-,y1
 		break;
 		}
-	case 2163: { // b,x:(r)+ y:(rh),y1
+	case 2163: { // b,x:(r)- y:(rh)+,y1
 		break;
 		}
-	case 2164: { // b,x:(r)+ y:(rh)+n,a
+	case 2164: { // b,x:(r)- y:(rh),a
 		break;
 		}
-	case 2165: { // b,x:(r)+ y:(rh)-,a
+	case 2165: { // b,x:(r)- y:(rh)+n,a
 		break;
 		}
-	case 2166: { // b,x:(r)+ y:(rh)+,a
+	case 2166: { // b,x:(r)- y:(rh)-,a
 		break;
 		}
-	case 2167: { // b,x:(r)+ y:(rh),a
+	case 2167: { // b,x:(r)- y:(rh)+,a
 		break;
 		}
-	case 2168: { // b,x:(r)+ y:(rh)+n,b
+	case 2168: { // b,x:(r)- y:(rh),b
 		break;
 		}
-	case 2169: { // b,x:(r)+ y:(rh)-,b
+	case 2169: { // b,x:(r)- y:(rh)+n,b
 		break;
 		}
-	case 2170: { // b,x:(r)+ y:(rh)+,b
+	case 2170: { // b,x:(r)- y:(rh)-,b
 		break;
 		}
-	case 2171: { // b,x:(r)+ y:(rh),b
+	case 2171: { // b,x:(r)- y:(rh)+,b
 		break;
 		}
-	case 2172: { // x0,x:(r) y:(rh)+n,y0
+	case 2172: { // x0,x:(r)+ y:(rh),y0
 		break;
 		}
-	case 2173: { // x0,x:(r) y:(rh)-,y0
+	case 2173: { // x0,x:(r)+ y:(rh)+n,y0
 		break;
 		}
-	case 2174: { // x0,x:(r) y:(rh)+,y0
+	case 2174: { // x0,x:(r)+ y:(rh)-,y0
 		break;
 		}
-	case 2175: { // x0,x:(r) y:(rh),y0
+	case 2175: { // x0,x:(r)+ y:(rh)+,y0
 		break;
 		}
-	case 2176: { // x0,x:(r) y:(rh)+n,y1
+	case 2176: { // x0,x:(r)+ y:(rh),y1
 		break;
 		}
-	case 2177: { // x0,x:(r) y:(rh)-,y1
+	case 2177: { // x0,x:(r)+ y:(rh)+n,y1
 		break;
 		}
-	case 2178: { // x0,x:(r) y:(rh)+,y1
+	case 2178: { // x0,x:(r)+ y:(rh)-,y1
 		break;
 		}
-	case 2179: { // x0,x:(r) y:(rh),y1
+	case 2179: { // x0,x:(r)+ y:(rh)+,y1
 		break;
 		}
-	case 2180: { // x0,x:(r) y:(rh)+n,a
+	case 2180: { // x0,x:(r)+ y:(rh),a
 		break;
 		}
-	case 2181: { // x0,x:(r) y:(rh)-,a
+	case 2181: { // x0,x:(r)+ y:(rh)+n,a
 		break;
 		}
-	case 2182: { // x0,x:(r) y:(rh)+,a
+	case 2182: { // x0,x:(r)+ y:(rh)-,a
 		break;
 		}
-	case 2183: { // x0,x:(r) y:(rh),a
+	case 2183: { // x0,x:(r)+ y:(rh)+,a
 		break;
 		}
-	case 2184: { // x0,x:(r) y:(rh)+n,b
+	case 2184: { // x0,x:(r)+ y:(rh),b
 		break;
 		}
-	case 2185: { // x0,x:(r) y:(rh)-,b
+	case 2185: { // x0,x:(r)+ y:(rh)+n,b
 		break;
 		}
-	case 2186: { // x0,x:(r) y:(rh)+,b
+	case 2186: { // x0,x:(r)+ y:(rh)-,b
 		break;
 		}
-	case 2187: { // x0,x:(r) y:(rh),b
+	case 2187: { // x0,x:(r)+ y:(rh)+,b
 		break;
 		}
-	case 2188: { // x1,x:(r) y:(rh)+n,y0
+	case 2188: { // x1,x:(r)+ y:(rh),y0
 		break;
 		}
-	case 2189: { // x1,x:(r) y:(rh)-,y0
+	case 2189: { // x1,x:(r)+ y:(rh)+n,y0
 		break;
 		}
-	case 2190: { // x1,x:(r) y:(rh)+,y0
+	case 2190: { // x1,x:(r)+ y:(rh)-,y0
 		break;
 		}
-	case 2191: { // x1,x:(r) y:(rh),y0
+	case 2191: { // x1,x:(r)+ y:(rh)+,y0
 		break;
 		}
-	case 2192: { // x1,x:(r) y:(rh)+n,y1
+	case 2192: { // x1,x:(r)+ y:(rh),y1
 		break;
 		}
-	case 2193: { // x1,x:(r) y:(rh)-,y1
+	case 2193: { // x1,x:(r)+ y:(rh)+n,y1
 		break;
 		}
-	case 2194: { // x1,x:(r) y:(rh)+,y1
+	case 2194: { // x1,x:(r)+ y:(rh)-,y1
 		break;
 		}
-	case 2195: { // x1,x:(r) y:(rh),y1
+	case 2195: { // x1,x:(r)+ y:(rh)+,y1
 		break;
 		}
-	case 2196: { // x1,x:(r) y:(rh)+n,a
+	case 2196: { // x1,x:(r)+ y:(rh),a
 		break;
 		}
-	case 2197: { // x1,x:(r) y:(rh)-,a
+	case 2197: { // x1,x:(r)+ y:(rh)+n,a
 		break;
 		}
-	case 2198: { // x1,x:(r) y:(rh)+,a
+	case 2198: { // x1,x:(r)+ y:(rh)-,a
 		break;
 		}
-	case 2199: { // x1,x:(r) y:(rh),a
+	case 2199: { // x1,x:(r)+ y:(rh)+,a
 		break;
 		}
-	case 2200: { // x1,x:(r) y:(rh)+n,b
+	case 2200: { // x1,x:(r)+ y:(rh),b
 		break;
 		}
-	case 2201: { // x1,x:(r) y:(rh)-,b
+	case 2201: { // x1,x:(r)+ y:(rh)+n,b
 		break;
 		}
-	case 2202: { // x1,x:(r) y:(rh)+,b
+	case 2202: { // x1,x:(r)+ y:(rh)-,b
 		break;
 		}
-	case 2203: { // x1,x:(r) y:(rh),b
+	case 2203: { // x1,x:(r)+ y:(rh)+,b
 		break;
 		}
-	case 2204: { // a,x:(r) y:(rh)+n,y0
+	case 2204: { // a,x:(r)+ y:(rh),y0
 		break;
 		}
-	case 2205: { // a,x:(r) y:(rh)-,y0
+	case 2205: { // a,x:(r)+ y:(rh)+n,y0
 		break;
 		}
-	case 2206: { // a,x:(r) y:(rh)+,y0
+	case 2206: { // a,x:(r)+ y:(rh)-,y0
 		break;
 		}
-	case 2207: { // a,x:(r) y:(rh),y0
+	case 2207: { // a,x:(r)+ y:(rh)+,y0
 		break;
 		}
-	case 2208: { // a,x:(r) y:(rh)+n,y1
+	case 2208: { // a,x:(r)+ y:(rh),y1
 		break;
 		}
-	case 2209: { // a,x:(r) y:(rh)-,y1
+	case 2209: { // a,x:(r)+ y:(rh)+n,y1
 		break;
 		}
-	case 2210: { // a,x:(r) y:(rh)+,y1
+	case 2210: { // a,x:(r)+ y:(rh)-,y1
 		break;
 		}
-	case 2211: { // a,x:(r) y:(rh),y1
+	case 2211: { // a,x:(r)+ y:(rh)+,y1
 		break;
 		}
-	case 2212: { // a,x:(r) y:(rh)+n,a
+	case 2212: { // a,x:(r)+ y:(rh),a
 		break;
 		}
-	case 2213: { // a,x:(r) y:(rh)-,a
+	case 2213: { // a,x:(r)+ y:(rh)+n,a
 		break;
 		}
-	case 2214: { // a,x:(r) y:(rh)+,a
+	case 2214: { // a,x:(r)+ y:(rh)-,a
 		break;
 		}
-	case 2215: { // a,x:(r) y:(rh),a
+	case 2215: { // a,x:(r)+ y:(rh)+,a
 		break;
 		}
-	case 2216: { // a,x:(r) y:(rh)+n,b
+	case 2216: { // a,x:(r)+ y:(rh),b
 		break;
 		}
-	case 2217: { // a,x:(r) y:(rh)-,b
+	case 2217: { // a,x:(r)+ y:(rh)+n,b
 		break;
 		}
-	case 2218: { // a,x:(r) y:(rh)+,b
+	case 2218: { // a,x:(r)+ y:(rh)-,b
 		break;
 		}
-	case 2219: { // a,x:(r) y:(rh),b
+	case 2219: { // a,x:(r)+ y:(rh)+,b
 		break;
 		}
-	case 2220: { // b,x:(r) y:(rh)+n,y0
+	case 2220: { // b,x:(r)+ y:(rh),y0
 		break;
 		}
-	case 2221: { // b,x:(r) y:(rh)-,y0
+	case 2221: { // b,x:(r)+ y:(rh)+n,y0
 		break;
 		}
-	case 2222: { // b,x:(r) y:(rh)+,y0
+	case 2222: { // b,x:(r)+ y:(rh)-,y0
 		break;
 		}
-	case 2223: { // b,x:(r) y:(rh),y0
+	case 2223: { // b,x:(r)+ y:(rh)+,y0
 		break;
 		}
-	case 2224: { // b,x:(r) y:(rh)+n,y1
+	case 2224: { // b,x:(r)+ y:(rh),y1
 		break;
 		}
-	case 2225: { // b,x:(r) y:(rh)-,y1
+	case 2225: { // b,x:(r)+ y:(rh)+n,y1
 		break;
 		}
-	case 2226: { // b,x:(r) y:(rh)+,y1
+	case 2226: { // b,x:(r)+ y:(rh)-,y1
 		break;
 		}
-	case 2227: { // b,x:(r) y:(rh),y1
+	case 2227: { // b,x:(r)+ y:(rh)+,y1
 		break;
 		}
-	case 2228: { // b,x:(r) y:(rh)+n,a
+	case 2228: { // b,x:(r)+ y:(rh),a
 		break;
 		}
-	case 2229: { // b,x:(r) y:(rh)-,a
+	case 2229: { // b,x:(r)+ y:(rh)+n,a
 		break;
 		}
-	case 2230: { // b,x:(r) y:(rh)+,a
+	case 2230: { // b,x:(r)+ y:(rh)-,a
 		break;
 		}
-	case 2231: { // b,x:(r) y:(rh),a
+	case 2231: { // b,x:(r)+ y:(rh)+,a
 		break;
 		}
-	case 2232: { // b,x:(r) y:(rh)+n,b
+	case 2232: { // b,x:(r)+ y:(rh),b
 		break;
 		}
-	case 2233: { // b,x:(r) y:(rh)-,b
+	case 2233: { // b,x:(r)+ y:(rh)+n,b
 		break;
 		}
-	case 2234: { // b,x:(r) y:(rh)+,b
+	case 2234: { // b,x:(r)+ y:(rh)-,b
 		break;
 		}
-	case 2235: { // b,x:(r) y:(rh),b
+	case 2235: { // b,x:(r)+ y:(rh)+,b
 		break;
 		}
-	case 2236: { // x0,x:(r)+n y0,y:(rh)+n
+	case 2236: { // x0,x:(r) y0,y:(rh)
 		break;
 		}
-	case 2237: { // x0,x:(r)+n y0,y:(rh)-
+	case 2237: { // x0,x:(r) y0,y:(rh)+n
 		break;
 		}
-	case 2238: { // x0,x:(r)+n y0,y:(rh)+
+	case 2238: { // x0,x:(r) y0,y:(rh)-
 		break;
 		}
-	case 2239: { // x0,x:(r)+n y0,y:(rh)
+	case 2239: { // x0,x:(r) y0,y:(rh)+
 		break;
 		}
-	case 2240: { // x0,x:(r)+n y1,y:(rh)+n
+	case 2240: { // x0,x:(r) y1,y:(rh)
 		break;
 		}
-	case 2241: { // x0,x:(r)+n y1,y:(rh)-
+	case 2241: { // x0,x:(r) y1,y:(rh)+n
 		break;
 		}
-	case 2242: { // x0,x:(r)+n y1,y:(rh)+
+	case 2242: { // x0,x:(r) y1,y:(rh)-
 		break;
 		}
-	case 2243: { // x0,x:(r)+n y1,y:(rh)
+	case 2243: { // x0,x:(r) y1,y:(rh)+
 		break;
 		}
-	case 2244: { // x0,x:(r)+n a,y:(rh)+n
+	case 2244: { // x0,x:(r) a,y:(rh)
 		break;
 		}
-	case 2245: { // x0,x:(r)+n a,y:(rh)-
+	case 2245: { // x0,x:(r) a,y:(rh)+n
 		break;
 		}
-	case 2246: { // x0,x:(r)+n a,y:(rh)+
+	case 2246: { // x0,x:(r) a,y:(rh)-
 		break;
 		}
-	case 2247: { // x0,x:(r)+n a,y:(rh)
+	case 2247: { // x0,x:(r) a,y:(rh)+
 		break;
 		}
-	case 2248: { // x0,x:(r)+n b,y:(rh)+n
+	case 2248: { // x0,x:(r) b,y:(rh)
 		break;
 		}
-	case 2249: { // x0,x:(r)+n b,y:(rh)-
+	case 2249: { // x0,x:(r) b,y:(rh)+n
 		break;
 		}
-	case 2250: { // x0,x:(r)+n b,y:(rh)+
+	case 2250: { // x0,x:(r) b,y:(rh)-
 		break;
 		}
-	case 2251: { // x0,x:(r)+n b,y:(rh)
+	case 2251: { // x0,x:(r) b,y:(rh)+
 		break;
 		}
-	case 2252: { // x1,x:(r)+n y0,y:(rh)+n
+	case 2252: { // x1,x:(r) y0,y:(rh)
 		break;
 		}
-	case 2253: { // x1,x:(r)+n y0,y:(rh)-
+	case 2253: { // x1,x:(r) y0,y:(rh)+n
 		break;
 		}
-	case 2254: { // x1,x:(r)+n y0,y:(rh)+
+	case 2254: { // x1,x:(r) y0,y:(rh)-
 		break;
 		}
-	case 2255: { // x1,x:(r)+n y0,y:(rh)
+	case 2255: { // x1,x:(r) y0,y:(rh)+
 		break;
 		}
-	case 2256: { // x1,x:(r)+n y1,y:(rh)+n
+	case 2256: { // x1,x:(r) y1,y:(rh)
 		break;
 		}
-	case 2257: { // x1,x:(r)+n y1,y:(rh)-
+	case 2257: { // x1,x:(r) y1,y:(rh)+n
 		break;
 		}
-	case 2258: { // x1,x:(r)+n y1,y:(rh)+
+	case 2258: { // x1,x:(r) y1,y:(rh)-
 		break;
 		}
-	case 2259: { // x1,x:(r)+n y1,y:(rh)
+	case 2259: { // x1,x:(r) y1,y:(rh)+
 		break;
 		}
-	case 2260: { // x1,x:(r)+n a,y:(rh)+n
+	case 2260: { // x1,x:(r) a,y:(rh)
 		break;
 		}
-	case 2261: { // x1,x:(r)+n a,y:(rh)-
+	case 2261: { // x1,x:(r) a,y:(rh)+n
 		break;
 		}
-	case 2262: { // x1,x:(r)+n a,y:(rh)+
+	case 2262: { // x1,x:(r) a,y:(rh)-
 		break;
 		}
-	case 2263: { // x1,x:(r)+n a,y:(rh)
+	case 2263: { // x1,x:(r) a,y:(rh)+
 		break;
 		}
-	case 2264: { // x1,x:(r)+n b,y:(rh)+n
+	case 2264: { // x1,x:(r) b,y:(rh)
 		break;
 		}
-	case 2265: { // x1,x:(r)+n b,y:(rh)-
+	case 2265: { // x1,x:(r) b,y:(rh)+n
 		break;
 		}
-	case 2266: { // x1,x:(r)+n b,y:(rh)+
+	case 2266: { // x1,x:(r) b,y:(rh)-
 		break;
 		}
-	case 2267: { // x1,x:(r)+n b,y:(rh)
+	case 2267: { // x1,x:(r) b,y:(rh)+
 		break;
 		}
-	case 2268: { // a,x:(r)+n y0,y:(rh)+n
+	case 2268: { // a,x:(r) y0,y:(rh)
 		break;
 		}
-	case 2269: { // a,x:(r)+n y0,y:(rh)-
+	case 2269: { // a,x:(r) y0,y:(rh)+n
 		break;
 		}
-	case 2270: { // a,x:(r)+n y0,y:(rh)+
+	case 2270: { // a,x:(r) y0,y:(rh)-
 		break;
 		}
-	case 2271: { // a,x:(r)+n y0,y:(rh)
+	case 2271: { // a,x:(r) y0,y:(rh)+
 		break;
 		}
-	case 2272: { // a,x:(r)+n y1,y:(rh)+n
+	case 2272: { // a,x:(r) y1,y:(rh)
 		break;
 		}
-	case 2273: { // a,x:(r)+n y1,y:(rh)-
+	case 2273: { // a,x:(r) y1,y:(rh)+n
 		break;
 		}
-	case 2274: { // a,x:(r)+n y1,y:(rh)+
+	case 2274: { // a,x:(r) y1,y:(rh)-
 		break;
 		}
-	case 2275: { // a,x:(r)+n y1,y:(rh)
+	case 2275: { // a,x:(r) y1,y:(rh)+
 		break;
 		}
-	case 2276: { // a,x:(r)+n a,y:(rh)+n
+	case 2276: { // a,x:(r) a,y:(rh)
 		break;
 		}
-	case 2277: { // a,x:(r)+n a,y:(rh)-
+	case 2277: { // a,x:(r) a,y:(rh)+n
 		break;
 		}
-	case 2278: { // a,x:(r)+n a,y:(rh)+
+	case 2278: { // a,x:(r) a,y:(rh)-
 		break;
 		}
-	case 2279: { // a,x:(r)+n a,y:(rh)
+	case 2279: { // a,x:(r) a,y:(rh)+
 		break;
 		}
-	case 2280: { // a,x:(r)+n b,y:(rh)+n
+	case 2280: { // a,x:(r) b,y:(rh)
 		break;
 		}
-	case 2281: { // a,x:(r)+n b,y:(rh)-
+	case 2281: { // a,x:(r) b,y:(rh)+n
 		break;
 		}
-	case 2282: { // a,x:(r)+n b,y:(rh)+
+	case 2282: { // a,x:(r) b,y:(rh)-
 		break;
 		}
-	case 2283: { // a,x:(r)+n b,y:(rh)
+	case 2283: { // a,x:(r) b,y:(rh)+
 		break;
 		}
-	case 2284: { // b,x:(r)+n y0,y:(rh)+n
+	case 2284: { // b,x:(r) y0,y:(rh)
 		break;
 		}
-	case 2285: { // b,x:(r)+n y0,y:(rh)-
+	case 2285: { // b,x:(r) y0,y:(rh)+n
 		break;
 		}
-	case 2286: { // b,x:(r)+n y0,y:(rh)+
+	case 2286: { // b,x:(r) y0,y:(rh)-
 		break;
 		}
-	case 2287: { // b,x:(r)+n y0,y:(rh)
+	case 2287: { // b,x:(r) y0,y:(rh)+
 		break;
 		}
-	case 2288: { // b,x:(r)+n y1,y:(rh)+n
+	case 2288: { // b,x:(r) y1,y:(rh)
 		break;
 		}
-	case 2289: { // b,x:(r)+n y1,y:(rh)-
+	case 2289: { // b,x:(r) y1,y:(rh)+n
 		break;
 		}
-	case 2290: { // b,x:(r)+n y1,y:(rh)+
+	case 2290: { // b,x:(r) y1,y:(rh)-
 		break;
 		}
-	case 2291: { // b,x:(r)+n y1,y:(rh)
+	case 2291: { // b,x:(r) y1,y:(rh)+
 		break;
 		}
-	case 2292: { // b,x:(r)+n a,y:(rh)+n
+	case 2292: { // b,x:(r) a,y:(rh)
 		break;
 		}
-	case 2293: { // b,x:(r)+n a,y:(rh)-
+	case 2293: { // b,x:(r) a,y:(rh)+n
 		break;
 		}
-	case 2294: { // b,x:(r)+n a,y:(rh)+
+	case 2294: { // b,x:(r) a,y:(rh)-
 		break;
 		}
-	case 2295: { // b,x:(r)+n a,y:(rh)
+	case 2295: { // b,x:(r) a,y:(rh)+
 		break;
 		}
-	case 2296: { // b,x:(r)+n b,y:(rh)+n
+	case 2296: { // b,x:(r) b,y:(rh)
 		break;
 		}
-	case 2297: { // b,x:(r)+n b,y:(rh)-
+	case 2297: { // b,x:(r) b,y:(rh)+n
 		break;
 		}
-	case 2298: { // b,x:(r)+n b,y:(rh)+
+	case 2298: { // b,x:(r) b,y:(rh)-
 		break;
 		}
-	case 2299: { // b,x:(r)+n b,y:(rh)
+	case 2299: { // b,x:(r) b,y:(rh)+
 		break;
 		}
-	case 2300: { // x0,x:(r)- y0,y:(rh)+n
+	case 2300: { // x0,x:(r)+n y0,y:(rh)
 		break;
 		}
-	case 2301: { // x0,x:(r)- y0,y:(rh)-
+	case 2301: { // x0,x:(r)+n y0,y:(rh)+n
 		break;
 		}
-	case 2302: { // x0,x:(r)- y0,y:(rh)+
+	case 2302: { // x0,x:(r)+n y0,y:(rh)-
 		break;
 		}
-	case 2303: { // x0,x:(r)- y0,y:(rh)
+	case 2303: { // x0,x:(r)+n y0,y:(rh)+
 		break;
 		}
-	case 2304: { // x0,x:(r)- y1,y:(rh)+n
+	case 2304: { // x0,x:(r)+n y1,y:(rh)
 		break;
 		}
-	case 2305: { // x0,x:(r)- y1,y:(rh)-
+	case 2305: { // x0,x:(r)+n y1,y:(rh)+n
 		break;
 		}
-	case 2306: { // x0,x:(r)- y1,y:(rh)+
+	case 2306: { // x0,x:(r)+n y1,y:(rh)-
 		break;
 		}
-	case 2307: { // x0,x:(r)- y1,y:(rh)
+	case 2307: { // x0,x:(r)+n y1,y:(rh)+
 		break;
 		}
-	case 2308: { // x0,x:(r)- a,y:(rh)+n
+	case 2308: { // x0,x:(r)+n a,y:(rh)
 		break;
 		}
-	case 2309: { // x0,x:(r)- a,y:(rh)-
+	case 2309: { // x0,x:(r)+n a,y:(rh)+n
 		break;
 		}
-	case 2310: { // x0,x:(r)- a,y:(rh)+
+	case 2310: { // x0,x:(r)+n a,y:(rh)-
 		break;
 		}
-	case 2311: { // x0,x:(r)- a,y:(rh)
+	case 2311: { // x0,x:(r)+n a,y:(rh)+
 		break;
 		}
-	case 2312: { // x0,x:(r)- b,y:(rh)+n
+	case 2312: { // x0,x:(r)+n b,y:(rh)
 		break;
 		}
-	case 2313: { // x0,x:(r)- b,y:(rh)-
+	case 2313: { // x0,x:(r)+n b,y:(rh)+n
 		break;
 		}
-	case 2314: { // x0,x:(r)- b,y:(rh)+
+	case 2314: { // x0,x:(r)+n b,y:(rh)-
 		break;
 		}
-	case 2315: { // x0,x:(r)- b,y:(rh)
+	case 2315: { // x0,x:(r)+n b,y:(rh)+
 		break;
 		}
-	case 2316: { // x1,x:(r)- y0,y:(rh)+n
+	case 2316: { // x1,x:(r)+n y0,y:(rh)
 		break;
 		}
-	case 2317: { // x1,x:(r)- y0,y:(rh)-
+	case 2317: { // x1,x:(r)+n y0,y:(rh)+n
 		break;
 		}
-	case 2318: { // x1,x:(r)- y0,y:(rh)+
+	case 2318: { // x1,x:(r)+n y0,y:(rh)-
 		break;
 		}
-	case 2319: { // x1,x:(r)- y0,y:(rh)
+	case 2319: { // x1,x:(r)+n y0,y:(rh)+
 		break;
 		}
-	case 2320: { // x1,x:(r)- y1,y:(rh)+n
+	case 2320: { // x1,x:(r)+n y1,y:(rh)
 		break;
 		}
-	case 2321: { // x1,x:(r)- y1,y:(rh)-
+	case 2321: { // x1,x:(r)+n y1,y:(rh)+n
 		break;
 		}
-	case 2322: { // x1,x:(r)- y1,y:(rh)+
+	case 2322: { // x1,x:(r)+n y1,y:(rh)-
 		break;
 		}
-	case 2323: { // x1,x:(r)- y1,y:(rh)
+	case 2323: { // x1,x:(r)+n y1,y:(rh)+
 		break;
 		}
-	case 2324: { // x1,x:(r)- a,y:(rh)+n
+	case 2324: { // x1,x:(r)+n a,y:(rh)
 		break;
 		}
-	case 2325: { // x1,x:(r)- a,y:(rh)-
+	case 2325: { // x1,x:(r)+n a,y:(rh)+n
 		break;
 		}
-	case 2326: { // x1,x:(r)- a,y:(rh)+
+	case 2326: { // x1,x:(r)+n a,y:(rh)-
 		break;
 		}
-	case 2327: { // x1,x:(r)- a,y:(rh)
+	case 2327: { // x1,x:(r)+n a,y:(rh)+
 		break;
 		}
-	case 2328: { // x1,x:(r)- b,y:(rh)+n
+	case 2328: { // x1,x:(r)+n b,y:(rh)
 		break;
 		}
-	case 2329: { // x1,x:(r)- b,y:(rh)-
+	case 2329: { // x1,x:(r)+n b,y:(rh)+n
 		break;
 		}
-	case 2330: { // x1,x:(r)- b,y:(rh)+
+	case 2330: { // x1,x:(r)+n b,y:(rh)-
 		break;
 		}
-	case 2331: { // x1,x:(r)- b,y:(rh)
+	case 2331: { // x1,x:(r)+n b,y:(rh)+
 		break;
 		}
-	case 2332: { // a,x:(r)- y0,y:(rh)+n
+	case 2332: { // a,x:(r)+n y0,y:(rh)
 		break;
 		}
-	case 2333: { // a,x:(r)- y0,y:(rh)-
+	case 2333: { // a,x:(r)+n y0,y:(rh)+n
 		break;
 		}
-	case 2334: { // a,x:(r)- y0,y:(rh)+
+	case 2334: { // a,x:(r)+n y0,y:(rh)-
 		break;
 		}
-	case 2335: { // a,x:(r)- y0,y:(rh)
+	case 2335: { // a,x:(r)+n y0,y:(rh)+
 		break;
 		}
-	case 2336: { // a,x:(r)- y1,y:(rh)+n
+	case 2336: { // a,x:(r)+n y1,y:(rh)
 		break;
 		}
-	case 2337: { // a,x:(r)- y1,y:(rh)-
+	case 2337: { // a,x:(r)+n y1,y:(rh)+n
 		break;
 		}
-	case 2338: { // a,x:(r)- y1,y:(rh)+
+	case 2338: { // a,x:(r)+n y1,y:(rh)-
 		break;
 		}
-	case 2339: { // a,x:(r)- y1,y:(rh)
+	case 2339: { // a,x:(r)+n y1,y:(rh)+
 		break;
 		}
-	case 2340: { // a,x:(r)- a,y:(rh)+n
+	case 2340: { // a,x:(r)+n a,y:(rh)
 		break;
 		}
-	case 2341: { // a,x:(r)- a,y:(rh)-
+	case 2341: { // a,x:(r)+n a,y:(rh)+n
 		break;
 		}
-	case 2342: { // a,x:(r)- a,y:(rh)+
+	case 2342: { // a,x:(r)+n a,y:(rh)-
 		break;
 		}
-	case 2343: { // a,x:(r)- a,y:(rh)
+	case 2343: { // a,x:(r)+n a,y:(rh)+
 		break;
 		}
-	case 2344: { // a,x:(r)- b,y:(rh)+n
+	case 2344: { // a,x:(r)+n b,y:(rh)
 		break;
 		}
-	case 2345: { // a,x:(r)- b,y:(rh)-
+	case 2345: { // a,x:(r)+n b,y:(rh)+n
 		break;
 		}
-	case 2346: { // a,x:(r)- b,y:(rh)+
+	case 2346: { // a,x:(r)+n b,y:(rh)-
 		break;
 		}
-	case 2347: { // a,x:(r)- b,y:(rh)
+	case 2347: { // a,x:(r)+n b,y:(rh)+
 		break;
 		}
-	case 2348: { // b,x:(r)- y0,y:(rh)+n
+	case 2348: { // b,x:(r)+n y0,y:(rh)
 		break;
 		}
-	case 2349: { // b,x:(r)- y0,y:(rh)-
+	case 2349: { // b,x:(r)+n y0,y:(rh)+n
 		break;
 		}
-	case 2350: { // b,x:(r)- y0,y:(rh)+
+	case 2350: { // b,x:(r)+n y0,y:(rh)-
 		break;
 		}
-	case 2351: { // b,x:(r)- y0,y:(rh)
+	case 2351: { // b,x:(r)+n y0,y:(rh)+
 		break;
 		}
-	case 2352: { // b,x:(r)- y1,y:(rh)+n
+	case 2352: { // b,x:(r)+n y1,y:(rh)
 		break;
 		}
-	case 2353: { // b,x:(r)- y1,y:(rh)-
+	case 2353: { // b,x:(r)+n y1,y:(rh)+n
 		break;
 		}
-	case 2354: { // b,x:(r)- y1,y:(rh)+
+	case 2354: { // b,x:(r)+n y1,y:(rh)-
 		break;
 		}
-	case 2355: { // b,x:(r)- y1,y:(rh)
+	case 2355: { // b,x:(r)+n y1,y:(rh)+
 		break;
 		}
-	case 2356: { // b,x:(r)- a,y:(rh)+n
+	case 2356: { // b,x:(r)+n a,y:(rh)
 		break;
 		}
-	case 2357: { // b,x:(r)- a,y:(rh)-
+	case 2357: { // b,x:(r)+n a,y:(rh)+n
 		break;
 		}
-	case 2358: { // b,x:(r)- a,y:(rh)+
+	case 2358: { // b,x:(r)+n a,y:(rh)-
 		break;
 		}
-	case 2359: { // b,x:(r)- a,y:(rh)
+	case 2359: { // b,x:(r)+n a,y:(rh)+
 		break;
 		}
-	case 2360: { // b,x:(r)- b,y:(rh)+n
+	case 2360: { // b,x:(r)+n b,y:(rh)
 		break;
 		}
-	case 2361: { // b,x:(r)- b,y:(rh)-
+	case 2361: { // b,x:(r)+n b,y:(rh)+n
 		break;
 		}
-	case 2362: { // b,x:(r)- b,y:(rh)+
+	case 2362: { // b,x:(r)+n b,y:(rh)-
 		break;
 		}
-	case 2363: { // b,x:(r)- b,y:(rh)
+	case 2363: { // b,x:(r)+n b,y:(rh)+
 		break;
 		}
-	case 2364: { // x0,x:(r)+ y0,y:(rh)+n
+	case 2364: { // x0,x:(r)- y0,y:(rh)
 		break;
 		}
-	case 2365: { // x0,x:(r)+ y0,y:(rh)-
+	case 2365: { // x0,x:(r)- y0,y:(rh)+n
 		break;
 		}
-	case 2366: { // x0,x:(r)+ y0,y:(rh)+
+	case 2366: { // x0,x:(r)- y0,y:(rh)-
 		break;
 		}
-	case 2367: { // x0,x:(r)+ y0,y:(rh)
+	case 2367: { // x0,x:(r)- y0,y:(rh)+
 		break;
 		}
-	case 2368: { // x0,x:(r)+ y1,y:(rh)+n
+	case 2368: { // x0,x:(r)- y1,y:(rh)
 		break;
 		}
-	case 2369: { // x0,x:(r)+ y1,y:(rh)-
+	case 2369: { // x0,x:(r)- y1,y:(rh)+n
 		break;
 		}
-	case 2370: { // x0,x:(r)+ y1,y:(rh)+
+	case 2370: { // x0,x:(r)- y1,y:(rh)-
 		break;
 		}
-	case 2371: { // x0,x:(r)+ y1,y:(rh)
+	case 2371: { // x0,x:(r)- y1,y:(rh)+
 		break;
 		}
-	case 2372: { // x0,x:(r)+ a,y:(rh)+n
+	case 2372: { // x0,x:(r)- a,y:(rh)
 		break;
 		}
-	case 2373: { // x0,x:(r)+ a,y:(rh)-
+	case 2373: { // x0,x:(r)- a,y:(rh)+n
 		break;
 		}
-	case 2374: { // x0,x:(r)+ a,y:(rh)+
+	case 2374: { // x0,x:(r)- a,y:(rh)-
 		break;
 		}
-	case 2375: { // x0,x:(r)+ a,y:(rh)
+	case 2375: { // x0,x:(r)- a,y:(rh)+
 		break;
 		}
-	case 2376: { // x0,x:(r)+ b,y:(rh)+n
+	case 2376: { // x0,x:(r)- b,y:(rh)
 		break;
 		}
-	case 2377: { // x0,x:(r)+ b,y:(rh)-
+	case 2377: { // x0,x:(r)- b,y:(rh)+n
 		break;
 		}
-	case 2378: { // x0,x:(r)+ b,y:(rh)+
+	case 2378: { // x0,x:(r)- b,y:(rh)-
 		break;
 		}
-	case 2379: { // x0,x:(r)+ b,y:(rh)
+	case 2379: { // x0,x:(r)- b,y:(rh)+
 		break;
 		}
-	case 2380: { // x1,x:(r)+ y0,y:(rh)+n
+	case 2380: { // x1,x:(r)- y0,y:(rh)
 		break;
 		}
-	case 2381: { // x1,x:(r)+ y0,y:(rh)-
+	case 2381: { // x1,x:(r)- y0,y:(rh)+n
 		break;
 		}
-	case 2382: { // x1,x:(r)+ y0,y:(rh)+
+	case 2382: { // x1,x:(r)- y0,y:(rh)-
 		break;
 		}
-	case 2383: { // x1,x:(r)+ y0,y:(rh)
+	case 2383: { // x1,x:(r)- y0,y:(rh)+
 		break;
 		}
-	case 2384: { // x1,x:(r)+ y1,y:(rh)+n
+	case 2384: { // x1,x:(r)- y1,y:(rh)
 		break;
 		}
-	case 2385: { // x1,x:(r)+ y1,y:(rh)-
+	case 2385: { // x1,x:(r)- y1,y:(rh)+n
 		break;
 		}
-	case 2386: { // x1,x:(r)+ y1,y:(rh)+
+	case 2386: { // x1,x:(r)- y1,y:(rh)-
 		break;
 		}
-	case 2387: { // x1,x:(r)+ y1,y:(rh)
+	case 2387: { // x1,x:(r)- y1,y:(rh)+
 		break;
 		}
-	case 2388: { // x1,x:(r)+ a,y:(rh)+n
+	case 2388: { // x1,x:(r)- a,y:(rh)
 		break;
 		}
-	case 2389: { // x1,x:(r)+ a,y:(rh)-
+	case 2389: { // x1,x:(r)- a,y:(rh)+n
 		break;
 		}
-	case 2390: { // x1,x:(r)+ a,y:(rh)+
+	case 2390: { // x1,x:(r)- a,y:(rh)-
 		break;
 		}
-	case 2391: { // x1,x:(r)+ a,y:(rh)
+	case 2391: { // x1,x:(r)- a,y:(rh)+
 		break;
 		}
-	case 2392: { // x1,x:(r)+ b,y:(rh)+n
+	case 2392: { // x1,x:(r)- b,y:(rh)
 		break;
 		}
-	case 2393: { // x1,x:(r)+ b,y:(rh)-
+	case 2393: { // x1,x:(r)- b,y:(rh)+n
 		break;
 		}
-	case 2394: { // x1,x:(r)+ b,y:(rh)+
+	case 2394: { // x1,x:(r)- b,y:(rh)-
 		break;
 		}
-	case 2395: { // x1,x:(r)+ b,y:(rh)
+	case 2395: { // x1,x:(r)- b,y:(rh)+
 		break;
 		}
-	case 2396: { // a,x:(r)+ y0,y:(rh)+n
+	case 2396: { // a,x:(r)- y0,y:(rh)
 		break;
 		}
-	case 2397: { // a,x:(r)+ y0,y:(rh)-
+	case 2397: { // a,x:(r)- y0,y:(rh)+n
 		break;
 		}
-	case 2398: { // a,x:(r)+ y0,y:(rh)+
+	case 2398: { // a,x:(r)- y0,y:(rh)-
 		break;
 		}
-	case 2399: { // a,x:(r)+ y0,y:(rh)
+	case 2399: { // a,x:(r)- y0,y:(rh)+
 		break;
 		}
-	case 2400: { // a,x:(r)+ y1,y:(rh)+n
+	case 2400: { // a,x:(r)- y1,y:(rh)
 		break;
 		}
-	case 2401: { // a,x:(r)+ y1,y:(rh)-
+	case 2401: { // a,x:(r)- y1,y:(rh)+n
 		break;
 		}
-	case 2402: { // a,x:(r)+ y1,y:(rh)+
+	case 2402: { // a,x:(r)- y1,y:(rh)-
 		break;
 		}
-	case 2403: { // a,x:(r)+ y1,y:(rh)
+	case 2403: { // a,x:(r)- y1,y:(rh)+
 		break;
 		}
-	case 2404: { // a,x:(r)+ a,y:(rh)+n
+	case 2404: { // a,x:(r)- a,y:(rh)
 		break;
 		}
-	case 2405: { // a,x:(r)+ a,y:(rh)-
+	case 2405: { // a,x:(r)- a,y:(rh)+n
 		break;
 		}
-	case 2406: { // a,x:(r)+ a,y:(rh)+
+	case 2406: { // a,x:(r)- a,y:(rh)-
 		break;
 		}
-	case 2407: { // a,x:(r)+ a,y:(rh)
+	case 2407: { // a,x:(r)- a,y:(rh)+
 		break;
 		}
-	case 2408: { // a,x:(r)+ b,y:(rh)+n
+	case 2408: { // a,x:(r)- b,y:(rh)
 		break;
 		}
-	case 2409: { // a,x:(r)+ b,y:(rh)-
+	case 2409: { // a,x:(r)- b,y:(rh)+n
 		break;
 		}
-	case 2410: { // a,x:(r)+ b,y:(rh)+
+	case 2410: { // a,x:(r)- b,y:(rh)-
 		break;
 		}
-	case 2411: { // a,x:(r)+ b,y:(rh)
+	case 2411: { // a,x:(r)- b,y:(rh)+
 		break;
 		}
-	case 2412: { // b,x:(r)+ y0,y:(rh)+n
+	case 2412: { // b,x:(r)- y0,y:(rh)
 		break;
 		}
-	case 2413: { // b,x:(r)+ y0,y:(rh)-
+	case 2413: { // b,x:(r)- y0,y:(rh)+n
 		break;
 		}
-	case 2414: { // b,x:(r)+ y0,y:(rh)+
+	case 2414: { // b,x:(r)- y0,y:(rh)-
 		break;
 		}
-	case 2415: { // b,x:(r)+ y0,y:(rh)
+	case 2415: { // b,x:(r)- y0,y:(rh)+
 		break;
 		}
-	case 2416: { // b,x:(r)+ y1,y:(rh)+n
+	case 2416: { // b,x:(r)- y1,y:(rh)
 		break;
 		}
-	case 2417: { // b,x:(r)+ y1,y:(rh)-
+	case 2417: { // b,x:(r)- y1,y:(rh)+n
 		break;
 		}
-	case 2418: { // b,x:(r)+ y1,y:(rh)+
+	case 2418: { // b,x:(r)- y1,y:(rh)-
 		break;
 		}
-	case 2419: { // b,x:(r)+ y1,y:(rh)
+	case 2419: { // b,x:(r)- y1,y:(rh)+
 		break;
 		}
-	case 2420: { // b,x:(r)+ a,y:(rh)+n
+	case 2420: { // b,x:(r)- a,y:(rh)
 		break;
 		}
-	case 2421: { // b,x:(r)+ a,y:(rh)-
+	case 2421: { // b,x:(r)- a,y:(rh)+n
 		break;
 		}
-	case 2422: { // b,x:(r)+ a,y:(rh)+
+	case 2422: { // b,x:(r)- a,y:(rh)-
 		break;
 		}
-	case 2423: { // b,x:(r)+ a,y:(rh)
+	case 2423: { // b,x:(r)- a,y:(rh)+
 		break;
 		}
-	case 2424: { // b,x:(r)+ b,y:(rh)+n
+	case 2424: { // b,x:(r)- b,y:(rh)
 		break;
 		}
-	case 2425: { // b,x:(r)+ b,y:(rh)-
+	case 2425: { // b,x:(r)- b,y:(rh)+n
 		break;
 		}
-	case 2426: { // b,x:(r)+ b,y:(rh)+
+	case 2426: { // b,x:(r)- b,y:(rh)-
 		break;
 		}
-	case 2427: { // b,x:(r)+ b,y:(rh)
+	case 2427: { // b,x:(r)- b,y:(rh)+
 		break;
 		}
-	case 2428: { // x0,x:(r) y0,y:(rh)+n
+	case 2428: { // x0,x:(r)+ y0,y:(rh)
 		break;
 		}
-	case 2429: { // x0,x:(r) y0,y:(rh)-
+	case 2429: { // x0,x:(r)+ y0,y:(rh)+n
 		break;
 		}
-	case 2430: { // x0,x:(r) y0,y:(rh)+
+	case 2430: { // x0,x:(r)+ y0,y:(rh)-
 		break;
 		}
-	case 2431: { // x0,x:(r) y0,y:(rh)
+	case 2431: { // x0,x:(r)+ y0,y:(rh)+
 		break;
 		}
-	case 2432: { // x0,x:(r) y1,y:(rh)+n
+	case 2432: { // x0,x:(r)+ y1,y:(rh)
 		break;
 		}
-	case 2433: { // x0,x:(r) y1,y:(rh)-
+	case 2433: { // x0,x:(r)+ y1,y:(rh)+n
 		break;
 		}
-	case 2434: { // x0,x:(r) y1,y:(rh)+
+	case 2434: { // x0,x:(r)+ y1,y:(rh)-
 		break;
 		}
-	case 2435: { // x0,x:(r) y1,y:(rh)
+	case 2435: { // x0,x:(r)+ y1,y:(rh)+
 		break;
 		}
-	case 2436: { // x0,x:(r) a,y:(rh)+n
+	case 2436: { // x0,x:(r)+ a,y:(rh)
 		break;
 		}
-	case 2437: { // x0,x:(r) a,y:(rh)-
+	case 2437: { // x0,x:(r)+ a,y:(rh)+n
 		break;
 		}
-	case 2438: { // x0,x:(r) a,y:(rh)+
+	case 2438: { // x0,x:(r)+ a,y:(rh)-
 		break;
 		}
-	case 2439: { // x0,x:(r) a,y:(rh)
+	case 2439: { // x0,x:(r)+ a,y:(rh)+
 		break;
 		}
-	case 2440: { // x0,x:(r) b,y:(rh)+n
+	case 2440: { // x0,x:(r)+ b,y:(rh)
 		break;
 		}
-	case 2441: { // x0,x:(r) b,y:(rh)-
+	case 2441: { // x0,x:(r)+ b,y:(rh)+n
 		break;
 		}
-	case 2442: { // x0,x:(r) b,y:(rh)+
+	case 2442: { // x0,x:(r)+ b,y:(rh)-
 		break;
 		}
-	case 2443: { // x0,x:(r) b,y:(rh)
+	case 2443: { // x0,x:(r)+ b,y:(rh)+
 		break;
 		}
-	case 2444: { // x1,x:(r) y0,y:(rh)+n
+	case 2444: { // x1,x:(r)+ y0,y:(rh)
 		break;
 		}
-	case 2445: { // x1,x:(r) y0,y:(rh)-
+	case 2445: { // x1,x:(r)+ y0,y:(rh)+n
 		break;
 		}
-	case 2446: { // x1,x:(r) y0,y:(rh)+
+	case 2446: { // x1,x:(r)+ y0,y:(rh)-
 		break;
 		}
-	case 2447: { // x1,x:(r) y0,y:(rh)
+	case 2447: { // x1,x:(r)+ y0,y:(rh)+
 		break;
 		}
-	case 2448: { // x1,x:(r) y1,y:(rh)+n
+	case 2448: { // x1,x:(r)+ y1,y:(rh)
 		break;
 		}
-	case 2449: { // x1,x:(r) y1,y:(rh)-
+	case 2449: { // x1,x:(r)+ y1,y:(rh)+n
 		break;
 		}
-	case 2450: { // x1,x:(r) y1,y:(rh)+
+	case 2450: { // x1,x:(r)+ y1,y:(rh)-
 		break;
 		}
-	case 2451: { // x1,x:(r) y1,y:(rh)
+	case 2451: { // x1,x:(r)+ y1,y:(rh)+
 		break;
 		}
-	case 2452: { // x1,x:(r) a,y:(rh)+n
+	case 2452: { // x1,x:(r)+ a,y:(rh)
 		break;
 		}
-	case 2453: { // x1,x:(r) a,y:(rh)-
+	case 2453: { // x1,x:(r)+ a,y:(rh)+n
 		break;
 		}
-	case 2454: { // x1,x:(r) a,y:(rh)+
+	case 2454: { // x1,x:(r)+ a,y:(rh)-
 		break;
 		}
-	case 2455: { // x1,x:(r) a,y:(rh)
+	case 2455: { // x1,x:(r)+ a,y:(rh)+
 		break;
 		}
-	case 2456: { // x1,x:(r) b,y:(rh)+n
+	case 2456: { // x1,x:(r)+ b,y:(rh)
 		break;
 		}
-	case 2457: { // x1,x:(r) b,y:(rh)-
+	case 2457: { // x1,x:(r)+ b,y:(rh)+n
 		break;
 		}
-	case 2458: { // x1,x:(r) b,y:(rh)+
+	case 2458: { // x1,x:(r)+ b,y:(rh)-
 		break;
 		}
-	case 2459: { // x1,x:(r) b,y:(rh)
+	case 2459: { // x1,x:(r)+ b,y:(rh)+
 		break;
 		}
-	case 2460: { // a,x:(r) y0,y:(rh)+n
+	case 2460: { // a,x:(r)+ y0,y:(rh)
 		break;
 		}
-	case 2461: { // a,x:(r) y0,y:(rh)-
+	case 2461: { // a,x:(r)+ y0,y:(rh)+n
 		break;
 		}
-	case 2462: { // a,x:(r) y0,y:(rh)+
+	case 2462: { // a,x:(r)+ y0,y:(rh)-
 		break;
 		}
-	case 2463: { // a,x:(r) y0,y:(rh)
+	case 2463: { // a,x:(r)+ y0,y:(rh)+
 		break;
 		}
-	case 2464: { // a,x:(r) y1,y:(rh)+n
+	case 2464: { // a,x:(r)+ y1,y:(rh)
 		break;
 		}
-	case 2465: { // a,x:(r) y1,y:(rh)-
+	case 2465: { // a,x:(r)+ y1,y:(rh)+n
 		break;
 		}
-	case 2466: { // a,x:(r) y1,y:(rh)+
+	case 2466: { // a,x:(r)+ y1,y:(rh)-
 		break;
 		}
-	case 2467: { // a,x:(r) y1,y:(rh)
+	case 2467: { // a,x:(r)+ y1,y:(rh)+
 		break;
 		}
-	case 2468: { // a,x:(r) a,y:(rh)+n
+	case 2468: { // a,x:(r)+ a,y:(rh)
 		break;
 		}
-	case 2469: { // a,x:(r) a,y:(rh)-
+	case 2469: { // a,x:(r)+ a,y:(rh)+n
 		break;
 		}
-	case 2470: { // a,x:(r) a,y:(rh)+
+	case 2470: { // a,x:(r)+ a,y:(rh)-
 		break;
 		}
-	case 2471: { // a,x:(r) a,y:(rh)
+	case 2471: { // a,x:(r)+ a,y:(rh)+
 		break;
 		}
-	case 2472: { // a,x:(r) b,y:(rh)+n
+	case 2472: { // a,x:(r)+ b,y:(rh)
 		break;
 		}
-	case 2473: { // a,x:(r) b,y:(rh)-
+	case 2473: { // a,x:(r)+ b,y:(rh)+n
 		break;
 		}
-	case 2474: { // a,x:(r) b,y:(rh)+
+	case 2474: { // a,x:(r)+ b,y:(rh)-
 		break;
 		}
-	case 2475: { // a,x:(r) b,y:(rh)
+	case 2475: { // a,x:(r)+ b,y:(rh)+
 		break;
 		}
-	case 2476: { // b,x:(r) y0,y:(rh)+n
+	case 2476: { // b,x:(r)+ y0,y:(rh)
 		break;
 		}
-	case 2477: { // b,x:(r) y0,y:(rh)-
+	case 2477: { // b,x:(r)+ y0,y:(rh)+n
 		break;
 		}
-	case 2478: { // b,x:(r) y0,y:(rh)+
+	case 2478: { // b,x:(r)+ y0,y:(rh)-
 		break;
 		}
-	case 2479: { // b,x:(r) y0,y:(rh)
+	case 2479: { // b,x:(r)+ y0,y:(rh)+
 		break;
 		}
-	case 2480: { // b,x:(r) y1,y:(rh)+n
+	case 2480: { // b,x:(r)+ y1,y:(rh)
 		break;
 		}
-	case 2481: { // b,x:(r) y1,y:(rh)-
+	case 2481: { // b,x:(r)+ y1,y:(rh)+n
 		break;
 		}
-	case 2482: { // b,x:(r) y1,y:(rh)+
+	case 2482: { // b,x:(r)+ y1,y:(rh)-
 		break;
 		}
-	case 2483: { // b,x:(r) y1,y:(rh)
+	case 2483: { // b,x:(r)+ y1,y:(rh)+
 		break;
 		}
-	case 2484: { // b,x:(r) a,y:(rh)+n
+	case 2484: { // b,x:(r)+ a,y:(rh)
 		break;
 		}
-	case 2485: { // b,x:(r) a,y:(rh)-
+	case 2485: { // b,x:(r)+ a,y:(rh)+n
 		break;
 		}
-	case 2486: { // b,x:(r) a,y:(rh)+
+	case 2486: { // b,x:(r)+ a,y:(rh)-
 		break;
 		}
-	case 2487: { // b,x:(r) a,y:(rh)
+	case 2487: { // b,x:(r)+ a,y:(rh)+
 		break;
 		}
-	case 2488: { // b,x:(r) b,y:(rh)+n
+	case 2488: { // b,x:(r)+ b,y:(rh)
 		break;
 		}
-	case 2489: { // b,x:(r) b,y:(rh)-
+	case 2489: { // b,x:(r)+ b,y:(rh)+n
 		break;
 		}
-	case 2490: { // b,x:(r) b,y:(rh)+
+	case 2490: { // b,x:(r)+ b,y:(rh)-
 		break;
 		}
-	case 2491: { // b,x:(r) b,y:(rh)
+	case 2491: { // b,x:(r)+ b,y:(rh)+
 		break;
 		}
 	case 2492: { // ifcc

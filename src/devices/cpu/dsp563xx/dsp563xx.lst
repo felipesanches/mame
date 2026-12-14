@@ -476,7 +476,8 @@ c080.. x:eax,d1 y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) d1:tbrx(18) d2
 		else if (_mv_xmm == 3)
 			add_r(_mv_xr, 1);
 	}
-	int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+	// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+	int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 	u32 _mv_yea = get_r(_mv_yr);
 	{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -502,7 +503,8 @@ c080.. x:eax,d1 y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) d1:tbrx(18) d2
 		else if (_mv_xmm == 3)
 			add_r(_mv_xr, 1);
 	}
-	int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+	// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+	int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 	u32 _mv_yea = get_r(_mv_yr);
 	{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -528,7 +530,8 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 		else if (_mv_xmm == 3)
 			add_r(_mv_xr, 1);
 	}
-	int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+	// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+	int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 	u32 _mv_yea = get_r(_mv_yr);
 	{
 		int _mv_ymm = BIT(opcode, 20, 2);
@@ -554,7 +557,8 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 		else if (_mv_xmm == 3)
 			add_r(_mv_xr, 1);
 	}
-	int _mv_yr = _mv_xr >= 4 ? _mv_xr : _mv_xr + 4;
+	// Y uses the other register bank: rr selects R4-R7 when X uses R0-R3, and the reverse
+	int _mv_yr = BIT(opcode, 13, 2) + (_mv_xr >= 4 ? 0 : 4);
 	u32 _mv_yea = get_r(_mv_yr);
 	{
 		int _mv_ymm = BIT(opcode, 20, 2);
