@@ -20,6 +20,10 @@ public:
 
 	void map(address_map &map);
 
+	// HREQ/HTRQ and HACK/HRRQ pins, as levels (HPCR HRP selects the polarity)
+	auto hreq_callback() { return m_hreq_cb.bind(); }
+	auto hrrq_callback() { return m_hrrq_cb.bind(); }
+
 protected:
 	virtual void device_start() override ATTR_COLD;
 	virtual void device_reset() override ATTR_COLD;
@@ -49,6 +53,9 @@ private:
 		HSR_HTDE  = 0x02,
 		HSR_HRDF  = 0x01,
 
+		HPCR_HRP  = 0x4000,
+		HPCR_HEN  = 0x0040,
+		HPCR_HREN = 0x0010,
 	};
 
 	required_device<dsp563xx_device> m_cpu;
@@ -57,6 +64,11 @@ private:
 	u16 m_hcr, m_hpcr;
 	u8 m_hbar;
 	u8 m_icr, m_cvr, m_isr, m_ivr;
+	u8 m_hreq, m_hrrq;
+
+	devcb_write_line m_hreq_cb, m_hrrq_cb;
+
+	void update_hreq();
 
 	void hcr_w(u32 data);
 	u32 hcr_r();

@@ -49,6 +49,8 @@ public:
 	void mosi_w(int state) { m_shi->mosi_w(state); }
 	auto miso_callback()   { return m_miso_callback.bind(); }
 	auto hreq_callback()   { return m_hreq_callback.bind(); }
+	auto hi08_hreq_callback() { return m_hi08.lookup()->hreq_callback(); }
+	auto hi08_hrrq_callback() { return m_hi08.lookup()->hrrq_callback(); }
 
 	// from the interrupt controller: the highest pending request, or level -1 for none
 	void set_interrupt(int level, u8 vector) { m_irq_level = level; m_irq_vector = vector; }
