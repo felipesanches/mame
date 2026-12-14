@@ -15,7 +15,9 @@ dsp56362_device::dsp56362_device(const machine_config &mconfig, const char *tag,
 	dsp563xx_device(mconfig, DSP56362, tag, owner, clock,
 					address_map_constructor(FUNC(dsp56362_device::p_map), this),
 					address_map_constructor(FUNC(dsp56362_device::x_map), this),
-					address_map_constructor(FUNC(dsp56362_device::y_map), this))
+					address_map_constructor(FUNC(dsp56362_device::y_map), this)),
+	m_esai(*this, "esai"),
+	m_timers(*this, "timers")
 {
 }
 
@@ -40,6 +42,12 @@ int dsp56362_device::irq_level(u8 vector) const
 	return -1;
 }
 
+void dsp56362_device::irq_ack(u8 vector)
+{
+	if(vector >= 0x54 && vector <= 0x5e)
+		m_timers->irq_ack(vector);
+}
+
 u32 dsp56362_device::get_reset_vector() const
 {
 	return (m_omr & 15) == 0 ? 0xc00000 : (m_omr & 15) == 8 ? 0x008000 : 0xff0000;
@@ -57,6 +65,8 @@ const tiny_rom_entry *dsp56362_device::device_rom_region() const
 
 void dsp56362_device::device_add_mconfig(machine_config &config)
 {
+	DSP5636X_ESAI(config, m_esai);
+	DSP563XX_TIMERS(config, m_timers);
 	HI08(config, m_hi08);
 	m_hi08->hreq_callback().set(FUNC(dsp56362_device::do_hi08_hreq));
 	m_hi08->hrrq_callback().set(FUNC(dsp56362_device::do_hi08_hrrq));
@@ -75,8 +85,9 @@ void dsp56362_device::p_map(address_map &map)
 void dsp56362_device::x_map(address_map &map)
 {
 	map(0x000000, 0x0015ff).ram();
+	map(0xffff82, 0xffff8f).m(m_timers, FUNC(dsp563xx_timers_device::map));
 	map(0xffff90, 0xffff94).m(m_shi, FUNC(dsp5636x_shi_device::map));
-	map(0xffffb3, 0xffffb3).lr32(NAME([]() -> u32 { return 0x008000; })); // ESAI status
+	map(0xffffa0, 0xffffbf).m(m_esai, FUNC(dsp5636x_esai_device::map));
 	map(0xffffc2, 0xffffc7).m(m_hi08, FUNC(hi08_device::map));
 	map(0xfffffe, 0xfffffe).rw(FUNC(dsp56362_device::iprp_r), FUNC(dsp56362_device::iprp_w));
 	map(0xffffff, 0xffffff).rw(FUNC(dsp56362_device::iprc_r), FUNC(dsp56362_device::iprc_w));

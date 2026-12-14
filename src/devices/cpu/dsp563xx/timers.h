@@ -1,0 +1,71 @@
+// license:BSD-3-Clause
+// copyright-holders:Felipe Sanches
+
+// DSP 563xx triple timer module
+
+#ifndef MAME_CPU_DSP563XX_TIMERS_H
+#define MAME_CPU_DSP563XX_TIMERS_H
+
+#pragma once
+
+class dsp563xx_device;
+
+class dsp563xx_timers_device : public device_t
+{
+public:
+	dsp563xx_timers_device(const machine_config &mconfig, const char *tag, device_t *owner, u32 clock = 0);
+
+	// X:$ffff82-$ffff8f
+	void map(address_map &map);
+
+	// the DSP serviced one of the timer interrupts (vectors $54-$5e)
+	void irq_ack(u8 vector);
+
+protected:
+	virtual void device_start() override ATTR_COLD;
+	virtual void device_reset() override ATTR_COLD;
+
+private:
+	enum {
+		TCSR_TE   = 1 << 0,
+		TCSR_TOIE = 1 << 1,
+		TCSR_TCIE = 1 << 2,
+		TCSR_TRM  = 1 << 9,
+		TCSR_PCE  = 1 << 15,
+		TCSR_TOF  = 1 << 20,
+		TCSR_TCF  = 1 << 21,
+	};
+
+	struct timer {
+		u32 tcsr, tlr, tcpr;
+		u32 count;          // counter value at base
+		attotime base;      // time of the last update
+		emu_timer *event;
+	};
+
+	required_device<dsp563xx_device> m_cpu;
+	timer m_t[3];
+	u32 m_tplr;
+
+	attotime tick_period(int i) const;
+	bool running(int i) const;
+	u32 mode(int i) const { return (m_t[i].tcsr >> 4) & 15; }
+	void sync(int i);
+	void schedule(int i);
+	void update_irq(int i);
+	TIMER_CALLBACK_MEMBER(event);
+
+	template<int I> u32 tcsr_r();
+	template<int I> void tcsr_w(u32 data);
+	// write-only in the manuals; reads return the value written
+	template<int I> u32 tlr_r() { return m_t[I].tlr; }
+	template<int I> void tlr_w(u32 data);
+	template<int I> u32 tcpr_r() { return m_t[I].tcpr; }
+	template<int I> void tcpr_w(u32 data);
+	template<int I> u32 tcr_r();
+	void tplr_w(u32 data);
+};
+
+DECLARE_DEVICE_TYPE(DSP563XX_TIMERS, dsp563xx_timers_device)
+
+#endif // MAME_CPU_DSP563XX_TIMERS_H
