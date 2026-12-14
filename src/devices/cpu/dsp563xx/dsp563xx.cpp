@@ -193,7 +193,8 @@ void dsp563xx_device::execute_run()
 		if (kmove && (opcode & 0xffff00) == 0x200000 && t_ipar[opcode & 0xff])
 			kmove = 0;
 		u16 knpar = kmove || opcode >= 0x100000 ? 0 : t_npar[opcode];
-		u16 kipar = knpar ? 0 : t_ipar[opcode & 0xff];
+		// below $100000 there is no ALU field: an undefined opcode there executes nothing
+		u16 kipar = knpar || (!kmove && opcode < 0x100000) ? 0 : t_ipar[opcode & 0xff];
 		bool ex = BIT(t_move_ex[kmove >> 6], kmove & 0x3f) || BIT(t_npar_ex[knpar >> 6], knpar & 0x3f);
 		u32 exv;
 		if(ex) {
