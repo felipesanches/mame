@@ -75,6 +75,7 @@
 #include "cpu/dsp563xx/dsp56364.h"
 #include "cpu/mcs51/sab80c535.h"
 #include "machine/intelfsh.h"
+#include "sound/dac.h"
 #include "video/hd44780.h"
 #include "video/pwm.h"
 
@@ -107,6 +108,7 @@ public:
 		m_knob(*this, "knob_%u", 0U),
 		m_leds(*this, "leds"),
 		m_mdin(*this, "mdin"),
+		m_dac(*this, "dac%u", 0U),
 		m_scan(0),
 		m_an_select(0),
 		m_led_pattern(0),
@@ -138,6 +140,7 @@ private:
 	required_ioport_array<32> m_knob;
 	required_device<pwm_display_device> m_leds;
 	required_device<midi_port_device> m_mdin;
+	required_device_array<dac_16bit_r2r_twos_complement_device, 2> m_dac;
 
 	void prog_map(address_map &map) ATTR_COLD;
 	void data_map(address_map &map) ATTR_COLD;
@@ -155,6 +158,8 @@ private:
 	void p5_w(u8 data);
 
 	u8 p402_r();
+
+	void esai_tx_w(offs_t offset, u32 data);
 
 	void red_palette_init(palette_device &palette) ATTR_COLD;
 	void green_palette_init(palette_device &palette) ATTR_COLD;
@@ -232,6 +237,13 @@ void acvirus_state::p5_w(u8 data)
 	m_scan = data & 15;
 	m_leds->matrix(1 << m_scan, m_led_pattern);
 	// logerror("LED matrix: %d pattern: %02X\n", m_scan, m_led_pattern);
+}
+
+// Transmitter 0, slots 0 and 1; which slot is the left channel is not confirmed
+void acvirus_state::esai_tx_w(offs_t offset, u32 data)
+{
+	if (offset < 2)
+		m_dac[offset]->write(data >> 8);
 }
 
 void acvirus_state::prog_map(address_map &map)
@@ -323,6 +335,8 @@ void acvirus_state::virus_common(machine_config &config)
 	PWM_DISPLAY(config, m_leds).set_size(16, 8);
 
 	SPEAKER(config, "speaker", 2).front();
+	DAC_16BIT_R2R_TWOS_COMPLEMENT(config, m_dac[0]).add_route(ALL_OUTPUTS, "speaker", 1.0, 0);
+	DAC_16BIT_R2R_TWOS_COMPLEMENT(config, m_dac[1]).add_route(ALL_OUTPUTS, "speaker", 1.0, 1);
 }
 
 void acvirus_state::virusa(machine_config &config)
@@ -350,6 +364,7 @@ void acvirus_state::virusb(machine_config &config)
 
 	dsp56362_device &dsp(DSP56362(config, m_dsp, 108_MHz_XTAL));
 	dsp.set_esai_sckt_clock(3'000'000); // as on the C, not measured
+	dsp.esai_tx_callback().set(FUNC(acvirus_state::esai_tx_w));
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
@@ -372,6 +387,7 @@ void acvirus_state::virusc(machine_config &config)
 	// ESAI bit clock from outside: two 32-bit slots per frame at 46.875 kHz (3 MHz / 64),
 	// the sample rate other emulations of these firmwares use; not measured on hardware
 	dsp.set_esai_sckt_clock(3'000'000);
+	dsp.esai_tx_callback().set(FUNC(acvirus_state::esai_tx_w));
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::virusc_dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
