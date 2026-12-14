@@ -24,6 +24,22 @@ void dsp56362_device::device_start()
 	dsp563xx_device::device_start();
 }
 
+// IPRP: ESAI ESL1:0, SHI SHL1:0, HDI08 HDL1:0, DAX DAL1:0, timers TAL1:0
+int dsp56362_device::irq_level(u8 vector) const
+{
+	if(vector >= 0x28 && vector <= 0x2e)
+		return ipr_level(m_iprp, 6);
+	if(vector >= 0x30 && vector <= 0x3e)
+		return ipr_level(m_iprp, 0);
+	if(vector >= 0x40 && vector <= 0x4e)
+		return ipr_level(m_iprp, 2);
+	if(vector >= 0x54 && vector <= 0x5e)
+		return ipr_level(m_iprp, 8);
+	if(vector >= 0x60 && vector <= 0x66)
+		return ipr_level(m_iprp, 4);
+	return -1;
+}
+
 u32 dsp56362_device::get_reset_vector() const
 {
 	return (m_omr & 15) == 0 ? 0xc00000 : (m_omr & 15) == 8 ? 0x008000 : 0xff0000;
@@ -62,6 +78,8 @@ void dsp56362_device::x_map(address_map &map)
 	map(0xffff90, 0xffff94).m(m_shi, FUNC(dsp5636x_shi_device::map));
 	map(0xffffb3, 0xffffb3).lr32(NAME([]() -> u32 { return 0x008000; })); // ESAI status
 	map(0xffffc2, 0xffffc7).m(m_hi08, FUNC(hi08_device::map));
+	map(0xfffffe, 0xfffffe).rw(FUNC(dsp56362_device::iprp_r), FUNC(dsp56362_device::iprp_w));
+	map(0xffffff, 0xffffff).rw(FUNC(dsp56362_device::iprc_r), FUNC(dsp56362_device::iprc_w));
 }
 
 void dsp56362_device::y_map(address_map &map)

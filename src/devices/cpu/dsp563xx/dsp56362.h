@@ -21,6 +21,7 @@ protected:
 	virtual void device_add_mconfig(machine_config &config) override ATTR_COLD;
 
 	virtual u32 get_reset_vector() const override;
+	virtual int irq_level(u8 vector) const override;
 
 	void p_map(address_map &map);
 	void x_map(address_map &map);

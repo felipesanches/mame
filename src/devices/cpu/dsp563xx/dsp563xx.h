@@ -44,6 +44,15 @@ public:
 	auto hi08_hreq_callback() { return m_hi08_hreq_callback.bind(); }
 	auto hi08_hrrq_callback() { return m_hi08_hrrq_callback.bind(); }
 
+	// Interrupt request from an on-chip peripheral, by vector offset from VBA
+	// ($10-$fe, even); the request stays pending until serviced or withdrawn
+	void irq_set(u8 vector, bool state);
+
+	u32 iprc_r() { return m_iprc; }
+	void iprc_w(u32 data) { m_iprc = data & 0xffffff; }
+	u32 iprp_r() { return m_iprp; }
+	void iprp_w(u32 data) { m_iprp = data & 0xffffff; }
+
 protected:
 	enum {
 		CCR_C = 0x01,
@@ -92,6 +101,13 @@ protected:
 
 	virtual u32 get_reset_vector() const = 0;
 
+	// IPL (0-2) of a peripheral interrupt vector from IPRC/IPRP, or -1 when disabled
+	virtual int irq_level(u8 vector) const;
+	// a peripheral interrupt was accepted, for sources whose flag clears on service
+	virtual void irq_ack(u8 vector);
+	static int ipr_level(u32 ipr, int shift) { u32 v = (ipr >> shift) & 3; return v ? int(v) - 1 : -1; }
+	void irq_check();
+
 	void execute_ipar(u16 kipar);
 	void execute_pre_move(u16 kmove, u32 opcode, u32 exv);
 	void execute_post_move(u16 kmove, u32 opcode, u32 exv);
@@ -129,6 +145,11 @@ protected:
 	u8 m_sc, m_emr, m_mr, m_ccr, m_hard_omr;
 	u8 m_ifcc_ccr; // saved CCR for ifcc (restored in post-move)
 	bool m_skip;
+	u32 m_iprc, m_iprp;
+	u64 m_irq_pending[2];
+	u32 m_irq_return, m_irq_vector, m_irq_sp;
+	u8 m_irq_ipl;
+	bool m_irq_fast;
 	bool m_rep;
 	int m_icount;
 
