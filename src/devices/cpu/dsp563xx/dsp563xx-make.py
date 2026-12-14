@@ -459,8 +459,9 @@ Function("tbry", 1, ["single", ['y0', 'y1', 'a', 'b']])
 Function("xreg", 1, ["single", ['x0', 'x1']])
 Function("yreg", 1, ["single", ['y0', 'y1']])
 Function("lmr", 2, ["split", 2, ['a10', 'b10', 'x', 'y', 'a', 'b', 'ab', 'ba']])
-Function("xyeax", 1, ["single", ['(r)+n', '(r)-', '(r)+', '(r)']])
-Function("xyeay", 3, ["split-alt", 2, ['(rh)+n', '(rh)-', '(rh)+', '(rh)', '(rl)+n', '(rl)-', '(rl)+', '(rl)']])
+# X:Y move modes, MM/mm = 00 (Rn), 01 (Rn)+Nn, 10 (Rn)-, 11 (Rn)+ (family manual table 12-13)
+Function("xyeax", 1, ["single", ['(r)', '(r)+n', '(r)-', '(r)+']])
+Function("xyeay", 3, ["split-alt", 2, ['(rh)', '(rh)+n', '(rh)-', '(rh)+', '(rl)', '(rl)+n', '(rl)-', '(rl)+']])
 Function("ar", 1, ["single", ['r']])
 Function("exoff", 0, ["pass"])
 Function("eximm", 0, ["pass"])
@@ -725,15 +726,16 @@ class Source:
 
     def gen_xy_address(self, f, slot, islots):
         # The addresses of a dual X:Y move, decoded when the instruction runs: one handler serves every
-        # register and update mode.
+        # register and update mode.  Y's register is in the other bank than X's.
         sinfo = islots[slot]
         if sinfo.func.name == 'xyeax':
             rpos, rbits, mpos = sinfo.params[0], 3, sinfo.params[0] + 3
             print('\t\tint %s_r = BIT(opcode, %d, %d);' % (slot, rpos, rbits), file=f)
         else:
-            mpos = sinfo.params[0]
+            mpos, rpos, rbits = sinfo.params[0], sinfo.params[1], 2
             xslot = [s for s in islots if islots[s].func.name == 'xyeax'][0]
-            print('\t\tint %s_r = %s_r >= 4 ? %s_r : %s_r + 4;' % (slot, xslot, xslot, xslot), file=f)
+            print('\t\t// rr selects R4-R7 when X uses R0-R3, and the reverse', file=f)
+            print('\t\tint %s_r = BIT(opcode, %d, %d) + (%s_r >= 4 ? 0 : 4);' % (slot, rpos, rbits, xslot), file=f)
         print('\t\tu32 %s = get_r(%s_r);' % (slot, slot), file=f)
         print('\t\tswitch(BIT(opcode, %d, 2)) {' % mpos, file=f)
         print('\t\tcase 1: add_r(%s_r, m_n[%s_r]); break;' % (slot, slot), file=f)
