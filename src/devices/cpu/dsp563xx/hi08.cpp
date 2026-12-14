@@ -127,12 +127,16 @@ TIMER_CALLBACK_MEMBER(hi08_device::host_tx)
 	// TRDY = TXDE & !HRDF: the word is in HRX, so both are now false
 	m_isr &= ~(ISR_TXDE | ISR_TRDY);
 	update_hreq();
+	// the host polls TXDE next: run in step for a while, so that the DSP has read the word by then
+	machine().scheduler().perfect_quantum(attotime::from_usec(20));
 }
 
 TIMER_CALLBACK_MEMBER(hi08_device::host_rx)
 {
 	m_isr &= ~ISR_RXDF;
 	update_hreq();
+	// the host polls RXDF next: run in step for a while, so that the DSP has sent the next word by then
+	machine().scheduler().perfect_quantum(attotime::from_usec(20));
 }
 
 void hi08_device::write(offs_t offset, u8 data)
