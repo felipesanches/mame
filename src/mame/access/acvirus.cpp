@@ -164,7 +164,7 @@ private:
 
 	u8 p402_r();
 
-	void esai_tx_w(offs_t offset, u32 data);
+	void audio_w(offs_t offset, u32 data);
 
 	void red_palette_init(palette_device &palette) ATTR_COLD;
 	void green_palette_init(palette_device &palette) ATTR_COLD;
@@ -245,8 +245,8 @@ void acvirus_state::p5_w(u8 data)
 	// logerror("LED matrix: %d pattern: %02X\n", m_scan, m_led_pattern);
 }
 
-// Transmitter 0, slots 0 and 1; which slot is the left channel is not confirmed
-void acvirus_state::esai_tx_w(offs_t offset, u32 data)
+// ESAI (B, C) or ESSI0 (A) transmitter 0, slots 0 and 1; which slot is the left channel is not confirmed
+void acvirus_state::audio_w(offs_t offset, u32 data)
 {
 	if (offset < 2)
 		m_dac[offset]->write(data >> 8);
@@ -355,7 +355,10 @@ void acvirus_state::virusa(machine_config &config)
 
 	virus_common(config);
 
-	DSP56303(config, m_dsp, 66_MHz_XTAL);
+	dsp56303_device &dsp(DSP56303(config, m_dsp, 66_MHz_XTAL));
+	// ESSI0 bit clock from outside, as on the B and C; not measured
+	dsp.set_essi_sck_clock<0>(3'000'000);
+	dsp.essi_tx_callback<0>().set(FUNC(acvirus_state::audio_w));
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
@@ -374,7 +377,7 @@ void acvirus_state::virusb(machine_config &config)
 
 	dsp56362_device &dsp(DSP56362(config, m_dsp, 108_MHz_XTAL));
 	dsp.set_esai_sckt_clock(3'000'000); // as on the C, not measured
-	dsp.esai_tx_callback().set(FUNC(acvirus_state::esai_tx_w));
+	dsp.esai_tx_callback().set(FUNC(acvirus_state::audio_w));
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
@@ -397,7 +400,7 @@ void acvirus_state::virusc(machine_config &config)
 	// ESAI bit clock from outside: two 32-bit slots per frame at 46.875 kHz (3 MHz / 64),
 	// the sample rate other emulations of these firmwares use; not measured on hardware
 	dsp.set_esai_sckt_clock(3'000'000);
-	dsp.esai_tx_callback().set(FUNC(acvirus_state::esai_tx_w));
+	dsp.esai_tx_callback().set(FUNC(acvirus_state::audio_w));
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::virusc_dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
