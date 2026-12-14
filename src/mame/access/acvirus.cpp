@@ -442,6 +442,9 @@ void acvirus_state::virusb_common(machine_config &config)
 
 	dsp56362_device &dsp(DSP56362(config, m_dsp, 108'000'000));
 	dsp.set_esai_sckt_clock(3'000'000); // as on the C, not measured
+	// transmitter 0, slots 0 and 1; which slot is the left channel is not confirmed
+	dsp.add_route(0, "speaker", 1.0, 0);
+	dsp.add_route(1, "speaker", 1.0, 1);
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
@@ -463,6 +466,9 @@ void acvirus_state::virusc_common(machine_config &config)
 	// ESAI bit clock from outside: two 32-bit slots per frame at 46.875 kHz (3 MHz / 64),
 	// the sample rate other emulations of these firmwares use; not measured on hardware
 	dsp.set_esai_sckt_clock(3'000'000);
+	// transmitter 0, slots 0 and 1; which slot is the left channel is not confirmed
+	dsp.add_route(0, "speaker", 1.0, 0);
+	dsp.add_route(1, "speaker", 1.0, 1);
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::virusc_dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
