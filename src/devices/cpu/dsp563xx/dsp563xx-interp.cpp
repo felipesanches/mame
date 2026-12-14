@@ -12145,8 +12145,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1469: { // x:(r),x0 y:(rh)+n,y0
@@ -12173,8 +12173,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1470: { // x:(r),x0 y:(rh)-,y0
@@ -12201,8 +12201,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1471: { // x:(r),x0 y:(rh)+,y0
@@ -12229,8 +12229,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1472: { // x:(r),x0 y:(rh),y1
@@ -12257,8 +12257,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1473: { // x:(r),x0 y:(rh)+n,y1
@@ -12285,8 +12285,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1474: { // x:(r),x0 y:(rh)-,y1
@@ -12313,8 +12313,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1475: { // x:(r),x0 y:(rh)+,y1
@@ -12341,8 +12341,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1476: { // x:(r),x0 y:(rh),a
@@ -12369,8 +12369,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1477: { // x:(r),x0 y:(rh)+n,a
@@ -12397,8 +12397,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1478: { // x:(r),x0 y:(rh)-,a
@@ -12425,8 +12425,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1479: { // x:(r),x0 y:(rh)+,a
@@ -12453,8 +12453,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1480: { // x:(r),x0 y:(rh),b
@@ -12481,8 +12481,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1481: { // x:(r),x0 y:(rh)+n,b
@@ -12509,8 +12509,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1482: { // x:(r),x0 y:(rh)-,b
@@ -12537,8 +12537,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1483: { // x:(r),x0 y:(rh)+,b
@@ -12565,8 +12565,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1484: { // x:(r),x1 y:(rh),y0
@@ -12593,8 +12593,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1485: { // x:(r),x1 y:(rh)+n,y0
@@ -12621,8 +12621,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1486: { // x:(r),x1 y:(rh)-,y0
@@ -12649,8 +12649,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1487: { // x:(r),x1 y:(rh)+,y0
@@ -12677,8 +12677,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1488: { // x:(r),x1 y:(rh),y1
@@ -12705,8 +12705,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1489: { // x:(r),x1 y:(rh)+n,y1
@@ -12733,8 +12733,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1490: { // x:(r),x1 y:(rh)-,y1
@@ -12761,8 +12761,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1491: { // x:(r),x1 y:(rh)+,y1
@@ -12789,8 +12789,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1492: { // x:(r),x1 y:(rh),a
@@ -12817,8 +12817,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1493: { // x:(r),x1 y:(rh)+n,a
@@ -12845,8 +12845,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1494: { // x:(r),x1 y:(rh)-,a
@@ -12873,8 +12873,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1495: { // x:(r),x1 y:(rh)+,a
@@ -12901,8 +12901,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1496: { // x:(r),x1 y:(rh),b
@@ -12929,8 +12929,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1497: { // x:(r),x1 y:(rh)+n,b
@@ -12957,8 +12957,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1498: { // x:(r),x1 y:(rh)-,b
@@ -12985,8 +12985,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1499: { // x:(r),x1 y:(rh)+,b
@@ -13013,8 +13013,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1500: { // x:(r),a y:(rh),y0
@@ -13041,8 +13041,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1501: { // x:(r),a y:(rh)+n,y0
@@ -13069,8 +13069,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1502: { // x:(r),a y:(rh)-,y0
@@ -13097,8 +13097,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1503: { // x:(r),a y:(rh)+,y0
@@ -13125,8 +13125,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1504: { // x:(r),a y:(rh),y1
@@ -13153,8 +13153,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1505: { // x:(r),a y:(rh)+n,y1
@@ -13181,8 +13181,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1506: { // x:(r),a y:(rh)-,y1
@@ -13209,8 +13209,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1507: { // x:(r),a y:(rh)+,y1
@@ -13237,8 +13237,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1508: { // x:(r),a y:(rh),a
@@ -13265,8 +13265,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1509: { // x:(r),a y:(rh)+n,a
@@ -13293,8 +13293,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1510: { // x:(r),a y:(rh)-,a
@@ -13321,8 +13321,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1511: { // x:(r),a y:(rh)+,a
@@ -13349,8 +13349,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1512: { // x:(r),a y:(rh),b
@@ -13377,8 +13377,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1513: { // x:(r),a y:(rh)+n,b
@@ -13405,8 +13405,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1514: { // x:(r),a y:(rh)-,b
@@ -13433,8 +13433,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1515: { // x:(r),a y:(rh)+,b
@@ -13461,8 +13461,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1516: { // x:(r),b y:(rh),y0
@@ -13489,8 +13489,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1517: { // x:(r),b y:(rh)+n,y0
@@ -13517,8 +13517,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1518: { // x:(r),b y:(rh)-,y0
@@ -13545,8 +13545,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1519: { // x:(r),b y:(rh)+,y0
@@ -13573,8 +13573,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1520: { // x:(r),b y:(rh),y1
@@ -13601,8 +13601,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1521: { // x:(r),b y:(rh)+n,y1
@@ -13629,8 +13629,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1522: { // x:(r),b y:(rh)-,y1
@@ -13657,8 +13657,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1523: { // x:(r),b y:(rh)+,y1
@@ -13685,8 +13685,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1524: { // x:(r),b y:(rh),a
@@ -13713,8 +13713,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1525: { // x:(r),b y:(rh)+n,a
@@ -13741,8 +13741,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1526: { // x:(r),b y:(rh)-,a
@@ -13769,8 +13769,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1527: { // x:(r),b y:(rh)+,a
@@ -13797,8 +13797,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1528: { // x:(r),b y:(rh),b
@@ -13825,8 +13825,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1529: { // x:(r),b y:(rh)+n,b
@@ -13853,8 +13853,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1530: { // x:(r),b y:(rh)-,b
@@ -13881,8 +13881,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1531: { // x:(r),b y:(rh)+,b
@@ -13909,8 +13909,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1532: { // x:(r)+n,x0 y:(rh),y0
@@ -13937,8 +13937,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1533: { // x:(r)+n,x0 y:(rh)+n,y0
@@ -13965,8 +13965,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1534: { // x:(r)+n,x0 y:(rh)-,y0
@@ -13993,8 +13993,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1535: { // x:(r)+n,x0 y:(rh)+,y0
@@ -14021,8 +14021,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1536: { // x:(r)+n,x0 y:(rh),y1
@@ -14049,8 +14049,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1537: { // x:(r)+n,x0 y:(rh)+n,y1
@@ -14077,8 +14077,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1538: { // x:(r)+n,x0 y:(rh)-,y1
@@ -14105,8 +14105,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1539: { // x:(r)+n,x0 y:(rh)+,y1
@@ -14133,8 +14133,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1540: { // x:(r)+n,x0 y:(rh),a
@@ -14161,8 +14161,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1541: { // x:(r)+n,x0 y:(rh)+n,a
@@ -14189,8 +14189,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1542: { // x:(r)+n,x0 y:(rh)-,a
@@ -14217,8 +14217,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1543: { // x:(r)+n,x0 y:(rh)+,a
@@ -14245,8 +14245,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1544: { // x:(r)+n,x0 y:(rh),b
@@ -14273,8 +14273,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1545: { // x:(r)+n,x0 y:(rh)+n,b
@@ -14301,8 +14301,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1546: { // x:(r)+n,x0 y:(rh)-,b
@@ -14329,8 +14329,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1547: { // x:(r)+n,x0 y:(rh)+,b
@@ -14357,8 +14357,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1548: { // x:(r)+n,x1 y:(rh),y0
@@ -14385,8 +14385,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1549: { // x:(r)+n,x1 y:(rh)+n,y0
@@ -14413,8 +14413,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1550: { // x:(r)+n,x1 y:(rh)-,y0
@@ -14441,8 +14441,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1551: { // x:(r)+n,x1 y:(rh)+,y0
@@ -14469,8 +14469,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1552: { // x:(r)+n,x1 y:(rh),y1
@@ -14497,8 +14497,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1553: { // x:(r)+n,x1 y:(rh)+n,y1
@@ -14525,8 +14525,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1554: { // x:(r)+n,x1 y:(rh)-,y1
@@ -14553,8 +14553,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1555: { // x:(r)+n,x1 y:(rh)+,y1
@@ -14581,8 +14581,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1556: { // x:(r)+n,x1 y:(rh),a
@@ -14609,8 +14609,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1557: { // x:(r)+n,x1 y:(rh)+n,a
@@ -14637,8 +14637,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1558: { // x:(r)+n,x1 y:(rh)-,a
@@ -14665,8 +14665,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1559: { // x:(r)+n,x1 y:(rh)+,a
@@ -14693,8 +14693,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1560: { // x:(r)+n,x1 y:(rh),b
@@ -14721,8 +14721,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1561: { // x:(r)+n,x1 y:(rh)+n,b
@@ -14749,8 +14749,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1562: { // x:(r)+n,x1 y:(rh)-,b
@@ -14777,8 +14777,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1563: { // x:(r)+n,x1 y:(rh)+,b
@@ -14805,8 +14805,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1564: { // x:(r)+n,a y:(rh),y0
@@ -14833,8 +14833,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1565: { // x:(r)+n,a y:(rh)+n,y0
@@ -14861,8 +14861,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1566: { // x:(r)+n,a y:(rh)-,y0
@@ -14889,8 +14889,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1567: { // x:(r)+n,a y:(rh)+,y0
@@ -14917,8 +14917,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1568: { // x:(r)+n,a y:(rh),y1
@@ -14945,8 +14945,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1569: { // x:(r)+n,a y:(rh)+n,y1
@@ -14973,8 +14973,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1570: { // x:(r)+n,a y:(rh)-,y1
@@ -15001,8 +15001,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1571: { // x:(r)+n,a y:(rh)+,y1
@@ -15029,8 +15029,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1572: { // x:(r)+n,a y:(rh),a
@@ -15057,8 +15057,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1573: { // x:(r)+n,a y:(rh)+n,a
@@ -15085,8 +15085,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1574: { // x:(r)+n,a y:(rh)-,a
@@ -15113,8 +15113,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1575: { // x:(r)+n,a y:(rh)+,a
@@ -15141,8 +15141,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1576: { // x:(r)+n,a y:(rh),b
@@ -15169,8 +15169,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1577: { // x:(r)+n,a y:(rh)+n,b
@@ -15197,8 +15197,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1578: { // x:(r)+n,a y:(rh)-,b
@@ -15225,8 +15225,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1579: { // x:(r)+n,a y:(rh)+,b
@@ -15253,8 +15253,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1580: { // x:(r)+n,b y:(rh),y0
@@ -15281,8 +15281,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1581: { // x:(r)+n,b y:(rh)+n,y0
@@ -15309,8 +15309,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1582: { // x:(r)+n,b y:(rh)-,y0
@@ -15337,8 +15337,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1583: { // x:(r)+n,b y:(rh)+,y0
@@ -15365,8 +15365,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1584: { // x:(r)+n,b y:(rh),y1
@@ -15393,8 +15393,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1585: { // x:(r)+n,b y:(rh)+n,y1
@@ -15421,8 +15421,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1586: { // x:(r)+n,b y:(rh)-,y1
@@ -15449,8 +15449,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1587: { // x:(r)+n,b y:(rh)+,y1
@@ -15477,8 +15477,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1588: { // x:(r)+n,b y:(rh),a
@@ -15505,8 +15505,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1589: { // x:(r)+n,b y:(rh)+n,a
@@ -15533,8 +15533,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1590: { // x:(r)+n,b y:(rh)-,a
@@ -15561,8 +15561,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1591: { // x:(r)+n,b y:(rh)+,a
@@ -15589,8 +15589,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1592: { // x:(r)+n,b y:(rh),b
@@ -15617,8 +15617,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1593: { // x:(r)+n,b y:(rh)+n,b
@@ -15645,8 +15645,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1594: { // x:(r)+n,b y:(rh)-,b
@@ -15673,8 +15673,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1595: { // x:(r)+n,b y:(rh)+,b
@@ -15701,8 +15701,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1596: { // x:(r)-,x0 y:(rh),y0
@@ -15729,8 +15729,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1597: { // x:(r)-,x0 y:(rh)+n,y0
@@ -15757,8 +15757,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1598: { // x:(r)-,x0 y:(rh)-,y0
@@ -15785,8 +15785,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1599: { // x:(r)-,x0 y:(rh)+,y0
@@ -15813,8 +15813,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1600: { // x:(r)-,x0 y:(rh),y1
@@ -15841,8 +15841,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1601: { // x:(r)-,x0 y:(rh)+n,y1
@@ -15869,8 +15869,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1602: { // x:(r)-,x0 y:(rh)-,y1
@@ -15897,8 +15897,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1603: { // x:(r)-,x0 y:(rh)+,y1
@@ -15925,8 +15925,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1604: { // x:(r)-,x0 y:(rh),a
@@ -15953,8 +15953,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1605: { // x:(r)-,x0 y:(rh)+n,a
@@ -15981,8 +15981,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1606: { // x:(r)-,x0 y:(rh)-,a
@@ -16009,8 +16009,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1607: { // x:(r)-,x0 y:(rh)+,a
@@ -16037,8 +16037,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1608: { // x:(r)-,x0 y:(rh),b
@@ -16065,8 +16065,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1609: { // x:(r)-,x0 y:(rh)+n,b
@@ -16093,8 +16093,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1610: { // x:(r)-,x0 y:(rh)-,b
@@ -16121,8 +16121,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1611: { // x:(r)-,x0 y:(rh)+,b
@@ -16149,8 +16149,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1612: { // x:(r)-,x1 y:(rh),y0
@@ -16177,8 +16177,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1613: { // x:(r)-,x1 y:(rh)+n,y0
@@ -16205,8 +16205,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1614: { // x:(r)-,x1 y:(rh)-,y0
@@ -16233,8 +16233,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1615: { // x:(r)-,x1 y:(rh)+,y0
@@ -16261,8 +16261,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1616: { // x:(r)-,x1 y:(rh),y1
@@ -16289,8 +16289,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1617: { // x:(r)-,x1 y:(rh)+n,y1
@@ -16317,8 +16317,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1618: { // x:(r)-,x1 y:(rh)-,y1
@@ -16345,8 +16345,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1619: { // x:(r)-,x1 y:(rh)+,y1
@@ -16373,8 +16373,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1620: { // x:(r)-,x1 y:(rh),a
@@ -16401,8 +16401,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1621: { // x:(r)-,x1 y:(rh)+n,a
@@ -16429,8 +16429,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1622: { // x:(r)-,x1 y:(rh)-,a
@@ -16457,8 +16457,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1623: { // x:(r)-,x1 y:(rh)+,a
@@ -16485,8 +16485,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1624: { // x:(r)-,x1 y:(rh),b
@@ -16513,8 +16513,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1625: { // x:(r)-,x1 y:(rh)+n,b
@@ -16541,8 +16541,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1626: { // x:(r)-,x1 y:(rh)-,b
@@ -16569,8 +16569,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1627: { // x:(r)-,x1 y:(rh)+,b
@@ -16597,8 +16597,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1628: { // x:(r)-,a y:(rh),y0
@@ -16625,8 +16625,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1629: { // x:(r)-,a y:(rh)+n,y0
@@ -16653,8 +16653,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1630: { // x:(r)-,a y:(rh)-,y0
@@ -16681,8 +16681,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1631: { // x:(r)-,a y:(rh)+,y0
@@ -16709,8 +16709,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1632: { // x:(r)-,a y:(rh),y1
@@ -16737,8 +16737,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1633: { // x:(r)-,a y:(rh)+n,y1
@@ -16765,8 +16765,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1634: { // x:(r)-,a y:(rh)-,y1
@@ -16793,8 +16793,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1635: { // x:(r)-,a y:(rh)+,y1
@@ -16821,8 +16821,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1636: { // x:(r)-,a y:(rh),a
@@ -16849,8 +16849,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1637: { // x:(r)-,a y:(rh)+n,a
@@ -16877,8 +16877,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1638: { // x:(r)-,a y:(rh)-,a
@@ -16905,8 +16905,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1639: { // x:(r)-,a y:(rh)+,a
@@ -16933,8 +16933,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1640: { // x:(r)-,a y:(rh),b
@@ -16961,8 +16961,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1641: { // x:(r)-,a y:(rh)+n,b
@@ -16989,8 +16989,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1642: { // x:(r)-,a y:(rh)-,b
@@ -17017,8 +17017,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1643: { // x:(r)-,a y:(rh)+,b
@@ -17045,8 +17045,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1644: { // x:(r)-,b y:(rh),y0
@@ -17073,8 +17073,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1645: { // x:(r)-,b y:(rh)+n,y0
@@ -17101,8 +17101,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1646: { // x:(r)-,b y:(rh)-,y0
@@ -17129,8 +17129,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1647: { // x:(r)-,b y:(rh)+,y0
@@ -17157,8 +17157,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1648: { // x:(r)-,b y:(rh),y1
@@ -17185,8 +17185,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1649: { // x:(r)-,b y:(rh)+n,y1
@@ -17213,8 +17213,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1650: { // x:(r)-,b y:(rh)-,y1
@@ -17241,8 +17241,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1651: { // x:(r)-,b y:(rh)+,y1
@@ -17269,8 +17269,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1652: { // x:(r)-,b y:(rh),a
@@ -17297,8 +17297,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1653: { // x:(r)-,b y:(rh)+n,a
@@ -17325,8 +17325,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1654: { // x:(r)-,b y:(rh)-,a
@@ -17353,8 +17353,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1655: { // x:(r)-,b y:(rh)+,a
@@ -17381,8 +17381,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1656: { // x:(r)-,b y:(rh),b
@@ -17409,8 +17409,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1657: { // x:(r)-,b y:(rh)+n,b
@@ -17437,8 +17437,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1658: { // x:(r)-,b y:(rh)-,b
@@ -17465,8 +17465,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1659: { // x:(r)-,b y:(rh)+,b
@@ -17493,8 +17493,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1660: { // x:(r)+,x0 y:(rh),y0
@@ -17521,8 +17521,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1661: { // x:(r)+,x0 y:(rh)+n,y0
@@ -17549,8 +17549,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1662: { // x:(r)+,x0 y:(rh)-,y0
@@ -17577,8 +17577,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1663: { // x:(r)+,x0 y:(rh)+,y0
@@ -17605,8 +17605,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1664: { // x:(r)+,x0 y:(rh),y1
@@ -17633,8 +17633,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1665: { // x:(r)+,x0 y:(rh)+n,y1
@@ -17661,8 +17661,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1666: { // x:(r)+,x0 y:(rh)-,y1
@@ -17689,8 +17689,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1667: { // x:(r)+,x0 y:(rh)+,y1
@@ -17717,8 +17717,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1668: { // x:(r)+,x0 y:(rh),a
@@ -17745,8 +17745,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1669: { // x:(r)+,x0 y:(rh)+n,a
@@ -17773,8 +17773,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1670: { // x:(r)+,x0 y:(rh)-,a
@@ -17801,8 +17801,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1671: { // x:(r)+,x0 y:(rh)+,a
@@ -17829,8 +17829,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1672: { // x:(r)+,x0 y:(rh),b
@@ -17857,8 +17857,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1673: { // x:(r)+,x0 y:(rh)+n,b
@@ -17885,8 +17885,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1674: { // x:(r)+,x0 y:(rh)-,b
@@ -17913,8 +17913,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1675: { // x:(r)+,x0 y:(rh)+,b
@@ -17941,8 +17941,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1676: { // x:(r)+,x1 y:(rh),y0
@@ -17969,8 +17969,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1677: { // x:(r)+,x1 y:(rh)+n,y0
@@ -17997,8 +17997,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1678: { // x:(r)+,x1 y:(rh)-,y0
@@ -18025,8 +18025,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1679: { // x:(r)+,x1 y:(rh)+,y0
@@ -18053,8 +18053,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1680: { // x:(r)+,x1 y:(rh),y1
@@ -18081,8 +18081,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1681: { // x:(r)+,x1 y:(rh)+n,y1
@@ -18109,8 +18109,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1682: { // x:(r)+,x1 y:(rh)-,y1
@@ -18137,8 +18137,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1683: { // x:(r)+,x1 y:(rh)+,y1
@@ -18165,8 +18165,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1684: { // x:(r)+,x1 y:(rh),a
@@ -18193,8 +18193,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1685: { // x:(r)+,x1 y:(rh)+n,a
@@ -18221,8 +18221,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1686: { // x:(r)+,x1 y:(rh)-,a
@@ -18249,8 +18249,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1687: { // x:(r)+,x1 y:(rh)+,a
@@ -18277,8 +18277,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1688: { // x:(r)+,x1 y:(rh),b
@@ -18305,8 +18305,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1689: { // x:(r)+,x1 y:(rh)+n,b
@@ -18333,8 +18333,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1690: { // x:(r)+,x1 y:(rh)-,b
@@ -18361,8 +18361,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1691: { // x:(r)+,x1 y:(rh)+,b
@@ -18389,8 +18389,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1692: { // x:(r)+,a y:(rh),y0
@@ -18417,8 +18417,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1693: { // x:(r)+,a y:(rh)+n,y0
@@ -18445,8 +18445,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1694: { // x:(r)+,a y:(rh)-,y0
@@ -18473,8 +18473,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1695: { // x:(r)+,a y:(rh)+,y0
@@ -18501,8 +18501,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1696: { // x:(r)+,a y:(rh),y1
@@ -18529,8 +18529,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1697: { // x:(r)+,a y:(rh)+n,y1
@@ -18557,8 +18557,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1698: { // x:(r)+,a y:(rh)-,y1
@@ -18585,8 +18585,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1699: { // x:(r)+,a y:(rh)+,y1
@@ -18613,8 +18613,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1700: { // x:(r)+,a y:(rh),a
@@ -18641,8 +18641,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1701: { // x:(r)+,a y:(rh)+n,a
@@ -18669,8 +18669,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1702: { // x:(r)+,a y:(rh)-,a
@@ -18697,8 +18697,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1703: { // x:(r)+,a y:(rh)+,a
@@ -18725,8 +18725,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1704: { // x:(r)+,a y:(rh),b
@@ -18753,8 +18753,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1705: { // x:(r)+,a y:(rh)+n,b
@@ -18781,8 +18781,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1706: { // x:(r)+,a y:(rh)-,b
@@ -18809,8 +18809,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1707: { // x:(r)+,a y:(rh)+,b
@@ -18837,8 +18837,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1708: { // x:(r)+,b y:(rh),y0
@@ -18865,8 +18865,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1709: { // x:(r)+,b y:(rh)+n,y0
@@ -18893,8 +18893,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1710: { // x:(r)+,b y:(rh)-,y0
@@ -18921,8 +18921,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1711: { // x:(r)+,b y:(rh)+,y0
@@ -18949,8 +18949,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1712: { // x:(r)+,b y:(rh),y1
@@ -18977,8 +18977,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1713: { // x:(r)+,b y:(rh)+n,y1
@@ -19005,8 +19005,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1714: { // x:(r)+,b y:(rh)-,y1
@@ -19033,8 +19033,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1715: { // x:(r)+,b y:(rh)+,y1
@@ -19061,8 +19061,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1716: { // x:(r)+,b y:(rh),a
@@ -19089,8 +19089,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1717: { // x:(r)+,b y:(rh)+n,a
@@ -19117,8 +19117,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1718: { // x:(r)+,b y:(rh)-,a
@@ -19145,8 +19145,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1719: { // x:(r)+,b y:(rh)+,a
@@ -19173,8 +19173,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1720: { // x:(r)+,b y:(rh),b
@@ -19201,8 +19201,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1721: { // x:(r)+,b y:(rh)+n,b
@@ -19229,8 +19229,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1722: { // x:(r)+,b y:(rh)-,b
@@ -19257,8 +19257,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1723: { // x:(r)+,b y:(rh)+,b
@@ -19285,8 +19285,8 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1724: { // x:(r),x0 y0,y:(rh)
@@ -19314,7 +19314,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -19343,7 +19343,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -19372,7 +19372,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -19401,7 +19401,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -19430,7 +19430,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -19459,7 +19459,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -19488,7 +19488,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -19517,7 +19517,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -19546,7 +19546,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -19575,7 +19575,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -19604,7 +19604,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -19633,7 +19633,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -19662,7 +19662,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -19691,7 +19691,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -19720,7 +19720,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -19749,7 +19749,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -19778,7 +19778,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -19807,7 +19807,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -19836,7 +19836,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -19865,7 +19865,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -19894,7 +19894,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -19923,7 +19923,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -19952,7 +19952,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -19981,7 +19981,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -20010,7 +20010,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -20039,7 +20039,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -20068,7 +20068,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -20097,7 +20097,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -20126,7 +20126,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -20155,7 +20155,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -20184,7 +20184,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -20213,7 +20213,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -20242,7 +20242,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -20271,7 +20271,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -20300,7 +20300,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -20329,7 +20329,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -20358,7 +20358,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -20387,7 +20387,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -20416,7 +20416,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -20445,7 +20445,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -20474,7 +20474,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -20503,7 +20503,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -20532,7 +20532,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -20561,7 +20561,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -20590,7 +20590,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -20619,7 +20619,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -20648,7 +20648,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -20677,7 +20677,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -20706,7 +20706,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -20735,7 +20735,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -20764,7 +20764,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -20793,7 +20793,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -20822,7 +20822,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -20851,7 +20851,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -20880,7 +20880,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -20909,7 +20909,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -20938,7 +20938,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -20967,7 +20967,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -20996,7 +20996,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -21025,7 +21025,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -21054,7 +21054,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -21083,7 +21083,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -21112,7 +21112,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -21141,7 +21141,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -21170,7 +21170,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -21199,7 +21199,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -21228,7 +21228,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -21257,7 +21257,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -21286,7 +21286,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -21315,7 +21315,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -21344,7 +21344,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -21373,7 +21373,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -21402,7 +21402,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -21431,7 +21431,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -21460,7 +21460,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -21489,7 +21489,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -21518,7 +21518,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -21547,7 +21547,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -21576,7 +21576,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -21605,7 +21605,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -21634,7 +21634,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -21663,7 +21663,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -21692,7 +21692,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -21721,7 +21721,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -21750,7 +21750,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -21779,7 +21779,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -21808,7 +21808,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -21837,7 +21837,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -21866,7 +21866,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -21895,7 +21895,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -21924,7 +21924,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -21953,7 +21953,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -21982,7 +21982,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -22011,7 +22011,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -22040,7 +22040,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -22069,7 +22069,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -22098,7 +22098,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -22127,7 +22127,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -22156,7 +22156,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -22185,7 +22185,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -22214,7 +22214,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -22243,7 +22243,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -22272,7 +22272,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -22301,7 +22301,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -22330,7 +22330,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -22359,7 +22359,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -22388,7 +22388,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -22417,7 +22417,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -22446,7 +22446,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -22475,7 +22475,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -22504,7 +22504,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -22533,7 +22533,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -22562,7 +22562,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -22591,7 +22591,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -22620,7 +22620,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -22649,7 +22649,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -22678,7 +22678,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -22707,7 +22707,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -22736,7 +22736,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -22765,7 +22765,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -22794,7 +22794,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -22823,7 +22823,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -22852,7 +22852,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -22881,7 +22881,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -22910,7 +22910,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -22939,7 +22939,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -22968,7 +22968,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -22997,7 +22997,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -23026,7 +23026,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -23055,7 +23055,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -23084,7 +23084,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -23113,7 +23113,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -23142,7 +23142,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -23171,7 +23171,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -23200,7 +23200,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -23229,7 +23229,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -23258,7 +23258,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -23287,7 +23287,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -23316,7 +23316,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -23345,7 +23345,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -23374,7 +23374,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -23403,7 +23403,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -23432,7 +23432,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -23461,7 +23461,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -23490,7 +23490,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -23519,7 +23519,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -23548,7 +23548,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -23577,7 +23577,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -23606,7 +23606,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -23635,7 +23635,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -23664,7 +23664,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -23693,7 +23693,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -23722,7 +23722,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -23751,7 +23751,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -23780,7 +23780,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -23809,7 +23809,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -23838,7 +23838,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -23867,7 +23867,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -23896,7 +23896,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -23925,7 +23925,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -23954,7 +23954,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -23983,7 +23983,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -24012,7 +24012,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -24041,7 +24041,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -24070,7 +24070,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -24099,7 +24099,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -24128,7 +24128,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -24157,7 +24157,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -24186,7 +24186,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -24215,7 +24215,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -24244,7 +24244,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -24273,7 +24273,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -24302,7 +24302,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -24331,7 +24331,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -24360,7 +24360,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -24389,7 +24389,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -24418,7 +24418,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -24447,7 +24447,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -24476,7 +24476,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -24505,7 +24505,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -24534,7 +24534,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -24563,7 +24563,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -24592,7 +24592,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -24621,7 +24621,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -24650,7 +24650,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -24679,7 +24679,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -24708,7 +24708,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -24737,7 +24737,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -24766,7 +24766,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -24795,7 +24795,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -24824,7 +24824,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -24853,7 +24853,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -24882,7 +24882,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -24911,7 +24911,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -24940,7 +24940,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -24969,7 +24969,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -24998,7 +24998,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -25027,7 +25027,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -25056,7 +25056,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -25085,7 +25085,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -25114,7 +25114,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -25143,7 +25143,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -25172,7 +25172,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -25201,7 +25201,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -25230,7 +25230,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -25259,7 +25259,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -25288,7 +25288,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -25317,7 +25317,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x0(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -25346,7 +25346,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -25375,7 +25375,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -25404,7 +25404,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -25433,7 +25433,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -25462,7 +25462,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -25491,7 +25491,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -25520,7 +25520,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -25549,7 +25549,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -25578,7 +25578,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -25607,7 +25607,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -25636,7 +25636,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -25665,7 +25665,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -25694,7 +25694,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -25723,7 +25723,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -25752,7 +25752,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -25781,7 +25781,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_x1(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -25810,7 +25810,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -25839,7 +25839,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -25868,7 +25868,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -25897,7 +25897,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -25926,7 +25926,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -25955,7 +25955,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -25984,7 +25984,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -26013,7 +26013,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -26042,7 +26042,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -26071,7 +26071,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -26100,7 +26100,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -26129,7 +26129,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -26158,7 +26158,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -26187,7 +26187,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -26216,7 +26216,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -26245,7 +26245,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_ah(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -26274,7 +26274,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -26303,7 +26303,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -26332,7 +26332,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -26361,7 +26361,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -26390,7 +26390,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -26419,7 +26419,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -26448,7 +26448,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -26477,7 +26477,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2);
 		break;
 		}
@@ -26506,7 +26506,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -26535,7 +26535,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -26564,7 +26564,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -26593,7 +26593,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -26622,7 +26622,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -26651,7 +26651,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -26680,7 +26680,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -26709,7 +26709,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		else if (_mv_ymm == 3)
 		add_r(_mv_yr, 1);
 		}
-		set_bh(m_x.read_dword(_mv_xea));
+		m_tmp1 = m_x.read_dword(_mv_xea);
 		m_y.write_dword(_mv_yea, s2_h);
 		break;
 		}
@@ -26739,7 +26739,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1981: { // x0,x:(r) y:(rh)+n,y0
@@ -26768,7 +26768,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1982: { // x0,x:(r) y:(rh)-,y0
@@ -26797,7 +26797,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1983: { // x0,x:(r) y:(rh)+,y0
@@ -26826,7 +26826,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1984: { // x0,x:(r) y:(rh),y1
@@ -26855,7 +26855,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1985: { // x0,x:(r) y:(rh)+n,y1
@@ -26884,7 +26884,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1986: { // x0,x:(r) y:(rh)-,y1
@@ -26913,7 +26913,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1987: { // x0,x:(r) y:(rh)+,y1
@@ -26942,7 +26942,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1988: { // x0,x:(r) y:(rh),a
@@ -26971,7 +26971,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1989: { // x0,x:(r) y:(rh)+n,a
@@ -27000,7 +27000,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1990: { // x0,x:(r) y:(rh)-,a
@@ -27029,7 +27029,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1991: { // x0,x:(r) y:(rh)+,a
@@ -27058,7 +27058,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1992: { // x0,x:(r) y:(rh),b
@@ -27087,7 +27087,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1993: { // x0,x:(r) y:(rh)+n,b
@@ -27116,7 +27116,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1994: { // x0,x:(r) y:(rh)-,b
@@ -27145,7 +27145,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1995: { // x0,x:(r) y:(rh)+,b
@@ -27174,7 +27174,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1996: { // x1,x:(r) y:(rh),y0
@@ -27203,7 +27203,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1997: { // x1,x:(r) y:(rh)+n,y0
@@ -27232,7 +27232,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1998: { // x1,x:(r) y:(rh)-,y0
@@ -27261,7 +27261,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 1999: { // x1,x:(r) y:(rh)+,y0
@@ -27290,7 +27290,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2000: { // x1,x:(r) y:(rh),y1
@@ -27319,7 +27319,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2001: { // x1,x:(r) y:(rh)+n,y1
@@ -27348,7 +27348,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2002: { // x1,x:(r) y:(rh)-,y1
@@ -27377,7 +27377,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2003: { // x1,x:(r) y:(rh)+,y1
@@ -27406,7 +27406,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2004: { // x1,x:(r) y:(rh),a
@@ -27435,7 +27435,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2005: { // x1,x:(r) y:(rh)+n,a
@@ -27464,7 +27464,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2006: { // x1,x:(r) y:(rh)-,a
@@ -27493,7 +27493,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2007: { // x1,x:(r) y:(rh)+,a
@@ -27522,7 +27522,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2008: { // x1,x:(r) y:(rh),b
@@ -27551,7 +27551,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2009: { // x1,x:(r) y:(rh)+n,b
@@ -27580,7 +27580,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2010: { // x1,x:(r) y:(rh)-,b
@@ -27609,7 +27609,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2011: { // x1,x:(r) y:(rh)+,b
@@ -27638,7 +27638,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2012: { // a,x:(r) y:(rh),y0
@@ -27667,7 +27667,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2013: { // a,x:(r) y:(rh)+n,y0
@@ -27696,7 +27696,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2014: { // a,x:(r) y:(rh)-,y0
@@ -27725,7 +27725,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2015: { // a,x:(r) y:(rh)+,y0
@@ -27754,7 +27754,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2016: { // a,x:(r) y:(rh),y1
@@ -27783,7 +27783,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2017: { // a,x:(r) y:(rh)+n,y1
@@ -27812,7 +27812,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2018: { // a,x:(r) y:(rh)-,y1
@@ -27841,7 +27841,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2019: { // a,x:(r) y:(rh)+,y1
@@ -27870,7 +27870,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2020: { // a,x:(r) y:(rh),a
@@ -27899,7 +27899,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2021: { // a,x:(r) y:(rh)+n,a
@@ -27928,7 +27928,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2022: { // a,x:(r) y:(rh)-,a
@@ -27957,7 +27957,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2023: { // a,x:(r) y:(rh)+,a
@@ -27986,7 +27986,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2024: { // a,x:(r) y:(rh),b
@@ -28015,7 +28015,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2025: { // a,x:(r) y:(rh)+n,b
@@ -28044,7 +28044,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2026: { // a,x:(r) y:(rh)-,b
@@ -28073,7 +28073,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2027: { // a,x:(r) y:(rh)+,b
@@ -28102,7 +28102,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2028: { // b,x:(r) y:(rh),y0
@@ -28131,7 +28131,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2029: { // b,x:(r) y:(rh)+n,y0
@@ -28160,7 +28160,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2030: { // b,x:(r) y:(rh)-,y0
@@ -28189,7 +28189,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2031: { // b,x:(r) y:(rh)+,y0
@@ -28218,7 +28218,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2032: { // b,x:(r) y:(rh),y1
@@ -28247,7 +28247,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2033: { // b,x:(r) y:(rh)+n,y1
@@ -28276,7 +28276,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2034: { // b,x:(r) y:(rh)-,y1
@@ -28305,7 +28305,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2035: { // b,x:(r) y:(rh)+,y1
@@ -28334,7 +28334,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2036: { // b,x:(r) y:(rh),a
@@ -28363,7 +28363,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2037: { // b,x:(r) y:(rh)+n,a
@@ -28392,7 +28392,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2038: { // b,x:(r) y:(rh)-,a
@@ -28421,7 +28421,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2039: { // b,x:(r) y:(rh)+,a
@@ -28450,7 +28450,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2040: { // b,x:(r) y:(rh),b
@@ -28479,7 +28479,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2041: { // b,x:(r) y:(rh)+n,b
@@ -28508,7 +28508,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2042: { // b,x:(r) y:(rh)-,b
@@ -28537,7 +28537,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2043: { // b,x:(r) y:(rh)+,b
@@ -28566,7 +28566,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2044: { // x0,x:(r)+n y:(rh),y0
@@ -28595,7 +28595,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2045: { // x0,x:(r)+n y:(rh)+n,y0
@@ -28624,7 +28624,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2046: { // x0,x:(r)+n y:(rh)-,y0
@@ -28653,7 +28653,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2047: { // x0,x:(r)+n y:(rh)+,y0
@@ -28682,7 +28682,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2048: { // x0,x:(r)+n y:(rh),y1
@@ -28711,7 +28711,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2049: { // x0,x:(r)+n y:(rh)+n,y1
@@ -28740,7 +28740,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2050: { // x0,x:(r)+n y:(rh)-,y1
@@ -28769,7 +28769,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2051: { // x0,x:(r)+n y:(rh)+,y1
@@ -28798,7 +28798,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2052: { // x0,x:(r)+n y:(rh),a
@@ -28827,7 +28827,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2053: { // x0,x:(r)+n y:(rh)+n,a
@@ -28856,7 +28856,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2054: { // x0,x:(r)+n y:(rh)-,a
@@ -28885,7 +28885,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2055: { // x0,x:(r)+n y:(rh)+,a
@@ -28914,7 +28914,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2056: { // x0,x:(r)+n y:(rh),b
@@ -28943,7 +28943,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2057: { // x0,x:(r)+n y:(rh)+n,b
@@ -28972,7 +28972,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2058: { // x0,x:(r)+n y:(rh)-,b
@@ -29001,7 +29001,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2059: { // x0,x:(r)+n y:(rh)+,b
@@ -29030,7 +29030,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2060: { // x1,x:(r)+n y:(rh),y0
@@ -29059,7 +29059,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2061: { // x1,x:(r)+n y:(rh)+n,y0
@@ -29088,7 +29088,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2062: { // x1,x:(r)+n y:(rh)-,y0
@@ -29117,7 +29117,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2063: { // x1,x:(r)+n y:(rh)+,y0
@@ -29146,7 +29146,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2064: { // x1,x:(r)+n y:(rh),y1
@@ -29175,7 +29175,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2065: { // x1,x:(r)+n y:(rh)+n,y1
@@ -29204,7 +29204,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2066: { // x1,x:(r)+n y:(rh)-,y1
@@ -29233,7 +29233,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2067: { // x1,x:(r)+n y:(rh)+,y1
@@ -29262,7 +29262,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2068: { // x1,x:(r)+n y:(rh),a
@@ -29291,7 +29291,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2069: { // x1,x:(r)+n y:(rh)+n,a
@@ -29320,7 +29320,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2070: { // x1,x:(r)+n y:(rh)-,a
@@ -29349,7 +29349,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2071: { // x1,x:(r)+n y:(rh)+,a
@@ -29378,7 +29378,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2072: { // x1,x:(r)+n y:(rh),b
@@ -29407,7 +29407,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2073: { // x1,x:(r)+n y:(rh)+n,b
@@ -29436,7 +29436,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2074: { // x1,x:(r)+n y:(rh)-,b
@@ -29465,7 +29465,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2075: { // x1,x:(r)+n y:(rh)+,b
@@ -29494,7 +29494,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2076: { // a,x:(r)+n y:(rh),y0
@@ -29523,7 +29523,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2077: { // a,x:(r)+n y:(rh)+n,y0
@@ -29552,7 +29552,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2078: { // a,x:(r)+n y:(rh)-,y0
@@ -29581,7 +29581,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2079: { // a,x:(r)+n y:(rh)+,y0
@@ -29610,7 +29610,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2080: { // a,x:(r)+n y:(rh),y1
@@ -29639,7 +29639,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2081: { // a,x:(r)+n y:(rh)+n,y1
@@ -29668,7 +29668,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2082: { // a,x:(r)+n y:(rh)-,y1
@@ -29697,7 +29697,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2083: { // a,x:(r)+n y:(rh)+,y1
@@ -29726,7 +29726,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2084: { // a,x:(r)+n y:(rh),a
@@ -29755,7 +29755,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2085: { // a,x:(r)+n y:(rh)+n,a
@@ -29784,7 +29784,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2086: { // a,x:(r)+n y:(rh)-,a
@@ -29813,7 +29813,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2087: { // a,x:(r)+n y:(rh)+,a
@@ -29842,7 +29842,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2088: { // a,x:(r)+n y:(rh),b
@@ -29871,7 +29871,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2089: { // a,x:(r)+n y:(rh)+n,b
@@ -29900,7 +29900,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2090: { // a,x:(r)+n y:(rh)-,b
@@ -29929,7 +29929,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2091: { // a,x:(r)+n y:(rh)+,b
@@ -29958,7 +29958,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2092: { // b,x:(r)+n y:(rh),y0
@@ -29987,7 +29987,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2093: { // b,x:(r)+n y:(rh)+n,y0
@@ -30016,7 +30016,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2094: { // b,x:(r)+n y:(rh)-,y0
@@ -30045,7 +30045,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2095: { // b,x:(r)+n y:(rh)+,y0
@@ -30074,7 +30074,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2096: { // b,x:(r)+n y:(rh),y1
@@ -30103,7 +30103,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2097: { // b,x:(r)+n y:(rh)+n,y1
@@ -30132,7 +30132,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2098: { // b,x:(r)+n y:(rh)-,y1
@@ -30161,7 +30161,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2099: { // b,x:(r)+n y:(rh)+,y1
@@ -30190,7 +30190,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2100: { // b,x:(r)+n y:(rh),a
@@ -30219,7 +30219,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2101: { // b,x:(r)+n y:(rh)+n,a
@@ -30248,7 +30248,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2102: { // b,x:(r)+n y:(rh)-,a
@@ -30277,7 +30277,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2103: { // b,x:(r)+n y:(rh)+,a
@@ -30306,7 +30306,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2104: { // b,x:(r)+n y:(rh),b
@@ -30335,7 +30335,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2105: { // b,x:(r)+n y:(rh)+n,b
@@ -30364,7 +30364,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2106: { // b,x:(r)+n y:(rh)-,b
@@ -30393,7 +30393,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2107: { // b,x:(r)+n y:(rh)+,b
@@ -30422,7 +30422,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2108: { // x0,x:(r)- y:(rh),y0
@@ -30451,7 +30451,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2109: { // x0,x:(r)- y:(rh)+n,y0
@@ -30480,7 +30480,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2110: { // x0,x:(r)- y:(rh)-,y0
@@ -30509,7 +30509,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2111: { // x0,x:(r)- y:(rh)+,y0
@@ -30538,7 +30538,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2112: { // x0,x:(r)- y:(rh),y1
@@ -30567,7 +30567,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2113: { // x0,x:(r)- y:(rh)+n,y1
@@ -30596,7 +30596,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2114: { // x0,x:(r)- y:(rh)-,y1
@@ -30625,7 +30625,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2115: { // x0,x:(r)- y:(rh)+,y1
@@ -30654,7 +30654,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2116: { // x0,x:(r)- y:(rh),a
@@ -30683,7 +30683,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2117: { // x0,x:(r)- y:(rh)+n,a
@@ -30712,7 +30712,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2118: { // x0,x:(r)- y:(rh)-,a
@@ -30741,7 +30741,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2119: { // x0,x:(r)- y:(rh)+,a
@@ -30770,7 +30770,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2120: { // x0,x:(r)- y:(rh),b
@@ -30799,7 +30799,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2121: { // x0,x:(r)- y:(rh)+n,b
@@ -30828,7 +30828,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2122: { // x0,x:(r)- y:(rh)-,b
@@ -30857,7 +30857,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2123: { // x0,x:(r)- y:(rh)+,b
@@ -30886,7 +30886,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2124: { // x1,x:(r)- y:(rh),y0
@@ -30915,7 +30915,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2125: { // x1,x:(r)- y:(rh)+n,y0
@@ -30944,7 +30944,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2126: { // x1,x:(r)- y:(rh)-,y0
@@ -30973,7 +30973,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2127: { // x1,x:(r)- y:(rh)+,y0
@@ -31002,7 +31002,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2128: { // x1,x:(r)- y:(rh),y1
@@ -31031,7 +31031,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2129: { // x1,x:(r)- y:(rh)+n,y1
@@ -31060,7 +31060,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2130: { // x1,x:(r)- y:(rh)-,y1
@@ -31089,7 +31089,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2131: { // x1,x:(r)- y:(rh)+,y1
@@ -31118,7 +31118,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2132: { // x1,x:(r)- y:(rh),a
@@ -31147,7 +31147,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2133: { // x1,x:(r)- y:(rh)+n,a
@@ -31176,7 +31176,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2134: { // x1,x:(r)- y:(rh)-,a
@@ -31205,7 +31205,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2135: { // x1,x:(r)- y:(rh)+,a
@@ -31234,7 +31234,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2136: { // x1,x:(r)- y:(rh),b
@@ -31263,7 +31263,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2137: { // x1,x:(r)- y:(rh)+n,b
@@ -31292,7 +31292,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2138: { // x1,x:(r)- y:(rh)-,b
@@ -31321,7 +31321,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2139: { // x1,x:(r)- y:(rh)+,b
@@ -31350,7 +31350,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2140: { // a,x:(r)- y:(rh),y0
@@ -31379,7 +31379,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2141: { // a,x:(r)- y:(rh)+n,y0
@@ -31408,7 +31408,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2142: { // a,x:(r)- y:(rh)-,y0
@@ -31437,7 +31437,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2143: { // a,x:(r)- y:(rh)+,y0
@@ -31466,7 +31466,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2144: { // a,x:(r)- y:(rh),y1
@@ -31495,7 +31495,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2145: { // a,x:(r)- y:(rh)+n,y1
@@ -31524,7 +31524,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2146: { // a,x:(r)- y:(rh)-,y1
@@ -31553,7 +31553,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2147: { // a,x:(r)- y:(rh)+,y1
@@ -31582,7 +31582,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2148: { // a,x:(r)- y:(rh),a
@@ -31611,7 +31611,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2149: { // a,x:(r)- y:(rh)+n,a
@@ -31640,7 +31640,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2150: { // a,x:(r)- y:(rh)-,a
@@ -31669,7 +31669,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2151: { // a,x:(r)- y:(rh)+,a
@@ -31698,7 +31698,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2152: { // a,x:(r)- y:(rh),b
@@ -31727,7 +31727,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2153: { // a,x:(r)- y:(rh)+n,b
@@ -31756,7 +31756,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2154: { // a,x:(r)- y:(rh)-,b
@@ -31785,7 +31785,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2155: { // a,x:(r)- y:(rh)+,b
@@ -31814,7 +31814,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2156: { // b,x:(r)- y:(rh),y0
@@ -31843,7 +31843,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2157: { // b,x:(r)- y:(rh)+n,y0
@@ -31872,7 +31872,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2158: { // b,x:(r)- y:(rh)-,y0
@@ -31901,7 +31901,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2159: { // b,x:(r)- y:(rh)+,y0
@@ -31930,7 +31930,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2160: { // b,x:(r)- y:(rh),y1
@@ -31959,7 +31959,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2161: { // b,x:(r)- y:(rh)+n,y1
@@ -31988,7 +31988,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2162: { // b,x:(r)- y:(rh)-,y1
@@ -32017,7 +32017,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2163: { // b,x:(r)- y:(rh)+,y1
@@ -32046,7 +32046,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2164: { // b,x:(r)- y:(rh),a
@@ -32075,7 +32075,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2165: { // b,x:(r)- y:(rh)+n,a
@@ -32104,7 +32104,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2166: { // b,x:(r)- y:(rh)-,a
@@ -32133,7 +32133,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2167: { // b,x:(r)- y:(rh)+,a
@@ -32162,7 +32162,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2168: { // b,x:(r)- y:(rh),b
@@ -32191,7 +32191,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2169: { // b,x:(r)- y:(rh)+n,b
@@ -32220,7 +32220,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2170: { // b,x:(r)- y:(rh)-,b
@@ -32249,7 +32249,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2171: { // b,x:(r)- y:(rh)+,b
@@ -32278,7 +32278,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2172: { // x0,x:(r)+ y:(rh),y0
@@ -32307,7 +32307,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2173: { // x0,x:(r)+ y:(rh)+n,y0
@@ -32336,7 +32336,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2174: { // x0,x:(r)+ y:(rh)-,y0
@@ -32365,7 +32365,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2175: { // x0,x:(r)+ y:(rh)+,y0
@@ -32394,7 +32394,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2176: { // x0,x:(r)+ y:(rh),y1
@@ -32423,7 +32423,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2177: { // x0,x:(r)+ y:(rh)+n,y1
@@ -32452,7 +32452,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2178: { // x0,x:(r)+ y:(rh)-,y1
@@ -32481,7 +32481,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2179: { // x0,x:(r)+ y:(rh)+,y1
@@ -32510,7 +32510,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2180: { // x0,x:(r)+ y:(rh),a
@@ -32539,7 +32539,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2181: { // x0,x:(r)+ y:(rh)+n,a
@@ -32568,7 +32568,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2182: { // x0,x:(r)+ y:(rh)-,a
@@ -32597,7 +32597,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2183: { // x0,x:(r)+ y:(rh)+,a
@@ -32626,7 +32626,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2184: { // x0,x:(r)+ y:(rh),b
@@ -32655,7 +32655,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2185: { // x0,x:(r)+ y:(rh)+n,b
@@ -32684,7 +32684,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2186: { // x0,x:(r)+ y:(rh)-,b
@@ -32713,7 +32713,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2187: { // x0,x:(r)+ y:(rh)+,b
@@ -32742,7 +32742,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2188: { // x1,x:(r)+ y:(rh),y0
@@ -32771,7 +32771,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2189: { // x1,x:(r)+ y:(rh)+n,y0
@@ -32800,7 +32800,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2190: { // x1,x:(r)+ y:(rh)-,y0
@@ -32829,7 +32829,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2191: { // x1,x:(r)+ y:(rh)+,y0
@@ -32858,7 +32858,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2192: { // x1,x:(r)+ y:(rh),y1
@@ -32887,7 +32887,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2193: { // x1,x:(r)+ y:(rh)+n,y1
@@ -32916,7 +32916,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2194: { // x1,x:(r)+ y:(rh)-,y1
@@ -32945,7 +32945,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2195: { // x1,x:(r)+ y:(rh)+,y1
@@ -32974,7 +32974,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2196: { // x1,x:(r)+ y:(rh),a
@@ -33003,7 +33003,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2197: { // x1,x:(r)+ y:(rh)+n,a
@@ -33032,7 +33032,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2198: { // x1,x:(r)+ y:(rh)-,a
@@ -33061,7 +33061,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2199: { // x1,x:(r)+ y:(rh)+,a
@@ -33090,7 +33090,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2200: { // x1,x:(r)+ y:(rh),b
@@ -33119,7 +33119,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2201: { // x1,x:(r)+ y:(rh)+n,b
@@ -33148,7 +33148,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2202: { // x1,x:(r)+ y:(rh)-,b
@@ -33177,7 +33177,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2203: { // x1,x:(r)+ y:(rh)+,b
@@ -33206,7 +33206,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2204: { // a,x:(r)+ y:(rh),y0
@@ -33235,7 +33235,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2205: { // a,x:(r)+ y:(rh)+n,y0
@@ -33264,7 +33264,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2206: { // a,x:(r)+ y:(rh)-,y0
@@ -33293,7 +33293,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2207: { // a,x:(r)+ y:(rh)+,y0
@@ -33322,7 +33322,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2208: { // a,x:(r)+ y:(rh),y1
@@ -33351,7 +33351,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2209: { // a,x:(r)+ y:(rh)+n,y1
@@ -33380,7 +33380,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2210: { // a,x:(r)+ y:(rh)-,y1
@@ -33409,7 +33409,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2211: { // a,x:(r)+ y:(rh)+,y1
@@ -33438,7 +33438,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2212: { // a,x:(r)+ y:(rh),a
@@ -33467,7 +33467,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2213: { // a,x:(r)+ y:(rh)+n,a
@@ -33496,7 +33496,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2214: { // a,x:(r)+ y:(rh)-,a
@@ -33525,7 +33525,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2215: { // a,x:(r)+ y:(rh)+,a
@@ -33554,7 +33554,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2216: { // a,x:(r)+ y:(rh),b
@@ -33583,7 +33583,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2217: { // a,x:(r)+ y:(rh)+n,b
@@ -33612,7 +33612,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2218: { // a,x:(r)+ y:(rh)-,b
@@ -33641,7 +33641,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2219: { // a,x:(r)+ y:(rh)+,b
@@ -33670,7 +33670,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2220: { // b,x:(r)+ y:(rh),y0
@@ -33699,7 +33699,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2221: { // b,x:(r)+ y:(rh)+n,y0
@@ -33728,7 +33728,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2222: { // b,x:(r)+ y:(rh)-,y0
@@ -33757,7 +33757,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2223: { // b,x:(r)+ y:(rh)+,y0
@@ -33786,7 +33786,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y0(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2224: { // b,x:(r)+ y:(rh),y1
@@ -33815,7 +33815,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2225: { // b,x:(r)+ y:(rh)+n,y1
@@ -33844,7 +33844,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2226: { // b,x:(r)+ y:(rh)-,y1
@@ -33873,7 +33873,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2227: { // b,x:(r)+ y:(rh)+,y1
@@ -33902,7 +33902,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_y1(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2228: { // b,x:(r)+ y:(rh),a
@@ -33931,7 +33931,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2229: { // b,x:(r)+ y:(rh)+n,a
@@ -33960,7 +33960,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2230: { // b,x:(r)+ y:(rh)-,a
@@ -33989,7 +33989,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2231: { // b,x:(r)+ y:(rh)+,a
@@ -34018,7 +34018,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_ah(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2232: { // b,x:(r)+ y:(rh),b
@@ -34047,7 +34047,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2233: { // b,x:(r)+ y:(rh)+n,b
@@ -34076,7 +34076,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2234: { // b,x:(r)+ y:(rh)-,b
@@ -34105,7 +34105,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2235: { // b,x:(r)+ y:(rh)+,b
@@ -34134,7 +34134,7 @@ void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)
 		add_r(_mv_yr, 1);
 		}
 		m_x.write_dword(_mv_xea, s1_h);
-		set_bh(m_y.read_dword(_mv_yea));
+		m_tmp2 = m_y.read_dword(_mv_yea);
 		break;
 		}
 	case 2236: { // x0,x:(r) y0,y:(rh)
@@ -50096,2307 +50096,3331 @@ void dsp563xx_device::execute_post_move(u16 kmove, u32 opcode, u32 exv)
 		break;
 		}
 	case 1468: { // x:(r),x0 y:(rh),y0
+		set_x0(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1469: { // x:(r),x0 y:(rh)+n,y0
+		set_x0(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1470: { // x:(r),x0 y:(rh)-,y0
+		set_x0(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1471: { // x:(r),x0 y:(rh)+,y0
+		set_x0(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1472: { // x:(r),x0 y:(rh),y1
+		set_x0(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1473: { // x:(r),x0 y:(rh)+n,y1
+		set_x0(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1474: { // x:(r),x0 y:(rh)-,y1
+		set_x0(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1475: { // x:(r),x0 y:(rh)+,y1
+		set_x0(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1476: { // x:(r),x0 y:(rh),a
+		set_x0(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1477: { // x:(r),x0 y:(rh)+n,a
+		set_x0(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1478: { // x:(r),x0 y:(rh)-,a
+		set_x0(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1479: { // x:(r),x0 y:(rh)+,a
+		set_x0(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1480: { // x:(r),x0 y:(rh),b
+		set_x0(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1481: { // x:(r),x0 y:(rh)+n,b
+		set_x0(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1482: { // x:(r),x0 y:(rh)-,b
+		set_x0(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1483: { // x:(r),x0 y:(rh)+,b
+		set_x0(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1484: { // x:(r),x1 y:(rh),y0
+		set_x1(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1485: { // x:(r),x1 y:(rh)+n,y0
+		set_x1(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1486: { // x:(r),x1 y:(rh)-,y0
+		set_x1(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1487: { // x:(r),x1 y:(rh)+,y0
+		set_x1(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1488: { // x:(r),x1 y:(rh),y1
+		set_x1(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1489: { // x:(r),x1 y:(rh)+n,y1
+		set_x1(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1490: { // x:(r),x1 y:(rh)-,y1
+		set_x1(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1491: { // x:(r),x1 y:(rh)+,y1
+		set_x1(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1492: { // x:(r),x1 y:(rh),a
+		set_x1(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1493: { // x:(r),x1 y:(rh)+n,a
+		set_x1(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1494: { // x:(r),x1 y:(rh)-,a
+		set_x1(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1495: { // x:(r),x1 y:(rh)+,a
+		set_x1(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1496: { // x:(r),x1 y:(rh),b
+		set_x1(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1497: { // x:(r),x1 y:(rh)+n,b
+		set_x1(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1498: { // x:(r),x1 y:(rh)-,b
+		set_x1(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1499: { // x:(r),x1 y:(rh)+,b
+		set_x1(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1500: { // x:(r),a y:(rh),y0
+		set_ah(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1501: { // x:(r),a y:(rh)+n,y0
+		set_ah(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1502: { // x:(r),a y:(rh)-,y0
+		set_ah(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1503: { // x:(r),a y:(rh)+,y0
+		set_ah(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1504: { // x:(r),a y:(rh),y1
+		set_ah(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1505: { // x:(r),a y:(rh)+n,y1
+		set_ah(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1506: { // x:(r),a y:(rh)-,y1
+		set_ah(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1507: { // x:(r),a y:(rh)+,y1
+		set_ah(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1508: { // x:(r),a y:(rh),a
+		set_ah(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1509: { // x:(r),a y:(rh)+n,a
+		set_ah(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1510: { // x:(r),a y:(rh)-,a
+		set_ah(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1511: { // x:(r),a y:(rh)+,a
+		set_ah(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1512: { // x:(r),a y:(rh),b
+		set_ah(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1513: { // x:(r),a y:(rh)+n,b
+		set_ah(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1514: { // x:(r),a y:(rh)-,b
+		set_ah(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1515: { // x:(r),a y:(rh)+,b
+		set_ah(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1516: { // x:(r),b y:(rh),y0
+		set_bh(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1517: { // x:(r),b y:(rh)+n,y0
+		set_bh(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1518: { // x:(r),b y:(rh)-,y0
+		set_bh(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1519: { // x:(r),b y:(rh)+,y0
+		set_bh(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1520: { // x:(r),b y:(rh),y1
+		set_bh(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1521: { // x:(r),b y:(rh)+n,y1
+		set_bh(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1522: { // x:(r),b y:(rh)-,y1
+		set_bh(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1523: { // x:(r),b y:(rh)+,y1
+		set_bh(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1524: { // x:(r),b y:(rh),a
+		set_bh(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1525: { // x:(r),b y:(rh)+n,a
+		set_bh(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1526: { // x:(r),b y:(rh)-,a
+		set_bh(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1527: { // x:(r),b y:(rh)+,a
+		set_bh(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1528: { // x:(r),b y:(rh),b
+		set_bh(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1529: { // x:(r),b y:(rh)+n,b
+		set_bh(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1530: { // x:(r),b y:(rh)-,b
+		set_bh(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1531: { // x:(r),b y:(rh)+,b
+		set_bh(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1532: { // x:(r)+n,x0 y:(rh),y0
+		set_x0(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1533: { // x:(r)+n,x0 y:(rh)+n,y0
+		set_x0(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1534: { // x:(r)+n,x0 y:(rh)-,y0
+		set_x0(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1535: { // x:(r)+n,x0 y:(rh)+,y0
+		set_x0(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1536: { // x:(r)+n,x0 y:(rh),y1
+		set_x0(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1537: { // x:(r)+n,x0 y:(rh)+n,y1
+		set_x0(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1538: { // x:(r)+n,x0 y:(rh)-,y1
+		set_x0(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1539: { // x:(r)+n,x0 y:(rh)+,y1
+		set_x0(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1540: { // x:(r)+n,x0 y:(rh),a
+		set_x0(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1541: { // x:(r)+n,x0 y:(rh)+n,a
+		set_x0(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1542: { // x:(r)+n,x0 y:(rh)-,a
+		set_x0(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1543: { // x:(r)+n,x0 y:(rh)+,a
+		set_x0(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1544: { // x:(r)+n,x0 y:(rh),b
+		set_x0(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1545: { // x:(r)+n,x0 y:(rh)+n,b
+		set_x0(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1546: { // x:(r)+n,x0 y:(rh)-,b
+		set_x0(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1547: { // x:(r)+n,x0 y:(rh)+,b
+		set_x0(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1548: { // x:(r)+n,x1 y:(rh),y0
+		set_x1(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1549: { // x:(r)+n,x1 y:(rh)+n,y0
+		set_x1(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1550: { // x:(r)+n,x1 y:(rh)-,y0
+		set_x1(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1551: { // x:(r)+n,x1 y:(rh)+,y0
+		set_x1(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1552: { // x:(r)+n,x1 y:(rh),y1
+		set_x1(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1553: { // x:(r)+n,x1 y:(rh)+n,y1
+		set_x1(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1554: { // x:(r)+n,x1 y:(rh)-,y1
+		set_x1(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1555: { // x:(r)+n,x1 y:(rh)+,y1
+		set_x1(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1556: { // x:(r)+n,x1 y:(rh),a
+		set_x1(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1557: { // x:(r)+n,x1 y:(rh)+n,a
+		set_x1(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1558: { // x:(r)+n,x1 y:(rh)-,a
+		set_x1(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1559: { // x:(r)+n,x1 y:(rh)+,a
+		set_x1(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1560: { // x:(r)+n,x1 y:(rh),b
+		set_x1(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1561: { // x:(r)+n,x1 y:(rh)+n,b
+		set_x1(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1562: { // x:(r)+n,x1 y:(rh)-,b
+		set_x1(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1563: { // x:(r)+n,x1 y:(rh)+,b
+		set_x1(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1564: { // x:(r)+n,a y:(rh),y0
+		set_ah(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1565: { // x:(r)+n,a y:(rh)+n,y0
+		set_ah(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1566: { // x:(r)+n,a y:(rh)-,y0
+		set_ah(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1567: { // x:(r)+n,a y:(rh)+,y0
+		set_ah(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1568: { // x:(r)+n,a y:(rh),y1
+		set_ah(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1569: { // x:(r)+n,a y:(rh)+n,y1
+		set_ah(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1570: { // x:(r)+n,a y:(rh)-,y1
+		set_ah(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1571: { // x:(r)+n,a y:(rh)+,y1
+		set_ah(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1572: { // x:(r)+n,a y:(rh),a
+		set_ah(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1573: { // x:(r)+n,a y:(rh)+n,a
+		set_ah(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1574: { // x:(r)+n,a y:(rh)-,a
+		set_ah(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1575: { // x:(r)+n,a y:(rh)+,a
+		set_ah(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1576: { // x:(r)+n,a y:(rh),b
+		set_ah(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1577: { // x:(r)+n,a y:(rh)+n,b
+		set_ah(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1578: { // x:(r)+n,a y:(rh)-,b
+		set_ah(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1579: { // x:(r)+n,a y:(rh)+,b
+		set_ah(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1580: { // x:(r)+n,b y:(rh),y0
+		set_bh(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1581: { // x:(r)+n,b y:(rh)+n,y0
+		set_bh(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1582: { // x:(r)+n,b y:(rh)-,y0
+		set_bh(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1583: { // x:(r)+n,b y:(rh)+,y0
+		set_bh(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1584: { // x:(r)+n,b y:(rh),y1
+		set_bh(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1585: { // x:(r)+n,b y:(rh)+n,y1
+		set_bh(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1586: { // x:(r)+n,b y:(rh)-,y1
+		set_bh(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1587: { // x:(r)+n,b y:(rh)+,y1
+		set_bh(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1588: { // x:(r)+n,b y:(rh),a
+		set_bh(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1589: { // x:(r)+n,b y:(rh)+n,a
+		set_bh(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1590: { // x:(r)+n,b y:(rh)-,a
+		set_bh(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1591: { // x:(r)+n,b y:(rh)+,a
+		set_bh(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1592: { // x:(r)+n,b y:(rh),b
+		set_bh(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1593: { // x:(r)+n,b y:(rh)+n,b
+		set_bh(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1594: { // x:(r)+n,b y:(rh)-,b
+		set_bh(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1595: { // x:(r)+n,b y:(rh)+,b
+		set_bh(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1596: { // x:(r)-,x0 y:(rh),y0
+		set_x0(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1597: { // x:(r)-,x0 y:(rh)+n,y0
+		set_x0(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1598: { // x:(r)-,x0 y:(rh)-,y0
+		set_x0(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1599: { // x:(r)-,x0 y:(rh)+,y0
+		set_x0(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1600: { // x:(r)-,x0 y:(rh),y1
+		set_x0(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1601: { // x:(r)-,x0 y:(rh)+n,y1
+		set_x0(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1602: { // x:(r)-,x0 y:(rh)-,y1
+		set_x0(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1603: { // x:(r)-,x0 y:(rh)+,y1
+		set_x0(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1604: { // x:(r)-,x0 y:(rh),a
+		set_x0(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1605: { // x:(r)-,x0 y:(rh)+n,a
+		set_x0(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1606: { // x:(r)-,x0 y:(rh)-,a
+		set_x0(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1607: { // x:(r)-,x0 y:(rh)+,a
+		set_x0(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1608: { // x:(r)-,x0 y:(rh),b
+		set_x0(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1609: { // x:(r)-,x0 y:(rh)+n,b
+		set_x0(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1610: { // x:(r)-,x0 y:(rh)-,b
+		set_x0(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1611: { // x:(r)-,x0 y:(rh)+,b
+		set_x0(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1612: { // x:(r)-,x1 y:(rh),y0
+		set_x1(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1613: { // x:(r)-,x1 y:(rh)+n,y0
+		set_x1(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1614: { // x:(r)-,x1 y:(rh)-,y0
+		set_x1(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1615: { // x:(r)-,x1 y:(rh)+,y0
+		set_x1(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1616: { // x:(r)-,x1 y:(rh),y1
+		set_x1(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1617: { // x:(r)-,x1 y:(rh)+n,y1
+		set_x1(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1618: { // x:(r)-,x1 y:(rh)-,y1
+		set_x1(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1619: { // x:(r)-,x1 y:(rh)+,y1
+		set_x1(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1620: { // x:(r)-,x1 y:(rh),a
+		set_x1(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1621: { // x:(r)-,x1 y:(rh)+n,a
+		set_x1(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1622: { // x:(r)-,x1 y:(rh)-,a
+		set_x1(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1623: { // x:(r)-,x1 y:(rh)+,a
+		set_x1(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1624: { // x:(r)-,x1 y:(rh),b
+		set_x1(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1625: { // x:(r)-,x1 y:(rh)+n,b
+		set_x1(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1626: { // x:(r)-,x1 y:(rh)-,b
+		set_x1(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1627: { // x:(r)-,x1 y:(rh)+,b
+		set_x1(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1628: { // x:(r)-,a y:(rh),y0
+		set_ah(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1629: { // x:(r)-,a y:(rh)+n,y0
+		set_ah(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1630: { // x:(r)-,a y:(rh)-,y0
+		set_ah(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1631: { // x:(r)-,a y:(rh)+,y0
+		set_ah(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1632: { // x:(r)-,a y:(rh),y1
+		set_ah(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1633: { // x:(r)-,a y:(rh)+n,y1
+		set_ah(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1634: { // x:(r)-,a y:(rh)-,y1
+		set_ah(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1635: { // x:(r)-,a y:(rh)+,y1
+		set_ah(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1636: { // x:(r)-,a y:(rh),a
+		set_ah(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1637: { // x:(r)-,a y:(rh)+n,a
+		set_ah(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1638: { // x:(r)-,a y:(rh)-,a
+		set_ah(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1639: { // x:(r)-,a y:(rh)+,a
+		set_ah(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1640: { // x:(r)-,a y:(rh),b
+		set_ah(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1641: { // x:(r)-,a y:(rh)+n,b
+		set_ah(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1642: { // x:(r)-,a y:(rh)-,b
+		set_ah(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1643: { // x:(r)-,a y:(rh)+,b
+		set_ah(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1644: { // x:(r)-,b y:(rh),y0
+		set_bh(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1645: { // x:(r)-,b y:(rh)+n,y0
+		set_bh(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1646: { // x:(r)-,b y:(rh)-,y0
+		set_bh(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1647: { // x:(r)-,b y:(rh)+,y0
+		set_bh(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1648: { // x:(r)-,b y:(rh),y1
+		set_bh(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1649: { // x:(r)-,b y:(rh)+n,y1
+		set_bh(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1650: { // x:(r)-,b y:(rh)-,y1
+		set_bh(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1651: { // x:(r)-,b y:(rh)+,y1
+		set_bh(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1652: { // x:(r)-,b y:(rh),a
+		set_bh(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1653: { // x:(r)-,b y:(rh)+n,a
+		set_bh(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1654: { // x:(r)-,b y:(rh)-,a
+		set_bh(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1655: { // x:(r)-,b y:(rh)+,a
+		set_bh(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1656: { // x:(r)-,b y:(rh),b
+		set_bh(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1657: { // x:(r)-,b y:(rh)+n,b
+		set_bh(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1658: { // x:(r)-,b y:(rh)-,b
+		set_bh(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1659: { // x:(r)-,b y:(rh)+,b
+		set_bh(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1660: { // x:(r)+,x0 y:(rh),y0
+		set_x0(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1661: { // x:(r)+,x0 y:(rh)+n,y0
+		set_x0(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1662: { // x:(r)+,x0 y:(rh)-,y0
+		set_x0(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1663: { // x:(r)+,x0 y:(rh)+,y0
+		set_x0(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1664: { // x:(r)+,x0 y:(rh),y1
+		set_x0(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1665: { // x:(r)+,x0 y:(rh)+n,y1
+		set_x0(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1666: { // x:(r)+,x0 y:(rh)-,y1
+		set_x0(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1667: { // x:(r)+,x0 y:(rh)+,y1
+		set_x0(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1668: { // x:(r)+,x0 y:(rh),a
+		set_x0(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1669: { // x:(r)+,x0 y:(rh)+n,a
+		set_x0(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1670: { // x:(r)+,x0 y:(rh)-,a
+		set_x0(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1671: { // x:(r)+,x0 y:(rh)+,a
+		set_x0(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1672: { // x:(r)+,x0 y:(rh),b
+		set_x0(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1673: { // x:(r)+,x0 y:(rh)+n,b
+		set_x0(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1674: { // x:(r)+,x0 y:(rh)-,b
+		set_x0(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1675: { // x:(r)+,x0 y:(rh)+,b
+		set_x0(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1676: { // x:(r)+,x1 y:(rh),y0
+		set_x1(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1677: { // x:(r)+,x1 y:(rh)+n,y0
+		set_x1(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1678: { // x:(r)+,x1 y:(rh)-,y0
+		set_x1(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1679: { // x:(r)+,x1 y:(rh)+,y0
+		set_x1(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1680: { // x:(r)+,x1 y:(rh),y1
+		set_x1(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1681: { // x:(r)+,x1 y:(rh)+n,y1
+		set_x1(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1682: { // x:(r)+,x1 y:(rh)-,y1
+		set_x1(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1683: { // x:(r)+,x1 y:(rh)+,y1
+		set_x1(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1684: { // x:(r)+,x1 y:(rh),a
+		set_x1(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1685: { // x:(r)+,x1 y:(rh)+n,a
+		set_x1(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1686: { // x:(r)+,x1 y:(rh)-,a
+		set_x1(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1687: { // x:(r)+,x1 y:(rh)+,a
+		set_x1(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1688: { // x:(r)+,x1 y:(rh),b
+		set_x1(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1689: { // x:(r)+,x1 y:(rh)+n,b
+		set_x1(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1690: { // x:(r)+,x1 y:(rh)-,b
+		set_x1(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1691: { // x:(r)+,x1 y:(rh)+,b
+		set_x1(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1692: { // x:(r)+,a y:(rh),y0
+		set_ah(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1693: { // x:(r)+,a y:(rh)+n,y0
+		set_ah(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1694: { // x:(r)+,a y:(rh)-,y0
+		set_ah(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1695: { // x:(r)+,a y:(rh)+,y0
+		set_ah(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1696: { // x:(r)+,a y:(rh),y1
+		set_ah(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1697: { // x:(r)+,a y:(rh)+n,y1
+		set_ah(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1698: { // x:(r)+,a y:(rh)-,y1
+		set_ah(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1699: { // x:(r)+,a y:(rh)+,y1
+		set_ah(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1700: { // x:(r)+,a y:(rh),a
+		set_ah(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1701: { // x:(r)+,a y:(rh)+n,a
+		set_ah(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1702: { // x:(r)+,a y:(rh)-,a
+		set_ah(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1703: { // x:(r)+,a y:(rh)+,a
+		set_ah(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1704: { // x:(r)+,a y:(rh),b
+		set_ah(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1705: { // x:(r)+,a y:(rh)+n,b
+		set_ah(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1706: { // x:(r)+,a y:(rh)-,b
+		set_ah(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1707: { // x:(r)+,a y:(rh)+,b
+		set_ah(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1708: { // x:(r)+,b y:(rh),y0
+		set_bh(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1709: { // x:(r)+,b y:(rh)+n,y0
+		set_bh(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1710: { // x:(r)+,b y:(rh)-,y0
+		set_bh(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1711: { // x:(r)+,b y:(rh)+,y0
+		set_bh(m_tmp1);
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1712: { // x:(r)+,b y:(rh),y1
+		set_bh(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1713: { // x:(r)+,b y:(rh)+n,y1
+		set_bh(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1714: { // x:(r)+,b y:(rh)-,y1
+		set_bh(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1715: { // x:(r)+,b y:(rh)+,y1
+		set_bh(m_tmp1);
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1716: { // x:(r)+,b y:(rh),a
+		set_bh(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1717: { // x:(r)+,b y:(rh)+n,a
+		set_bh(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1718: { // x:(r)+,b y:(rh)-,a
+		set_bh(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1719: { // x:(r)+,b y:(rh)+,a
+		set_bh(m_tmp1);
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1720: { // x:(r)+,b y:(rh),b
+		set_bh(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1721: { // x:(r)+,b y:(rh)+n,b
+		set_bh(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1722: { // x:(r)+,b y:(rh)-,b
+		set_bh(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1723: { // x:(r)+,b y:(rh)+,b
+		set_bh(m_tmp1);
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1724: { // x:(r),x0 y0,y:(rh)
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1725: { // x:(r),x0 y0,y:(rh)+n
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1726: { // x:(r),x0 y0,y:(rh)-
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1727: { // x:(r),x0 y0,y:(rh)+
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1728: { // x:(r),x0 y1,y:(rh)
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1729: { // x:(r),x0 y1,y:(rh)+n
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1730: { // x:(r),x0 y1,y:(rh)-
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1731: { // x:(r),x0 y1,y:(rh)+
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1732: { // x:(r),x0 a,y:(rh)
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1733: { // x:(r),x0 a,y:(rh)+n
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1734: { // x:(r),x0 a,y:(rh)-
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1735: { // x:(r),x0 a,y:(rh)+
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1736: { // x:(r),x0 b,y:(rh)
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1737: { // x:(r),x0 b,y:(rh)+n
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1738: { // x:(r),x0 b,y:(rh)-
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1739: { // x:(r),x0 b,y:(rh)+
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1740: { // x:(r),x1 y0,y:(rh)
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1741: { // x:(r),x1 y0,y:(rh)+n
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1742: { // x:(r),x1 y0,y:(rh)-
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1743: { // x:(r),x1 y0,y:(rh)+
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1744: { // x:(r),x1 y1,y:(rh)
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1745: { // x:(r),x1 y1,y:(rh)+n
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1746: { // x:(r),x1 y1,y:(rh)-
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1747: { // x:(r),x1 y1,y:(rh)+
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1748: { // x:(r),x1 a,y:(rh)
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1749: { // x:(r),x1 a,y:(rh)+n
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1750: { // x:(r),x1 a,y:(rh)-
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1751: { // x:(r),x1 a,y:(rh)+
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1752: { // x:(r),x1 b,y:(rh)
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1753: { // x:(r),x1 b,y:(rh)+n
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1754: { // x:(r),x1 b,y:(rh)-
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1755: { // x:(r),x1 b,y:(rh)+
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1756: { // x:(r),a y0,y:(rh)
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1757: { // x:(r),a y0,y:(rh)+n
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1758: { // x:(r),a y0,y:(rh)-
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1759: { // x:(r),a y0,y:(rh)+
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1760: { // x:(r),a y1,y:(rh)
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1761: { // x:(r),a y1,y:(rh)+n
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1762: { // x:(r),a y1,y:(rh)-
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1763: { // x:(r),a y1,y:(rh)+
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1764: { // x:(r),a a,y:(rh)
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1765: { // x:(r),a a,y:(rh)+n
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1766: { // x:(r),a a,y:(rh)-
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1767: { // x:(r),a a,y:(rh)+
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1768: { // x:(r),a b,y:(rh)
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1769: { // x:(r),a b,y:(rh)+n
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1770: { // x:(r),a b,y:(rh)-
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1771: { // x:(r),a b,y:(rh)+
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1772: { // x:(r),b y0,y:(rh)
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1773: { // x:(r),b y0,y:(rh)+n
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1774: { // x:(r),b y0,y:(rh)-
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1775: { // x:(r),b y0,y:(rh)+
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1776: { // x:(r),b y1,y:(rh)
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1777: { // x:(r),b y1,y:(rh)+n
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1778: { // x:(r),b y1,y:(rh)-
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1779: { // x:(r),b y1,y:(rh)+
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1780: { // x:(r),b a,y:(rh)
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1781: { // x:(r),b a,y:(rh)+n
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1782: { // x:(r),b a,y:(rh)-
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1783: { // x:(r),b a,y:(rh)+
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1784: { // x:(r),b b,y:(rh)
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1785: { // x:(r),b b,y:(rh)+n
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1786: { // x:(r),b b,y:(rh)-
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1787: { // x:(r),b b,y:(rh)+
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1788: { // x:(r)+n,x0 y0,y:(rh)
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1789: { // x:(r)+n,x0 y0,y:(rh)+n
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1790: { // x:(r)+n,x0 y0,y:(rh)-
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1791: { // x:(r)+n,x0 y0,y:(rh)+
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1792: { // x:(r)+n,x0 y1,y:(rh)
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1793: { // x:(r)+n,x0 y1,y:(rh)+n
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1794: { // x:(r)+n,x0 y1,y:(rh)-
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1795: { // x:(r)+n,x0 y1,y:(rh)+
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1796: { // x:(r)+n,x0 a,y:(rh)
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1797: { // x:(r)+n,x0 a,y:(rh)+n
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1798: { // x:(r)+n,x0 a,y:(rh)-
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1799: { // x:(r)+n,x0 a,y:(rh)+
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1800: { // x:(r)+n,x0 b,y:(rh)
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1801: { // x:(r)+n,x0 b,y:(rh)+n
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1802: { // x:(r)+n,x0 b,y:(rh)-
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1803: { // x:(r)+n,x0 b,y:(rh)+
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1804: { // x:(r)+n,x1 y0,y:(rh)
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1805: { // x:(r)+n,x1 y0,y:(rh)+n
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1806: { // x:(r)+n,x1 y0,y:(rh)-
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1807: { // x:(r)+n,x1 y0,y:(rh)+
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1808: { // x:(r)+n,x1 y1,y:(rh)
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1809: { // x:(r)+n,x1 y1,y:(rh)+n
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1810: { // x:(r)+n,x1 y1,y:(rh)-
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1811: { // x:(r)+n,x1 y1,y:(rh)+
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1812: { // x:(r)+n,x1 a,y:(rh)
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1813: { // x:(r)+n,x1 a,y:(rh)+n
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1814: { // x:(r)+n,x1 a,y:(rh)-
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1815: { // x:(r)+n,x1 a,y:(rh)+
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1816: { // x:(r)+n,x1 b,y:(rh)
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1817: { // x:(r)+n,x1 b,y:(rh)+n
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1818: { // x:(r)+n,x1 b,y:(rh)-
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1819: { // x:(r)+n,x1 b,y:(rh)+
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1820: { // x:(r)+n,a y0,y:(rh)
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1821: { // x:(r)+n,a y0,y:(rh)+n
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1822: { // x:(r)+n,a y0,y:(rh)-
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1823: { // x:(r)+n,a y0,y:(rh)+
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1824: { // x:(r)+n,a y1,y:(rh)
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1825: { // x:(r)+n,a y1,y:(rh)+n
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1826: { // x:(r)+n,a y1,y:(rh)-
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1827: { // x:(r)+n,a y1,y:(rh)+
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1828: { // x:(r)+n,a a,y:(rh)
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1829: { // x:(r)+n,a a,y:(rh)+n
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1830: { // x:(r)+n,a a,y:(rh)-
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1831: { // x:(r)+n,a a,y:(rh)+
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1832: { // x:(r)+n,a b,y:(rh)
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1833: { // x:(r)+n,a b,y:(rh)+n
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1834: { // x:(r)+n,a b,y:(rh)-
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1835: { // x:(r)+n,a b,y:(rh)+
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1836: { // x:(r)+n,b y0,y:(rh)
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1837: { // x:(r)+n,b y0,y:(rh)+n
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1838: { // x:(r)+n,b y0,y:(rh)-
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1839: { // x:(r)+n,b y0,y:(rh)+
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1840: { // x:(r)+n,b y1,y:(rh)
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1841: { // x:(r)+n,b y1,y:(rh)+n
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1842: { // x:(r)+n,b y1,y:(rh)-
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1843: { // x:(r)+n,b y1,y:(rh)+
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1844: { // x:(r)+n,b a,y:(rh)
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1845: { // x:(r)+n,b a,y:(rh)+n
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1846: { // x:(r)+n,b a,y:(rh)-
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1847: { // x:(r)+n,b a,y:(rh)+
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1848: { // x:(r)+n,b b,y:(rh)
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1849: { // x:(r)+n,b b,y:(rh)+n
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1850: { // x:(r)+n,b b,y:(rh)-
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1851: { // x:(r)+n,b b,y:(rh)+
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1852: { // x:(r)-,x0 y0,y:(rh)
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1853: { // x:(r)-,x0 y0,y:(rh)+n
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1854: { // x:(r)-,x0 y0,y:(rh)-
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1855: { // x:(r)-,x0 y0,y:(rh)+
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1856: { // x:(r)-,x0 y1,y:(rh)
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1857: { // x:(r)-,x0 y1,y:(rh)+n
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1858: { // x:(r)-,x0 y1,y:(rh)-
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1859: { // x:(r)-,x0 y1,y:(rh)+
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1860: { // x:(r)-,x0 a,y:(rh)
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1861: { // x:(r)-,x0 a,y:(rh)+n
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1862: { // x:(r)-,x0 a,y:(rh)-
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1863: { // x:(r)-,x0 a,y:(rh)+
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1864: { // x:(r)-,x0 b,y:(rh)
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1865: { // x:(r)-,x0 b,y:(rh)+n
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1866: { // x:(r)-,x0 b,y:(rh)-
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1867: { // x:(r)-,x0 b,y:(rh)+
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1868: { // x:(r)-,x1 y0,y:(rh)
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1869: { // x:(r)-,x1 y0,y:(rh)+n
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1870: { // x:(r)-,x1 y0,y:(rh)-
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1871: { // x:(r)-,x1 y0,y:(rh)+
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1872: { // x:(r)-,x1 y1,y:(rh)
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1873: { // x:(r)-,x1 y1,y:(rh)+n
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1874: { // x:(r)-,x1 y1,y:(rh)-
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1875: { // x:(r)-,x1 y1,y:(rh)+
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1876: { // x:(r)-,x1 a,y:(rh)
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1877: { // x:(r)-,x1 a,y:(rh)+n
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1878: { // x:(r)-,x1 a,y:(rh)-
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1879: { // x:(r)-,x1 a,y:(rh)+
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1880: { // x:(r)-,x1 b,y:(rh)
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1881: { // x:(r)-,x1 b,y:(rh)+n
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1882: { // x:(r)-,x1 b,y:(rh)-
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1883: { // x:(r)-,x1 b,y:(rh)+
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1884: { // x:(r)-,a y0,y:(rh)
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1885: { // x:(r)-,a y0,y:(rh)+n
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1886: { // x:(r)-,a y0,y:(rh)-
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1887: { // x:(r)-,a y0,y:(rh)+
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1888: { // x:(r)-,a y1,y:(rh)
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1889: { // x:(r)-,a y1,y:(rh)+n
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1890: { // x:(r)-,a y1,y:(rh)-
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1891: { // x:(r)-,a y1,y:(rh)+
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1892: { // x:(r)-,a a,y:(rh)
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1893: { // x:(r)-,a a,y:(rh)+n
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1894: { // x:(r)-,a a,y:(rh)-
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1895: { // x:(r)-,a a,y:(rh)+
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1896: { // x:(r)-,a b,y:(rh)
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1897: { // x:(r)-,a b,y:(rh)+n
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1898: { // x:(r)-,a b,y:(rh)-
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1899: { // x:(r)-,a b,y:(rh)+
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1900: { // x:(r)-,b y0,y:(rh)
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1901: { // x:(r)-,b y0,y:(rh)+n
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1902: { // x:(r)-,b y0,y:(rh)-
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1903: { // x:(r)-,b y0,y:(rh)+
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1904: { // x:(r)-,b y1,y:(rh)
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1905: { // x:(r)-,b y1,y:(rh)+n
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1906: { // x:(r)-,b y1,y:(rh)-
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1907: { // x:(r)-,b y1,y:(rh)+
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1908: { // x:(r)-,b a,y:(rh)
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1909: { // x:(r)-,b a,y:(rh)+n
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1910: { // x:(r)-,b a,y:(rh)-
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1911: { // x:(r)-,b a,y:(rh)+
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1912: { // x:(r)-,b b,y:(rh)
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1913: { // x:(r)-,b b,y:(rh)+n
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1914: { // x:(r)-,b b,y:(rh)-
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1915: { // x:(r)-,b b,y:(rh)+
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1916: { // x:(r)+,x0 y0,y:(rh)
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1917: { // x:(r)+,x0 y0,y:(rh)+n
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1918: { // x:(r)+,x0 y0,y:(rh)-
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1919: { // x:(r)+,x0 y0,y:(rh)+
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1920: { // x:(r)+,x0 y1,y:(rh)
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1921: { // x:(r)+,x0 y1,y:(rh)+n
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1922: { // x:(r)+,x0 y1,y:(rh)-
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1923: { // x:(r)+,x0 y1,y:(rh)+
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1924: { // x:(r)+,x0 a,y:(rh)
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1925: { // x:(r)+,x0 a,y:(rh)+n
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1926: { // x:(r)+,x0 a,y:(rh)-
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1927: { // x:(r)+,x0 a,y:(rh)+
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1928: { // x:(r)+,x0 b,y:(rh)
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1929: { // x:(r)+,x0 b,y:(rh)+n
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1930: { // x:(r)+,x0 b,y:(rh)-
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1931: { // x:(r)+,x0 b,y:(rh)+
+		set_x0(m_tmp1);
 		break;
 		}
 	case 1932: { // x:(r)+,x1 y0,y:(rh)
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1933: { // x:(r)+,x1 y0,y:(rh)+n
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1934: { // x:(r)+,x1 y0,y:(rh)-
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1935: { // x:(r)+,x1 y0,y:(rh)+
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1936: { // x:(r)+,x1 y1,y:(rh)
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1937: { // x:(r)+,x1 y1,y:(rh)+n
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1938: { // x:(r)+,x1 y1,y:(rh)-
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1939: { // x:(r)+,x1 y1,y:(rh)+
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1940: { // x:(r)+,x1 a,y:(rh)
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1941: { // x:(r)+,x1 a,y:(rh)+n
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1942: { // x:(r)+,x1 a,y:(rh)-
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1943: { // x:(r)+,x1 a,y:(rh)+
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1944: { // x:(r)+,x1 b,y:(rh)
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1945: { // x:(r)+,x1 b,y:(rh)+n
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1946: { // x:(r)+,x1 b,y:(rh)-
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1947: { // x:(r)+,x1 b,y:(rh)+
+		set_x1(m_tmp1);
 		break;
 		}
 	case 1948: { // x:(r)+,a y0,y:(rh)
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1949: { // x:(r)+,a y0,y:(rh)+n
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1950: { // x:(r)+,a y0,y:(rh)-
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1951: { // x:(r)+,a y0,y:(rh)+
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1952: { // x:(r)+,a y1,y:(rh)
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1953: { // x:(r)+,a y1,y:(rh)+n
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1954: { // x:(r)+,a y1,y:(rh)-
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1955: { // x:(r)+,a y1,y:(rh)+
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1956: { // x:(r)+,a a,y:(rh)
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1957: { // x:(r)+,a a,y:(rh)+n
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1958: { // x:(r)+,a a,y:(rh)-
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1959: { // x:(r)+,a a,y:(rh)+
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1960: { // x:(r)+,a b,y:(rh)
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1961: { // x:(r)+,a b,y:(rh)+n
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1962: { // x:(r)+,a b,y:(rh)-
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1963: { // x:(r)+,a b,y:(rh)+
+		set_ah(m_tmp1);
 		break;
 		}
 	case 1964: { // x:(r)+,b y0,y:(rh)
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1965: { // x:(r)+,b y0,y:(rh)+n
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1966: { // x:(r)+,b y0,y:(rh)-
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1967: { // x:(r)+,b y0,y:(rh)+
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1968: { // x:(r)+,b y1,y:(rh)
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1969: { // x:(r)+,b y1,y:(rh)+n
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1970: { // x:(r)+,b y1,y:(rh)-
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1971: { // x:(r)+,b y1,y:(rh)+
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1972: { // x:(r)+,b a,y:(rh)
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1973: { // x:(r)+,b a,y:(rh)+n
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1974: { // x:(r)+,b a,y:(rh)-
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1975: { // x:(r)+,b a,y:(rh)+
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1976: { // x:(r)+,b b,y:(rh)
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1977: { // x:(r)+,b b,y:(rh)+n
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1978: { // x:(r)+,b b,y:(rh)-
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1979: { // x:(r)+,b b,y:(rh)+
+		set_bh(m_tmp1);
 		break;
 		}
 	case 1980: { // x0,x:(r) y:(rh),y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1981: { // x0,x:(r) y:(rh)+n,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1982: { // x0,x:(r) y:(rh)-,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1983: { // x0,x:(r) y:(rh)+,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1984: { // x0,x:(r) y:(rh),y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1985: { // x0,x:(r) y:(rh)+n,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1986: { // x0,x:(r) y:(rh)-,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1987: { // x0,x:(r) y:(rh)+,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 1988: { // x0,x:(r) y:(rh),a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1989: { // x0,x:(r) y:(rh)+n,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1990: { // x0,x:(r) y:(rh)-,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1991: { // x0,x:(r) y:(rh)+,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 1992: { // x0,x:(r) y:(rh),b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1993: { // x0,x:(r) y:(rh)+n,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1994: { // x0,x:(r) y:(rh)-,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1995: { // x0,x:(r) y:(rh)+,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 1996: { // x1,x:(r) y:(rh),y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1997: { // x1,x:(r) y:(rh)+n,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1998: { // x1,x:(r) y:(rh)-,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 1999: { // x1,x:(r) y:(rh)+,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2000: { // x1,x:(r) y:(rh),y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2001: { // x1,x:(r) y:(rh)+n,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2002: { // x1,x:(r) y:(rh)-,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2003: { // x1,x:(r) y:(rh)+,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2004: { // x1,x:(r) y:(rh),a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2005: { // x1,x:(r) y:(rh)+n,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2006: { // x1,x:(r) y:(rh)-,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2007: { // x1,x:(r) y:(rh)+,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2008: { // x1,x:(r) y:(rh),b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2009: { // x1,x:(r) y:(rh)+n,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2010: { // x1,x:(r) y:(rh)-,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2011: { // x1,x:(r) y:(rh)+,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2012: { // a,x:(r) y:(rh),y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2013: { // a,x:(r) y:(rh)+n,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2014: { // a,x:(r) y:(rh)-,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2015: { // a,x:(r) y:(rh)+,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2016: { // a,x:(r) y:(rh),y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2017: { // a,x:(r) y:(rh)+n,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2018: { // a,x:(r) y:(rh)-,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2019: { // a,x:(r) y:(rh)+,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2020: { // a,x:(r) y:(rh),a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2021: { // a,x:(r) y:(rh)+n,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2022: { // a,x:(r) y:(rh)-,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2023: { // a,x:(r) y:(rh)+,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2024: { // a,x:(r) y:(rh),b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2025: { // a,x:(r) y:(rh)+n,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2026: { // a,x:(r) y:(rh)-,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2027: { // a,x:(r) y:(rh)+,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2028: { // b,x:(r) y:(rh),y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2029: { // b,x:(r) y:(rh)+n,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2030: { // b,x:(r) y:(rh)-,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2031: { // b,x:(r) y:(rh)+,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2032: { // b,x:(r) y:(rh),y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2033: { // b,x:(r) y:(rh)+n,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2034: { // b,x:(r) y:(rh)-,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2035: { // b,x:(r) y:(rh)+,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2036: { // b,x:(r) y:(rh),a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2037: { // b,x:(r) y:(rh)+n,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2038: { // b,x:(r) y:(rh)-,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2039: { // b,x:(r) y:(rh)+,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2040: { // b,x:(r) y:(rh),b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2041: { // b,x:(r) y:(rh)+n,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2042: { // b,x:(r) y:(rh)-,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2043: { // b,x:(r) y:(rh)+,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2044: { // x0,x:(r)+n y:(rh),y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2045: { // x0,x:(r)+n y:(rh)+n,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2046: { // x0,x:(r)+n y:(rh)-,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2047: { // x0,x:(r)+n y:(rh)+,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2048: { // x0,x:(r)+n y:(rh),y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2049: { // x0,x:(r)+n y:(rh)+n,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2050: { // x0,x:(r)+n y:(rh)-,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2051: { // x0,x:(r)+n y:(rh)+,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2052: { // x0,x:(r)+n y:(rh),a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2053: { // x0,x:(r)+n y:(rh)+n,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2054: { // x0,x:(r)+n y:(rh)-,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2055: { // x0,x:(r)+n y:(rh)+,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2056: { // x0,x:(r)+n y:(rh),b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2057: { // x0,x:(r)+n y:(rh)+n,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2058: { // x0,x:(r)+n y:(rh)-,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2059: { // x0,x:(r)+n y:(rh)+,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2060: { // x1,x:(r)+n y:(rh),y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2061: { // x1,x:(r)+n y:(rh)+n,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2062: { // x1,x:(r)+n y:(rh)-,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2063: { // x1,x:(r)+n y:(rh)+,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2064: { // x1,x:(r)+n y:(rh),y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2065: { // x1,x:(r)+n y:(rh)+n,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2066: { // x1,x:(r)+n y:(rh)-,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2067: { // x1,x:(r)+n y:(rh)+,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2068: { // x1,x:(r)+n y:(rh),a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2069: { // x1,x:(r)+n y:(rh)+n,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2070: { // x1,x:(r)+n y:(rh)-,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2071: { // x1,x:(r)+n y:(rh)+,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2072: { // x1,x:(r)+n y:(rh),b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2073: { // x1,x:(r)+n y:(rh)+n,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2074: { // x1,x:(r)+n y:(rh)-,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2075: { // x1,x:(r)+n y:(rh)+,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2076: { // a,x:(r)+n y:(rh),y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2077: { // a,x:(r)+n y:(rh)+n,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2078: { // a,x:(r)+n y:(rh)-,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2079: { // a,x:(r)+n y:(rh)+,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2080: { // a,x:(r)+n y:(rh),y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2081: { // a,x:(r)+n y:(rh)+n,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2082: { // a,x:(r)+n y:(rh)-,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2083: { // a,x:(r)+n y:(rh)+,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2084: { // a,x:(r)+n y:(rh),a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2085: { // a,x:(r)+n y:(rh)+n,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2086: { // a,x:(r)+n y:(rh)-,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2087: { // a,x:(r)+n y:(rh)+,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2088: { // a,x:(r)+n y:(rh),b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2089: { // a,x:(r)+n y:(rh)+n,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2090: { // a,x:(r)+n y:(rh)-,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2091: { // a,x:(r)+n y:(rh)+,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2092: { // b,x:(r)+n y:(rh),y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2093: { // b,x:(r)+n y:(rh)+n,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2094: { // b,x:(r)+n y:(rh)-,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2095: { // b,x:(r)+n y:(rh)+,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2096: { // b,x:(r)+n y:(rh),y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2097: { // b,x:(r)+n y:(rh)+n,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2098: { // b,x:(r)+n y:(rh)-,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2099: { // b,x:(r)+n y:(rh)+,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2100: { // b,x:(r)+n y:(rh),a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2101: { // b,x:(r)+n y:(rh)+n,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2102: { // b,x:(r)+n y:(rh)-,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2103: { // b,x:(r)+n y:(rh)+,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2104: { // b,x:(r)+n y:(rh),b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2105: { // b,x:(r)+n y:(rh)+n,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2106: { // b,x:(r)+n y:(rh)-,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2107: { // b,x:(r)+n y:(rh)+,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2108: { // x0,x:(r)- y:(rh),y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2109: { // x0,x:(r)- y:(rh)+n,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2110: { // x0,x:(r)- y:(rh)-,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2111: { // x0,x:(r)- y:(rh)+,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2112: { // x0,x:(r)- y:(rh),y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2113: { // x0,x:(r)- y:(rh)+n,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2114: { // x0,x:(r)- y:(rh)-,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2115: { // x0,x:(r)- y:(rh)+,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2116: { // x0,x:(r)- y:(rh),a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2117: { // x0,x:(r)- y:(rh)+n,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2118: { // x0,x:(r)- y:(rh)-,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2119: { // x0,x:(r)- y:(rh)+,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2120: { // x0,x:(r)- y:(rh),b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2121: { // x0,x:(r)- y:(rh)+n,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2122: { // x0,x:(r)- y:(rh)-,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2123: { // x0,x:(r)- y:(rh)+,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2124: { // x1,x:(r)- y:(rh),y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2125: { // x1,x:(r)- y:(rh)+n,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2126: { // x1,x:(r)- y:(rh)-,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2127: { // x1,x:(r)- y:(rh)+,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2128: { // x1,x:(r)- y:(rh),y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2129: { // x1,x:(r)- y:(rh)+n,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2130: { // x1,x:(r)- y:(rh)-,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2131: { // x1,x:(r)- y:(rh)+,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2132: { // x1,x:(r)- y:(rh),a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2133: { // x1,x:(r)- y:(rh)+n,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2134: { // x1,x:(r)- y:(rh)-,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2135: { // x1,x:(r)- y:(rh)+,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2136: { // x1,x:(r)- y:(rh),b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2137: { // x1,x:(r)- y:(rh)+n,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2138: { // x1,x:(r)- y:(rh)-,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2139: { // x1,x:(r)- y:(rh)+,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2140: { // a,x:(r)- y:(rh),y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2141: { // a,x:(r)- y:(rh)+n,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2142: { // a,x:(r)- y:(rh)-,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2143: { // a,x:(r)- y:(rh)+,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2144: { // a,x:(r)- y:(rh),y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2145: { // a,x:(r)- y:(rh)+n,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2146: { // a,x:(r)- y:(rh)-,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2147: { // a,x:(r)- y:(rh)+,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2148: { // a,x:(r)- y:(rh),a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2149: { // a,x:(r)- y:(rh)+n,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2150: { // a,x:(r)- y:(rh)-,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2151: { // a,x:(r)- y:(rh)+,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2152: { // a,x:(r)- y:(rh),b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2153: { // a,x:(r)- y:(rh)+n,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2154: { // a,x:(r)- y:(rh)-,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2155: { // a,x:(r)- y:(rh)+,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2156: { // b,x:(r)- y:(rh),y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2157: { // b,x:(r)- y:(rh)+n,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2158: { // b,x:(r)- y:(rh)-,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2159: { // b,x:(r)- y:(rh)+,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2160: { // b,x:(r)- y:(rh),y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2161: { // b,x:(r)- y:(rh)+n,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2162: { // b,x:(r)- y:(rh)-,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2163: { // b,x:(r)- y:(rh)+,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2164: { // b,x:(r)- y:(rh),a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2165: { // b,x:(r)- y:(rh)+n,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2166: { // b,x:(r)- y:(rh)-,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2167: { // b,x:(r)- y:(rh)+,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2168: { // b,x:(r)- y:(rh),b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2169: { // b,x:(r)- y:(rh)+n,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2170: { // b,x:(r)- y:(rh)-,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2171: { // b,x:(r)- y:(rh)+,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2172: { // x0,x:(r)+ y:(rh),y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2173: { // x0,x:(r)+ y:(rh)+n,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2174: { // x0,x:(r)+ y:(rh)-,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2175: { // x0,x:(r)+ y:(rh)+,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2176: { // x0,x:(r)+ y:(rh),y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2177: { // x0,x:(r)+ y:(rh)+n,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2178: { // x0,x:(r)+ y:(rh)-,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2179: { // x0,x:(r)+ y:(rh)+,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2180: { // x0,x:(r)+ y:(rh),a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2181: { // x0,x:(r)+ y:(rh)+n,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2182: { // x0,x:(r)+ y:(rh)-,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2183: { // x0,x:(r)+ y:(rh)+,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2184: { // x0,x:(r)+ y:(rh),b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2185: { // x0,x:(r)+ y:(rh)+n,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2186: { // x0,x:(r)+ y:(rh)-,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2187: { // x0,x:(r)+ y:(rh)+,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2188: { // x1,x:(r)+ y:(rh),y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2189: { // x1,x:(r)+ y:(rh)+n,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2190: { // x1,x:(r)+ y:(rh)-,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2191: { // x1,x:(r)+ y:(rh)+,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2192: { // x1,x:(r)+ y:(rh),y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2193: { // x1,x:(r)+ y:(rh)+n,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2194: { // x1,x:(r)+ y:(rh)-,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2195: { // x1,x:(r)+ y:(rh)+,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2196: { // x1,x:(r)+ y:(rh),a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2197: { // x1,x:(r)+ y:(rh)+n,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2198: { // x1,x:(r)+ y:(rh)-,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2199: { // x1,x:(r)+ y:(rh)+,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2200: { // x1,x:(r)+ y:(rh),b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2201: { // x1,x:(r)+ y:(rh)+n,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2202: { // x1,x:(r)+ y:(rh)-,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2203: { // x1,x:(r)+ y:(rh)+,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2204: { // a,x:(r)+ y:(rh),y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2205: { // a,x:(r)+ y:(rh)+n,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2206: { // a,x:(r)+ y:(rh)-,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2207: { // a,x:(r)+ y:(rh)+,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2208: { // a,x:(r)+ y:(rh),y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2209: { // a,x:(r)+ y:(rh)+n,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2210: { // a,x:(r)+ y:(rh)-,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2211: { // a,x:(r)+ y:(rh)+,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2212: { // a,x:(r)+ y:(rh),a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2213: { // a,x:(r)+ y:(rh)+n,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2214: { // a,x:(r)+ y:(rh)-,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2215: { // a,x:(r)+ y:(rh)+,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2216: { // a,x:(r)+ y:(rh),b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2217: { // a,x:(r)+ y:(rh)+n,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2218: { // a,x:(r)+ y:(rh)-,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2219: { // a,x:(r)+ y:(rh)+,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2220: { // b,x:(r)+ y:(rh),y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2221: { // b,x:(r)+ y:(rh)+n,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2222: { // b,x:(r)+ y:(rh)-,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2223: { // b,x:(r)+ y:(rh)+,y0
+		set_y0(m_tmp2);
 		break;
 		}
 	case 2224: { // b,x:(r)+ y:(rh),y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2225: { // b,x:(r)+ y:(rh)+n,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2226: { // b,x:(r)+ y:(rh)-,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2227: { // b,x:(r)+ y:(rh)+,y1
+		set_y1(m_tmp2);
 		break;
 		}
 	case 2228: { // b,x:(r)+ y:(rh),a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2229: { // b,x:(r)+ y:(rh)+n,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2230: { // b,x:(r)+ y:(rh)-,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2231: { // b,x:(r)+ y:(rh)+,a
+		set_ah(m_tmp2);
 		break;
 		}
 	case 2232: { // b,x:(r)+ y:(rh),b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2233: { // b,x:(r)+ y:(rh)+n,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2234: { // b,x:(r)+ y:(rh)-,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2235: { // b,x:(r)+ y:(rh)+,b
+		set_bh(m_tmp2);
 		break;
 		}
 	case 2236: { // x0,x:(r) y0,y:(rh)

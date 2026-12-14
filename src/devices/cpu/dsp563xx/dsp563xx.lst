@@ -488,8 +488,11 @@ c080.. x:eax,d1 y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) d1:tbrx(18) d2
 		else if (_mv_ymm == 3)
 			add_r(_mv_yr, 1);
 	}
-	$d1:wh(m_x.read_dword(_mv_xea));
-	$d2:wh(m_y.read_dword(_mv_yea));
+	m_tmp1 = m_x.read_dword(_mv_xea);
+	m_tmp2 = m_y.read_dword(_mv_yea);
+	%p
+	$d1:wh(m_tmp1);
+	$d2:wh(m_tmp2);
 
 8080.. x:eax,d1 s2,y:eay     - eax:xyeax(8) eay:xyeay(20, 13, 10) d1:tbrx(18) s2:tbry(16)
 	int _mv_xr = BIT(opcode, 8, 3);
@@ -515,8 +518,10 @@ c080.. x:eax,d1 y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) d1:tbrx(18) d2
 		else if (_mv_ymm == 3)
 			add_r(_mv_yr, 1);
 	}
-	$d1:wh(m_x.read_dword(_mv_xea));
+	m_tmp1 = m_x.read_dword(_mv_xea);
 	m_y.write_dword(_mv_yea, $s2:h);
+	%p
+	$d1:wh(m_tmp1);
 
 c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2:tbry(16)
 	int _mv_xr = BIT(opcode, 8, 3);
@@ -543,7 +548,9 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 			add_r(_mv_yr, 1);
 	}
 	m_x.write_dword(_mv_xea, $s1:h);
-	$d2:wh(m_y.read_dword(_mv_yea));
+	m_tmp2 = m_y.read_dword(_mv_yea);
+	%p
+	$d2:wh(m_tmp2);
 
 8000.. s1,x:eax s2,y:eay     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) s2:tbry(16)
 	int _mv_xr = BIT(opcode, 8, 3);
