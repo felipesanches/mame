@@ -11,6 +11,12 @@
         Virus B: SAB 80C535-N    (12 MHz), DSP56311 @ ??? MHz (illegible on PCB photo I've seen)
         Virus C: SAF 80C515-L24N (12 MHz, inferred from the MIDI baud rate setup), DSP56362 @ 120 MHz
 
+        The Virus B DSP program drives an ESAI (it waits for the frame sync
+        flag in X:$ffffb3), which the DSP56311 does not have, so this driver
+        gives the B a DSP56362, at 108 MHz.  Which part the B boards carry is
+        not confirmed.  The C's DSP runs at 136 MHz here, not the 120 MHz
+        above; neither is confirmed.
+
         Virus Rack is same h/w as B, Rack XL is the same h/w as C.
         Virus Classic is supposed to be the same h/w as B but not proven.
 
@@ -65,7 +71,6 @@
 
 #include "bus/midi/midi.h"
 #include "cpu/dsp563xx/dsp56303.h"
-#include "cpu/dsp563xx/dsp56311.h"
 #include "cpu/dsp563xx/dsp56362.h"
 #include "cpu/dsp563xx/dsp56364.h"
 #include "cpu/mcs51/sab80c535.h"
@@ -435,7 +440,8 @@ void acvirus_state::virusb_common(machine_config &config)
 
 	virus_common(config);
 
-	DSP56311(config, m_dsp, 108_MHz_XTAL);
+	dsp56362_device &dsp(DSP56362(config, m_dsp, 108'000'000));
+	dsp.set_esai_sckt_clock(3'000'000); // as on the C, not measured
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
@@ -453,7 +459,10 @@ void acvirus_state::virusc_common(machine_config &config)
 
 	virus_common(config);
 
-	DSP56362(config, m_dsp, 136_MHz_XTAL);
+	dsp56362_device &dsp(DSP56362(config, m_dsp, 136'000'000));
+	// ESAI bit clock from outside: two 32-bit slots per frame at 46.875 kHz (3 MHz / 64),
+	// the sample rate other emulations of these firmwares use; not measured on hardware
+	dsp.set_esai_sckt_clock(3'000'000);
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::virusc_dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
