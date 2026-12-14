@@ -34975,11 +34975,11 @@ std::string dsp563xx_disassembler::disasm_move(u8 kmove, u32 opcode, u32 exv, u3
 	case 19: return util::string_format("b,x:%s x0,b", ts_eam1[BIT(opcode, 8, 6)]);
 	case 20: return util::string_format("a,x:$%06x x0,a", exv);
 	case 21: return util::string_format("b,x:$%06x x0,b", exv);
-	case 22: return util::string_format("%s,%s y:%s,%s", ts_acc[BIT(opcode, 17, 1)], ts_xreg[BIT(opcode, 16, 1)], ts_eam1[BIT(opcode, 8, 6)], ts_tbry[BIT(opcode, 18, 2)]);
-	case 23: return util::string_format("%s,%s %s,y:%s", ts_acc[BIT(opcode, 17, 1)], ts_xreg[BIT(opcode, 16, 1)], ts_tbry[BIT(opcode, 18, 2)], ts_eam1[BIT(opcode, 8, 6)]);
-	case 24: return util::string_format("%s,%s y:$%06x,%s", ts_acc[BIT(opcode, 17, 1)], ts_xreg[BIT(opcode, 16, 1)], exv, ts_tbry[BIT(opcode, 18, 2)]);
-	case 25: return util::string_format("%s,%s %s,y:$%06x", ts_acc[BIT(opcode, 17, 1)], ts_xreg[BIT(opcode, 16, 1)], ts_tbry[BIT(opcode, 18, 2)], exv);
-	case 26: return util::string_format("%s,%s #$%06x,%s", ts_acc[BIT(opcode, 17, 1)], ts_xreg[BIT(opcode, 16, 1)], exv, ts_tbry[BIT(opcode, 18, 2)]);
+	case 22: return util::string_format("%s,%s y:%s,%s", ts_acc[BIT(opcode, 19, 1)], ts_xreg[BIT(opcode, 18, 1)], ts_eam1[BIT(opcode, 8, 6)], ts_tbry[BIT(opcode, 16, 2)]);
+	case 23: return util::string_format("%s,%s %s,y:%s", ts_acc[BIT(opcode, 19, 1)], ts_xreg[BIT(opcode, 18, 1)], ts_tbry[BIT(opcode, 16, 2)], ts_eam1[BIT(opcode, 8, 6)]);
+	case 24: return util::string_format("%s,%s y:$%06x,%s", ts_acc[BIT(opcode, 19, 1)], ts_xreg[BIT(opcode, 18, 1)], exv, ts_tbry[BIT(opcode, 16, 2)]);
+	case 25: return util::string_format("%s,%s %s,y:$%06x", ts_acc[BIT(opcode, 19, 1)], ts_xreg[BIT(opcode, 18, 1)], ts_tbry[BIT(opcode, 16, 2)], exv);
+	case 26: return util::string_format("%s,%s #$%06x,%s", ts_acc[BIT(opcode, 19, 1)], ts_xreg[BIT(opcode, 18, 1)], exv, ts_tbry[BIT(opcode, 16, 2)]);
 	case 27: return util::string_format("a,y:%s y0,a", ts_eam1[BIT(opcode, 8, 6)]);
 	case 28: return util::string_format("b,y:%s y0,b", ts_eam1[BIT(opcode, 8, 6)]);
 	case 29: return util::string_format("a,y:$%06x y0,a", exv);
