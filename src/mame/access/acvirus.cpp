@@ -341,25 +341,27 @@ void acvirus_state::data_map(address_map &map)
 	map(0x8000, 0xffff).bankrw(m_rambank);
 }
 
+// The firmware sets AAR0/AAR1 with BPEN, BXEN and BYEN all set, so P, X and Y accesses to
+// 0x20000-0x3ffff all reach the same external SRAM.
 void acvirus_state::dsp_p_map(address_map &map)
 {
-	map(0x20000, 0x3ffff).ram();
+	map(0x20000, 0x3ffff).ram().share("dsp_ram");
 }
 
 void acvirus_state::virusc_dsp_p_map(address_map &map)
 {
 	map(0x00c00, 0x00fff).ram(); // FIXME: configured extension of internal RAM
-	map(0x20000, 0x3ffff).ram();
+	map(0x20000, 0x3ffff).ram().share("dsp_ram");
 }
 
 void acvirus_state::dsp_x_map(address_map &map)
 {
-	map(0x20000, 0x3ffff).ram();
+	map(0x20000, 0x3ffff).ram().share("dsp_ram");
 }
 
 void acvirus_state::dsp_y_map(address_map &map)
 {
-	map(0x20000, 0x3ffff).ram();
+	map(0x20000, 0x3ffff).ram().share("dsp_ram");
 }
 
 void acvirus_state::green_palette_init(palette_device &palette)
