@@ -242,25 +242,27 @@ void acvirus_state::data_map(address_map &map)
 	map(0x8000, 0xffff).bankrw(m_rambank);
 }
 
+// The firmware sets AAR0/AAR1 with BPEN, BXEN and BYEN all set, so P, X and Y accesses to
+// 0x20000-0x3ffff all reach the same external SRAM.
 void acvirus_state::dsp_p_map(address_map &map)
 {
-	map(0x20000, 0x3ffff).ram();
+	map(0x20000, 0x3ffff).ram().share("dsp_ram");
 }
 
 void acvirus_state::virusc_dsp_p_map(address_map &map)
 {
 	map(0x00c00, 0x00fff).ram(); // FIXME: configured extension of internal RAM
-	map(0x20000, 0x3ffff).ram();
+	map(0x20000, 0x3ffff).ram().share("dsp_ram");
 }
 
 void acvirus_state::dsp_x_map(address_map &map)
 {
-	map(0x20000, 0x3ffff).ram();
+	map(0x20000, 0x3ffff).ram().share("dsp_ram");
 }
 
 void acvirus_state::dsp_y_map(address_map &map)
 {
-	map(0x20000, 0x3ffff).ram();
+	map(0x20000, 0x3ffff).ram().share("dsp_ram");
 }
 
 void acvirus_state::green_palette_init(palette_device &palette)
@@ -329,6 +331,7 @@ void acvirus_state::virusa(machine_config &config)
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
 	m_dsp->set_hard_omr(0xe);
+	m_dsp->hi08_hreq_callback().set_inputline(m_maincpu, MCS51_INT0_LINE).invert(); // HREQ, active low
 
 	PALETTE(config, "palette", FUNC(acvirus_state::green_palette_init), 2);
 	config.set_default_layout(layout_virusa);
@@ -345,6 +348,7 @@ void acvirus_state::virusb(machine_config &config)
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
 	m_dsp->set_hard_omr(0xe);
+	m_dsp->hi08_hreq_callback().set_inputline(m_maincpu, MCS51_INT0_LINE).invert(); // HREQ, active low
 
 	PALETTE(config, "palette", FUNC(acvirus_state::green_palette_init), 2);
 	config.set_default_layout(layout_virusb);
@@ -361,6 +365,7 @@ void acvirus_state::virusc(machine_config &config)
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
 	m_dsp->set_hard_omr(0xe);
+	m_dsp->hi08_hreq_callback().set_inputline(m_maincpu, MCS51_INT0_LINE).invert(); // HREQ, active low
 
 	PALETTE(config, "palette", FUNC(acvirus_state::red_palette_init), 2);
 	config.set_default_layout(layout_virusc);
