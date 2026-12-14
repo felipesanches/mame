@@ -53392,145 +53392,145 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 	case 170: { // asl a1,a,a
 		u32 s1 = get_a1();
 		u64 s2 = get_a();
-		set_a(do_asl56(s1, s2));
+		set_a(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 171: { // asl a1,a,b
 		u32 s1 = get_a1();
 		u64 s2 = get_a();
-		set_b(do_asl56(s1, s2));
+		set_b(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 172: { // asl b1,a,a
 		u32 s1 = get_b1();
 		u64 s2 = get_a();
-		set_a(do_asl56(s1, s2));
+		set_a(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 173: { // asl b1,a,b
 		u32 s1 = get_b1();
 		u64 s2 = get_a();
-		set_b(do_asl56(s1, s2));
+		set_b(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 174: { // asl x0,a,a
 		u32 s1 = get_x0();
 		u64 s2 = get_a();
-		set_a(do_asl56(s1, s2));
+		set_a(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 175: { // asl x0,a,b
 		u32 s1 = get_x0();
 		u64 s2 = get_a();
-		set_b(do_asl56(s1, s2));
+		set_b(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 176: { // asl y0,a,a
 		u32 s1 = get_y0();
 		u64 s2 = get_a();
-		set_a(do_asl56(s1, s2));
+		set_a(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 177: { // asl y0,a,b
 		u32 s1 = get_y0();
 		u64 s2 = get_a();
-		set_b(do_asl56(s1, s2));
+		set_b(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 178: { // asl x1,a,a
 		u32 s1 = get_x1();
 		u64 s2 = get_a();
-		set_a(do_asl56(s1, s2));
+		set_a(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 179: { // asl x1,a,b
 		u32 s1 = get_x1();
 		u64 s2 = get_a();
-		set_b(do_asl56(s1, s2));
+		set_b(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 180: { // asl y1,a,a
 		u32 s1 = get_y1();
 		u64 s2 = get_a();
-		set_a(do_asl56(s1, s2));
+		set_a(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 181: { // asl y1,a,b
 		u32 s1 = get_y1();
 		u64 s2 = get_a();
-		set_b(do_asl56(s1, s2));
+		set_b(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 182: { // asl a1,b,a
 		u32 s1 = get_a1();
 		u64 s2 = get_b();
-		set_a(do_asl56(s1, s2));
+		set_a(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 183: { // asl a1,b,b
 		u32 s1 = get_a1();
 		u64 s2 = get_b();
-		set_b(do_asl56(s1, s2));
+		set_b(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 184: { // asl b1,b,a
 		u32 s1 = get_b1();
 		u64 s2 = get_b();
-		set_a(do_asl56(s1, s2));
+		set_a(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 185: { // asl b1,b,b
 		u32 s1 = get_b1();
 		u64 s2 = get_b();
-		set_b(do_asl56(s1, s2));
+		set_b(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 186: { // asl x0,b,a
 		u32 s1 = get_x0();
 		u64 s2 = get_b();
-		set_a(do_asl56(s1, s2));
+		set_a(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 187: { // asl x0,b,b
 		u32 s1 = get_x0();
 		u64 s2 = get_b();
-		set_b(do_asl56(s1, s2));
+		set_b(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 188: { // asl y0,b,a
 		u32 s1 = get_y0();
 		u64 s2 = get_b();
-		set_a(do_asl56(s1, s2));
+		set_a(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 189: { // asl y0,b,b
 		u32 s1 = get_y0();
 		u64 s2 = get_b();
-		set_b(do_asl56(s1, s2));
+		set_b(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 190: { // asl x1,b,a
 		u32 s1 = get_x1();
 		u64 s2 = get_b();
-		set_a(do_asl56(s1, s2));
+		set_a(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 191: { // asl x1,b,b
 		u32 s1 = get_x1();
 		u64 s2 = get_b();
-		set_b(do_asl56(s1, s2));
+		set_b(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 192: { // asl y1,b,a
 		u32 s1 = get_y1();
 		u64 s2 = get_b();
-		set_a(do_asl56(s1, s2));
+		set_a(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 193: { // asl y1,b,b
 		u32 s1 = get_y1();
 		u64 s2 = get_b();
-		set_b(do_asl56(s1, s2));
+		set_b(do_asl56(s1 & 0x3f, s2));
 		break;
 		}
 	case 194: { // asr #[i],a,a
@@ -53560,145 +53560,145 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 	case 198: { // asr a1,a,a
 		u32 s1 = get_a1();
 		u64 s2 = get_a();
-		set_a(do_asr56(s1, s2));
+		set_a(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 199: { // asr a1,a,b
 		u32 s1 = get_a1();
 		u64 s2 = get_a();
-		set_b(do_asr56(s1, s2));
+		set_b(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 200: { // asr b1,a,a
 		u32 s1 = get_b1();
 		u64 s2 = get_a();
-		set_a(do_asr56(s1, s2));
+		set_a(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 201: { // asr b1,a,b
 		u32 s1 = get_b1();
 		u64 s2 = get_a();
-		set_b(do_asr56(s1, s2));
+		set_b(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 202: { // asr x0,a,a
 		u32 s1 = get_x0();
 		u64 s2 = get_a();
-		set_a(do_asr56(s1, s2));
+		set_a(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 203: { // asr x0,a,b
 		u32 s1 = get_x0();
 		u64 s2 = get_a();
-		set_b(do_asr56(s1, s2));
+		set_b(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 204: { // asr y0,a,a
 		u32 s1 = get_y0();
 		u64 s2 = get_a();
-		set_a(do_asr56(s1, s2));
+		set_a(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 205: { // asr y0,a,b
 		u32 s1 = get_y0();
 		u64 s2 = get_a();
-		set_b(do_asr56(s1, s2));
+		set_b(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 206: { // asr x1,a,a
 		u32 s1 = get_x1();
 		u64 s2 = get_a();
-		set_a(do_asr56(s1, s2));
+		set_a(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 207: { // asr x1,a,b
 		u32 s1 = get_x1();
 		u64 s2 = get_a();
-		set_b(do_asr56(s1, s2));
+		set_b(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 208: { // asr y1,a,a
 		u32 s1 = get_y1();
 		u64 s2 = get_a();
-		set_a(do_asr56(s1, s2));
+		set_a(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 209: { // asr y1,a,b
 		u32 s1 = get_y1();
 		u64 s2 = get_a();
-		set_b(do_asr56(s1, s2));
+		set_b(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 210: { // asr a1,b,a
 		u32 s1 = get_a1();
 		u64 s2 = get_b();
-		set_a(do_asr56(s1, s2));
+		set_a(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 211: { // asr a1,b,b
 		u32 s1 = get_a1();
 		u64 s2 = get_b();
-		set_b(do_asr56(s1, s2));
+		set_b(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 212: { // asr b1,b,a
 		u32 s1 = get_b1();
 		u64 s2 = get_b();
-		set_a(do_asr56(s1, s2));
+		set_a(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 213: { // asr b1,b,b
 		u32 s1 = get_b1();
 		u64 s2 = get_b();
-		set_b(do_asr56(s1, s2));
+		set_b(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 214: { // asr x0,b,a
 		u32 s1 = get_x0();
 		u64 s2 = get_b();
-		set_a(do_asr56(s1, s2));
+		set_a(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 215: { // asr x0,b,b
 		u32 s1 = get_x0();
 		u64 s2 = get_b();
-		set_b(do_asr56(s1, s2));
+		set_b(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 216: { // asr y0,b,a
 		u32 s1 = get_y0();
 		u64 s2 = get_b();
-		set_a(do_asr56(s1, s2));
+		set_a(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 217: { // asr y0,b,b
 		u32 s1 = get_y0();
 		u64 s2 = get_b();
-		set_b(do_asr56(s1, s2));
+		set_b(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 218: { // asr x1,b,a
 		u32 s1 = get_x1();
 		u64 s2 = get_b();
-		set_a(do_asr56(s1, s2));
+		set_a(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 219: { // asr x1,b,b
 		u32 s1 = get_x1();
 		u64 s2 = get_b();
-		set_b(do_asr56(s1, s2));
+		set_b(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 220: { // asr y1,b,a
 		u32 s1 = get_y1();
 		u64 s2 = get_b();
-		set_a(do_asr56(s1, s2));
+		set_a(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 221: { // asr y1,b,b
 		u32 s1 = get_y1();
 		u64 s2 = get_b();
-		set_b(do_asr56(s1, s2));
+		set_b(do_asr56(s1 & 0x3f, s2));
 		break;
 		}
 	case 222: { // bcc [x]
