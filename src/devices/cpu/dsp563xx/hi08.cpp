@@ -5,7 +5,8 @@
 
 #include "emu.h"
 #include "hi08.h"
-#include "dsp563xx.h"
+
+#include "intc.h"
 
 #define LOG_HOST (1U << 1) // host-side register and data accesses
 #define LOG_DSP  (1U << 2) // DSP-side register and data accesses
@@ -17,7 +18,7 @@ DEFINE_DEVICE_TYPE(HI08, hi08_device, "hi08", "DSP563xx HI08 host interface")
 
 hi08_device::hi08_device(const machine_config &mconfig, const char *tag, device_t *owner, u32 clock) :
 	device_t(mconfig, HI08, tag, owner, clock),
-	m_cpu(*this, DEVICE_SELF_OWNER),
+	m_intc(*this, finder_base::DUMMY_TAG),
 	m_hreq(1),
 	m_hrrq(1),
 	m_hreq_cb(*this),
@@ -84,19 +85,62 @@ void hi08_device::update_hreq()
 		m_hrrq = hrrq;
 		m_hrrq_cb(hrrq);
 	}
+
+	update_irqs();
+}
+
+// DSP-side requests (6.5.3.1-6.5.3.3): HRDF while HRIE, HTDE while HTIE, HCP while HCIE at the CVR vector
+void hi08_device::update_irqs()
+{
+	m_intc->set_request(V_RX, (m_hcr & HCR_HRIE) && !(m_isr & ISR_TXDE));
+	m_intc->set_request(V_TX, (m_hcr & HCR_HTIE) && !(m_isr & ISR_RXDF));
+	m_intc->set_host_command((m_cvr & 0x7f) << 1, (m_hcr & HCR_HCIE) && (m_cvr & CVR_HC));
+}
+
+// HC is cleared when the DSP takes the host command interrupt (6.6.2.2)
+void hi08_device::interrupt_taken(u8 vector)
+{
+	if((m_cvr & CVR_HC) && (m_hcr & HCR_HCIE) && vector == (m_cvr & 0x7f) << 1) {
+		m_cvr &= ~CVR_HC;
+		update_irqs();
+	}
+}
+
+TIMER_CALLBACK_MEMBER(hi08_device::icr_cvr_w)
+{
+	u8 const data = param;
+	if(param & 0x100) {
+		m_cvr = data;
+		LOGMASKED(LOG_HOST, "host write cvr %02x\n", m_cvr);
+		update_irqs();
+	} else {
+		m_icr = data & 0xbf;
+		LOGMASKED(LOG_HOST, "host write icr %02x\n", m_icr);
+		update_hreq();
+	}
+}
+
+TIMER_CALLBACK_MEMBER(hi08_device::host_tx)
+{
+	m_hrx = param;
+	LOGMASKED(LOG_HOST, "received %06x\n", m_hrx);
+	// TRDY = TXDE & !HRDF: the word is in HRX, so both are now false
+	m_isr &= ~(ISR_TXDE | ISR_TRDY);
+	update_hreq();
+}
+
+TIMER_CALLBACK_MEMBER(hi08_device::host_rx)
+{
+	m_isr &= ~ISR_RXDF;
+	update_hreq();
 }
 
 void hi08_device::write(offs_t offset, u8 data)
 {
 	switch(offset) {
 	case 0:
-	m_icr = data & 0xbf;
-	LOGMASKED(LOG_HOST, "host write icr %02x (%s)\n", m_icr, machine().describe_context());
-	update_hreq();
-	break;
 	case 1:
-	m_cvr = data;
-	LOGMASKED(LOG_HOST, "host write cvr %02x (%s)\n", m_cvr, machine().describe_context());
+	machine().scheduler().synchronize(timer_expired_delegate(FUNC(hi08_device::icr_cvr_w), this), (offset << 8) | data);
 	break;
 	case 2:
 	logerror("host rejected write isr %02x (%s)\n", data, machine().describe_context());
@@ -122,12 +166,7 @@ void hi08_device::write(offs_t offset, u8 data)
 		m_tx = (m_tx & 0x00ffff) | (data << 16);
 	else
 		m_tx = (m_tx & 0xffff00) | data;
-	m_hrx = m_tx;
-	LOGMASKED(LOG_HOST, "received %06x (%s)\n", m_hrx, machine().describe_context());
-	// TRDY = TXDE & !HRDF: the word went straight to HRX, so both are now false
-	m_isr &= ~(ISR_TXDE | ISR_TRDY);
-	update_hreq();
-	machine().scheduler().synchronize();
+	machine().scheduler().synchronize(timer_expired_delegate(FUNC(hi08_device::host_tx), this), m_tx);
 	break;
 	}
 }
@@ -155,11 +194,7 @@ u8 hi08_device::read(offs_t offset)
 		// queued via HTX: clear RXDF so the DSP sees HTDE asserted again.
 		u8 const result = m_htx >> (m_icr & ICR_HLEND ? 16 : 0);
 		if (!machine().side_effects_disabled())
-		{
-			m_isr &= ~ISR_RXDF;
-			update_hreq();
-			machine().scheduler().synchronize();
-		}
+			machine().scheduler().synchronize(timer_expired_delegate(FUNC(hi08_device::host_rx), this));
 		return result;
 	}
 	}
@@ -180,6 +215,7 @@ void hi08_device::hcr_w(u32 data)
 {
 	m_hcr = data & 0x1f;
 	LOGMASKED(LOG_DSP, "hcr_w %02x (%s)\n", m_hcr, machine().describe_context());
+	update_irqs();
 }
 
 u32 hi08_device::hcr_r()

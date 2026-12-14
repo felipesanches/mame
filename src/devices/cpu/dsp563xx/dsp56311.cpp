@@ -40,6 +40,8 @@ void dsp56311_device::device_add_mconfig(machine_config &config)
 	m_intc->set_cpu(*this);
 	m_intc->set_sources(dsp563xx_intc_device::DSP56303_SOURCES);
 	HI08(config, m_hi08);
+	m_hi08->set_intc(m_intc);
+	m_intc->ack_callback().set(m_hi08, FUNC(hi08_device::interrupt_taken));
 }
 
 const tiny_rom_entry *dsp56311_device::device_rom_region() const

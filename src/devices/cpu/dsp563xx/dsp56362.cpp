@@ -45,6 +45,8 @@ void dsp56362_device::device_add_mconfig(machine_config &config)
 	m_intc->set_cpu(*this);
 	m_intc->set_sources(dsp563xx_intc_device::DSP56362_SOURCES);
 	HI08(config, m_hi08);
+	m_hi08->set_intc(m_intc);
+	m_intc->ack_callback().set(m_hi08, FUNC(hi08_device::interrupt_taken));
 	DSP5636X_SHI(config, m_shi);
 	m_shi->miso_callback().set(FUNC(dsp56362_device::do_miso));
 	m_shi->hreq_callback().set(FUNC(dsp56362_device::do_hreq));

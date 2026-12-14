@@ -8,21 +8,26 @@
 
 #pragma once
 
-class dsp563xx_device;
+class dsp563xx_intc_device;
 
 class hi08_device : public device_t
 {
 public:
 	hi08_device(const machine_config &mconfig, const char *tag, device_t *owner, u32 clock = 0);
 
+	template <typename T> void set_intc(T &&tag) { m_intc.set_tag(std::forward<T>(tag)); }
+
 	void write(offs_t offset, u8 data);
 	u8 read(offs_t offset);
 
-	void map(address_map &map);
+	void map(address_map &map) ATTR_COLD;
 
 	// HREQ/HTRQ and HACK/HRRQ pins, as levels (HPCR HRP selects the polarity)
 	auto hreq_callback() { return m_hreq_cb.bind(); }
 	auto hrrq_callback() { return m_hrrq_cb.bind(); }
+
+	// the DSP took an interrupt; a host command one clears HC
+	void interrupt_taken(u8 vector);
 
 protected:
 	virtual void device_start() override ATTR_COLD;
@@ -39,6 +44,14 @@ private:
 		ICR_RREQ  = 0x01,
 
 		CVR_HC    = 0x80,
+
+		HCR_HRIE  = 0x01,
+		HCR_HTIE  = 0x02,
+		HCR_HCIE  = 0x04,
+
+		// DSP-side vectors; the host command one comes from CVR
+		V_RX      = 0x60,
+		V_TX      = 0x62,
 
 		ISR_HREQ  = 0x80,
 		ISR_HF3   = 0x10,
@@ -58,7 +71,7 @@ private:
 		HPCR_HREN = 0x0010,
 	};
 
-	required_device<dsp563xx_device> m_cpu;
+	required_device<dsp563xx_intc_device> m_intc;
 
 	u32 m_htx, m_hrx, m_tx;
 	u16 m_hcr, m_hpcr;
@@ -69,6 +82,11 @@ private:
 	devcb_write_line m_hreq_cb, m_hrrq_cb;
 
 	void update_hreq();
+	void update_irqs();
+
+	TIMER_CALLBACK_MEMBER(icr_cvr_w);
+	TIMER_CALLBACK_MEMBER(host_tx);
+	TIMER_CALLBACK_MEMBER(host_rx);
 
 	void hcr_w(u32 data);
 	u32 hcr_r();
