@@ -422,6 +422,7 @@ void acvirus_state::virusa_common(machine_config &config)
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
 	m_dsp->set_hard_omr(0xe);
+	m_dsp->hi08_hreq_callback().set_inputline(m_maincpu, MCS51_INT0_LINE).invert(); // HREQ, active low
 
 	PALETTE(config, "palette", FUNC(acvirus_state::green_palette_init), 2);
 }
@@ -437,6 +438,7 @@ void acvirus_state::virusb_common(machine_config &config)
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
 	m_dsp->set_hard_omr(0xe);
+	m_dsp->hi08_hreq_callback().set_inputline(m_maincpu, MCS51_INT0_LINE).invert(); // HREQ, active low
 
 	PALETTE(config, "palette", FUNC(acvirus_state::green_palette_init), 2);
 }
@@ -454,6 +456,7 @@ void acvirus_state::virusc_common(machine_config &config)
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
 	m_dsp->set_hard_omr(0xe);
+	m_dsp->hi08_hreq_callback().set_inputline(m_maincpu, MCS51_INT0_LINE).invert(); // HREQ, active low
 
 	PALETTE(config, "palette", FUNC(acvirus_state::red_palette_init), 2);
 }
