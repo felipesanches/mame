@@ -18,11 +18,16 @@ public:
 	void write(offs_t offset, u8 data);
 	u8 read(offs_t offset);
 
-	void map(address_map &map);
+	void map(address_map &map) ATTR_COLD;
 
 	// HREQ/HTRQ and HACK/HRRQ pins, as levels (HPCR HRP selects the polarity)
 	auto hreq_callback() { return m_hreq_cb.bind(); }
 	auto hrrq_callback() { return m_hrrq_cb.bind(); }
+
+	// the DSP took an interrupt; a host command one clears HC
+	void irq_ack(u8 vector);
+	// vector of a pending host command request, 0 if none; it takes the HI08 priority
+	u8 host_command_vector() const { return m_hc_vector; }
 
 protected:
 	virtual void device_start() override ATTR_COLD;
@@ -39,6 +44,14 @@ private:
 		ICR_RREQ  = 0x01,
 
 		CVR_HC    = 0x80,
+
+		HCR_HRIE  = 0x01,
+		HCR_HTIE  = 0x02,
+		HCR_HCIE  = 0x04,
+
+		// DSP-side vectors; the host command one comes from CVR
+		V_RX      = 0x60,
+		V_TX      = 0x62,
 
 		ISR_HREQ  = 0x80,
 		ISR_HF3   = 0x10,
@@ -65,10 +78,15 @@ private:
 	u8 m_hbar;
 	u8 m_icr, m_cvr, m_isr, m_ivr;
 	u8 m_hreq, m_hrrq;
+	u8 m_hc_vector;
 
 	devcb_write_line m_hreq_cb, m_hrrq_cb;
 
 	void update_hreq();
+	void update_irqs();
+	void host_command(bool state);
+
+	TIMER_CALLBACK_MEMBER(icr_cvr_w);
 
 	void hcr_w(u32 data);
 	u32 hcr_r();

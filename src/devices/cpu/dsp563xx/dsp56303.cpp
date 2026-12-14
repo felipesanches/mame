@@ -29,6 +29,8 @@ void dsp56303_device::device_start()
 // IPRP: HI08 HPL1:0, ESSI0 S0L1:0, ESSI1 S1L1:0, SCI SCL1:0, timers TOL1:0
 int dsp56303_device::irq_level(u8 vector) const
 {
+	if(vector == m_hi08->host_command_vector())
+		return ipr_level(m_iprp, 0);
 	if(vector >= 0x24 && vector <= 0x2e)
 		return ipr_level(m_iprp, 8);
 	if(vector >= 0x30 && vector <= 0x3a)
@@ -46,6 +48,7 @@ void dsp56303_device::irq_ack(u8 vector)
 {
 	if(vector >= 0x24 && vector <= 0x2e)
 		m_timers->irq_ack(vector);
+	m_hi08->irq_ack(vector);
 }
 
 u32 dsp56303_device::get_reset_vector() const

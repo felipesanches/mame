@@ -5,6 +5,7 @@
 
 #include "emu.h"
 #include "hi08.h"
+
 #include "dsp563xx.h"
 
 DEFINE_DEVICE_TYPE(HI08, hi08_device, "hi08", "DSP563xx HI08 host interface")
@@ -14,6 +15,7 @@ hi08_device::hi08_device(const machine_config &mconfig, const char *tag, device_
 	m_cpu(*this, DEVICE_SELF_OWNER),
 	m_hreq(1),
 	m_hrrq(1),
+	m_hc_vector(0),
 	m_hreq_cb(*this),
 	m_hrrq_cb(*this)
 {
@@ -33,6 +35,7 @@ void hi08_device::device_start()
 	save_item(NAME(m_ivr));
 	save_item(NAME(m_hreq));
 	save_item(NAME(m_hrrq));
+	save_item(NAME(m_hc_vector));
 }
 
 void hi08_device::device_reset()
@@ -47,6 +50,7 @@ void hi08_device::device_reset()
 	m_cvr = 0x32;
 	m_isr = ISR_TRDY | ISR_TXDE;
 	m_ivr = 15;
+	host_command(false);
 	update_hreq();
 }
 
@@ -78,19 +82,57 @@ void hi08_device::update_hreq()
 		m_hrrq = hrrq;
 		m_hrrq_cb(hrrq);
 	}
+
+	update_irqs();
+}
+
+// DSP-side requests (6.5.3.1-6.5.3.3): HRDF while HRIE, HTDE while HTIE
+void hi08_device::update_irqs()
+{
+	m_cpu->irq_set(V_RX, (m_hcr & HCR_HRIE) && !(m_isr & ISR_TXDE));
+	m_cpu->irq_set(V_TX, (m_hcr & HCR_HTIE) && !(m_isr & ISR_RXDF));
+	host_command((m_hcr & HCR_HCIE) && (m_cvr & CVR_HC));
+}
+
+// the vector can change with CVR, so drop the request at the old one first
+void hi08_device::host_command(bool state)
+{
+	if(m_hc_vector)
+		m_cpu->irq_set(m_hc_vector, false);
+	m_hc_vector = state ? (m_cvr & 0x7f) << 1 : 0;
+	if(m_hc_vector)
+		m_cpu->irq_set(m_hc_vector, true);
+}
+
+// HC is cleared when the DSP takes the host command interrupt (6.6.2.2)
+void hi08_device::irq_ack(u8 vector)
+{
+	if(m_hc_vector && vector == m_hc_vector) {
+		m_cvr &= ~CVR_HC;
+		update_irqs();
+	}
+}
+
+TIMER_CALLBACK_MEMBER(hi08_device::icr_cvr_w)
+{
+	u8 const data = param;
+	if(param & 0x100) {
+		m_cvr = data;
+		logerror("host write cvr %02x\n", m_cvr);
+		update_irqs();
+	} else {
+		m_icr = data & 0xbf;
+		logerror("host write icr %02x\n", m_icr);
+		update_hreq();
+	}
 }
 
 void hi08_device::write(offs_t offset, u8 data)
 {
 	switch(offset) {
 	case 0:
-	m_icr = data & 0xbf;
-	logerror("host write icr %02x (%s)\n", m_icr, machine().describe_context());
-	update_hreq();
-	break;
 	case 1:
-	m_cvr = data;
-	logerror("host write cvr %02x (%s)\n", m_cvr, machine().describe_context());
+	machine().scheduler().synchronize(timer_expired_delegate(FUNC(hi08_device::icr_cvr_w), this), (offset << 8) | data);
 	break;
 	case 2:
 	logerror("host rejected write isr %02x (%s)\n", data, machine().describe_context());
@@ -116,6 +158,8 @@ void hi08_device::write(offs_t offset, u8 data)
 		m_tx = (m_tx & 0x00ffff) | (data << 16);
 	else
 		m_tx = (m_tx & 0xffff00) | data;
+	// at once, not at the next synchronization: the DSP runs behind the host and must find the word
+	// when it catches up, before the host next polls ISR
 	m_hrx = m_tx;
 	logerror("received %06x (%s)\n", m_hrx, machine().describe_context());
 	// TRDY = TXDE & !HRDF: the word went straight to HRX, so both are now false
@@ -130,19 +174,14 @@ u8 hi08_device::read(offs_t offset)
 {
 	switch(offset) {
 	case 0:
-	logerror("host read icr (%s)\n", machine().describe_context());
 	return m_icr;
 	case 1:
-	logerror("host read cvr (%s)\n", machine().describe_context());
 	return m_cvr;
 	case 2:
-	logerror("host read isr (%s)\n", machine().describe_context());
 	return m_isr;
 	case 3:
-	logerror("host read ivr (%s)\n", machine().describe_context());
 	return m_ivr;
 	case 4:
-	logerror("host read unused (%s)\n", machine().describe_context());
 	return 0x00;
 	case 5:
 	return m_htx >> (m_icr & ICR_HLEND ? 0 : 16);
@@ -179,11 +218,11 @@ void hi08_device::hcr_w(u32 data)
 {
 	m_hcr = data & 0x1f;
 	logerror("hcr_w %02x (%s)\n", m_hcr, machine().describe_context());
+	update_irqs();
 }
 
 u32 hi08_device::hcr_r()
 {
-	logerror("hcr_r %02x (%s)\n", m_hcr, machine().describe_context());
 	return m_hcr;
 }
 
@@ -209,7 +248,6 @@ void hi08_device::hpcr_w(u32 data)
 
 u32 hi08_device::hpcr_r()
 {
-	logerror("hpcr_r %04x (%s)\n", m_hpcr, machine().describe_context());
 	return m_hpcr;
 }
 
@@ -221,7 +259,6 @@ void hi08_device::hbar_w(u32 data)
 
 u32 hi08_device::hbar_r()
 {
-	logerror("hbar_r (%s)\n", machine().describe_context());
 	return m_hbar;
 }
 
