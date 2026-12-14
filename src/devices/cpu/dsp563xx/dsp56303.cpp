@@ -55,6 +55,7 @@ void dsp56303_device::x_map(address_map &map)
 {
 	map(0x000000, 0x0007ff).ram();
 	map(0xffffc2, 0xffffc7).m(m_hi08, FUNC(hi08_device::map));
+	map(0xfffff4, 0xfffff4).r(FUNC(dsp56303_device::dstr_r));
 }
 
 void dsp56303_device::y_map(address_map &map)

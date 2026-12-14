@@ -90,6 +90,10 @@ protected:
 
 	virtual u32 get_reset_vector() const = 0;
 
+	// DMA status (family manual 10.5.3.7): no DMA channel is modelled, so all six read as done and
+	// idle, as after reset
+	u32 dstr_r() { return 0x00003f; }
+
 	void execute_ipar(u16 kipar);
 	void execute_pre_move(u16 kmove, u32 opcode, u32 exv);
 	void execute_post_move(u16 kmove, u32 opcode, u32 exv);

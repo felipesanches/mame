@@ -60,6 +60,7 @@ void dsp56362_device::x_map(address_map &map)
 	map(0xffff90, 0xffff94).m(m_shi, FUNC(dsp5636x_shi_device::map));
 	map(0xffffb3, 0xffffb3).lr32(NAME([]() -> u32 { return 0x008000; })); // ESAI status
 	map(0xffffc2, 0xffffc7).m(m_hi08, FUNC(hi08_device::map));
+	map(0xfffff4, 0xfffff4).r(FUNC(dsp56362_device::dstr_r));
 }
 
 void dsp56362_device::y_map(address_map &map)
