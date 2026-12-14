@@ -2468,7 +2468,7 @@ void dsp563xx_device::execute_ipar(u16 kipar)
 	case 202: { // neg a
 		u64 d = get_a();
 		u64 res = (0 - d) & 0xffffffffffffff;
-		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_L);
+		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V);
 		update_eun56(res);
 		if(!res)
 		m_ccr |= CCR_Z;
@@ -2480,7 +2480,7 @@ void dsp563xx_device::execute_ipar(u16 kipar)
 	case 203: { // neg b
 		u64 d = get_b();
 		u64 res = (0 - d) & 0xffffffffffffff;
-		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_L);
+		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V);
 		update_eun56(res);
 		if(!res)
 		m_ccr |= CCR_Z;
