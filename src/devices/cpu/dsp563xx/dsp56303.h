@@ -9,10 +9,16 @@
 #pragma once
 
 #include "dsp563xx.h"
+#include "essi.h"
+#include "timers.h"
 
 class dsp56303_device : public dsp563xx_device {
 public:
 	dsp56303_device(const machine_config &mconfig, const char *tag, device_t *owner, u32 clock);
+
+	template<int N> void set_essi_sck_clock(u32 clock) { m_essi[N].lookup()->set_sck_clock(clock); }
+	template<int N> auto essi_tx_callback() { return m_essi[N].lookup()->tx_callback(); }
+	template<int N> auto essi_rx_callback() { return m_essi[N].lookup()->rx_callback(); }
 
 protected:
 	virtual void device_start() override ATTR_COLD;
@@ -21,10 +27,16 @@ protected:
 	virtual void device_add_mconfig(machine_config &config) override ATTR_COLD;
 
 	virtual u32 get_reset_vector() const override;
+	virtual int irq_level(u8 vector) const override;
+	virtual void irq_ack(u8 vector) override;
 
 	void p_map(address_map &map);
 	void x_map(address_map &map);
 	void y_map(address_map &map);
+
+private:
+	required_device_array<dsp563xx_essi_device, 2> m_essi;
+	required_device<dsp563xx_timers_device> m_timers;
 };
 
 DECLARE_DEVICE_TYPE(DSP56303, dsp56303_device)

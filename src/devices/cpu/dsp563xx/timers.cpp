@@ -21,12 +21,14 @@
 
 #include "dsp563xx.h"
 
+#include <algorithm>
+
 DEFINE_DEVICE_TYPE(DSP563XX_TIMERS, dsp563xx_timers_device, "dsp563xx_timers", "DSP563xx triple timer")
 
 dsp563xx_timers_device::dsp563xx_timers_device(const machine_config &mconfig, const char *tag, device_t *owner, u32 clock) :
 	device_t(mconfig, DSP563XX_TIMERS, tag, owner, clock),
 	m_cpu(*this, DEVICE_SELF_OWNER),
-	m_tplr(0)
+	m_vector(0x54)
 {
 }
 
@@ -143,13 +145,13 @@ TIMER_CALLBACK_MEMBER(dsp563xx_timers_device::event)
 void dsp563xx_timers_device::update_irq(int i)
 {
 	u32 const tcsr = m_t[i].tcsr;
-	m_cpu->irq_set(0x54 + 4*i, (tcsr & TCSR_TCIE) && (tcsr & TCSR_TCF));
-	m_cpu->irq_set(0x56 + 4*i, (tcsr & TCSR_TOIE) && (tcsr & TCSR_TOF));
+	m_cpu->irq_set(m_vector + 4*i, (tcsr & TCSR_TCIE) && (tcsr & TCSR_TCF));
+	m_cpu->irq_set(m_vector + 2 + 4*i, (tcsr & TCSR_TOIE) && (tcsr & TCSR_TOF));
 }
 
 void dsp563xx_timers_device::irq_ack(u8 vector)
 {
-	int const i = (vector - 0x54) >> 2;
+	int const i = (vector - m_vector) >> 2;
 	if(i < 0 || i > 2)
 		return;
 	m_t[i].tcsr &= (vector & 2) ? ~TCSR_TOF : ~TCSR_TCF;
@@ -196,8 +198,8 @@ template<int I> void dsp563xx_timers_device::tcpr_w(u32 data)
 
 template<int I> u32 dsp563xx_timers_device::tcr_r()
 {
-	if(!machine().side_effects_disabled())
-		sync(I);
+	// sync() only brings the counter up to date, so the debugger may run it too
+	sync(I);
 	return m_t[I].count;
 }
 

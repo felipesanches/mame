@@ -4590,6 +4590,8 @@ if CPUS["DSP563XX"] then
 		MAME_DIR .. "src/devices/cpu/dsp563xx/dsp56364.h",
 		MAME_DIR .. "src/devices/cpu/dsp563xx/esai.cpp",
 		MAME_DIR .. "src/devices/cpu/dsp563xx/esai.h",
+		MAME_DIR .. "src/devices/cpu/dsp563xx/essi.cpp",
+		MAME_DIR .. "src/devices/cpu/dsp563xx/essi.h",
 		MAME_DIR .. "src/devices/cpu/dsp563xx/timers.cpp",
 		MAME_DIR .. "src/devices/cpu/dsp563xx/timers.h",
 		MAME_DIR .. "src/devices/cpu/dsp563xx/hi08.cpp",

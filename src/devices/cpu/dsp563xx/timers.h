@@ -16,9 +16,12 @@ public:
 	dsp563xx_timers_device(const machine_config &mconfig, const char *tag, device_t *owner, u32 clock = 0);
 
 	// X:$ffff82-$ffff8f
-	void map(address_map &map);
+	void map(address_map &map) ATTR_COLD;
 
-	// the DSP serviced one of the timer interrupts (vectors $54-$5e)
+	// first of the six interrupt vectors: $54 on the DSP56362, $24 on the DSP56303
+	void set_vector_base(u8 vector) { m_vector = vector; }
+
+	// the DSP serviced one of the timer interrupts
 	void irq_ack(u8 vector);
 
 protected:
@@ -46,6 +49,7 @@ private:
 	required_device<dsp563xx_device> m_cpu;
 	timer m_t[3];
 	u32 m_tplr;
+	u8 m_vector;
 
 	attotime tick_period(int i) const;
 	bool running(int i) const;
