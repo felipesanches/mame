@@ -41,6 +41,8 @@ public:
 	void mosi_w(int state) { m_shi->mosi_w(state); }
 	auto miso_callback()   { return m_miso_callback.bind(); }
 	auto hreq_callback()   { return m_hreq_callback.bind(); }
+	auto hi08_hreq_callback() { return m_hi08_hreq_callback.bind(); }
+	auto hi08_hrrq_callback() { return m_hi08_hrrq_callback.bind(); }
 
 protected:
 	enum {
@@ -99,10 +101,13 @@ protected:
 
 	void do_miso(int state);
 	void do_hreq(int state);
+	void do_hi08_hreq(int state);
+	void do_hi08_hrrq(int state);
 
 	optional_device<hi08_device> m_hi08;
 	optional_device<dsp5636x_shi_device> m_shi;
 	devcb_write_line m_hreq_callback, m_miso_callback;
+	devcb_write_line m_hi08_hreq_callback, m_hi08_hrrq_callback;
 
 	address_space_config m_p_config, m_x_config, m_y_config;
 

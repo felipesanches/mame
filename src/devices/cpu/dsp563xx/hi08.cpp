@@ -11,7 +11,11 @@ DEFINE_DEVICE_TYPE(HI08, hi08_device, "hi08", "DSP563xx HI08 host interface")
 
 hi08_device::hi08_device(const machine_config &mconfig, const char *tag, device_t *owner, u32 clock) :
 	device_t(mconfig, HI08, tag, owner, clock),
-	m_cpu(*this, DEVICE_SELF_OWNER)
+	m_cpu(*this, DEVICE_SELF_OWNER),
+	m_hreq(1),
+	m_hrrq(1),
+	m_hreq_cb(*this),
+	m_hrrq_cb(*this)
 {
 }
 
@@ -27,6 +31,8 @@ void hi08_device::device_start()
 	save_item(NAME(m_cvr));
 	save_item(NAME(m_isr));
 	save_item(NAME(m_ivr));
+	save_item(NAME(m_hreq));
+	save_item(NAME(m_hrrq));
 }
 
 void hi08_device::device_reset()
@@ -39,9 +45,39 @@ void hi08_device::device_reset()
 	m_tx = 0;
 	m_icr = 0;
 	m_cvr = 0x32;
-	m_isr = 3;
+	m_isr = ISR_TRDY | ISR_TXDE;
 	m_ivr = 15;
+	update_hreq();
+}
 
+void hi08_device::update_hreq()
+{
+	// ICR TREQ/RREQ enable requests for TXDE/RXDF; HDRQ splits them over two pins
+	bool const txreq = (m_icr & ICR_TREQ) && (m_isr & ISR_TXDE);
+	bool const rxreq = (m_icr & ICR_RREQ) && (m_isr & ISR_RXDF);
+	bool const dual = m_icr & ICR_HDRQ;
+	bool const req = dual ? txreq : (txreq || rxreq);
+	bool const rreq = dual && rxreq;
+
+	if(txreq || rxreq)
+		m_isr |= ISR_HREQ;
+	else
+		m_isr &= ~ISR_HREQ;
+
+	// the pins only drive when HEN and HREN are set; otherwise they are GPIO, here left pulled high
+	bool const enabled = (m_hpcr & (HPCR_HEN | HPCR_HREN)) == (HPCR_HEN | HPCR_HREN);
+	bool const high = m_hpcr & HPCR_HRP;
+	int const hreq = enabled ? (req == high) : 1;
+	int const hrrq = (enabled && dual) ? (rreq == high) : 1;
+
+	if(hreq != m_hreq) {
+		m_hreq = hreq;
+		m_hreq_cb(hreq);
+	}
+	if(hrrq != m_hrrq) {
+		m_hrrq = hrrq;
+		m_hrrq_cb(hrrq);
+	}
 }
 
 void hi08_device::write(offs_t offset, u8 data)
@@ -49,7 +85,8 @@ void hi08_device::write(offs_t offset, u8 data)
 	switch(offset) {
 	case 0:
 	m_icr = data & 0xbf;
-	logerror("host write isr %02x (%s)\n", m_isr, machine().describe_context());
+	logerror("host write icr %02x (%s)\n", m_icr, machine().describe_context());
+	update_hreq();
 	break;
 	case 1:
 	m_cvr = data;
@@ -81,9 +118,9 @@ void hi08_device::write(offs_t offset, u8 data)
 		m_tx = (m_tx & 0xffff00) | data;
 	m_hrx = m_tx;
 	logerror("received %06x (%s)\n", m_hrx, machine().describe_context());
-	m_isr &= ~ISR_TXDE;
-	if(!(m_isr & ISR_RXDF))
-		m_isr |= ISR_TRDY;
+	// TRDY = TXDE & !HRDF: the word went straight to HRX, so both are now false
+	m_isr &= ~(ISR_TXDE | ISR_TRDY);
+	update_hreq();
 	machine().scheduler().synchronize();
 	break;
 	}
@@ -119,6 +156,7 @@ u8 hi08_device::read(offs_t offset)
 		if (!machine().side_effects_disabled())
 		{
 			m_isr &= ~ISR_RXDF;
+			update_hreq();
 			machine().scheduler().synchronize();
 		}
 		return result;
@@ -166,6 +204,7 @@ void hi08_device::hpcr_w(u32 data)
 {
 	m_hpcr = data & 0xff7f;
 	logerror("hpcr_w %04x (%s)\n", m_hpcr, machine().describe_context());
+	update_hreq();
 }
 
 u32 hi08_device::hpcr_r()
@@ -188,9 +227,12 @@ u32 hi08_device::hbar_r()
 
 u32 hi08_device::hrx_r()
 {
-	logerror("hrx_r %06x (%s)\n", m_hrx, machine().describe_context());
-	m_isr = (m_isr & ~ISR_TRDY) | ISR_TXDE;
-	machine().scheduler().synchronize();
+	if(!machine().side_effects_disabled()) {
+		logerror("hrx_r %06x (%s)\n", m_hrx, machine().describe_context());
+		m_isr |= ISR_TXDE | ISR_TRDY;
+		update_hreq();
+		machine().scheduler().synchronize();
+	}
 	return m_hrx;
 }
 
@@ -201,5 +243,6 @@ void hi08_device::htx_w(u32 data)
 	// The DSP has loaded HTX with a word for the host; expose it on the
 	// host-side RX bus and assert HRDF/clear HTDE via ISR_RXDF.
 	m_isr |= ISR_RXDF;
+	update_hreq();
 	machine().scheduler().synchronize();
 }

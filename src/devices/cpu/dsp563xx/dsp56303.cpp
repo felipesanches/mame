@@ -37,6 +37,8 @@ void dsp56303_device::device_reset()
 void dsp56303_device::device_add_mconfig(machine_config &config)
 {
 	HI08(config, m_hi08);
+	m_hi08->hreq_callback().set(FUNC(dsp56303_device::do_hi08_hreq));
+	m_hi08->hrrq_callback().set(FUNC(dsp56303_device::do_hi08_hrrq));
 }
 
 const tiny_rom_entry *dsp56303_device::device_rom_region() const

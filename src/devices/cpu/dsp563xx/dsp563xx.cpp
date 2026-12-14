@@ -14,6 +14,8 @@ dsp563xx_device::dsp563xx_device(const machine_config &mconfig, device_type type
 	m_shi(*this, "shi"),
 	m_hreq_callback(*this),
 	m_miso_callback(*this),
+	m_hi08_hreq_callback(*this),
+	m_hi08_hrrq_callback(*this),
 	m_p_config("p", ENDIANNESS_LITTLE, 32, 24, -2, map_p),
 	m_x_config("x", ENDIANNESS_LITTLE, 32, 24, -2, map_x),
 	m_y_config("y", ENDIANNESS_LITTLE, 32, 24, -2, map_y)
@@ -147,6 +149,16 @@ void dsp563xx_device::do_miso(int state)
 void dsp563xx_device::do_hreq(int state)
 {
 	m_hreq_callback(state);
+}
+
+void dsp563xx_device::do_hi08_hreq(int state)
+{
+	m_hi08_hreq_callback(state);
+}
+
+void dsp563xx_device::do_hi08_hrrq(int state)
+{
+	m_hi08_hrrq_callback(state);
 }
 
 void dsp563xx_device::device_reset()

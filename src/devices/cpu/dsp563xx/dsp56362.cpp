@@ -42,6 +42,8 @@ const tiny_rom_entry *dsp56362_device::device_rom_region() const
 void dsp56362_device::device_add_mconfig(machine_config &config)
 {
 	HI08(config, m_hi08);
+	m_hi08->hreq_callback().set(FUNC(dsp56362_device::do_hi08_hreq));
+	m_hi08->hrrq_callback().set(FUNC(dsp56362_device::do_hi08_hrrq));
 	DSP5636X_SHI(config, m_shi);
 	m_shi->miso_callback().set(FUNC(dsp56362_device::do_miso));
 	m_shi->hreq_callback().set(FUNC(dsp56362_device::do_hreq));
