@@ -166,7 +166,7 @@
 
 ....36 neg d                 - d:acc(3)
 	u64 res = (0 - $d) & 0xffffffffffffff;
-	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_L);
+	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V);
 	update_eun56(res);
 	if(!res)
 		m_ccr |= CCR_Z;
