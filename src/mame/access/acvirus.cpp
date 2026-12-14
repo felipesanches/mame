@@ -116,7 +116,7 @@ public:
 		m_scan(0),
 		m_an_select(0),
 		m_led_pattern(0),
-		m_mdin_bit(false)
+		m_mdin_bit(true)
 	{ }
 
 	void virus_common(machine_config &config) ATTR_COLD;
