@@ -9,7 +9,7 @@
     Hardware in brief:
         Virus A: SAB 80C535-N    (12 MHz), DSP56303 @ 66 MHz
         Virus B: SAB 80C535-N    (12 MHz), DSP56311 @ ??? MHz (illegible on PCB photo I've seen)
-        Virus C: SAF 80C515-L24N (24 MHz), DSP56362 @ 120 MHz
+        Virus C: SAF 80C515-L24N (12 MHz, inferred from the MIDI baud rate setup), DSP56362 @ 120 MHz
 
         The Virus B DSP program drives an ESAI (it waits for the frame sync
         flag in X:$ffffb3), which the DSP56311 does not have, so this driver
@@ -192,7 +192,7 @@ u8 acvirus_state::p1_r()
 
 u8 acvirus_state::p3_r()
 {
-	return m_mdin_bit ? 0xfe : 0xff; // MIDI in at P3.0
+	return m_mdin_bit ? 0xff : 0xfe; // MIDI in at P3.0 (RXD)
 }
 
 void acvirus_state::p1_w(u8 data)
@@ -362,7 +362,9 @@ void acvirus_state::virusb(machine_config &config)
 
 void acvirus_state::virusc(machine_config &config)
 {
-	SAB80C535(config, m_maincpu, XTAL(24'000'000)); // 515 really
+	// 515 really.  The firmware sets up the UART for MIDI (31250 baud) with SMOD set and a
+	// timer 1 reload of 0xfe, which is right only for a 12 MHz clock, as on the A and B.
+	SAB80C535(config, m_maincpu, 12_MHz_XTAL);
 
 	virus_common(config);
 
