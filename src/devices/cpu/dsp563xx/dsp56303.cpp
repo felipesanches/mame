@@ -93,6 +93,7 @@ void dsp56303_device::x_map(address_map &map)
 	map(0xffffa0, 0xffffaf).m(m_essi[1], FUNC(dsp563xx_essi_device::map));
 	map(0xffffb0, 0xffffbf).m(m_essi[0], FUNC(dsp563xx_essi_device::map));
 	map(0xffffc2, 0xffffc7).m(m_hi08, FUNC(hi08_device::map));
+	map(0xfffff4, 0xfffff4).r(FUNC(dsp56303_device::dstr_r));
 	map(0xfffffe, 0xfffffe).rw(FUNC(dsp56303_device::iprp_r), FUNC(dsp56303_device::iprp_w));
 	map(0xffffff, 0xffffff).rw(FUNC(dsp56303_device::iprc_r), FUNC(dsp56303_device::iprc_w));
 }

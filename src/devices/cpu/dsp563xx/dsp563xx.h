@@ -48,11 +48,6 @@ public:
 	// ($10-$fe, even); the request stays pending until serviced or withdrawn
 	void irq_set(u8 vector, bool state);
 
-	u32 iprc_r() { return m_iprc; }
-	void iprc_w(u32 data) { m_iprc = data & 0xffffff; }
-	u32 iprp_r() { return m_iprp; }
-	void iprp_w(u32 data) { m_iprp = data & 0xffffff; }
-
 protected:
 	enum {
 		CCR_C = 0x01,
@@ -107,6 +102,15 @@ protected:
 	virtual void irq_ack(u8 vector);
 	static int ipr_level(u32 ipr, int shift) { u32 v = (ipr >> shift) & 3; return v ? int(v) - 1 : -1; }
 	void irq_check();
+
+	u32 iprc_r() { return m_iprc; }
+	void iprc_w(u32 data) { m_iprc = data & 0xffffff; }
+	u32 iprp_r() { return m_iprp; }
+	void iprp_w(u32 data) { m_iprp = data & 0xffffff; }
+
+	// DMA status (family manual 10.5.3.7): no DMA channel is modelled, so all six read as done and
+	// idle, as after reset
+	u32 dstr_r() { return 0x00003f; }
 
 	void execute_ipar(u16 kipar);
 	void execute_pre_move(u16 kmove, u32 opcode, u32 exv);
