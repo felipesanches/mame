@@ -363,35 +363,35 @@
 	m_x.write_dword($abs, m_tmp1);
 	set_bh(m_tmp2);
 
-10c0.. s1,d1 y:ea,d2         - d2:tbry(18) s1:acc(17) d1:xreg(16) ea:eam1(8)
+10c0.. s1,d1 y:ea,d2         - d2:tbry(16) s1:acc(19) d1:xreg(18) ea:eam1(8)
 	m_tmp1 = $s1:h;
 	m_tmp2 = m_y.read_dword($ea);
 	%p
 	$d1:wh(m_tmp1);
 	$d2:wh(m_tmp2);
 
-1040.. s1,d1 s2,y:ea         - s2:tbry(18) s1:acc(17) d1:xreg(16) ea:eam1(8)
+1040.. s1,d1 s2,y:ea         - s2:tbry(16) s1:acc(19) d1:xreg(18) ea:eam1(8)
 	m_tmp1 = $s1:h;
 	m_tmp2 = $s2:h;
 	%p
 	$d1:wh(m_tmp1);
 	m_y.write_dword($ea, m_tmp2);
 
-10c0.. s1,d1 y:abs,d2        - d2:tbry(18) s1:acc(17) d1:xreg(16) abs:eam1a(8)
+10c0.. s1,d1 y:abs,d2        - d2:tbry(16) s1:acc(19) d1:xreg(18) abs:eam1a(8)
 	m_tmp1 = $s1:h;
 	m_tmp2 = m_y.read_dword($abs);
 	%p
 	$d1:wh(m_tmp1);
 	$d2:wh(m_tmp2);
 
-1040.. s1,d1 s2,y:abs        - s2:tbry(18) s1:acc(17) d1:xreg(16) abs:eam1a(8)
+1040.. s1,d1 s2,y:abs        - s2:tbry(16) s1:acc(19) d1:xreg(18) abs:eam1a(8)
 	m_tmp1 = $s1:h;
 	m_tmp2 = $s2:h;
 	%p
 	$d1:wh(m_tmp1);
 	m_y.write_dword($abs, m_tmp2);
 
-10c0.. s1,d1 #i,d2           - d2:tbry(18) s1:acc(17) d1:xreg(16) i:eam1i(8)
+10c0.. s1,d1 #i,d2           - d2:tbry(16) s1:acc(19) d1:xreg(18) i:eam1i(8)
 	m_tmp1 = $s1:h;
 	%p
 	$d1:wh(m_tmp1);
