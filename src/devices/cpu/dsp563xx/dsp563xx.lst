@@ -466,16 +466,23 @@
 	m_y.write_dword($aa, m_tmp2);
 
 c080.. x:eax,d1 y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) d1:tbrx(18) d2:tbry(16)
-	$d1:wh(m_x.read_dword($eax));
-	$d2:wh(m_y.read_dword($eay));
+	m_tmp1 = m_x.read_dword($eax);
+	m_tmp2 = m_y.read_dword($eay);
+	%p
+	$d1:wh(m_tmp1);
+	$d2:wh(m_tmp2);
 
 8080.. x:eax,d1 s2,y:eay     - eax:xyeax(8) eay:xyeay(20, 13, 10) d1:tbrx(18) s2:tbry(16)
-	$d1:wh(m_x.read_dword($eax));
+	m_tmp1 = m_x.read_dword($eax);
 	m_y.write_dword($eay, $s2:h);
+	%p
+	$d1:wh(m_tmp1);
 
 c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2:tbry(16)
 	m_x.write_dword($eax, $s1:h);
-	$d2:wh(m_y.read_dword($eay));
+	m_tmp2 = m_y.read_dword($eay);
+	%p
+	$d2:wh(m_tmp2);
 
 8000.. s1,x:eax s2,y:eay     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) s2:tbry(16)
 	m_x.write_dword($eax, $s1:h);
