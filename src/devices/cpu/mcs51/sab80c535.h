@@ -47,6 +47,7 @@ private:
 	void adcon_w(u8 data);
 	u8 adcon_r();
 	u8 addat_r();
+	u8 p6_r();
 	u8 ien1_r();
 	void ien1_w(u8 data);
 	u8 ip0_r();
