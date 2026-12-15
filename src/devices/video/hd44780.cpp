@@ -216,6 +216,7 @@ hd44780_base_device::hd44780_base_device(const machine_config &mconfig, device_t
 	, m_db_input(0)
 	, m_enabled(false)
 	, m_function_set_at_any_time(false)
+	, m_set_ac_gap_to_line2(false)
 {
 }
 
@@ -232,6 +233,10 @@ sed1278_device::sed1278_device(const machine_config &mconfig, const char *tag, d
 ks0066_device::ks0066_device(const machine_config &mconfig, const char *tag, device_t *owner, uint32_t clock) :
 	hd44780_base_device(mconfig, KS0066, tag, owner, clock)
 {
+	// The Access Virus Rack firmware tells a KS0066 from an ST7066 by setting DDRAM address $29 in two-line
+	// mode and reading the address counter: $40 means KS0066, $29 means ST7066.  Only $29 is attested;
+	// the rest of $28-$3f is assumed to behave the same.
+	set_ac_gap_to_line2();
 }
 
 
@@ -634,6 +639,8 @@ void hd44780_base_device::control_write(u8 data)
 		// set DDRAM address
 		m_active_ram = DDRAM;
 		m_ac = m_ir & 0x7f;
+		if (m_set_ac_gap_to_line2 && m_num_line == 2 && m_ac > 0x27 && m_ac < 0x40)
+			m_ac = 0x40;
 		correct_ac();
 		set_busy_flag(10);
 

@@ -71,6 +71,9 @@ protected:
 	virtual void data_write(u8 data);
 	virtual u8 data_read();
 
+	// "set DDRAM address" between the two lines ($28-$3f) lands on the start of line 2 ($40)
+	void set_ac_gap_to_line2() { m_set_ac_gap_to_line2 = true; }
+
 private:
 	enum        { DDRAM, CGRAM };
 
@@ -120,6 +123,7 @@ private:
 	bool        m_nibble;
 	u8          m_render_buf[80 * 16];
 	bool        m_function_set_at_any_time;
+	bool        m_set_ac_gap_to_line2;
 };
 
 
