@@ -95,10 +95,10 @@ protected:
 	acvirus_state(const machine_config &mconfig, device_type type, const char *tag) :
 		driver_device(mconfig, type, tag),
 		m_maincpu(*this, "maincpu"),
+		m_lcdc(*this, "lcdc"),
 		m_an_select(0),
 		m_ram(*this, "ram", 0x20000, ENDIANNESS_LITTLE),
 		m_nvram(*this, "nvram"),
-		m_lcdc(*this, "lcdc"),
 		m_dsp(*this, "dsp"),
 		m_rombank(*this, "rombank"),
 		m_fixedram(*this, "fixedram"),
@@ -123,13 +123,13 @@ protected:
 	u8 p3_r();
 
 	required_device<sab80c535_device> m_maincpu;
+	required_device<hd44780_base_device> m_lcdc;
 
 	u8 m_an_select;
 
 private:
 	memory_share_creator<u8> m_ram;
 	required_device<nvram_device> m_nvram;
-	required_device<hd44780_device> m_lcdc;
 	required_device<dsp563xx_device> m_dsp;
 	required_memory_bank m_rombank;
 	required_memory_bank m_fixedram;
@@ -201,7 +201,7 @@ public:
 private:
 	required_device_array<quadencoder_device, 5> m_encoder;
 
-	void encoders(machine_config &config) ATTR_COLD;
+	void rack_common(machine_config &config) ATTR_COLD;
 
 	u8 p3_r();
 	u8 p6_r();
@@ -384,13 +384,13 @@ void acvirus_state::virus_common(machine_config &config)
 
 	screen_device &screen(SCREEN(config, "screen").set_lcd());
 	screen.set_refresh_hz(60);
-	screen.set_screen_update("lcdc", FUNC(hd44780_device::screen_update));
+	screen.set_screen_update(m_lcdc, FUNC(hd44780_base_device::screen_update));
 	screen.set_size(6*16, 8*2+1);
 	screen.set_visarea_full();
 	screen.set_palette("palette");
 
 	/* Actual device is LM16255 */
-	HD44780(config, m_lcdc, 270000); // TODO: clock not measured, datasheet typical clock used
+	HD44780(config, m_lcdc, 270'000); // TODO: clock not measured, datasheet typical clock used
 	m_lcdc->set_lcd_size(2, 16);
 
 	PWM_DISPLAY(config, m_leds).set_size(16, 8);
@@ -482,8 +482,14 @@ void acvirus_desktop_state::viruscl(machine_config &config)
 	config.set_default_layout(layout_viruscl);
 }
 
-void acvirus_rack_state::encoders(machine_config &config)
+// The Rack and Rack XL firmware identify the LCD controller in their service boot (hold Part -): they
+// set DDRAM address $29 and read the address counter back, which accepts only a Sitronix ST7066 ($29)
+// or a Samsung KS0066 ($40).  Which one these units carry is not confirmed; a KS0066 is assumed.
+void acvirus_rack_state::rack_common(machine_config &config)
 {
+	KS0066(config.replace(), m_lcdc, 270'000); // TODO: clock not measured, datasheet typical clock used
+	m_lcdc->set_lcd_size(2, 16);
+
 	for (auto &encoder : m_encoder)
 		QUADENCODER(config, encoder);
 	m_maincpu->port_in_cb<3>().set(FUNC(acvirus_rack_state::p3_r));
@@ -493,14 +499,14 @@ void acvirus_rack_state::encoders(machine_config &config)
 void acvirus_rack_state::virusrck(machine_config &config)
 {
 	virusb_common(config);
-	encoders(config);
+	rack_common(config);
 	config.set_default_layout(layout_virusrck);
 }
 
 void acvirus_rack_state::virusrckxl(machine_config &config)
 {
 	virusc_common(config);
-	encoders(config);
+	rack_common(config);
 	config.set_default_layout(layout_virusrckxl);
 }
 
