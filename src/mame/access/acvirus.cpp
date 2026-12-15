@@ -139,10 +139,12 @@ protected:
 	virtual void machine_reset() override ATTR_COLD;
 
 private:
+	void rack_lcd(machine_config &config) ATTR_COLD;
+
 	required_device<sab80c535_device> m_maincpu;
 	memory_share_creator<u8> m_banked_ram;
 	required_device<nvram_device> m_banked_nvram;
-	required_device<hd44780_device> m_lcdc;
+	required_device<hd44780_base_device> m_lcdc;
 	required_device<dsp563xx_device> m_dsp;
 	required_memory_bank m_rombank;
 	required_memory_bank m_rambank;
@@ -420,13 +422,13 @@ void acvirus_state::virus_common(machine_config &config)
 
 	screen_device &screen(SCREEN(config, "screen").set_lcd());
 	screen.set_refresh_hz(60);
-	screen.set_screen_update("lcdc", FUNC(hd44780_device::screen_update));
+	screen.set_screen_update(m_lcdc, FUNC(hd44780_base_device::screen_update));
 	screen.set_size(6*16, 8*2+1);
 	screen.set_visarea_full();
 	screen.set_palette("palette");
 
 	/* Actual device is LM16255 */
-	HD44780(config, m_lcdc, 270000); // TODO: clock not measured, datasheet typical clock used
+	HD44780(config, m_lcdc, 270'000); // TODO: clock not measured, datasheet typical clock used
 	m_lcdc->set_lcd_size(2, 16);
 
 	PWM_DISPLAY(config, m_leds).set_size(16, 8);
@@ -504,17 +506,27 @@ void acvirus_state::viruscl(machine_config &config)
 	config.set_default_layout(layout_viruscl);
 }
 
+// The Rack and Rack XL firmware identify the LCD controller in their service boot (hold Part -): they
+// set DDRAM address $29 and read the address counter back, which accepts only a Sitronix ST7066 ($29)
+// or a Samsung KS0066 ($40).  Which one these units carry is not confirmed; a KS0066 is assumed.
+void acvirus_state::rack_lcd(machine_config &config)
+{
+	KS0066(config.replace(), m_lcdc, 270'000); // TODO: clock not measured, datasheet typical clock used
+	m_lcdc->set_lcd_size(2, 16);
+	m_maincpu->port_in_cb<6>().set(FUNC(acvirus_state::p6_r));
+}
+
 void acvirus_state::virusrck(machine_config &config)
 {
 	virusb(config);
-	m_maincpu->port_in_cb<6>().set(FUNC(acvirus_state::p6_r));
+	rack_lcd(config);
 	config.set_default_layout(layout_virusrck);
 }
 
 void acvirus_state::virusrckxl(machine_config &config)
 {
 	virusc(config);
-	m_maincpu->port_in_cb<6>().set(FUNC(acvirus_state::p6_r));
+	rack_lcd(config);
 	config.set_default_layout(layout_virusrckxl);
 }
 
