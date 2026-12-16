@@ -19,6 +19,7 @@ public:
 	void set_esai_sckt_clock(u32 clock) { m_esai.lookup()->set_sckt_clock(clock); }
 	auto esai_tx_callback() { return m_esai.lookup()->tx_callback(); }
 	auto esai_rx_callback() { return m_esai.lookup()->rx_callback(); }
+	template<int N> auto tio_callback() { return m_timers.lookup()->tio_callback<N>(); }
 
 protected:
 	virtual void device_start() override ATTR_COLD;

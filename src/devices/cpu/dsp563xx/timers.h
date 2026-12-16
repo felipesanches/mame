@@ -24,6 +24,9 @@ public:
 	// the DSP serviced one of the timer interrupts
 	void irq_ack(u8 vector);
 
+	// TIO0-TIO2 output pins (driven in PWM mode only)
+	template<int N> auto tio_callback() { return m_tio_cb[N].bind(); }
+
 protected:
 	virtual void device_start() override ATTR_COLD;
 	virtual void device_reset() override ATTR_COLD;
@@ -33,6 +36,7 @@ private:
 		TCSR_TE   = 1 << 0,
 		TCSR_TOIE = 1 << 1,
 		TCSR_TCIE = 1 << 2,
+		TCSR_INV  = 1 << 8,
 		TCSR_TRM  = 1 << 9,
 		TCSR_PCE  = 1 << 15,
 		TCSR_TOF  = 1 << 20,
@@ -42,11 +46,13 @@ private:
 	struct timer {
 		u32 tcsr, tlr, tcpr;
 		u32 count;          // counter value at base
+		bool tio;           // TIO pin level
 		attotime base;      // time of the last update
 		emu_timer *event;
 	};
 
 	required_device<dsp563xx_device> m_cpu;
+	devcb_write_line::array<3> m_tio_cb;
 	timer m_t[3];
 	u32 m_tplr;
 	u8 m_vector;
@@ -57,6 +63,7 @@ private:
 	void sync(int i);
 	void schedule(int i);
 	void update_irq(int i);
+	void set_tio(int i, bool state);
 	TIMER_CALLBACK_MEMBER(event);
 
 	template<int I> u32 tcsr_r();

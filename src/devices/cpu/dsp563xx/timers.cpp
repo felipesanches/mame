@@ -9,10 +9,13 @@
 // counts up, sets TCF when it reaches TCPR (and reloads TLR there in the
 // timer modes when TRM is set) and sets TOF when it wraps past $ffffff
 // (reloading TLR there in PWM mode when TRM is set).  All three timers accept
-// the same modes.
+// the same modes here; on the DSP56362 only timer 0 has a pin, and timers 1
+// and 2 accept only mode 0 (DSP56362 UM 9.1, table 9-3).  In PWM mode the TIO
+// pin takes the value of INV when the timer is enabled and toggles at each
+// compare match and each overflow.
 //
 // TODO:
-// - the TIO pins: GPIO, pulse/toggle/PWM output, event counter and the
+// - the other TIO pin uses: GPIO, pulse and toggle output, event counter, the
 //   measurement and capture modes, and an external prescaler source
 // - the prescaler count register (TPCR) reads as 0
 
@@ -28,6 +31,7 @@ DEFINE_DEVICE_TYPE(DSP563XX_TIMERS, dsp563xx_timers_device, "dsp563xx_timers", "
 dsp563xx_timers_device::dsp563xx_timers_device(const machine_config &mconfig, const char *tag, device_t *owner, u32 clock) :
 	device_t(mconfig, DSP563XX_TIMERS, tag, owner, clock),
 	m_cpu(*this, DEVICE_SELF_OWNER),
+	m_tio_cb(*this),
 	m_vector(0x54)
 {
 }
@@ -36,11 +40,13 @@ void dsp563xx_timers_device::device_start()
 {
 	for(int i = 0; i != 3; i++) {
 		m_t[i].event = timer_alloc(FUNC(dsp563xx_timers_device::event), this);
+		m_t[i].tio = false;
 		save_item(NAME(m_t[i].tcsr), i);
 		save_item(NAME(m_t[i].tlr), i);
 		save_item(NAME(m_t[i].tcpr), i);
 		save_item(NAME(m_t[i].count), i);
 		save_item(NAME(m_t[i].base), i);
+		save_item(NAME(m_t[i].tio), i);
 	}
 	save_item(NAME(m_tplr));
 }
@@ -53,6 +59,7 @@ void dsp563xx_timers_device::device_reset()
 		m_t[i].base = machine().time();
 		m_t[i].event->adjust(attotime::never);
 		update_irq(i);
+		set_tio(i, false);
 	}
 }
 
@@ -128,12 +135,17 @@ TIMER_CALLBACK_MEMBER(dsp563xx_timers_device::event)
 	bool const pwm = mode(param) == 7;
 	if(t.count == 0) {
 		t.tcsr |= TCSR_TOF;
-		// PWM reloads on overflow
-		if(pwm && (t.tcsr & TCSR_TRM))
-			t.count = t.tlr;
+		if(pwm) {
+			set_tio(param, !t.tio);
+			// PWM reloads on overflow
+			if(t.tcsr & TCSR_TRM)
+				t.count = t.tlr;
+		}
 	}
 	if(t.count == t.tcpr) {
 		t.tcsr |= TCSR_TCF;
+		if(pwm)
+			set_tio(param, !t.tio);
 		// the timer and watchdog modes reload on compare: the next clock loads TLR
 		if(!pwm && (t.tcsr & TCSR_TRM))
 			t.count = (t.tlr - 1) & 0xffffff;
@@ -147,6 +159,14 @@ void dsp563xx_timers_device::update_irq(int i)
 	u32 const tcsr = m_t[i].tcsr;
 	m_cpu->irq_set(m_vector + 4*i, (tcsr & TCSR_TCIE) && (tcsr & TCSR_TCF));
 	m_cpu->irq_set(m_vector + 2 + 4*i, (tcsr & TCSR_TOIE) && (tcsr & TCSR_TOF));
+}
+
+void dsp563xx_timers_device::set_tio(int i, bool state)
+{
+	if(m_t[i].tio != state) {
+		m_t[i].tio = state;
+		m_tio_cb[i](state ? 1 : 0);
+	}
 }
 
 void dsp563xx_timers_device::irq_ack(u8 vector)
@@ -177,6 +197,8 @@ template<int I> void dsp563xx_timers_device::tcsr_w(u32 data)
 		// the first clock after TE loads TLR
 		t.count = (t.tlr - 1) & 0xffffff;
 		t.base = machine().time();
+		if(mode(I) == 7)
+			set_tio(I, t.tcsr & TCSR_INV);
 	}
 	update_irq(I);
 	schedule(I);
