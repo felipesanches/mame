@@ -119,6 +119,7 @@ public:
 		m_scan(0),
 		m_an_select(0),
 		m_led_pattern(0),
+		m_led_pattern_a(0),
 		m_mdin_bit(true),
 		m_encoder_timer(nullptr),
 		m_encoder_pos{ 0, 0, 0, 0, 0 },
@@ -174,6 +175,7 @@ private:
 	void p1_w(u8 data);
 	void p3_w(u8 data);
 	void p4_w(u8 data);
+	void virusc_p4_w(u8 data);
 	void p5_w(u8 data);
 
 	u8 p402_r();
@@ -189,6 +191,7 @@ private:
 	u8 m_scan;
 	u8 m_an_select;
 	u8 m_led_pattern;
+	u8 m_led_pattern_a;
 	bool m_mdin_bit;
 	emu_timer *m_encoder_timer;
 	u8 m_encoder_pos[5];
@@ -209,6 +212,7 @@ void acvirus_state::machine_start()
 	save_item(NAME(m_scan));
 	save_item(NAME(m_an_select));
 	save_item(NAME(m_led_pattern));
+	save_item(NAME(m_led_pattern_a));
 	save_item(NAME(m_mdin_bit));
 	save_item(NAME(m_lcd_ctrl));
 	save_item(NAME(m_lcd_data));
@@ -327,6 +331,15 @@ void acvirus_state::p4_w(u8 data)
 		m_led_pattern = data;
 }
 
+// The C has a second LED latch: while P4.7 is high it follows P4.0-4, which light LED columns A0-A4 of the
+// selected row (outputs row.8 to row.12) beside the P5.3 latch's B0-B4 (row.0 to row.4).
+void acvirus_state::virusc_p4_w(u8 data)
+{
+	if (BIT(data, 7))
+		m_led_pattern_a = data & 0x1f;
+	p4_w(data);
+}
+
 void acvirus_state::p5_w(u8 data)
 {
 	m_rombank->set_entry((data >> 4) & 15);
@@ -335,7 +348,7 @@ void acvirus_state::p5_w(u8 data)
 		m_rambank->set_entry((data >> 4) & 3);
 
 	m_scan = data & 15;
-	m_leds->matrix(1 << m_scan, m_led_pattern);
+	m_leds->matrix(1 << m_scan, m_led_pattern | (u16(m_led_pattern_a) << 8));
 	// logerror("LED matrix: %d pattern: %02X\n", m_scan, m_led_pattern);
 }
 
@@ -436,7 +449,7 @@ void acvirus_state::virus_common(machine_config &config)
 	HD44780(config, m_lcdc, 270'000); // TODO: clock not measured, datasheet typical clock used
 	m_lcdc->set_lcd_size(2, 16);
 
-	PWM_DISPLAY(config, m_leds).set_size(16, 8);
+	PWM_DISPLAY(config, m_leds).set_size(16, 13);
 
 	// The LFO 1 and LFO 2 RATE LEDs are not in the matrix: the DSP dims them with two of its timers in PWM
 	// mode, one output each, so each LED's brightness follows its LFO.  Outputs lfo1_rate_led and
@@ -514,15 +527,15 @@ void acvirus_state::virusc(machine_config &config)
 	// the sample rate other emulations of these firmwares use; not measured on hardware
 	dsp.set_esai_sckt_clock(3'000'000);
 	dsp.esai_tx_callback().set(FUNC(acvirus_state::audio_w));
-	// the DSP program drives the same two PWM outputs as on the B; where the C's panel shows them is not known,
-	// so its layout has no LEDs for them yet
-	dsp.tio_callback<1>().set(FUNC(acvirus_state::rate_led_w<0>));
-	dsp.tio_callback<2>().set(FUNC(acvirus_state::rate_led_w<1>));
+	dsp.tio_callback<1>().set(FUNC(acvirus_state::rate_led_w<0>)); // LFO 1 RATE LED
+	dsp.tio_callback<2>().set(FUNC(acvirus_state::rate_led_w<1>)); // LFO 2/3 RATE LED
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::virusc_dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
 	m_dsp->set_hard_omr(0xe);
 	m_dsp->hi08_hreq_callback().set_inputline(m_maincpu, MCS51_INT0_LINE).invert(); // HREQ, active low
+
+	m_maincpu->port_out_cb<4>().set(FUNC(acvirus_state::virusc_p4_w));
 
 	PALETTE(config, "palette", FUNC(acvirus_state::red_palette_init), 2);
 	config.set_default_layout(layout_virusc);
@@ -555,6 +568,7 @@ void acvirus_state::virusrckxl(machine_config &config)
 {
 	virusc(config);
 	rack_lcd(config);
+	m_maincpu->port_out_cb<4>().set(FUNC(acvirus_state::p4_w)); // one LED latch, as on the Rack
 	config.set_default_layout(layout_virusrckxl);
 }
 
