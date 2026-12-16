@@ -56,6 +56,14 @@ license:CC0-1.0
 		</disk>
 	</element>
 
+	<!-- LFO RATE LED: brightness level 0 (off) to 8 (full) -->
+	<element name="rate_led" defstate="0">
+		<disk>
+			<color state="0" red="0.5" green="0.5" blue="0.16"/>
+			<color state="8" red="1" green="1" blue="0"/>
+		</disk>
+	</element>
+
 	<!-- Knob body with its value; the item doubles as the knob's drag area -->
 	<element name="knob_0">
 		<disk><color red="0.23" green="0.23" blue="0.24"/><bounds x="0" y="0" width="40" height="40"/></disk>
@@ -229,8 +237,8 @@ license:CC0-1.0
 		<element ref="panel"><bounds x="0" y="-25" width="1700" height="230"/></element>
 		<screen index="0"><bounds x="278" y="75" width="192" height="34"/></screen>
 		<element ref="lcd_cells"><bounds x="278" y="74" width="190" height="34"/></element>
-		<element ref="led" name="12.a"><!-- ? --><bounds x="584" y="59" width="11" height="11"/></element>
-		<element ref="led" name="12.a"><!-- ? --><bounds x="584" y="113" width="11" height="11"/></element>
+		<element ref="rate_led" name="lfo1_rate_led"><!-- LFO 1 RATE --><bounds x="584" y="59" width="11" height="11"/></element>
+		<element ref="rate_led" name="lfo2_rate_led"><!-- LFO 2 RATE --><bounds x="584" y="113" width="11" height="11"/></element>
 		<element ref="button" inputtag="ROW5" inputmask="0x01"><!-- POWER --><bounds x="608" y="42" width="45" height="45"/></element>
 		<element ref="button" inputtag="ROW6" inputmask="0x01"><!-- STORE --><bounds x="653" y="42" width="45" height="45"/></element>
 		<element ref="button" inputtag="ROW5" inputmask="0x02"><!-- PART [<] --><bounds x="608" y="96" width="45" height="45"/></element>
