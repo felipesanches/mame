@@ -78,6 +78,7 @@
 #include "cpu/mcs51/sab80c535.h"
 #include "machine/intelfsh.h"
 #include "machine/nvram.h"
+#include "machine/quadmouse.h"
 #include "sound/dac.h"
 #include "video/hd44780.h"
 #include "video/pwm.h"
@@ -110,7 +111,7 @@ public:
 		m_rambank(*this, "rambank"),
 		m_row(*this, "ROW%u", 0U),
 		m_knob(*this, "knob_%u", 0U),
-		m_encoder(*this, "encoder_%u", 0U),
+		m_encoder(*this, "quadenc_%u", 0U),
 		m_leds(*this, "leds"),
 		m_rate_leds(*this, "rate_leds"),
 		m_rate_led(*this, "lfo%u_rate_led", 1U),
@@ -121,8 +122,6 @@ public:
 		m_led_pattern(0),
 		m_led_pattern_a(0),
 		m_mdin_bit(true),
-		m_encoder_timer(nullptr),
-		m_encoder_pos{ 0, 0, 0, 0, 0 },
 		m_lcd_ctrl(0xe0), // P1 resets high
 		m_lcd_data(0xff)
 	{ }
@@ -143,6 +142,7 @@ protected:
 
 private:
 	void rack_lcd(machine_config &config) ATTR_COLD;
+	void rack_encoders(machine_config &config) ATTR_COLD;
 	template<int N> void rate_led_w(int state) { m_rate_leds->write_element(0, N, state); }
 
 	required_device<sab80c535_device> m_maincpu;
@@ -154,7 +154,7 @@ private:
 	required_memory_bank m_rambank;
 	required_ioport_array<8> m_row;
 	optional_ioport_array<32> m_knob;
-	optional_ioport_array<5> m_encoder;
+	optional_device_array<quadencoder_device, 5> m_encoder;
 	required_device<pwm_display_device> m_leds;
 	required_device<pwm_display_device> m_rate_leds;
 	output_finder<2> m_rate_led;
@@ -182,9 +182,6 @@ private:
 
 	void audio_w(offs_t offset, u32 data);
 
-	TIMER_CALLBACK_MEMBER(encoder_step);
-	u8 encoder_ab(unsigned n) const;
-
 	void red_palette_init(palette_device &palette) ATTR_COLD;
 	void green_palette_init(palette_device &palette) ATTR_COLD;
 
@@ -193,8 +190,6 @@ private:
 	u8 m_led_pattern;
 	u8 m_led_pattern_a;
 	bool m_mdin_bit;
-	emu_timer *m_encoder_timer;
-	u8 m_encoder_pos[5];
 	u8 m_lcd_ctrl;
 	u8 m_lcd_data;
 };
@@ -216,40 +211,10 @@ void acvirus_state::machine_start()
 	save_item(NAME(m_mdin_bit));
 	save_item(NAME(m_lcd_ctrl));
 	save_item(NAME(m_lcd_data));
-	save_item(NAME(m_encoder_pos));
-
-	if (m_encoder[0])
-	{
-		// one quadrature transition per 4 ms, slower than the firmware polls the encoders
-		m_encoder_timer = timer_alloc(FUNC(acvirus_state::encoder_step), this);
-		m_encoder_timer->adjust(attotime::from_msec(4), 0, attotime::from_msec(4));
-	}
 }
 
 void acvirus_state::machine_reset()
 {
-	for (unsigned i = 0; i < 5; i++)
-		m_encoder_pos[i] = m_encoder[i].read_safe(0);
-}
-
-// The Rack and Rack XL have five endless rotary encoders, exposed as adjusters that wrap round in the
-// layout.  Each encoder's quadrature position follows its adjuster one transition at a time, taking the
-// shorter way round, so the firmware sees every state in turn.
-TIMER_CALLBACK_MEMBER(acvirus_state::encoder_step)
-{
-	for (unsigned i = 0; i < 5; i++)
-	{
-		u8 const diff = (m_encoder[i]->read() - m_encoder_pos[i]) & 0x7f;
-		if (diff)
-			m_encoder_pos[i] = (m_encoder_pos[i] + ((diff < 0x40) ? 1 : -1)) & 0x7f;
-	}
-}
-
-// phase A in bit 1 and phase B in bit 0, as the firmware assembles them
-u8 acvirus_state::encoder_ab(unsigned n) const
-{
-	static constexpr u8 GRAY[4] = { 0, 2, 3, 1 };
-	return GRAY[m_encoder_pos[n] & 3];
 }
 
 // The LCD drives DB4-DB7 onto P1.1-P1.4 while E and R/W are high.  The firmware polls the busy flag
@@ -271,8 +236,7 @@ u8 acvirus_state::p3_r()
 	if (m_encoder[0])
 	{
 		// Rack encoder 0: phase A at P3.4 (T0), phase B at P3.5 (T1)
-		u8 const ab = encoder_ab(0);
-		data = (data & ~0x30) | (BIT(ab, 1) << 4) | (BIT(ab, 0) << 5);
+		data = (data & ~0x30) | (m_encoder[0]->mn_r() << 4) | (m_encoder[0]->pl_r() << 5);
 	}
 	return data;
 }
@@ -282,10 +246,7 @@ u8 acvirus_state::p6_r()
 {
 	u8 data = 0;
 	for (unsigned i = 1; i < 5; i++)
-	{
-		u8 const ab = encoder_ab(i);
-		data |= ((BIT(ab, 1) << 0) | (BIT(ab, 0) << 1)) << ((i - 1) * 2);
-	}
+		data |= ((m_encoder[i]->mn_r() << 0) | (m_encoder[i]->pl_r() << 1)) << ((i - 1) * 2);
 	return data;
 }
 
@@ -554,6 +515,12 @@ void acvirus_state::rack_lcd(machine_config &config)
 {
 	KS0066(config.replace(), m_lcdc, 270'000); // TODO: clock not measured, datasheet typical clock used
 	m_lcdc->set_lcd_size(2, 16);
+}
+
+void acvirus_state::rack_encoders(machine_config &config)
+{
+	for (auto &encoder : m_encoder)
+		QUADENCODER(config, encoder);
 	m_maincpu->port_in_cb<6>().set(FUNC(acvirus_state::p6_r));
 }
 
@@ -561,6 +528,7 @@ void acvirus_state::virusrck(machine_config &config)
 {
 	virusb(config);
 	rack_lcd(config);
+	rack_encoders(config);
 	config.set_default_layout(layout_virusrck);
 }
 
@@ -568,6 +536,7 @@ void acvirus_state::virusrckxl(machine_config &config)
 {
 	virusc(config);
 	rack_lcd(config);
+	rack_encoders(config);
 	m_maincpu->port_out_cb<4>().set(FUNC(acvirus_state::p4_w)); // one LED latch, as on the Rack
 	config.set_default_layout(layout_virusrckxl);
 }
@@ -948,19 +917,19 @@ INPUT_PORTS_END
 
 static INPUT_PORTS_START( virusrck )
 	PORT_START("encoder_0")
-	PORT_ADJUSTER(0, "Knob 1") PORT_MINMAX(0, 127)
+	PORT_ADJUSTER(0, "Knob 1") PORT_MINMAX(0, 127) PORT_WRAPS PORT_CHANGED_MEMBER("quadenc_0", FUNC(quadencoder_device::changed), 0)
 
 	PORT_START("encoder_1")
-	PORT_ADJUSTER(0, "Knob 2") PORT_MINMAX(0, 127)
+	PORT_ADJUSTER(0, "Knob 2") PORT_MINMAX(0, 127) PORT_WRAPS PORT_CHANGED_MEMBER("quadenc_1", FUNC(quadencoder_device::changed), 0)
 
 	PORT_START("encoder_2")
-	PORT_ADJUSTER(0, "Knob 3") PORT_MINMAX(0, 127)
+	PORT_ADJUSTER(0, "Knob 3") PORT_MINMAX(0, 127) PORT_WRAPS PORT_CHANGED_MEMBER("quadenc_2", FUNC(quadencoder_device::changed), 0)
 
 	PORT_START("encoder_3")
-	PORT_ADJUSTER(0, "Knob 4") PORT_MINMAX(0, 127)
+	PORT_ADJUSTER(0, "Knob 4") PORT_MINMAX(0, 127) PORT_WRAPS PORT_CHANGED_MEMBER("quadenc_3", FUNC(quadencoder_device::changed), 0)
 
 	PORT_START("encoder_4")
-	PORT_ADJUSTER(0, "Knob 5") PORT_MINMAX(0, 127)
+	PORT_ADJUSTER(0, "Knob 5") PORT_MINMAX(0, 127) PORT_WRAPS PORT_CHANGED_MEMBER("quadenc_4", FUNC(quadencoder_device::changed), 0)
 
 	PORT_START("ROW0")
 	PORT_BIT(0xff, IP_ACTIVE_LOW, IPT_UNUSED)
