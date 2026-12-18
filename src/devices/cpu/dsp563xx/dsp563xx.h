@@ -155,6 +155,7 @@ protected:
 	u8 m_irq_ipl;
 	bool m_irq_fast;
 	bool m_rep;
+	bool m_wait;
 	int m_icount;
 
 	inline void set_a(u64 v) { m_a = v & 0xffffffffffffff; }

@@ -2057,4 +2057,4 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	m_y.write_dword($abs, ((($s & 0xffffff) << 1) | $i) & 0xffffff);
 
 000086 wait                  -
-	// TODO: WAIT
+	m_wait = true;

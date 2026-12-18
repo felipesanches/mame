@@ -121,6 +121,7 @@ void dsp563xx_device::device_start()
 	save_item(NAME(m_mr));
 	save_item(NAME(m_ccr));
 	save_item(NAME(m_rep));
+	save_item(NAME(m_wait));
 
 	std::fill(m_stackh.begin(), m_stackh.end(), 0);
 	std::fill(m_stackl.begin(), m_stackl.end(), 0);
@@ -189,6 +190,7 @@ void dsp563xx_device::device_reset()
 	m_irq_fast = false;
 	m_pc = get_reset_vector();
 	m_rep = false;
+	m_wait = false;
 }
 
 void dsp563xx_device::unhandled(const char *inst)
@@ -239,6 +241,7 @@ void dsp563xx_device::irq_check()
 	m_irq_sp = m_sp;
 	m_irq_ipl = best_ipl;
 	m_irq_fast = true;
+	m_wait = false;
 	m_pc = m_irq_vector;
 	irq_ack(best << 1);
 }
@@ -248,6 +251,10 @@ void dsp563xx_device::execute_run()
 	while(m_icount > 0) {
 		if(!m_rep && !m_irq_fast && (m_irq_pending[0] | m_irq_pending[1]))
 			irq_check();
+		if(m_wait) {
+			m_icount = 0;
+			break;
+		}
 		debugger_instruction_hook(m_pc);
 		u32 opcode = m_p.read_dword(m_pc);
 		bool loop = (m_mr & MR_LF) && m_pc == m_la;
