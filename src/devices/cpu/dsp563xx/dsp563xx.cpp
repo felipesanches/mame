@@ -123,6 +123,7 @@ void dsp563xx_device::device_start()
 	save_item(NAME(m_mr));
 	save_item(NAME(m_ccr));
 	save_item(NAME(m_rep));
+	save_item(NAME(m_wait));
 
 	std::fill(m_stackh.begin(), m_stackh.end(), 0);
 	std::fill(m_stackl.begin(), m_stackl.end(), 0);
@@ -178,6 +179,7 @@ void dsp563xx_device::device_reset()
 	m_irq_fast = false;
 	m_pc = get_reset_vector();
 	m_rep = false;
+	m_wait = false;
 }
 
 void dsp563xx_device::unhandled(const char *inst)
@@ -203,6 +205,7 @@ void dsp563xx_device::take_interrupt()
 	m_irq_sp = m_sp;
 	m_irq_ipl = m_irq_level;
 	m_irq_fast = true;
+	m_wait = false;
 	m_pc = m_irq_address;
 	m_intc->interrupt_taken(m_irq_vector);
 }
@@ -232,6 +235,11 @@ void dsp563xx_device::execute_run()
 		// the interrupt mask I1:I0 lets IPLs at or above it through
 		if(m_irq_level >= (m_mr & 3) && !m_rep && !m_irq_fast)
 			take_interrupt();
+		if(m_wait) {
+			debugger_wait_hook();
+			m_icount = 0;
+			break;
+		}
 		debugger_instruction_hook(m_pc);
 		u32 opcode = m_p.read_dword(m_pc);
 		bool loop = (m_mr & MR_LF) && m_pc == m_la;

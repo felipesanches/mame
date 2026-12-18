@@ -150,6 +150,7 @@ protected:
 	u32 m_irq_return, m_irq_address, m_irq_sp;
 	bool m_irq_fast;
 	bool m_rep;
+	bool m_wait;
 	int m_icount;
 
 	inline void set_a(u64 v) { m_a = v & 0xffffffffffffff; }

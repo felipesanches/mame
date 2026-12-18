@@ -89080,7 +89080,7 @@ void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)
 		break;
 		}
 	case 4610: { // wait
-		// TODO: WAIT
+		m_wait = true;
 		break;
 		}
 	}
