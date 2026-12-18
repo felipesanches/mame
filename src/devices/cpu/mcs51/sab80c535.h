@@ -29,6 +29,10 @@ protected:
 
 	virtual std::unique_ptr<util::disasm_interface> create_disassembler() override;
 	virtual void sfr_map(address_map &map) override ATTR_COLD;
+	virtual void handle_8bit_uart_clock(int source) override;
+	virtual void irqs_complete_and_mask(u16 &ints, u16 int_mask) override;
+	virtual void handle_irq(int irqline, int state, u32 new_state, u32 tr_state) override;
+	virtual void update_timer_t2(int cycles) override;
 
 	devcb_read8::array<8> m_an_func;
 
@@ -39,6 +43,8 @@ private:
 	u8 m_ien1;
 	u8 m_ip0;
 	u8 m_ip1;
+	u8 m_ircon;
+	u8 m_t2_prescale;
 
 	void p4_w(u8 data);
 	u8 p4_r();
@@ -55,6 +61,9 @@ private:
 	u8 ip1_r();
 	void ip1_w(u8 data);
 	void update_irq_levels();
+	u8 ircon_r();
+	void ircon_w(u8 data);
+	void count_t2(u32 delta);
 };
 
 DECLARE_DEVICE_TYPE(SAB80C535, sab80c535_device)
