@@ -524,16 +524,18 @@ void dsp563xx_device::drc_compile(offs_t pc)
 					UML_JMP(block, resume);
 				});
 			};
-			// I0 = the word at the address in a, from the region its page was in when compiled
-			auto read = [&] (bool y, uml::parameter a, offs_t guess) {
+			// I0 = the word at the address in a, from the region its page was in when compiled, else the other one
+			auto read = [&] (bool y, uml::parameter a, offs_t guess, bool exact) {
 				fast_space &fs = y ? m_y : m_x;
-				int const region = fs.native_region(guess);
-				if(region < 0) {
+				int const guessed = fs.native_region(guess);
+				int const region = std::max(guessed, 0);
+				if(!m_drc_regions[region] || (exact && guessed < 0)) {
 					UML_MOV(block, mem(&m_core->m_drc_ea), a);
 					UML_CALLC(block, y ? drc_read_y : drc_read_x, this);
 					UML_MOV(block, I0, mem(&m_core->m_drc_val));
 					return;
 				}
+				bool const other = m_drc_regions[region ^ 1];
 				code_label const slow = label++, resume = label++;
 				UML_SHR(block, I0, a, 8);
 				UML_LOAD(block, I0, fs.native_read(region), I0, SIZE_DWORD, SCALE_x4);
@@ -542,8 +544,19 @@ void dsp563xx_device::drc_compile(offs_t pc)
 				UML_ADD(block, I0, I0, a);
 				UML_LOAD(block, I0, reinterpret_cast<void *>(m_drc_regions[region]), I0, SIZE_DWORD, SCALE_x4);
 				UML_LABEL(block, resume);
-				cold.push_back([&block, this, slow, resume, y, a] () {
+				cold.push_back([&block, &label, &fs, this, slow, resume, y, a, region, other] () {
+					code_label const call = label++;
 					UML_LABEL(block, slow);
+					if(other) {
+						UML_SHR(block, I0, a, 8);
+						UML_LOAD(block, I0, fs.native_read(region ^ 1), I0, SIZE_DWORD, SCALE_x4);
+						UML_CMP(block, I0, fast_space::NATIVE_NONE);
+						UML_JMPc(block, COND_E, call);
+						UML_ADD(block, I0, I0, a);
+						UML_LOAD(block, I0, reinterpret_cast<void *>(m_drc_regions[region ^ 1]), I0, SIZE_DWORD, SCALE_x4);
+						UML_JMP(block, resume);
+					}
+					UML_LABEL(block, call);
 					UML_MOV(block, mem(&m_core->m_drc_ea), a);
 					UML_CALLC(block, y ? drc_read_y : drc_read_x, this);
 					UML_MOV(block, I0, mem(&m_core->m_drc_val));
@@ -551,15 +564,17 @@ void dsp563xx_device::drc_compile(offs_t pc)
 				});
 			};
 			// the word in v to the address in a
-			auto write = [&] (bool y, uml::parameter a, uml::parameter v, offs_t guess) {
+			auto write = [&] (bool y, uml::parameter a, uml::parameter v, offs_t guess, bool exact) {
 				fast_space &fs = y ? m_y : m_x;
-				int const region = fs.native_write_region(guess);
-				if(region < 0) {
+				int const guessed = fs.native_write_region(guess);
+				int const region = std::max(guessed, 0);
+				if(!m_drc_regions[region] || (exact && guessed < 0)) {
 					UML_MOV(block, mem(&m_core->m_drc_ea), a);
 					UML_MOV(block, mem(&m_core->m_drc_val), v);
 					UML_CALLC(block, y ? drc_write_y : drc_write_x, this);
 					return;
 				}
+				bool const other = m_drc_regions[region ^ 1];
 				code_label const slow = label++, resume = label++;
 				UML_SHR(block, I0, a, 8);
 				UML_LOAD(block, I0, fs.native_write(region), I0, SIZE_DWORD, SCALE_x4);
@@ -568,8 +583,19 @@ void dsp563xx_device::drc_compile(offs_t pc)
 				UML_ADD(block, I0, I0, a);
 				UML_STORE(block, reinterpret_cast<void *>(m_drc_regions[region]), I0, v, SIZE_DWORD, SCALE_x4);
 				UML_LABEL(block, resume);
-				cold.push_back([&block, this, slow, resume, y, a, v] () {
+				cold.push_back([&block, &label, &fs, this, slow, resume, y, a, v, region, other] () {
+					code_label const call = label++;
 					UML_LABEL(block, slow);
+					if(other) {
+						UML_SHR(block, I0, a, 8);
+						UML_LOAD(block, I0, fs.native_write(region ^ 1), I0, SIZE_DWORD, SCALE_x4);
+						UML_CMP(block, I0, fast_space::NATIVE_NONE);
+						UML_JMPc(block, COND_E, call);
+						UML_ADD(block, I0, I0, a);
+						UML_STORE(block, reinterpret_cast<void *>(m_drc_regions[region ^ 1]), I0, v, SIZE_DWORD, SCALE_x4);
+						UML_JMP(block, resume);
+					}
+					UML_LABEL(block, call);
 					UML_MOV(block, mem(&m_core->m_drc_ea), a);
 					UML_MOV(block, mem(&m_core->m_drc_val), v);
 					UML_CALLC(block, y ? drc_write_y : drc_write_x, this);
@@ -578,13 +604,15 @@ void dsp563xx_device::drc_compile(offs_t pc)
 			};
 			auto pre = [&] (u32 const *u, u32 opc, insn_ctx &ctx) {
 				int iv[8] = { 0 };
+				// where each address slot points now; exact for absolute addresses
 				offs_t guess[5] = { 0 };
+				bool exact[5] = { false };
 				for(; *u; u++) {
 					int const op = *u & 0xff, a = BIT(*u, 8, 8), b = BIT(*u, 16, 8), c = BIT(*u, 24, 8);
 					switch(op) {
 					case 1: iv[a] = BIT(opc, b, c & 0x7f) & ((c & 0x80) ? 7 : ~0); break;
 					case 2: iv[a] = BIT(opc, b, c & 15) + (iv[c >> 4] >= 4 ? 0 : 4); break;
-					case 3: UML_MOV(block, ireg(a), mem(&m_core->m_r[iv[b]])); guess[a] = m_core->m_r[iv[b]]; break;
+					case 3: UML_MOV(block, ireg(a), mem(&m_core->m_r[iv[b]])); guess[a] = m_core->m_r[iv[b]]; exact[a] = false; break;
 					case 4: {
 						int const mode = BIT(opc, b, c);
 						if(mode)
@@ -593,11 +621,11 @@ void dsp563xx_device::drc_compile(offs_t pc)
 					}
 					case 5: addr(iv[a], b); break;
 					case 6:
-						read(b, ireg(c), guess[c]);
+						read(b, ireg(c), guess[c], exact[c]);
 						UML_MOV(block, mem(a == 1 ? &m_core->m_tmp1 : &m_core->m_tmp2), I0);
 						break;
-					case 7: UML_MOV(block, ireg(a), mem(&ctx.exv)); guess[a] = ctx.exv; break;
-					case 8: UML_MOV(block, ireg(a), BIT(opc, b, c)); guess[a] = BIT(opc, b, c); break;
+					case 7: UML_MOV(block, ireg(a), mem(&ctx.exv)); guess[a] = ctx.exv; exact[a] = !m_drc_modified[(cur + 1) & 0xffffff]; break;
+					case 8: UML_MOV(block, ireg(a), BIT(opc, b, c)); guess[a] = BIT(opc, b, c); exact[a] = true; break;
 					case 9:
 						if(b < 4)
 							UML_MOV(block, ireg(a), mem(xy[b]));
@@ -656,15 +684,17 @@ void dsp563xx_device::drc_compile(offs_t pc)
 							UML_JMP(block, resume);
 						});
 						guess[a] = (m_core->m_r[r] + o) & 0xffffff;
+						exact[a] = false;
 						break;
 					}
 					case 17:
 						UML_ADD(block, ireg(a), ireg(b), ireg(c));
 						UML_AND(block, ireg(a), ireg(a), 0xffffff);
 						guess[a] = (guess[b] + guess[c]) & 0xffffff;
+						exact[a] = exact[b] && exact[c];
 						break;
 					case 13:
-						write(b, ireg(c), a > 4 ? mem(a == 5 ? &m_core->m_tmp1 : &m_core->m_tmp2) : ireg(a), guess[c]);
+						write(b, ireg(c), a > 4 ? mem(a == 5 ? &m_core->m_tmp1 : &m_core->m_tmp2) : ireg(a), guess[c], exact[c]);
 						break;
 					case 14: {
 						u32 *const src = b == 1 ? &m_core->m_tmp1 : &m_core->m_tmp2;
