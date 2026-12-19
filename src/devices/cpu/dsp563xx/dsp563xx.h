@@ -137,8 +137,18 @@ protected:
 	static const u64 t_move_ex[40];
 	static const u64 t_npar_ex[73];
 
+	// one generated function per instruction, ALU operation and parallel move
+	using op_fn = void (dsp563xx_device::*)(u32 opcode, u32 exv);
+	static const op_fn t_op_ipar[], t_op_pre_move[], t_op_post_move[], t_op_npar[];
+
+	static constexpr u32 DECODE_CACHE_SIZE = 0x2000;
+
+	// What the decoder found for one opcode, cached by address
+	struct decoded;
+
 	dsp563xx_device(const machine_config &mconfig, device_type type, const char *tag, device_t *owner, u32 clock,
 					address_map_constructor map_p, address_map_constructor map_x, address_map_constructor map_y);
+	virtual ~dsp563xx_device();
 
 	virtual void device_start() override ATTR_COLD;
 	virtual void device_reset() override ATTR_COLD;
@@ -159,14 +169,21 @@ protected:
 	// idle, as after reset
 	u32 dstr_r() { return 0x00003f; }
 
-	void execute_ipar(u16 kipar);
-	void execute_pre_move(u16 kmove, u32 opcode, u32 exv);
-	void execute_post_move(u16 kmove, u32 opcode, u32 exv);
-	void execute_npar(u16 knpar, u32 opcode, u32 exv);
+	template<u16 K> void op_ipar(u32 opcode, u32 exv);
+	template<u16 K> void op_pre_move(u32 opcode, u32 exv);
+	template<u16 K> void op_post_move(u32 opcode, u32 exv);
+	template<u16 K> void op_npar(u32 opcode, u32 exv);
 
 	void unhandled(const char *inst);
 	void take_interrupt();
 	void interrupt_flow();
+	const decoded &decode(u32 opcode);
+	static void decode_keys(u32 opcode, u16 &kmove, u16 &knpar, u16 &kipar);
+	static bool has_ex(u16 kmove, u16 knpar);
+	void decode_slow(decoded &d, u32 opcode);
+	void loop_end();
+	template<bool Debug> bool step();
+	template<bool Debug> void run();
 
 	void do_miso(int state);
 	void do_hreq(int state);
@@ -202,6 +219,8 @@ protected:
 	bool m_rep;
 	bool m_wait;
 	int m_icount;
+
+	std::unique_ptr<decoded[]> m_decode_cache;
 
 	inline void set_a(u64 v) { m_a = v & 0xffffffffffffff; }
 	inline void set_ah(u32 v) { set_a(u64(util::sext(v, 24)) << 24); }

@@ -41,6 +41,8 @@ void dsp563xx_device::device_start()
 	m_x.set(space(AS_X));
 	m_y.set(space(AS_Y));
 
+	m_decode_cache = std::make_unique<decoded[]>(DECODE_CACHE_SIZE);
+
 	m_irq_level = -1;
 	m_irq_vector = 0;
 
@@ -317,75 +319,140 @@ void dsp563xx_fast_space::write_slow(offs_t address, u32 data)
 	m_access.write_dword(address, data);
 }
 
+// Whether the opcode has an extension word, and the functions to run: first is the pre-move or the
+// non-parallel instruction
+struct dsp563xx_device::decoded {
+	u32 opcode = ~0U;
+	bool ex = false;
+	op_fn first = nullptr, ipar = nullptr, post = nullptr;
+};
+
+dsp563xx_device::~dsp563xx_device()
+{
+}
+
+inline ATTR_FORCE_INLINE const dsp563xx_device::decoded &dsp563xx_device::decode(u32 opcode)
+{
+	decoded &d = m_decode_cache[(m_pc ^ (m_pc >> 12)) & (DECODE_CACHE_SIZE - 1)];
+	if(d.opcode != opcode)
+		decode_slow(d, opcode);
+	return d;
+}
+
+// The handlers of an opcode: its move, non-parallel instruction and ALU operation
+void dsp563xx_device::decode_keys(u32 opcode, u16 &kmove, u16 &knpar, u16 &kipar)
+{
+	kmove = t_move[opcode >> 8];
+	// 12-bit ALU space (0x200000-0x2000ff): ipar wins over move-nop
+	if (kmove && (opcode & 0xffff00) == 0x200000 && t_ipar[opcode & 0xff])
+		kmove = 0;
+	knpar = kmove || opcode >= 0x100000 ? 0 : t_npar[opcode];
+	// an opcode no instruction matches is ILLEGAL (its interrupt is not modelled): nothing runs, not even the
+	// ALU byte of a parallel word whose move field is undefined
+	kipar = !kmove && (opcode & 0xffff00) != 0x200000 ? 0 : t_ipar[opcode & 0xff];
+}
+
+bool dsp563xx_device::has_ex(u16 kmove, u16 knpar)
+{
+	return BIT(t_move_ex[kmove >> 6], kmove & 0x3f) || BIT(t_npar_ex[knpar >> 6], knpar & 0x3f);
+}
+
+void dsp563xx_device::decode_slow(decoded &d, u32 opcode)
+{
+	u16 kmove, knpar, kipar;
+	decode_keys(opcode, kmove, knpar, kipar);
+	d.opcode = opcode;
+	d.ex = has_ex(kmove, knpar);
+	d.first = kmove ? t_op_pre_move[kmove] : t_op_npar[knpar];
+	d.ipar = t_op_ipar[kipar];
+	d.post = t_op_post_move[kmove];
+}
+
 void dsp563xx_device::execute_run()
 {
-	while(m_icount > 0) {
-		// the interrupt mask I1:I0 lets IPLs at or above it through
-		if(m_irq_level >= (m_mr & 3) && !m_rep && !m_irq_fast)
-			take_interrupt();
-		if(m_wait) {
-			debugger_wait_hook();
-			m_icount = 0;
-			break;
-		}
+	if(machine().debug_flags & DEBUG_FLAG_ENABLED)
+		run<true>();
+	else
+		run<false>();
+}
+
+// At the end of a DO loop iteration: back to its start, or out of the loop after its last pass
+void dsp563xx_device::loop_end()
+{
+	if(m_lc != 1 || (m_emr & EMR_FV)) {
+		m_lc = m_lc ? m_lc-1 : 0xffff;
+		m_npc = get_ssh();
+	} else {
+		// LF and FV are the only SR bits restored at the end of a loop
+		m_mr = (m_mr & ~MR_LF) | ((get_ssl() >> 8) & MR_LF);
+		m_emr = (m_emr & ~EMR_FV) | ((get_ssl() >> 16) & EMR_FV);
+		dec_sp();
+		set_la(get_ssh());
+		set_lc(get_ssl());
+		dec_sp();
+	}
+}
+
+// One instruction, or false when waiting for an interrupt
+template<bool Debug> inline ATTR_FORCE_INLINE bool dsp563xx_device::step()
+{
+	// the interrupt mask I1:I0 lets IPLs at or above it through
+	if(m_irq_level >= (m_mr & 3) && !m_rep && !m_irq_fast)
+		take_interrupt();
+	if(m_wait) {
+		debugger_wait_hook();
+		m_icount = 0;
+		return false;
+	}
+	if(Debug)
 		debugger_instruction_hook(m_pc);
-		u32 opcode = m_p.read_dword(m_pc);
-		bool loop = (m_mr & MR_LF) && m_pc == m_la;
-		u16 kmove = t_move[opcode >> 8];
-		// 12-bit ALU space (0x200000-0x2000ff): ipar wins over move-nop
-		if (kmove && (opcode & 0xffff00) == 0x200000 && t_ipar[opcode & 0xff])
-			kmove = 0;
-		u16 knpar = kmove || opcode >= 0x100000 ? 0 : t_npar[opcode];
-		// an opcode no instruction matches is ILLEGAL (its interrupt is not modelled): nothing runs, not even the
-		// ALU byte of a parallel word whose move field is undefined
-		u16 kipar = !kmove && (opcode & 0xffff00) != 0x200000 ? 0 : t_ipar[opcode & 0xff];
-		bool ex = BIT(t_move_ex[kmove >> 6], kmove & 0x3f) || BIT(t_npar_ex[knpar >> 6], knpar & 0x3f);
-		u32 exv;
-		if(ex) {
-			exv = m_p.read_dword(m_pc+1);
-			loop = loop || ((m_mr & MR_LF) && m_pc+1 == m_la);
-		} else
-			exv = 0;
-		if(m_rep) {
-			if(m_lc != 1)
-				m_lc = m_lc ? m_lc-1 : 0xffff;
-			else {
-				m_lc = m_temp_lc;
-				m_rep = false;
-			}
+	u32 const opcode = m_p.read_dword(m_pc) & 0xffffff;
+	bool loop = (m_mr & MR_LF) && m_pc == m_la;
+	const decoded &dec = decode(opcode);
+	op_fn const first = dec.first;
+	op_fn const ipar = dec.ipar;
+	op_fn const post = dec.post;
+	bool const ex = dec.ex;
+	u32 exv;
+	if(ex) {
+		exv = m_p.read_dword(m_pc+1) & 0xffffff;
+		loop = loop || ((m_mr & MR_LF) && m_pc+1 == m_la);
+	} else
+		exv = 0;
+	if(m_rep) {
+		if(m_lc != 1)
+			m_lc = m_lc ? m_lc-1 : 0xffff;
+		else {
+			m_lc = m_temp_lc;
+			m_rep = false;
 		}
-		// The last pass of a repeated instruction carries on as normal, so
-		// a repeated instruction at LA still ends its DO loop iteration
-		if(!m_rep) {
-			m_npc = (m_pc + (ex ? 2 : 1)) & 0xffffff;
-			if(loop) {
-				if(m_lc != 1 || (m_emr & EMR_FV)) {
-					m_lc = m_lc ? m_lc-1 : 0xffff;
-					m_npc = get_ssh();
-				} else {
-					// LF and FV are the only SR bits restored at the end of a loop
-					m_mr = (m_mr & ~MR_LF) | ((get_ssl() >> 8) & MR_LF);
-					m_emr = (m_emr & ~EMR_FV) | ((get_ssl() >> 16) & EMR_FV);
-					dec_sp();
-					set_la(get_ssh());
-					set_lc(get_ssl());
-					dec_sp();
-				}
-			}
-		}
-		m_skip = false;
-		if(kmove)
-			execute_pre_move(kmove, opcode, exv);
-		if(kipar && !m_skip)
-			execute_ipar(kipar);
-		if(kmove)
-			execute_post_move(kmove, opcode, exv);
-		if(knpar)
-			execute_npar(knpar, opcode, exv);
-		m_icount --;
-		m_pc = m_npc;
-		if(m_irq_fast && !m_rep)
-			interrupt_flow();
+	}
+	// The last pass of a repeated instruction carries on as normal, so
+	// a repeated instruction at LA still ends its DO loop iteration
+	if(!m_rep) {
+		m_npc = (m_pc + (ex ? 2 : 1)) & 0xffffff;
+		if(loop)
+			loop_end();
+	}
+	m_skip = false;
+	if(first)
+		(this->*first)(opcode, exv);
+	if(ipar && !m_skip)
+		(this->*ipar)(opcode, exv);
+	if(post)
+		(this->*post)(opcode, exv);
+	m_icount --;
+	m_pc = m_npc;
+	if(m_irq_fast && !m_rep)
+		interrupt_flow();
+	return true;
+}
+
+template<bool Debug> void dsp563xx_device::run()
+{
+	while(m_icount > 0) {
+		if(!step<Debug>())
+			break;
 	}
 }
 
