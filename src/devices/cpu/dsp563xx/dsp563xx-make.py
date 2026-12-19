@@ -1268,7 +1268,7 @@ class ISA:
         free = (1 << shift) - 1
         return [(~(a ^ o) & 0xffffff & ~free, a & ~free) for a, o in zip(ands, ors)]
 
-    def gen_interp_functions(self, f, insts, post, name, params, caller, fixed=None):
+    def gen_interp_functions(self, f, insts, post, name, params, caller, fixed=None, alu=False):
         import io, re
         table = []
         props = []
@@ -1280,8 +1280,9 @@ class ISA:
                 body = b.getvalue()
             # what the recompiler must handle around the call
             p = 0
-            for bit, pat in enumerate([r'\bm_pc\b', r'\bm_npc\b', r'\bm_skip\b', r'\bm_rep\b', r'\bm_wait\b', r'\bm_p\.write',
-                                       r'\bm_e?mr\s*[|&^]?=(?!=)|\bset_(sr|mr|emr)\(']):
+            for bit, pat in enumerate([r'\bm_pc\b', r'\bm_npc\b', r'\bm_skip\b', r'\bm_rep\b', r'\bm_wait\b',
+                                       r'\bm_e?mr\s*[|&^]?=(?!=)|\bset_(sr|mr|emr)\(',
+                                       r'\bm_ccr\b|\bm_e?mr\b|\b(get|set)_(ccr|sr|mr)\(|\b(do|update|test)_\w+\(']):
                 if re.search(pat, body):
                     p |= 1 << bit
             props.append(p)
@@ -1301,9 +1302,168 @@ class ISA:
             print('\t%s,' % t, file=f)
         print('};', file=f)
         print('', file=f)
+        if alu:
+            # natively recompiled ALU operations: op | s1 << 4 | s2 << 8 | d << 12 | negate << 16
+            regs = {'x0': 0, 'x1': 1, 'y0': 2, 'y1': 3, 'a': 4, 'b': 5, 'x': 6, 'y': 7}
+            descs = []
+            for i in range(len(insts)):
+                n = insts[i].name if insts[i] is not None else ''
+                m = re.fullmatch(r'(mac|mpy) ([+-])(x0|x1|y0|y1),(x0|x1|y0|y1),(a|b)', n)
+                if m:
+                    descs.append((1 if m[1] == 'mac' else 2) | regs[m[3]] << 4 | regs[m[4]] << 8 | regs[m[5]] << 12 | (m[2] == '-') << 16)
+                    continue
+                m = re.fullmatch(r'(add|sub) (x0|x1|y0|y1|x|y|a|b),(a|b)', n)
+                if m and m[2] != m[3]:
+                    descs.append((3 if m[1] == 'add' else 4) | regs[m[2]] << 4 | regs[m[3]] << 12)
+                    continue
+                m = re.fullmatch(r'tfr (x0|x1|y0|y1|a|b),(a|b)', n)
+                if m and m[1] != m[2]:
+                    descs.append(5 | regs[m[1]] << 4 | regs[m[2]] << 12)
+                    continue
+                m = re.fullmatch(r'tst (a|b)', n)
+                if m:
+                    descs.append(6 | regs[m[1]] << 12)
+                    continue
+                descs.append(0)
+            print('const u32 dsp563xx_device::t_%s_alu[%d] = {' % (name, len(descs)), file=f)
+            for i in range(0, len(descs), 16):
+                print('\t%s' % ''.join('0x%05x,' % p for p in descs[i:i+16]), file=f)
+            print('};', file=f)
+            print('', file=f)
+        if name == 'op_pre_move':
+            self.gen_pre_uops(f, insts, fixed)
+        if name == 'op_post_move':
+            self.gen_pre_uops(f, insts, fixed, True)
         print('const u8 dsp563xx_device::t_%s_props[%d] = {' % (name, len(props)), file=f)
         for i in range(0, len(props), 32):
             print('\t%s' % ''.join('%d,' % p for p in props[i:i+32]), file=f)
+        print('};', file=f)
+        print('', file=f)
+
+    # Pre-moves the recompiler emits natively, as micro-operations: op | a << 8 | b << 16 | c << 24
+    #  1 INT      ivar a = BIT(opcode, b, c & 0x7f), & 7 if c & 0x80
+    #  2 INTBANK  ivar a = BIT(opcode, b, c & 15) + (ivar[c >> 4] >= 4 ? 0 : 4)
+    #  3 GETR     slot a = r[ivar b]
+    #  4 MODE     update r[ivar a] by the mode in BIT(opcode, b, c): 1 +n, 2 -1, 3 +1
+    #  5 ADDR     update r[ivar a]: b = 1 +1, 2 -1, 3 +n, 4 -n
+    #  6 READ     m_tmp<a> = (b ? y : x)[slot c]
+    #  7 EXV      slot a = extension word
+    #  8 CONST    slot a = BIT(opcode, b, c)
+    #  9 REG      slot a = register b: 0 x0, 1 x1, 2 y0, 3 y1, 4 a0, 5 a1, 6 b0, 7 b1
+    # 10 LIM      slot a = a (b = 0) or b (b = 1) through the limiter, bits 47-24
+    # 11 TMP      m_tmp<a> = slot b
+    # 12 REWRITE  opcode = (opcode & next word) | the word after
+    # 13 WRITE    (b ? y : x)[slot c] = slot a, or m_tmp<a - 4> for a = 5, 6
+    # 14 SETR     register a (0 x0, 1 x1, 2 y0, 3 y1, 4 a, 5 b; bits 47-24, sign extended) = m_tmp<b>
+    def pre_uops(self, body, fixed):
+        import re
+        body = re.sub(r'//[^\n]*', '', body)
+        body = re.sub(r'\{\s*int (_mv_\w+) = BIT\(opcode, (\d+), (\d+)\);\s*if \(\1 == 1\)\s*add_r\((\w+), m_core->m_n\[\4\]\);\s*else if \(\1 == 2\)\s*add_r\(\4, -1\);\s*else if \(\1 == 3\)\s*add_r\(\4, 1\);\s*\}',
+                      r'MODE(\4, \2, \3);', body)
+        ivars, slots = {}, {}
+        uops = []
+        if fixed[0]:
+            uops += [12, ~fixed[0] & 0xffffff, fixed[1]]
+        def u(op, a=0, b=0, c=0):
+            uops.append(op | a << 8 | b << 16 | c << 24)
+        def slot(v):
+            if v not in slots:
+                if len(slots) == 4:
+                    raise ValueError
+                slots[v] = len(slots) + 1
+            return slots[v]
+        def ivar(v):
+            if v not in ivars:
+                ivars[v] = len(ivars)
+            return ivars[v]
+        regs = {'x0': 0, 'x1': 1, 'y0': 2, 'y1': 3, 'a0': 4, 'a1': 5, 'b0': 6, 'b1': 7}
+        try:
+            for st in [x.strip() for x in body.split(';')]:
+                if not st or re.fullmatch(r'\(void\)\(\w+\)', st):
+                    continue
+                m = re.fullmatch(r'int (\w+) = BIT\(opcode, (\d+), (\d+)\)( & 7)?', st)
+                if m:
+                    u(1, ivar(m[1]), int(m[2]), int(m[3]) | (0x80 if m[4] else 0))
+                    continue
+                m = re.fullmatch(r'int (\w+) = BIT\(opcode, (\d+), (\d+)\) \+ \((\w+) >= 4 \? 0 : 4\)', st)
+                if m:
+                    u(2, ivar(m[1]), int(m[2]), int(m[3]) | ivars[m[4]] << 4)
+                    continue
+                m = re.fullmatch(r'u32 (\w+) = get_r\((\w+)\)', st)
+                if m and m[2] in ivars:
+                    u(3, slot(m[1]), ivars[m[2]])
+                    continue
+                m = re.fullmatch(r'MODE\((\w+), (\d+), (\d+)\)', st)
+                if m:
+                    u(4, ivars[m[1]], int(m[2]), int(m[3]))
+                    continue
+                m = re.fullmatch(r'add_r\((\w+), (1|-1|m_core->m_n\[\1\]|-m_core->m_n\[\1\])\)', st)
+                if m:
+                    u(5, ivars[m[1]], {'1': 1, '-1': 2}.get(m[2], 3 if m[2][0] == 'm' else 4))
+                    continue
+                m = re.fullmatch(r'm_core->m_tmp([12]) = m_([xy])\.read_dword\((\w+)\)', st)
+                if m:
+                    u(6, int(m[1]), m[2] == 'y', slots[m[3]])
+                    continue
+                m = re.fullmatch(r'u32 (\w+) = exv', st)
+                if m:
+                    u(7, slot(m[1]))
+                    continue
+                m = re.fullmatch(r'u32 (\w+) = BIT\(opcode, (\d+), (\d+)\)', st)
+                if m:
+                    u(8, slot(m[1]), int(m[2]), int(m[3]))
+                    continue
+                m = re.fullmatch(r'(?:u32 (\w+)|m_core->m_tmp([12])) = get_(x0|x1|y0|y1|a0|a1|b0|b1|ah|bh)\(\)', st)
+                if m:
+                    v = slot(m[1] if m[1] else 'tmp' + m[2])
+                    if m[3] in ('ah', 'bh'):
+                        u(10, v, m[3] == 'bh')
+                    else:
+                        u(9, v, regs[m[3]])
+                    if m[2]:
+                        u(11, int(m[2]), v)
+                    continue
+                m = re.fullmatch(r'm_([xy])\.write_dword\((\w+), ((?:m_core->)?\w+)\)', st)
+                if m:
+                    v = 4 + int(m[3][-1]) if re.fullmatch(r'm_core->m_tmp[12]', m[3]) else slots[m[3]]
+                    u(13, v, m[1] == 'y', slots[m[2]])
+                    continue
+                m = re.fullmatch(r'set_(x0|x1|y0|y1|ah|bh)\(m_core->m_tmp([12])\)', st)
+                if m:
+                    u(14, ['x0', 'x1', 'y0', 'y1', 'ah', 'bh'].index(m[1]), int(m[2]))
+                    continue
+                m = re.fullmatch(r'm_core->m_tmp([12]) = (\w+)', st)
+                if m and m[2] in slots:
+                    u(11, int(m[1]), slots[m[2]])
+                    continue
+                raise ValueError
+        except (ValueError, KeyError):
+            return None
+        return uops
+
+    def gen_pre_uops(self, f, insts, fixed, post=False):
+        import io
+        index, words = [], [0]
+        for i in range(len(insts)):
+            uops = None
+            if insts[i] != None and not insts[i].inst.unhandled():
+                b = io.StringIO()
+                insts[i].generate_code(b, post)
+                if b.getvalue().strip():
+                    uops = self.pre_uops(b.getvalue(), fixed[i])
+            if uops:
+                index.append(len(words))
+                words += uops + [0]
+            else:
+                index.append(0)
+        print('const u16 dsp563xx_device::t_op_%s_move_native[%d] = {' % ('post' if post else 'pre', len(index)), file=f)
+        for i in range(0, len(index), 16):
+            print('\t%s' % ''.join('%d,' % p for p in index[i:i+16]), file=f)
+        print('};', file=f)
+        print('', file=f)
+        print('const u32 dsp563xx_device::t_%s_uops[%d] = {' % ('post' if post else 'pre', len(words)), file=f)
+        for i in range(0, len(words), 8):
+            print('\t%s' % ''.join('0x%08x,' % p for p in words[i:i+8]), file=f)
         print('};', file=f)
         print('', file=f)
 
@@ -1318,7 +1478,7 @@ class ISA:
         print("#include \"dsp563xx.h\"", file=f)
         print("", file=f)
         mp = '[[maybe_unused]] u32 opcode, [[maybe_unused]] u32 exv'
-        self.gen_interp_functions(f, self.cipars, False, 'op_ipar', '', 'call_ipar')
+        self.gen_interp_functions(f, self.cipars, False, 'op_ipar', '', 'call_ipar', alu=True)
         fmove = self.fixed_bits(self.cmove, len(self.cmoves), 8)
         fnpar = self.fixed_bits(self.cnpar[:0x100000], len(self.cnpars), 0, lambda o: self.cmove[o >> 8] != 0)
         self.gen_interp_functions(f, self.cmoves, False, 'op_pre_move', mp, 'call_pre_move', fmove)

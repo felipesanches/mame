@@ -51,7 +51,7 @@ void dsp563xx_device::device_start()
 	state_add(STATE_GENPCBASE, "CURPC",     m_core->m_pc).noshow();
 	state_add(STATE_GENFLAGS,  "GENFLAGS",  m_core->m_ccr).formatstr("%8s").noshow();
 	state_add(DSP563XX_PC,     "PC",        m_core->m_pc).formatstr("%06X");
-	state_add(DSP563XX_LA, "LA", m_core->m_la).formatstr("%06X");
+	state_add(DSP563XX_LA, "LA", m_core->m_la).formatstr("%06X").callimport();
 	state_add(DSP563XX_LC, "LC", m_core->m_lc).formatstr("%06X");
 	state_add<u32>(DSP563XX_SR, "SR", std::bind(&dsp563xx_device::get_sr, this), std::bind(&dsp563xx_device::set_sr, this, _1)).formatstr("%06X");
 	state_add(DSP563XX_EMR, "EMR", m_core->m_emr).noshow();
@@ -90,14 +90,14 @@ void dsp563xx_device::device_start()
 	state_add(DSP563XX_N5, "N5", m_core->m_n[5]).formatstr("%06X");
 	state_add(DSP563XX_N6, "N6", m_core->m_n[6]).formatstr("%06X");
 	state_add(DSP563XX_N7, "N7", m_core->m_n[7]).formatstr("%06X");
-	state_add(DSP563XX_M0, "M0", m_core->m_m[0]).formatstr("%06X");
-	state_add(DSP563XX_M1, "M1", m_core->m_m[1]).formatstr("%06X");
-	state_add(DSP563XX_M2, "M2", m_core->m_m[2]).formatstr("%06X");
-	state_add(DSP563XX_M3, "M3", m_core->m_m[3]).formatstr("%06X");
-	state_add(DSP563XX_M4, "M4", m_core->m_m[4]).formatstr("%06X");
-	state_add(DSP563XX_M5, "M5", m_core->m_m[5]).formatstr("%06X");
-	state_add(DSP563XX_M6, "M6", m_core->m_m[6]).formatstr("%06X");
-	state_add(DSP563XX_M7, "M7", m_core->m_m[7]).formatstr("%06X");
+	state_add(DSP563XX_M0, "M0", m_core->m_m[0]).formatstr("%06X").callimport();
+	state_add(DSP563XX_M1, "M1", m_core->m_m[1]).formatstr("%06X").callimport();
+	state_add(DSP563XX_M2, "M2", m_core->m_m[2]).formatstr("%06X").callimport();
+	state_add(DSP563XX_M3, "M3", m_core->m_m[3]).formatstr("%06X").callimport();
+	state_add(DSP563XX_M4, "M4", m_core->m_m[4]).formatstr("%06X").callimport();
+	state_add(DSP563XX_M5, "M5", m_core->m_m[5]).formatstr("%06X").callimport();
+	state_add(DSP563XX_M6, "M6", m_core->m_m[6]).formatstr("%06X").callimport();
+	state_add(DSP563XX_M7, "M7", m_core->m_m[7]).formatstr("%06X").callimport();
 	state_add(DSP563XX_VBA, "VBA", m_core->m_vba).formatstr("%06X");
 	state_add(DSP563XX_EP, "EP", m_core->m_ep).formatstr("%06X");
 	state_add(DSP563XX_SP, "SP", m_core->m_sp).formatstr("%02X");
@@ -295,11 +295,79 @@ void dsp563xx_device::fast_space::flush(read_or_write mode)
 	if(u32(mode) & u32(read_or_write::READ)) {
 		std::fill_n(m_read.get(), PAGES, nullptr);
 		std::fill_n(m_read_slow.get(), PAGES, false);
+		if(m_regions)
+			for(int i = 0; i != 2; i++)
+				std::fill_n(m_nread[i], PAGES, NATIVE_NONE);
 	}
 	if(u32(mode) & u32(read_or_write::WRITE)) {
 		std::fill_n(m_write.get(), PAGES, nullptr);
 		std::copy_n(m_watched.get(), PAGES, m_write_slow.get());
+		if(m_regions)
+			for(int i = 0; i != 2; i++)
+				std::fill_n(m_nwrite[i], PAGES, NATIVE_NONE);
 	}
+}
+
+void dsp563xx_device::fast_space::native(std::array<uintptr_t, 2> *regions, u32 *const read[2], u32 *const write[2])
+{
+	m_regions = regions;
+	for(int i = 0; i != 2; i++) {
+		m_nread[i] = read[i];
+		m_nwrite[i] = write[i];
+	}
+	for(offs_t page = 0; page != PAGES; page++)
+		native_page(page);
+}
+
+// A region spans 8 GB from its base, so that an offset in words stays below 2^31
+int dsp563xx_device::fast_space::region_of(u32 const *p)
+{
+	uintptr_t const a = reinterpret_cast<uintptr_t>(p);
+	for(int i = 0; i != 2; i++)
+		if((*m_regions)[i] && u64(a) - (*m_regions)[i] < (u64(1) << 33) - (PAGE_MASK + 1) * 4)
+			return i;
+	for(int i = 0; i != 2; i++)
+		if(!(*m_regions)[i]) {
+			(*m_regions)[i] = u64(a) >= (u64(1) << 32) ? uintptr_t((u64(a) & ~u64(0xffffffff)) - (u64(1) << 32)) : 4;
+			return i;
+		}
+	return -1;
+}
+
+void dsp563xx_device::fast_space::native_page(offs_t page)
+{
+	if(!m_regions)
+		return;
+	for(int i = 0; i != 2; i++) {
+		m_nread[i][page] = NATIVE_NONE;
+		m_nwrite[i][page] = NATIVE_NONE;
+	}
+	auto entry = [&] (u32 const *p, u32 *const table[2]) {
+		if(!p)
+			return;
+		int const i = region_of(p);
+		if(i >= 0)
+			table[i][page] = u32((reinterpret_cast<uintptr_t>(p) - (*m_regions)[i]) / 4) - (page << PAGE_BITS);
+	};
+	entry(m_read[page], m_nread);
+	entry(m_write[page], m_nwrite);
+}
+
+int dsp563xx_device::fast_space::native_region(offs_t address)
+{
+	u32 const *const p = direct(address);
+	return p ? region_of(p) : -1;
+}
+
+int dsp563xx_device::fast_space::native_write_region(offs_t address)
+{
+	offs_t const page = (address & 0xffffff) >> PAGE_BITS;
+	if(!m_write[page] && !m_write_slow[page]) {
+		m_write[page] = map_page(page, true);
+		m_write_slow[page] = !m_write[page];
+		native_page(page);
+	}
+	return m_write[page] ? region_of(m_write[page]) : -1;
 }
 
 void dsp563xx_device::fast_space::watch(offs_t address, std::function<void (offs_t)> callback)
@@ -309,6 +377,7 @@ void dsp563xx_device::fast_space::watch(offs_t address, std::function<void (offs
 	m_watched[page] = true;
 	m_write[page] = nullptr;
 	m_write_slow[page] = true;
+	native_page(page);
 }
 
 // A page is direct only if every word in it is plain memory, contiguous
@@ -330,6 +399,7 @@ u32 *dsp563xx_device::fast_space::direct(offs_t address)
 	if(!m_read[page] && !m_read_slow[page]) {
 		m_read[page] = map_page(page, false);
 		m_read_slow[page] = !m_read[page];
+		native_page(page);
 	}
 	return m_read[page] ? m_read[page] + (address & PAGE_MASK) : nullptr;
 }
@@ -341,6 +411,7 @@ u32 dsp563xx_device::fast_space::read_slow(offs_t address)
 		u32 *const p = map_page(page, false);
 		if(p) {
 			m_read[page] = p;
+			native_page(page);
 			return p[address & PAGE_MASK];
 		}
 		m_read_slow[page] = true;
@@ -357,6 +428,7 @@ void dsp563xx_device::fast_space::write_slow(offs_t address, u32 data)
 		u32 *const p = map_page(page, true);
 		if(p) {
 			m_write[page] = p;
+			native_page(page);
 			p[address & PAGE_MASK] = data;
 			return;
 		}
@@ -379,7 +451,13 @@ void dsp563xx_device::decode_slow(decoded &d, u32 opcode)
 	d.first = kmove ? t_op_pre_move[kmove] : t_op_npar[knpar];
 	d.ipar = t_op_ipar[kipar];
 	d.post = t_op_post_move[kmove];
-	d.props = (kmove ? t_op_pre_move_props[kmove] | t_op_post_move_props[kmove] : t_op_npar_props[knpar]) | t_op_ipar_props[kipar];
+	d.first_props = kmove ? t_op_pre_move_props[kmove] : t_op_npar_props[knpar];
+	d.ipar_props = t_op_ipar_props[kipar];
+	d.post_props = t_op_post_move_props[kmove];
+	d.props = d.first_props | d.ipar_props | d.post_props;
+	d.alu = t_op_ipar_alu[kipar];
+	d.post_native = t_op_post_move_native[kmove];
+	d.pre_native = kmove ? t_op_pre_move_native[kmove] : 0;
 }
 
 void dsp563xx_device::execute_run()
@@ -517,6 +595,11 @@ void dsp563xx_device::state_import(const device_state_entry &entry)
 	case DSP563XX_B2: set_b2(m_core->m_temp); break;
 	case DSP563XX_X: set_x(m_core->m_temp); break;
 	case DSP563XX_Y: set_y(m_core->m_temp); break;
+	case DSP563XX_LA: set_la(m_core->m_la); break;
+	case DSP563XX_M0: case DSP563XX_M1: case DSP563XX_M2: case DSP563XX_M3:
+	case DSP563XX_M4: case DSP563XX_M5: case DSP563XX_M6: case DSP563XX_M7:
+		set_m(entry.index() - DSP563XX_M0, m_core->m_m[entry.index() - DSP563XX_M0]);
+		break;
 	default:
 		logerror("Unhandled state import %d\n", entry.index());
 	}

@@ -134,10 +134,13 @@ protected:
 		PROP_SKIP = 0x04,
 		PROP_REP = 0x08,
 		PROP_WAIT = 0x10,
-		PROP_PWRITE = 0x20,
-		PROP_MR = 0x40
+		PROP_MR = 0x20,
+		PROP_CCR = 0x40
 	};
 	static const u8 t_op_ipar_props[], t_op_pre_move_props[], t_op_post_move_props[], t_op_npar_props[];
+	static const u32 t_op_ipar_alu[];
+	static const u16 t_op_post_move_native[], t_op_pre_move_native[];
+	static const u32 t_pre_uops[], t_post_uops[];
 	template<u16 K> void op_ipar();
 	template<u16 K> void op_pre_move(u32 opcode, u32 exv);
 	template<u16 K> void op_post_move(u32 opcode, u32 exv);
@@ -173,6 +176,16 @@ protected:
 		// writes to a watched page call back first
 		void watch(offs_t address, std::function<void (offs_t)> callback);
 
+		// For the recompiler: per region, the word offset of each page of plain memory from the
+		// region's base, less the page's first address, or NATIVE_NONE
+		static constexpr u32 NATIVE_NONE = 0x80000000;
+		static constexpr offs_t NATIVE_PAGES = 1 << 16;
+		void native(std::array<uintptr_t, 2> *regions, u32 *const read[2], u32 *const write[2]) ATTR_COLD;
+		int native_region(offs_t address);
+		int native_write_region(offs_t address);
+		u32 *native_read(int region) const { return m_nread[region]; }
+		u32 *native_write(int region) const { return m_nwrite[region]; }
+
 		ATTR_FORCE_INLINE u32 read_dword(offs_t address) {
 			u32 *const p = m_read[(address & 0xffffff) >> PAGE_BITS];
 			return p ? p[address & PAGE_MASK] : read_slow(address);
@@ -197,6 +210,11 @@ protected:
 		std::unique_ptr<bool[]> m_read_slow, m_write_slow, m_watched;
 		std::function<void (offs_t)> m_watch_callback;
 		util::notifier_subscription m_subscription;
+		std::array<uintptr_t, 2> *m_regions = nullptr;
+		u32 *m_nread[2] = { nullptr, nullptr }, *m_nwrite[2] = { nullptr, nullptr };
+
+		int region_of(u32 const *p);
+		void native_page(offs_t page);
 
 		u32 read_slow(offs_t address);
 		void write_slow(offs_t address, u32 data);
@@ -235,6 +253,13 @@ protected:
 		int m_icount;
 		u32 m_drc_flush;
 		int m_drc_icount_floor;
+		// the last natively computed ALU result whose flags are not in CCR yet
+		u64 m_lz_r, m_lz_c, m_lz_l;
+		// arguments and results of the recompiled code's slow paths
+		u32 m_drc_ea, m_drc_val, m_drc_arg0, m_drc_arg1;
+		// modulo addressing for the recompiled code: the mask, and M and M+1 shifted into bits 31-8
+		std::array<u32, 8> m_drc_mod_mask, m_drc_mod_m8, m_drc_mod_size8;
+		u32 m_drc_spill;
 	};
 	core_state *m_core;
 	core_state m_local_core;
@@ -245,7 +270,9 @@ protected:
 	struct decoded {
 		u32 opcode;
 		bool ex;
-		u8 props;
+		u8 props, first_props, ipar_props, post_props;
+		u32 alu;
+		u16 post_native, pre_native;
 		op_fn first, ipar, post;
 	};
 	static constexpr u32 DECODE_CACHE_SIZE = 0x2000;
@@ -271,6 +298,9 @@ protected:
 	};
 	static constexpr u32 DRC_CACHE_SIZE = 32 * 1024 * 1024;
 	static constexpr u32 DRC_MAX_SEQUENCE = 64;
+	// UML room a block keeps for one more instruction and per out-of-line path (seen: 181 and 35)
+	static constexpr u32 DRC_UML_PER_INSN = 1024;
+	static constexpr u32 DRC_UML_PER_COLD = 128;
 	static constexpr u32 DRC_CONTEXTS = 0x10000;
 	std::unique_ptr<drcuml_state> m_drcuml;
 	uml::code_handle *m_entry, *m_nocode, *m_out_of_cycles, *m_interp, *m_flush_exit;
@@ -278,6 +308,12 @@ protected:
 	std::vector<bool> m_drc_compiled, m_drc_modified, m_drc_watched, m_drc_loop_ends;
 	u32 m_drc_ctx_used;
 	bool m_drc_running;
+	std::array<uintptr_t, 2> m_drc_regions;
+	void drc_modulo(int index) {
+		m_core->m_drc_mod_mask[index] = calc_modulo_mask(m_core->m_m[index]);
+		m_core->m_drc_mod_m8[index] = m_core->m_m[index] << 8;
+		m_core->m_drc_mod_size8[index] = (m_core->m_m[index] + 1) << 8;
+	}
 	util::notifier_subscription m_drc_p_subscription;
 	memory_passthrough_handler m_drc_p_tap;
 	void drc_init();
@@ -295,6 +331,16 @@ protected:
 	void drc_mark_compiled(offs_t address);
 	static void drc_interpret(void *param);
 	static void drc_loop_end(void *param);
+	static void drc_flags_mpy(void *param);
+	static void drc_read_x(void *param);
+	static void drc_read_y(void *param);
+	static void drc_write_x(void *param);
+	static void drc_write_y(void *param);
+	static void drc_add_r(void *param);
+	static void drc_limit_a(void *param);
+	static void drc_limit_b(void *param);
+	static void drc_flags_add(void *param);
+	void drc_flags(bool carry);
 
 	inline void set_a(u64 v) { m_core->m_a = v & 0xffffffffffffff; }
 	inline void set_ah(u32 v) { set_a(u64(util::sext(v, 24)) << 24); }
@@ -327,7 +373,11 @@ protected:
 	inline void set_y(u64 v) { m_core->m_y1 = v >> 24; m_core->m_y0 = v & 0xffffff; }
 	inline void set_r(int index, u32 v) { m_core->m_r[index] = v & 0xffffff; }
 	inline void set_n(int index, u32 v) { m_core->m_n[index] = v & 0xffffff; }
-	inline void set_m(int index, u32 v) { m_core->m_m[index] = v & 0xffffff; }
+	inline void set_m(int index, u32 v) {
+		m_core->m_m[index] = v & 0xffffff;
+		if(m_drcuml)
+			drc_modulo(index);
+	}
 	inline void set_ep(u32 v) { m_core->m_ep = v; }
 	inline void set_la(u32 v) {
 		m_core->m_la = v;

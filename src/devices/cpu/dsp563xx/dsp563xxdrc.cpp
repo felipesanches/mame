@@ -4,8 +4,10 @@
 // DSP 563xx recompiler
 //
 // Each instruction becomes calls to the interpreter's handlers, with only the checks they need
-// around them.  A write tap on program memory finds code that changes.  REP, WAIT, fast interrupts,
-// code outside plain memory and code that has changed run in the interpreter.
+// around them.  Common ALU operations and parallel moves are compiled natively, their flags
+// computed only when something reads them.  A write tap on program memory finds code that changes.
+// REP, WAIT, fast interrupts, code outside plain memory and code that has changed run in the
+// interpreter.
 
 #include "emu.h"
 #include "dsp563xx.h"
@@ -23,6 +25,19 @@ void dsp563xx_device::drc_init()
 	m_drc_modified.assign(1 << 24, false);
 	m_drc_watched.assign(1 << 16, false);
 	m_drc_loop_ends.assign(1 << 24, false);
+	m_core->m_lz_r = m_core->m_lz_c = m_core->m_lz_l = 0;
+	m_core->m_drc_ea = m_core->m_drc_val = m_core->m_drc_arg0 = m_core->m_drc_arg1 = m_core->m_drc_spill = 0;
+	for(int i = 0; i != 8; i++)
+		drc_modulo(i);
+	m_drc_regions = { 0, 0 };
+	for(fast_space *fs : { &m_x, &m_y }) {
+		u32 *read[2], *write[2];
+		for(int i = 0; i != 2; i++) {
+			read[i] = m_drcuml->cache_alloc<u32[]>(fast_space::NATIVE_PAGES);
+			write[i] = m_drcuml->cache_alloc<u32[]>(fast_space::NATIVE_PAGES);
+		}
+		fs->native(&m_drc_regions, read, write);
+	}
 	m_drc_p_subscription = space(AS_P).add_change_notifier([this] (read_or_write mode) { m_core->m_drc_flush = 1; drc_attention(); });
 	m_drc_p_tap = space(AS_P).install_write_tap(0, 0xffffff, "dsp563xx_drc", [this] (offs_t offset, u32 &data, u32 mem_mask) { drc_code_written(offset); });
 	m_entry = m_nocode = m_out_of_cycles = m_interp = m_flush_exit = nullptr;
@@ -40,6 +55,71 @@ void dsp563xx_device::drc_code_written(offs_t address)
 		m_core->m_drc_flush = 1;
 		drc_attention();
 	}
+}
+
+// CCR from the last natively computed result: E, U, N, Z and V (and L), and C after an addition
+void dsp563xx_device::drc_flags(bool carry)
+{
+	u64 const res = m_core->m_lz_r & 0xffffffffffffff;
+	m_core->m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|(carry ? CCR_C : 0));
+	update_eun56(res);
+	u32 const v = BIT(m_core->m_lz_r, 56) ^ BIT(res, 55);
+	m_core->m_ccr |= (u32(!res) << 2) | (v << 1) | (u32(BIT(m_core->m_lz_l, 56)) << 6);
+	if(carry)
+		m_core->m_ccr |= u32(BIT(m_core->m_lz_c, 56));
+	m_core->m_lz_l = 0;
+}
+
+void dsp563xx_device::drc_read_x(void *param)
+{
+	dsp563xx_device &cpu = *static_cast<dsp563xx_device *>(param);
+	cpu.m_core->m_drc_val = cpu.m_x.read_dword(cpu.m_core->m_drc_ea);
+}
+
+void dsp563xx_device::drc_read_y(void *param)
+{
+	dsp563xx_device &cpu = *static_cast<dsp563xx_device *>(param);
+	cpu.m_core->m_drc_val = cpu.m_y.read_dword(cpu.m_core->m_drc_ea);
+}
+
+void dsp563xx_device::drc_write_x(void *param)
+{
+	dsp563xx_device &cpu = *static_cast<dsp563xx_device *>(param);
+	cpu.m_x.write_dword(cpu.m_core->m_drc_ea, cpu.m_core->m_drc_val);
+}
+
+void dsp563xx_device::drc_write_y(void *param)
+{
+	dsp563xx_device &cpu = *static_cast<dsp563xx_device *>(param);
+	cpu.m_y.write_dword(cpu.m_core->m_drc_ea, cpu.m_core->m_drc_val);
+}
+
+void dsp563xx_device::drc_add_r(void *param)
+{
+	dsp563xx_device &cpu = *static_cast<dsp563xx_device *>(param);
+	cpu.add_r(cpu.m_core->m_drc_arg0, s32(cpu.m_core->m_drc_arg1));
+}
+
+void dsp563xx_device::drc_limit_a(void *param)
+{
+	dsp563xx_device &cpu = *static_cast<dsp563xx_device *>(param);
+	cpu.m_core->m_drc_val = cpu.get_ah();
+}
+
+void dsp563xx_device::drc_limit_b(void *param)
+{
+	dsp563xx_device &cpu = *static_cast<dsp563xx_device *>(param);
+	cpu.m_core->m_drc_val = cpu.get_bh();
+}
+
+void dsp563xx_device::drc_flags_mpy(void *param)
+{
+	static_cast<dsp563xx_device *>(param)->drc_flags(false);
+}
+
+void dsp563xx_device::drc_flags_add(void *param)
+{
+	static_cast<dsp563xx_device *>(param)->drc_flags(true);
 }
 
 // LA names a new end of a DO loop: compile it again with the end of the loop
@@ -116,15 +196,315 @@ void dsp563xx_device::drc_compile(offs_t pc)
 	if(m_drc_ctx_used + DRC_MAX_SEQUENCE > DRC_CONTEXTS)
 		drc_flush();
 
+	u32 *const xy[4] = { &m_core->m_x0, &m_core->m_x1, &m_core->m_y0, &m_core->m_y1 };
+
 	for(;;) {
 		try {
-			drcuml_block &block(m_drcuml->begin_block(DRC_MAX_SEQUENCE * 96 + 16));
+			drcuml_block &block(m_drcuml->begin_block(DRC_MAX_SEQUENCE * 512));
 			offs_t cur = pc;
 			code_label label = 1;
-			// out-of-line stops: the label and the address to resume at
-			std::vector<std::pair<code_label, offs_t>> stubs;
+			// out-of-line code, emitted after the block
+			std::vector<std::function<void ()>> cold;
+
+			// flags of a natively recompiled ALU operation are computed only when something may look at them
+			enum { FLAGS_DONE, FLAGS_MPY, FLAGS_ADD };
+			int flags = FLAGS_DONE;
+			auto settle = [&] (int &f) {
+				if(f != FLAGS_DONE)
+					UML_CALLC(block, f == FLAGS_ADD ? drc_flags_add : drc_flags_mpy, this);
+				f = FLAGS_DONE;
+			};
+			auto load24 = [&] (uml::parameter dst, int reg, int shift) {
+				// the register, sign extended and shifted left
+				UML_DLOAD(block, dst, xy[reg], 0, SIZE_DWORD, SCALE_x4);
+				UML_DSHL(block, dst, dst, 40);
+				UML_DSAR(block, dst, dst, 40 - shift);
+			};
+			auto acc = [&] (int reg) { return reg == 4 ? &m_core->m_a : &m_core->m_b; };
+			auto alu = [&] (u32 desc) {
+				int const op = desc & 15, s1 = BIT(desc, 4, 4), s2 = BIT(desc, 8, 4), dr = BIT(desc, 12, 4);
+				u64 *const d = acc(dr);
+				u64 const mask = 0xffffffffffffff;
+				switch(op) {
+				case 1: case 2: // mac, mpy
+					if(flags == FLAGS_ADD)
+						settle(flags);
+					load24(I1, s1, 8);
+					load24(I2, s2, 8);
+					UML_DMULSLW(block, I1, I1, I2);
+					UML_DSAR(block, I1, I1, 15);
+					if(BIT(desc, 16))
+						UML_DSUB(block, I1, 0, I1);
+					if(op == 1) {
+						UML_DMOV(block, I2, mem(d));
+						UML_DSHL(block, I2, I2, 8);
+						UML_DSAR(block, I2, I2, 8);
+						UML_DADD(block, I1, I1, I2);
+						UML_DSHL(block, I2, I1, 1);
+						UML_DXOR(block, I2, I2, I1);
+						UML_DOR(block, mem(&m_core->m_lz_l), mem(&m_core->m_lz_l), I2);
+					}
+					UML_DMOV(block, mem(&m_core->m_lz_r), I1);
+					UML_DAND(block, mem(d), I1, mask);
+					flags = FLAGS_MPY;
+					break;
+				case 3: case 4: // add, sub
+					if(s1 < 4)
+						load24(I1, s1, 24);
+					else if(s1 < 6) {
+						UML_DMOV(block, I1, mem(acc(s1)));
+						UML_DSHL(block, I1, I1, 8);
+						UML_DSAR(block, I1, I1, 8);
+					} else {
+						load24(I1, s1 == 6 ? 1 : 3, 24);
+						UML_DLOAD(block, I2, s1 == 6 ? &m_core->m_x0 : &m_core->m_y0, 0, SIZE_DWORD, SCALE_x4);
+						UML_DOR(block, I1, I1, I2);
+					}
+					UML_DMOV(block, I3, mem(d));
+					UML_DAND(block, I2, I1, mask);
+					if(op == 3)
+						UML_DADD(block, mem(&m_core->m_lz_c), I3, I2);
+					else
+						UML_DSUB(block, mem(&m_core->m_lz_c), I3, I2);
+					UML_DSHL(block, I3, I3, 8);
+					UML_DSAR(block, I3, I3, 8);
+					if(op == 3)
+						UML_DADD(block, I1, I3, I1);
+					else
+						UML_DSUB(block, I1, I3, I1);
+					UML_DSHL(block, I2, I1, 1);
+					UML_DXOR(block, I2, I2, I1);
+					UML_DOR(block, mem(&m_core->m_lz_l), mem(&m_core->m_lz_l), I2);
+					UML_DMOV(block, mem(&m_core->m_lz_r), I1);
+					UML_DAND(block, mem(d), I1, mask);
+					flags = FLAGS_ADD;
+					break;
+				case 5: // tfr
+					if(s1 < 4) {
+						load24(I1, s1, 24);
+						UML_DAND(block, mem(d), I1, mask);
+					} else
+						UML_DMOV(block, mem(d), mem(acc(s1)));
+					break;
+				case 6: // tst
+					if(flags == FLAGS_ADD)
+						settle(flags);
+					UML_DMOV(block, I1, mem(d));
+					UML_DSHL(block, I1, I1, 8);
+					UML_DSAR(block, I1, I1, 8);
+					UML_DMOV(block, mem(&m_core->m_lz_r), I1);
+					flags = FLAGS_MPY;
+					break;
+				}
+			};
+			auto ireg = [] (int n) { return uml::parameter::make_ireg(uml::REG_I0 + n); };
+			// r += delta, modulo M; natively when M is linear: kind 1 +1, 2 -1, 3 +n, 4 -n
+			auto addr = [&] (int r, int kind) {
+				code_label const slow = label++, resume = label++;
+				UML_MOV(block, I0, mem(&m_core->m_m[r]));
+				UML_AND(block, I0, I0, 0xffff);
+				UML_CMP(block, I0, 0xffff);
+				UML_JMPc(block, COND_NE, slow);
+				UML_MOV(block, I0, mem(&m_core->m_r[r]));
+				if(kind == 1)
+					UML_ADD(block, I0, I0, 1);
+				else if(kind == 2)
+					UML_SUB(block, I0, I0, 1);
+				else if(kind == 3)
+					UML_ADD(block, I0, I0, mem(&m_core->m_n[r]));
+				else
+					UML_SUB(block, I0, I0, mem(&m_core->m_n[r]));
+				UML_AND(block, mem(&m_core->m_r[r]), I0, 0xffffff);
+				UML_LABEL(block, resume);
+				cold.push_back([&block, this, slow, resume, r, kind, &label] () {
+					UML_LABEL(block, slow);
+					// modulo M+1 (M from 1 to 7fff) natively, as calc_add_r_mode(): bit-reversed and multiple-wrap modes call it
+					code_label const call = label++, low = label++, high = label++, done = label++;
+					UML_MOV(block, I0, mem(&m_core->m_m[r]));
+					UML_AND(block, I0, I0, 0xffff);
+					UML_SUB(block, I0, I0, 1);
+					UML_CMP(block, I0, 0x7ffe);
+					UML_JMPc(block, COND_A, call);
+					UML_MOV(block, mem(&m_core->m_drc_spill), I1);
+					UML_MOV(block, I1, mem(&m_core->m_drc_mod_mask[r]));
+					UML_XOR(block, I1, I1, 0xffffffff);
+					UML_AND(block, I1, I1, mem(&m_core->m_r[r]));
+					UML_MOV(block, I0, mem(&m_core->m_r[r]));
+					if(kind == 1)
+						UML_ADD(block, I0, I0, 1);
+					else if(kind == 2)
+						UML_SUB(block, I0, I0, 1);
+					else if(kind == 3)
+						UML_ADD(block, I0, I0, mem(&m_core->m_n[r]));
+					else
+						UML_SUB(block, I0, I0, mem(&m_core->m_n[r]));
+					// as signed 24-bit numbers, in bits 31-8
+					UML_SHL(block, I0, I0, 8);
+					if(kind >= 3) {
+						UML_TEST(block, mem(&m_core->m_n[r]), mem(&m_core->m_drc_mod_mask[r]));
+						UML_JMPc(block, COND_Z, done);
+					}
+					UML_SHL(block, I1, I1, 8);
+					UML_CMP(block, I0, I1);
+					UML_JMPc(block, COND_GE, low);
+					UML_ADD(block, I0, I0, mem(&m_core->m_drc_mod_size8[r]));
+					UML_LABEL(block, low);
+					UML_ADD(block, I1, I1, mem(&m_core->m_drc_mod_m8[r]));
+					UML_CMP(block, I0, I1);
+					UML_JMPc(block, COND_LE, high);
+					UML_SUB(block, I0, I0, mem(&m_core->m_drc_mod_size8[r]));
+					UML_LABEL(block, high);
+					UML_LABEL(block, done);
+					UML_SHR(block, I0, I0, 8);
+					UML_MOV(block, mem(&m_core->m_r[r]), I0);
+					UML_MOV(block, I1, mem(&m_core->m_drc_spill));
+					UML_JMP(block, resume);
+					UML_LABEL(block, call);
+					UML_MOV(block, mem(&m_core->m_drc_arg0), r);
+					if(kind == 1)
+						UML_MOV(block, mem(&m_core->m_drc_arg1), 1);
+					else if(kind == 2)
+						UML_MOV(block, mem(&m_core->m_drc_arg1), 0xffffffff);
+					else if(kind == 3)
+						UML_MOV(block, mem(&m_core->m_drc_arg1), mem(&m_core->m_n[r]));
+					else
+						UML_SUB(block, mem(&m_core->m_drc_arg1), 0, mem(&m_core->m_n[r]));
+					UML_CALLC(block, drc_add_r, this);
+					UML_JMP(block, resume);
+				});
+			};
+			// I0 = the word at the address in a, from the region its page was in when compiled
+			auto read = [&] (bool y, uml::parameter a, offs_t guess) {
+				fast_space &fs = y ? m_y : m_x;
+				int const region = fs.native_region(guess);
+				if(region < 0) {
+					UML_MOV(block, mem(&m_core->m_drc_ea), a);
+					UML_CALLC(block, y ? drc_read_y : drc_read_x, this);
+					UML_MOV(block, I0, mem(&m_core->m_drc_val));
+					return;
+				}
+				code_label const slow = label++, resume = label++;
+				UML_SHR(block, I0, a, 8);
+				UML_LOAD(block, I0, fs.native_read(region), I0, SIZE_DWORD, SCALE_x4);
+				UML_CMP(block, I0, fast_space::NATIVE_NONE);
+				UML_JMPc(block, COND_E, slow);
+				UML_ADD(block, I0, I0, a);
+				UML_LOAD(block, I0, reinterpret_cast<void *>(m_drc_regions[region]), I0, SIZE_DWORD, SCALE_x4);
+				UML_LABEL(block, resume);
+				cold.push_back([&block, this, slow, resume, y, a] () {
+					UML_LABEL(block, slow);
+					UML_MOV(block, mem(&m_core->m_drc_ea), a);
+					UML_CALLC(block, y ? drc_read_y : drc_read_x, this);
+					UML_MOV(block, I0, mem(&m_core->m_drc_val));
+					UML_JMP(block, resume);
+				});
+			};
+			// the word in v to the address in a
+			auto write = [&] (bool y, uml::parameter a, uml::parameter v, offs_t guess) {
+				fast_space &fs = y ? m_y : m_x;
+				int const region = fs.native_write_region(guess);
+				if(region < 0) {
+					UML_MOV(block, mem(&m_core->m_drc_ea), a);
+					UML_MOV(block, mem(&m_core->m_drc_val), v);
+					UML_CALLC(block, y ? drc_write_y : drc_write_x, this);
+					return;
+				}
+				code_label const slow = label++, resume = label++;
+				UML_SHR(block, I0, a, 8);
+				UML_LOAD(block, I0, fs.native_write(region), I0, SIZE_DWORD, SCALE_x4);
+				UML_CMP(block, I0, fast_space::NATIVE_NONE);
+				UML_JMPc(block, COND_E, slow);
+				UML_ADD(block, I0, I0, a);
+				UML_STORE(block, reinterpret_cast<void *>(m_drc_regions[region]), I0, v, SIZE_DWORD, SCALE_x4);
+				UML_LABEL(block, resume);
+				cold.push_back([&block, this, slow, resume, y, a, v] () {
+					UML_LABEL(block, slow);
+					UML_MOV(block, mem(&m_core->m_drc_ea), a);
+					UML_MOV(block, mem(&m_core->m_drc_val), v);
+					UML_CALLC(block, y ? drc_write_y : drc_write_x, this);
+					UML_JMP(block, resume);
+				});
+			};
+			auto pre = [&] (u32 const *u, u32 opc, insn_ctx &ctx) {
+				int iv[8] = { 0 };
+				offs_t guess[5] = { 0 };
+				for(; *u; u++) {
+					int const op = *u & 0xff, a = BIT(*u, 8, 8), b = BIT(*u, 16, 8), c = BIT(*u, 24, 8);
+					switch(op) {
+					case 1: iv[a] = BIT(opc, b, c & 0x7f) & ((c & 0x80) ? 7 : ~0); break;
+					case 2: iv[a] = BIT(opc, b, c & 15) + (iv[c >> 4] >= 4 ? 0 : 4); break;
+					case 3: UML_MOV(block, ireg(a), mem(&m_core->m_r[iv[b]])); guess[a] = m_core->m_r[iv[b]]; break;
+					case 4: {
+						int const mode = BIT(opc, b, c);
+						if(mode)
+							addr(iv[a], mode == 1 ? 3 : mode == 2 ? 2 : 1);
+						break;
+					}
+					case 5: addr(iv[a], b); break;
+					case 6:
+						read(b, ireg(c), guess[c]);
+						UML_MOV(block, mem(a == 1 ? &m_core->m_tmp1 : &m_core->m_tmp2), I0);
+						break;
+					case 7: UML_MOV(block, ireg(a), mem(&ctx.exv)); guess[a] = ctx.exv; break;
+					case 8: UML_MOV(block, ireg(a), BIT(opc, b, c)); guess[a] = BIT(opc, b, c); break;
+					case 9:
+						if(b < 4)
+							UML_MOV(block, ireg(a), mem(xy[b]));
+						else {
+							UML_DMOV(block, ireg(a), mem(b < 6 ? &m_core->m_a : &m_core->m_b));
+							if(b & 1)
+								UML_DSHR(block, ireg(a), ireg(a), 24);
+							UML_AND(block, ireg(a), ireg(a), 0xffffff);
+						}
+						break;
+					case 10: {
+							// unscaled and in the 48-bit range, the limiter changes nothing
+							code_label const slow = label++, resume = label++;
+							UML_LOAD(block, I0, &m_core->m_mr, 0, SIZE_BYTE, SCALE_x1);
+							UML_TEST(block, I0, MR_S0 | MR_S1);
+							UML_JMPc(block, COND_NZ, slow);
+							UML_DMOV(block, ireg(a), mem(b ? &m_core->m_b : &m_core->m_a));
+							UML_DSHL(block, ireg(a), ireg(a), 8);
+							UML_DSAR(block, ireg(a), ireg(a), 8);
+							UML_DSHL(block, I0, ireg(a), 16);
+							UML_DSAR(block, I0, I0, 16);
+							UML_DCMP(block, I0, ireg(a));
+							UML_JMPc(block, COND_NE, slow);
+							UML_DSHR(block, ireg(a), ireg(a), 24);
+							UML_AND(block, ireg(a), ireg(a), 0xffffff);
+							UML_LABEL(block, resume);
+							cold.push_back([&block, this, slow, resume, a, b, ireg] () {
+								UML_LABEL(block, slow);
+								UML_CALLC(block, b ? drc_limit_b : drc_limit_a, this);
+								UML_MOV(block, ireg(a), mem(&m_core->m_drc_val));
+								UML_JMP(block, resume);
+							});
+						}
+						break;
+					case 11: UML_MOV(block, mem(a == 1 ? &m_core->m_tmp1 : &m_core->m_tmp2), ireg(b)); break;
+					case 12: opc = (opc & u[1]) | u[2]; u += 2; break;
+					case 13:
+						write(b, ireg(c), a > 4 ? mem(a == 5 ? &m_core->m_tmp1 : &m_core->m_tmp2) : ireg(a), guess[c]);
+						break;
+					case 14: {
+						u32 *const src = b == 1 ? &m_core->m_tmp1 : &m_core->m_tmp2;
+						if(a < 4) {
+							UML_AND(block, I0, mem(src), 0xffffff);
+							UML_MOV(block, mem(xy[a]), I0);
+						} else {
+							UML_DLOAD(block, I0, src, 0, SIZE_DWORD, SCALE_x4);
+							UML_DSHL(block, I0, I0, 40);
+							UML_DSAR(block, I0, I0, 16);
+							UML_DAND(block, mem(a == 4 ? &m_core->m_a : &m_core->m_b), I0, 0xffffffffffffff);
+						}
+						break;
+					}
+					}
+				}
+			};
 			for(u32 n = 0; n != DRC_MAX_SEQUENCE; n++) {
-				if(n && m_drcuml->hash_exists(0, cur)) {
+				if(n && (m_drcuml->hash_exists(0, cur) || block.maxinst() - block.instruction_count() < DRC_UML_PER_INSN + cold.size() * DRC_UML_PER_COLD)) {
+					settle(flags);
 					UML_HASHJMP(block, 0, cur, *m_nocode);
 					break;
 				}
@@ -137,6 +517,7 @@ void dsp563xx_device::drc_compile(offs_t pc)
 					decode_slow(d, *op);
 				if(!op || m_drc_modified[cur] || (d.ex && !ext)) {
 					// interpreted, then on to wherever it went
+					settle(flags);
 					UML_MOV(block, mem(&m_core->m_pc), cur);
 					UML_CALLC(block, drc_interpret, this);
 					UML_LOAD(block, I0, &m_core->m_rep, 0, SIZE_BYTE, SCALE_x1);
@@ -175,7 +556,13 @@ void dsp563xx_device::drc_compile(offs_t pc)
 
 				// the body, then the cycle count and the change of flow; at the end of an
 				// active DO loop, loop_end() has set m_core->m_npc first
+				// the ALU part, natively, unless a conditional move may skip it
+				u32 const native = (props & PROP_SKIP) ? 0 : d.alu;
 				auto body = [&] (bool looping, code_label done) {
+					if(d.first_props & PROP_CCR)
+						settle(flags);
+					if(d.ipar && !native && (d.ipar_props & PROP_CCR))
+						settle(flags);
 					if(props & PROP_PC)
 						UML_MOV(block, mem(&m_core->m_pc), cur);
 					// the interpreter takes a repeated instruction's address from m_core->m_npc
@@ -183,9 +570,13 @@ void dsp563xx_device::drc_compile(offs_t pc)
 						UML_MOV(block, mem(&m_core->m_npc), next);
 					if(props & PROP_SKIP)
 						UML_STORE(block, &m_core->m_skip, 0, 0, SIZE_BYTE, SCALE_x1);
-					if(d.first)
+					if(d.pre_native)
+						pre(&t_pre_uops[d.pre_native], opcode, ctx);
+					else if(d.first)
 						UML_CALLC(block, d.first, &ctx);
-					if(d.ipar) {
+					if(native)
+						alu(native);
+					else if(d.ipar) {
 						code_label const skip = label++;
 						if(props & PROP_SKIP) {
 							UML_LOAD(block, I0, &m_core->m_skip, 0, SIZE_BYTE, SCALE_x1);
@@ -195,19 +586,31 @@ void dsp563xx_device::drc_compile(offs_t pc)
 						UML_CALLC(block, d.ipar, &ctx);
 						UML_LABEL(block, skip);
 					}
-					if(d.post)
+					if(d.post_native)
+						pre(&t_post_uops[d.post_native], opcode, ctx);
+					else if(d.post) {
+						if(d.post_props & PROP_CCR)
+							settle(flags);
 						UML_CALLC(block, d.post, &ctx);
+					}
 
-					UML_SUB(block, mem(&m_core->m_icount), mem(&m_core->m_icount), 1);
 					bool const flow = looping || (props & PROP_NPC);
 					if(!flow && !(props & (PROP_REP | PROP_WAIT | PROP_MR))) {
 						// out of cycles, or something asked for a stop
+						UML_SUB(block, mem(&m_core->m_icount), mem(&m_core->m_icount), 1);
 						code_label const stop = label++;
 						UML_CMP(block, mem(&m_core->m_icount), mem(&m_core->m_drc_icount_floor));
 						UML_JMPc(block, COND_LE, stop);
-						stubs.emplace_back(stop, next);
+						cold.push_back([&block, &settle, this, stop, next, f = flags] () mutable {
+							UML_LABEL(block, stop);
+							settle(f);
+							UML_MOV(block, mem(&m_core->m_pc), next);
+							UML_EXIT(block, EXECUTE_OUT_OF_CYCLES);
+						});
 						return;
 					}
+					settle(flags);
+					UML_SUB(block, mem(&m_core->m_icount), mem(&m_core->m_icount), 1);
 
 					UML_MOV(block, I0, flow ? mem(&m_core->m_npc) : uml::parameter(u64(next)));
 					UML_MOV(block, mem(&m_core->m_pc), I0);
@@ -248,21 +651,23 @@ void dsp563xx_device::drc_compile(offs_t pc)
 					UML_JMPc(block, COND_Z, plain);
 					UML_MOV(block, mem(&m_core->m_npc), next);
 					UML_CALLC(block, drc_loop_end, this);
+					// computing the flags again on the way out of this path changes nothing
+					int const before = flags;
 					body(true, done);
+					flags = before;
 					UML_LABEL(block, plain);
 				}
 				body(false, done);
 				UML_LABEL(block, done);
 
 				cur = next;
-				if(n == DRC_MAX_SEQUENCE - 1)
+				if(n == DRC_MAX_SEQUENCE - 1) {
+					settle(flags);
 					UML_HASHJMP(block, 0, cur, *m_nocode);
+				}
 			}
-			for(auto const &[stop, at] : stubs) {
-				UML_LABEL(block, stop);
-				UML_MOV(block, mem(&m_core->m_pc), at);
-				UML_EXIT(block, EXECUTE_OUT_OF_CYCLES);
-			}
+			for(auto &c : cold)
+				c();
 			block.end();
 			return;
 		} catch(drcuml_block::abort_compilation &) {
@@ -275,6 +680,9 @@ void dsp563xx_device::drc_run()
 {
 	bool interpret = false;
 	m_drc_running = true;
+	// M may have changed outside set_m(): reset, state load, debugger
+	for(int i = 0; i != 8; i++)
+		drc_modulo(i);
 	while(m_core->m_icount > 0) {
 		m_core->m_drc_icount_floor = 0;
 		if(m_core->m_drc_flush) {
