@@ -224,8 +224,10 @@ void dsp563xx_device::irq_set(u8 vector, bool state)
 {
 	u32 const i = vector >> 1;
 	if(state) {
-		m_core->m_irq_pending[i >> 6] |= u64(1) << (i & 63);
-		drc_attention();
+		if(!(m_core->m_irq_pending[i >> 6] & (u64(1) << (i & 63)))) {
+			m_core->m_irq_pending[i >> 6] |= u64(1) << (i & 63);
+			drc_attention();
+		}
 	} else
 		m_core->m_irq_pending[i >> 6] &= ~(u64(1) << (i & 63));
 }
