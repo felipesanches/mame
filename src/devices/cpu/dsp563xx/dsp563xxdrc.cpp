@@ -259,6 +259,23 @@ void dsp563xx_device::drc_compile(offs_t pc)
 					UML_CALLC(block, f == FLAGS_ADD ? drc_flags_add : f == FLAGS_RND ? drc_flags_rnd : drc_flags_mpy, this);
 				f = FLAGS_DONE;
 			};
+			// before an operation that sets every flag but C and L: C from a pending add or sub goes to
+			// CCR on its own, L stays pending
+			auto keep_carry = [&] () {
+				if(flags != FLAGS_ADD)
+					return;
+				code_label const skip = label++;
+				UML_CMP(block, mem(&m_core->m_lz_kind), FLAGS_ADD);
+				UML_JMPc(block, COND_NE, skip);
+				UML_DSHR(block, I0, mem(&m_core->m_lz_c), 56);
+				UML_AND(block, I0, I0, 1);
+				UML_LOAD(block, I2, &m_core->m_ccr, 0, SIZE_BYTE, SCALE_x1);
+				UML_AND(block, I2, I2, ~u32(CCR_C) & 0xff);
+				UML_OR(block, I2, I2, I0);
+				UML_STORE(block, &m_core->m_ccr, 0, I2, SIZE_BYTE, SCALE_x1);
+				UML_LABEL(block, skip);
+				flags = FLAGS_DONE;
+			};
 			auto load24 = [&] (uml::parameter dst, int reg, int shift) {
 				// the register, sign extended and shifted left
 				UML_DLOAD(block, dst, xy[reg], 0, SIZE_DWORD, SCALE_x4);
@@ -272,8 +289,7 @@ void dsp563xx_device::drc_compile(offs_t pc)
 				u64 const mask = 0xffffffffffffff;
 				switch(op) {
 				case 1: case 2: // mac, mpy
-					if(flags == FLAGS_ADD)
-						settle(flags);
+					keep_carry();
 					load24(I1, s1, 8);
 					if(s2 == 8)
 						UML_DMOV(block, I2, u64(s64(util::sext(0x800000 >> BIT(opc, 8, 5), 24)) << 8));
@@ -346,8 +362,7 @@ void dsp563xx_device::drc_compile(offs_t pc)
 					flags = FLAGS_ADD;
 					break;
 				case 9: case 10: // abs, neg
-					if(flags == FLAGS_ADD)
-						settle(flags);
+					keep_carry();
 					UML_DMOV(block, I1, mem(d));
 					UML_DSHL(block, I1, I1, 8);
 					UML_DSAR(block, I1, I1, 8);
@@ -366,8 +381,7 @@ void dsp563xx_device::drc_compile(offs_t pc)
 					flags = FLAGS_MPY;
 					break;
 				case 11: case 12: { // maccr, mpyr
-					if(flags == FLAGS_ADD)
-						settle(flags);
+					keep_carry();
 					load24(I1, s1, 8);
 					if(s2 == 8)
 						UML_DMOV(block, I2, u64(s64(util::sext(0x800000 >> BIT(opc, 8, 5), 24)) << 8));
@@ -424,8 +438,7 @@ void dsp563xx_device::drc_compile(offs_t pc)
 						UML_DMOV(block, mem(d), mem(acc(s1)));
 					break;
 				case 6: // tst
-					if(flags == FLAGS_ADD)
-						settle(flags);
+					keep_carry();
 					UML_DMOV(block, I1, mem(d));
 					UML_DSHL(block, I1, I1, 8);
 					UML_DSAR(block, I1, I1, 8);
