@@ -463,9 +463,11 @@ void dsp563xx_device::decode_slow(decoded &d, u32 opcode)
 	d.ipar_props = t_op_ipar_props[kipar];
 	d.post_props = t_op_post_move_props[kmove];
 	d.props = d.first_props | d.ipar_props | d.post_props;
-	d.alu = t_op_ipar_alu[kipar];
+	d.alu = knpar ? t_op_npar_alu[knpar] : t_op_ipar_alu[kipar];
+	d.alu_first = knpar && d.alu;
 	d.post_native = t_op_post_move_native[kmove];
 	d.pre_native = kmove ? t_op_pre_move_native[kmove] : 0;
+	d.npar_native = kmove ? 0 : t_op_npar_native[knpar];
 }
 
 void dsp563xx_device::execute_run()

@@ -74,6 +74,21 @@ void dsp563xx_device::drc_flags(bool carry)
 	m_core->m_lz_l = 0;
 }
 
+// after a rounding multiply: the flags do_rnd56() gives
+void dsp563xx_device::drc_flags_rnd(void *param)
+{
+	dsp563xx_device &cpu = *static_cast<dsp563xx_device *>(param);
+	if(!cpu.m_core->m_lz_kind)
+		return;
+	cpu.m_core->m_lz_kind = 0;
+	u64 const v = cpu.m_core->m_lz_r;
+	u32 const e9 = BIT(v, 47, 9);
+	cpu.m_core->m_ccr = (cpu.m_core->m_ccr & ~(CCR_N|CCR_Z|CCR_V|CCR_E|CCR_U))
+			| (u32(BIT(v, 55)) << 3) | (u32(!v) << 2) | (u32(e9 - 1 < 0x1fe) << 5) | ((~u32(BIT(v, 47) ^ BIT(v, 46)) & 1) << 4)
+			| (u32(BIT(cpu.m_core->m_lz_l, 56)) << 6);
+	cpu.m_core->m_lz_l = 0;
+}
+
 void dsp563xx_device::drc_read_x(void *param)
 {
 	dsp563xx_device &cpu = *static_cast<dsp563xx_device *>(param);
@@ -102,6 +117,12 @@ void dsp563xx_device::drc_add_r(void *param)
 {
 	dsp563xx_device &cpu = *static_cast<dsp563xx_device *>(param);
 	cpu.add_r(cpu.m_core->m_drc_arg0, s32(cpu.m_core->m_drc_arg1));
+}
+
+void dsp563xx_device::drc_calc_add_r(void *param)
+{
+	dsp563xx_device &cpu = *static_cast<dsp563xx_device *>(param);
+	cpu.m_core->m_drc_val = cpu.calc_add_r(cpu.m_core->m_drc_arg0, s32(cpu.m_core->m_drc_arg1));
 }
 
 void dsp563xx_device::drc_limit_a(void *param)
@@ -231,11 +252,11 @@ void dsp563xx_device::drc_compile(offs_t pc)
 			std::vector<std::function<void ()>> cold;
 
 			// flags of a natively recompiled ALU operation are computed only when something may look at them
-			enum { FLAGS_DONE, FLAGS_MPY, FLAGS_ADD };
+			enum { FLAGS_DONE, FLAGS_MPY, FLAGS_ADD, FLAGS_RND };
 			int flags = FLAGS_DONE;
 			auto settle = [&] (int &f) {
 				if(f != FLAGS_DONE)
-					UML_CALLC(block, f == FLAGS_ADD ? drc_flags_add : drc_flags_mpy, this);
+					UML_CALLC(block, f == FLAGS_ADD ? drc_flags_add : f == FLAGS_RND ? drc_flags_rnd : drc_flags_mpy, this);
 				f = FLAGS_DONE;
 			};
 			auto load24 = [&] (uml::parameter dst, int reg, int shift) {
@@ -245,7 +266,7 @@ void dsp563xx_device::drc_compile(offs_t pc)
 				UML_DSAR(block, dst, dst, 40 - shift);
 			};
 			auto acc = [&] (int reg) { return reg == 4 ? &m_core->m_a : &m_core->m_b; };
-			auto alu = [&] (u32 desc) {
+			auto alu = [&] (u32 desc, u32 opc) {
 				int const op = desc & 15, s1 = BIT(desc, 4, 4), s2 = BIT(desc, 8, 4), dr = BIT(desc, 12, 4);
 				u64 *const d = acc(dr);
 				u64 const mask = 0xffffffffffffff;
@@ -254,7 +275,10 @@ void dsp563xx_device::drc_compile(offs_t pc)
 					if(flags == FLAGS_ADD)
 						settle(flags);
 					load24(I1, s1, 8);
-					load24(I2, s2, 8);
+					if(s2 == 8)
+						UML_DMOV(block, I2, u64(s64(util::sext(0x800000 >> BIT(opc, 8, 5), 24)) << 8));
+					else
+						load24(I2, s2, 8);
 					UML_DMULSLW(block, I1, I1, I2);
 					UML_DSAR(block, I1, I1, 15);
 					if(BIT(desc, 16))
@@ -273,7 +297,7 @@ void dsp563xx_device::drc_compile(offs_t pc)
 					UML_MOV(block, mem(&m_core->m_lz_kind), FLAGS_MPY);
 					flags = FLAGS_MPY;
 					break;
-				case 3: case 4: // add, sub
+				case 3: case 4: case 7: // add, sub, cmp
 					if(s1 < 4)
 						load24(I1, s1, 24);
 					else if(s1 < 6) {
@@ -301,10 +325,97 @@ void dsp563xx_device::drc_compile(offs_t pc)
 					UML_DXOR(block, I2, I2, I1);
 					UML_DOR(block, mem(&m_core->m_lz_l), mem(&m_core->m_lz_l), I2);
 					UML_DMOV(block, mem(&m_core->m_lz_r), I1);
+					if(op != 7)
+						UML_DAND(block, mem(d), I1, mask);
+					UML_MOV(block, mem(&m_core->m_lz_kind), FLAGS_ADD);
+					flags = FLAGS_ADD;
+					break;
+				case 8: // asr: the accumulator sign extended from bit 55, or 39 in sixteen-bit arithmetic
+					UML_LOAD(block, I2, &m_core->m_emr, 0, SIZE_BYTE, SCALE_x1);
+					UML_AND(block, I2, I2, 2);
+					UML_SHL(block, I2, I2, 3);
+					UML_ADD(block, I2, I2, 8);
+					UML_DMOV(block, I1, mem(d));
+					UML_DSHL(block, I1, I1, I2);
+					UML_DSAR(block, I1, I1, I2);
+					UML_DSHL(block, mem(&m_core->m_lz_c), I1, 56);
+					UML_DSAR(block, I1, I1, 1);
+					UML_DMOV(block, mem(&m_core->m_lz_r), I1);
 					UML_DAND(block, mem(d), I1, mask);
 					UML_MOV(block, mem(&m_core->m_lz_kind), FLAGS_ADD);
 					flags = FLAGS_ADD;
 					break;
+				case 9: case 10: // abs, neg
+					if(flags == FLAGS_ADD)
+						settle(flags);
+					UML_DMOV(block, I1, mem(d));
+					UML_DSHL(block, I1, I1, 8);
+					UML_DSAR(block, I1, I1, 8);
+					if(op == 9) {
+						UML_DSAR(block, I2, I1, 63);
+						UML_DXOR(block, I1, I1, I2);
+						UML_DSUB(block, I1, I1, I2);
+					} else
+						UML_DSUB(block, I1, 0, I1);
+					UML_DSHL(block, I2, I1, 1);
+					UML_DXOR(block, I2, I2, I1);
+					UML_DOR(block, mem(&m_core->m_lz_l), mem(&m_core->m_lz_l), I2);
+					UML_DMOV(block, mem(&m_core->m_lz_r), I1);
+					UML_DAND(block, mem(d), I1, mask);
+					UML_MOV(block, mem(&m_core->m_lz_kind), FLAGS_MPY);
+					flags = FLAGS_MPY;
+					break;
+				case 11: case 12: { // maccr, mpyr
+					if(flags == FLAGS_ADD)
+						settle(flags);
+					load24(I1, s1, 8);
+					if(s2 == 8)
+						UML_DMOV(block, I2, u64(s64(util::sext(0x800000 >> BIT(opc, 8, 5), 24)) << 8));
+					else
+						load24(I2, s2, 8);
+					UML_DMULSLW(block, I1, I1, I2);
+					UML_DSAR(block, I1, I1, 15);
+					if(BIT(desc, 16))
+						UML_DSUB(block, I1, 0, I1);
+					if(op == 11) {
+						UML_DMOV(block, I2, mem(d));
+						UML_DSHL(block, I2, I2, 8);
+						UML_DSAR(block, I2, I2, 8);
+						UML_DADD(block, I1, I1, I2);
+					}
+					// rounding at bit 23, 22 when scaling up (S1), 24 when scaling down (S0)
+					UML_LOAD(block, I3, &m_core->m_mr, 0, SIZE_BYTE, SCALE_x1);
+					UML_SHR(block, I2, I3, 2);
+					UML_SHR(block, I3, I3, 3);
+					UML_AND(block, I3, I3, 1);
+					UML_XOR(block, I0, I3, 1);
+					UML_AND(block, I2, I2, I0);
+					UML_DMOV(block, I0, 0x800000);
+					UML_DSHL(block, I0, I0, I2);
+					UML_DSHR(block, I0, I0, I3);
+					UML_DADD(block, I1, I1, I0);
+					UML_DAND(block, I1, I1, mask);
+					UML_DSHL(block, I2, I0, 1);
+					UML_DSUB(block, I2, I2, 1);
+					// convergent rounding unless RM: a tie rounds to even
+					code_label const tie = label++;
+					UML_LOAD(block, I3, &m_core->m_emr, 0, SIZE_BYTE, SCALE_x1);
+					UML_TEST(block, I3, EMR_RM);
+					UML_JMPc(block, COND_NZ, tie);
+					UML_DTEST(block, I1, I2);
+					UML_JMPc(block, COND_NZ, tie);
+					UML_DSHL(block, I3, I0, 1);
+					UML_DXOR(block, I3, I3, ~u64(0));
+					UML_DAND(block, I1, I1, I3);
+					UML_LABEL(block, tie);
+					UML_DXOR(block, I2, I2, ~u64(0));
+					UML_DAND(block, I1, I1, I2);
+					UML_DMOV(block, mem(&m_core->m_lz_r), I1);
+					UML_DMOV(block, mem(d), I1);
+					UML_MOV(block, mem(&m_core->m_lz_kind), FLAGS_RND);
+					flags = FLAGS_RND;
+					break;
+				}
 				case 5: // tfr
 					if(s1 < 4) {
 						load24(I1, s1, 24);
@@ -510,6 +621,35 @@ void dsp563xx_device::drc_compile(offs_t pc)
 						break;
 					case 11: UML_MOV(block, mem(a == 1 ? &m_core->m_tmp1 : &m_core->m_tmp2), ireg(b)); break;
 					case 12: opc = (opc & u[1]) | u[2]; u += 2; break;
+					case 15: iv[a] = util::sext(bitswap<7>(opc, 16, 15, 14, 13, 12, 11, 6), 7); break;
+					case 16: {
+						// R plus an offset, modulo M, with R left as it is
+						int const r = iv[b];
+						s32 const o = iv[c];
+						code_label const slow = label++, resume = label++;
+						UML_MOV(block, I0, mem(&m_core->m_m[r]));
+						UML_AND(block, I0, I0, 0xffff);
+						UML_CMP(block, I0, 0xffff);
+						UML_JMPc(block, COND_NE, slow);
+						UML_ADD(block, ireg(a), mem(&m_core->m_r[r]), u32(o));
+						UML_AND(block, ireg(a), ireg(a), 0xffffff);
+						UML_LABEL(block, resume);
+						cold.push_back([&block, this, slow, resume, a, r, o, ireg] () {
+							UML_LABEL(block, slow);
+							UML_MOV(block, mem(&m_core->m_drc_arg0), r);
+							UML_MOV(block, mem(&m_core->m_drc_arg1), u32(o));
+							UML_CALLC(block, drc_calc_add_r, this);
+							UML_MOV(block, ireg(a), mem(&m_core->m_drc_val));
+							UML_JMP(block, resume);
+						});
+						guess[a] = (m_core->m_r[r] + o) & 0xffffff;
+						break;
+					}
+					case 17:
+						UML_ADD(block, ireg(a), ireg(b), ireg(c));
+						UML_AND(block, ireg(a), ireg(a), 0xffffff);
+						guess[a] = (guess[b] + guess[c]) & 0xffffff;
+						break;
 					case 13:
 						write(b, ireg(c), a > 4 ? mem(a == 5 ? &m_core->m_tmp1 : &m_core->m_tmp2) : ireg(a), guess[c]);
 						break;
@@ -602,7 +742,7 @@ void dsp563xx_device::drc_compile(offs_t pc)
 				// the ALU part, natively, unless a conditional move may skip it
 				u32 const native = (props & PROP_SKIP) ? 0 : d.alu;
 				auto body = [&] (bool looping, code_label done) {
-					if(d.first_props & PROP_CCR)
+					if((d.first_props & PROP_CCR) && !(native && d.alu_first))
 						settle(flags);
 					if(d.ipar && !native && (d.ipar_props & PROP_CCR))
 						settle(flags);
@@ -615,10 +755,12 @@ void dsp563xx_device::drc_compile(offs_t pc)
 						UML_STORE(block, &m_core->m_skip, 0, 0, SIZE_BYTE, SCALE_x1);
 					if(d.pre_native)
 						pre(&t_pre_uops[d.pre_native], opcode, ctx);
-					else if(d.first)
+					else if(d.npar_native)
+						pre(&t_npar_uops[d.npar_native], opcode, ctx);
+					else if(d.first && !(native && d.alu_first))
 						UML_CALLC(block, d.first, &ctx);
 					if(native)
-						alu(native);
+						alu(native, opcode);
 					else if(d.ipar) {
 						code_label const skip = label++;
 						if(props & PROP_SKIP) {

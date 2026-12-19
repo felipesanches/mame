@@ -1304,6 +1304,7 @@ class ISA:
         print('', file=f)
         if alu:
             # natively recompiled ALU operations: op | s1 << 4 | s2 << 8 | d << 12 | negate << 16
+            # 1 mac, 2 mpy, 3 add, 4 sub, 5 tfr, 6 tst, 7 cmp, 8 asr, 9 abs, 10 neg, 11 maccr, 12 mpyr
             regs = {'x0': 0, 'x1': 1, 'y0': 2, 'y1': 3, 'a': 4, 'b': 5, 'x': 6, 'y': 7}
             descs = []
             for i in range(len(insts)):
@@ -1324,6 +1325,23 @@ class ISA:
                 if m:
                     descs.append(6 | regs[m[1]] << 12)
                     continue
+                m = re.fullmatch(r'(mac|mpy|maccr|mpyr) ([+-])(x0|x1|y0|y1),#\[i\],(a|b)', n)
+                if m:
+                    # s2 = 8: 0x800000 >> opcode bits 12-8
+                    descs.append({'mac': 1, 'mpy': 2, 'maccr': 11, 'mpyr': 12}[m[1]] | regs[m[3]] << 4 | 8 << 8 | regs[m[4]] << 12 | (m[2] == '-') << 16)
+                    continue
+                m = re.fullmatch(r'(maccr|mpyr) ([+-])(x0|x1|y0|y1),(x0|x1|y0|y1),(a|b)', n)
+                if m:
+                    descs.append((11 if m[1] == 'maccr' else 12) | regs[m[3]] << 4 | regs[m[4]] << 8 | regs[m[5]] << 12 | (m[2] == '-') << 16)
+                    continue
+                m = re.fullmatch(r'cmp (x0|x1|y0|y1|a|b),(a|b)', n)
+                if m and m[1] != m[2]:
+                    descs.append(7 | regs[m[1]] << 4 | regs[m[2]] << 12)
+                    continue
+                m = re.fullmatch(r'(asr|abs|neg) (a|b)', n)
+                if m:
+                    descs.append({'asr': 8, 'abs': 9, 'neg': 10}[m[1]] | regs[m[2]] << 12)
+                    continue
                 descs.append(0)
             print('const u32 dsp563xx_device::t_%s_alu[%d] = {' % (name, len(descs)), file=f)
             for i in range(0, len(descs), 16):
@@ -1334,6 +1352,8 @@ class ISA:
             self.gen_pre_uops(f, insts, fixed)
         if name == 'op_post_move':
             self.gen_pre_uops(f, insts, fixed, True)
+        if name == 'op_npar':
+            self.gen_pre_uops(f, insts, fixed, False, 'npar')
         print('const u8 dsp563xx_device::t_%s_props[%d] = {' % (name, len(props)), file=f)
         for i in range(0, len(props), 32):
             print('\t%s' % ''.join('%d,' % p for p in props[i:i+32]), file=f)
@@ -1355,9 +1375,24 @@ class ISA:
     # 12 REWRITE  opcode = (opcode & next word) | the word after
     # 13 WRITE    (b ? y : x)[slot c] = slot a, or m_tmp<a - 4> for a = 5, 6
     # 14 SETR     register a (0 x0, 1 x1, 2 y0, 3 y1, 4 a, 5 b; bits 47-24, sign extended) = m_tmp<b>
+    # 15 OFFS7    ivar a = the 7-bit offset of (r+o), sign extended
+    # 16 EAOFF    slot a = r[ivar b] + ivar c, modulo M, r unchanged
+    # 17 SUM      slot a = (slot b + slot c) & ffffff
     def pre_uops(self, body, fixed):
         import re
         body = re.sub(r'//[^\n]*', '', body)
+        body = re.sub(r'set_(\w+)\(m_([xy])\.read_dword\(calc_add_r\((\w+), (\w+)\)\)\)',
+                      r'u32 _ea = calc_add_r(\3, \4); m_core->m_tmp1 = m_\2.read_dword(_ea); set_\1(m_core->m_tmp1)', body)
+        body = re.sub(r'm_([xy])\.write_dword\(calc_add_r\((\w+), (\w+)\), get_(\w+)\(\)\)',
+                      r'u32 _ea = calc_add_r(\2, \3); m_core->m_tmp1 = get_\4(); m_\1.write_dword(_ea, m_core->m_tmp1)', body)
+        body = re.sub(r'm_([xy])\.write_dword\(calc_add_r\((\w+), (\w+)\), (\w+)\)',
+                      r'u32 _ea = calc_add_r(\2, \3); m_\1.write_dword(_ea, \4)', body)
+        body = re.sub(r'set_(\w+)\(m_([xy])\.read_dword\((\w+) \+ (\w+)\)\)',
+                      r'u32 _ea = SUM(\3, \4); m_core->m_tmp1 = m_\2.read_dword(_ea); set_\1(m_core->m_tmp1)', body)
+        body = re.sub(r'm_([xy])\.write_dword\((\w+) \+ (\w+), (\w+)\)',
+                      r'u32 _ea = SUM(\2, \3); m_\1.write_dword(_ea, \4)', body)
+        body = re.sub(r'u32 (\w+) = get_r\(BIT\(opcode, (\d+), (\d+)\) & 7\)',
+                      r'int _rn = BIT(opcode, \2, \3) & 7; u32 \1 = get_r(_rn)', body)
         body = re.sub(r'\{\s*int (_mv_\w+) = BIT\(opcode, (\d+), (\d+)\);\s*if \(\1 == 1\)\s*add_r\((\w+), m_core->m_n\[\4\]\);\s*else if \(\1 == 2\)\s*add_r\(\4, -1\);\s*else if \(\1 == 3\)\s*add_r\(\4, 1\);\s*\}',
                       r'MODE(\4, \2, \3);', body)
         ivars, slots = {}, {}
@@ -1432,6 +1467,18 @@ class ISA:
                 if m:
                     u(14, ['x0', 'x1', 'y0', 'y1', 'ah', 'bh'].index(m[1]), int(m[2]))
                     continue
+                m = re.fullmatch(r'u32 (\w+) = util::sext\(bitswap<7>\(opcode, 16, 15, 14, 13, 12, 11, 6\), 7\)', st)
+                if m:
+                    u(15, ivar(m[1]))
+                    continue
+                m = re.fullmatch(r'u32 (\w+) = calc_add_r\((\w+), (\w+)\)', st)
+                if m and m[2] in ivars and m[3] in ivars:
+                    u(16, slot(m[1]), ivars[m[2]], ivars[m[3]])
+                    continue
+                m = re.fullmatch(r'u32 (\w+) = SUM\((\w+), (\w+)\)', st)
+                if m and m[2] in slots and m[3] in slots:
+                    u(17, slot(m[1]), slots[m[2]], slots[m[3]])
+                    continue
                 m = re.fullmatch(r'm_core->m_tmp([12]) = (\w+)', st)
                 if m and m[2] in slots:
                     u(11, int(m[1]), slots[m[2]])
@@ -1441,7 +1488,7 @@ class ISA:
             return None
         return uops
 
-    def gen_pre_uops(self, f, insts, fixed, post=False):
+    def gen_pre_uops(self, f, insts, fixed, post=False, name=None):
         import io
         index, words = [], [0]
         for i in range(len(insts)):
@@ -1456,12 +1503,12 @@ class ISA:
                 words += uops + [0]
             else:
                 index.append(0)
-        print('const u16 dsp563xx_device::t_op_%s_move_native[%d] = {' % ('post' if post else 'pre', len(index)), file=f)
+        print('const u16 dsp563xx_device::t_op_%s_native[%d] = {' % (name or ('post_move' if post else 'pre_move'), len(index)), file=f)
         for i in range(0, len(index), 16):
             print('\t%s' % ''.join('%d,' % p for p in index[i:i+16]), file=f)
         print('};', file=f)
         print('', file=f)
-        print('const u32 dsp563xx_device::t_%s_uops[%d] = {' % ('post' if post else 'pre', len(words)), file=f)
+        print('const u32 dsp563xx_device::t_%s_uops[%d] = {' % (name or ('post' if post else 'pre'), len(words)), file=f)
         for i in range(0, len(words), 8):
             print('\t%s' % ''.join('0x%08x,' % p for p in words[i:i+8]), file=f)
         print('};', file=f)
@@ -1483,7 +1530,7 @@ class ISA:
         fnpar = self.fixed_bits(self.cnpar[:0x100000], len(self.cnpars), 0, lambda o: self.cmove[o >> 8] != 0)
         self.gen_interp_functions(f, self.cmoves, False, 'op_pre_move', mp, 'call_pre_move', fmove)
         self.gen_interp_functions(f, self.cmoves, True, 'op_post_move', mp, 'call_post_move', fmove)
-        self.gen_interp_functions(f, self.cnpars, False, 'op_npar', mp, 'call_npar', fnpar)
+        self.gen_interp_functions(f, self.cnpars, False, 'op_npar', mp, 'call_npar', fnpar, alu=True)
 
 isa = ISA()
 isa.load("dsp563xx.lst")

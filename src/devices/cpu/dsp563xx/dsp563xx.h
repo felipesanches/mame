@@ -138,9 +138,9 @@ protected:
 		PROP_CCR = 0x40
 	};
 	static const u8 t_op_ipar_props[], t_op_pre_move_props[], t_op_post_move_props[], t_op_npar_props[];
-	static const u32 t_op_ipar_alu[];
-	static const u16 t_op_post_move_native[], t_op_pre_move_native[];
-	static const u32 t_pre_uops[], t_post_uops[];
+	static const u32 t_op_ipar_alu[], t_op_npar_alu[];
+	static const u16 t_op_post_move_native[], t_op_pre_move_native[], t_op_npar_native[];
+	static const u32 t_pre_uops[], t_post_uops[], t_npar_uops[];
 	template<u16 K> void op_ipar();
 	template<u16 K> void op_pre_move(u32 opcode, u32 exv);
 	template<u16 K> void op_post_move(u32 opcode, u32 exv);
@@ -274,7 +274,8 @@ protected:
 		bool ex;
 		u8 props, first_props, ipar_props, post_props;
 		u32 alu;
-		u16 post_native, pre_native;
+		u16 post_native, pre_native, npar_native;
+		bool alu_first;
 		op_fn first, ipar, post;
 	};
 	static constexpr u32 DECODE_CACHE_SIZE = 0x2000;
@@ -343,9 +344,11 @@ protected:
 	static void drc_write_x(void *param);
 	static void drc_write_y(void *param);
 	static void drc_add_r(void *param);
+	static void drc_calc_add_r(void *param);
 	static void drc_limit_a(void *param);
 	static void drc_limit_b(void *param);
 	static void drc_flags_add(void *param);
+	static void drc_flags_rnd(void *param);
 	void drc_flags(bool carry);
 
 	inline void set_a(u64 v) { m_core->m_a = v & 0xffffffffffffff; }
