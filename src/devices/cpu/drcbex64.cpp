@@ -2134,7 +2134,7 @@ void drcbe_x64::op_exit(Assembler &a, const instruction &inst)
 	be_parameter retp(*this, inst.param(0), PTYPE_MRI);
 
 	// load the parameter into EAX
-	mov_reg_param(a, eax, retp);                                                        // mov   eax,retp
+	mov_reg_param(a, eax, retp, inst.condition() != uml::COND_ALWAYS);                  // mov   eax,retp
 	if (inst.condition() == uml::COND_ALWAYS)
 		a.jmp(imm(m_exit));                                                             // jmp   exit
 	else
