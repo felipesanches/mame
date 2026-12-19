@@ -60,6 +60,10 @@ private:
 	attotime tick_period(int i) const;
 	bool running(int i) const;
 	u32 mode(int i) const { return (m_t[i].tcsr >> 4) & 15; }
+	bool observed(int i) const;
+	u32 next_event(int i) const;
+	void count_event(int i);
+	void advance(int i, u64 ticks);
 	void sync(int i);
 	void schedule(int i);
 	void update_irq(int i);

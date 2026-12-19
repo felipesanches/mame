@@ -13,6 +13,8 @@
 // and 2 accept only mode 0 (DSP56362 UM 9.1, table 9-3).  In PWM mode the TIO
 // pin takes the value of INV when the timer is enabled and toggles at each
 // compare match and each overflow.
+// A timer whose events nothing observes (no interrupt enabled, TIO unused)
+// is only brought up to date when it is accessed.
 //
 // TODO:
 // - the other TIO pin uses: GPIO, pulse and toggle output, event counter, the
@@ -96,7 +98,51 @@ bool dsp563xx_timers_device::running(int i) const
 	return m <= 2 || m == 7 || m == 9 || m == 10;
 }
 
-// bring the counter up to the current time; no event lies between base and now
+bool dsp563xx_timers_device::observed(int i) const
+{
+	return (m_t[i].tcsr & (TCSR_TOIE | TCSR_TCIE)) || (mode(i) == 7 && !m_tio_cb[i].isunset());
+}
+
+// ticks to the next compare match or wrap past $ffffff
+u32 dsp563xx_timers_device::next_event(int i) const
+{
+	timer const &t = m_t[i];
+	u32 const to_cmp = ((t.tcpr - t.count) & 0xffffff) ? ((t.tcpr - t.count) & 0xffffff) : 0x1000000;
+	u32 const to_ovf = 0x1000000 - t.count;
+	return std::min(to_cmp, to_ovf);
+}
+
+void dsp563xx_timers_device::advance(int i, u64 ticks)
+{
+	timer &t = m_t[i];
+	bool period_start = false, start_tio = false;
+	u64 start_ticks = 0;
+	while(ticks) {
+		u32 const step = next_event(i);
+		if(ticks < step) {
+			t.count = (t.count + ticks) & 0xffffff;
+			return;
+		}
+		t.count = (t.count + step) & 0xffffff;
+		ticks -= step;
+		bool const wrap = !t.count;
+		count_event(i);
+		// a reloading PWM with both flags set repeats itself from each wrap: skip whole periods
+		if(wrap && mode(i) == 7 && (t.tcsr & TCSR_TRM) && (t.tcsr & TCSR_TOF) && (t.tcsr & TCSR_TCF)) {
+			if(period_start) {
+				u64 const period = start_ticks - ticks;
+				if(BIT(ticks / period, 0) && t.tio != start_tio)
+					t.tio = !t.tio;
+				ticks %= period;
+			}
+			period_start = !period_start;
+			start_ticks = ticks;
+			start_tio = t.tio;
+		}
+	}
+}
+
+// bring the counter up to the current time
 void dsp563xx_timers_device::sync(int i)
 {
 	timer &t = m_t[i];
@@ -104,11 +150,10 @@ void dsp563xx_timers_device::sync(int i)
 	if(running(i) && now > t.base) {
 		attotime const period = tick_period(i);
 		attotime const elapsed = now - t.base;
-		// events are at most 2^24 ticks apart, so whole seconds only appear with the prescaler
 		u64 const ticks = elapsed.seconds() < 8
 				? u64(elapsed.as_attoseconds() / period.as_attoseconds())
 				: u64(elapsed.as_double() / period.as_double());
-		t.count = (t.count + ticks) & 0xffffff;
+		advance(i, ticks);
 		t.base += period * u32(ticks);
 	} else
 		t.base = now;
@@ -117,26 +162,28 @@ void dsp563xx_timers_device::sync(int i)
 void dsp563xx_timers_device::schedule(int i)
 {
 	timer &t = m_t[i];
-	if(!running(i)) {
+	if(!running(i) || !observed(i)) {
 		t.event->adjust(attotime::never);
 		return;
 	}
-	// ticks to the next compare match and to the next wrap past $ffffff
-	u32 const to_cmp = ((t.tcpr - t.count) & 0xffffff) ? ((t.tcpr - t.count) & 0xffffff) : 0x1000000;
-	u32 const to_ovf = 0x1000000 - t.count;
-	u32 const ticks = std::min(to_cmp, to_ovf);
-	t.event->adjust(t.base + tick_period(i) * ticks - machine().time(), i);
+	t.event->adjust(t.base + tick_period(i) * next_event(i) - machine().time(), i);
 }
 
 TIMER_CALLBACK_MEMBER(dsp563xx_timers_device::event)
 {
-	timer &t = m_t[param];
 	sync(param);
-	bool const pwm = mode(param) == 7;
+	update_irq(param);
+	schedule(param);
+}
+
+void dsp563xx_timers_device::count_event(int i)
+{
+	timer &t = m_t[i];
+	bool const pwm = mode(i) == 7;
 	if(t.count == 0) {
 		t.tcsr |= TCSR_TOF;
 		if(pwm) {
-			set_tio(param, !t.tio);
+			set_tio(i, !t.tio);
 			// PWM reloads on overflow
 			if(t.tcsr & TCSR_TRM)
 				t.count = t.tlr;
@@ -145,13 +192,11 @@ TIMER_CALLBACK_MEMBER(dsp563xx_timers_device::event)
 	if(t.count == t.tcpr) {
 		t.tcsr |= TCSR_TCF;
 		if(pwm)
-			set_tio(param, !t.tio);
+			set_tio(i, !t.tio);
 		// the timer and watchdog modes reload on compare: the next clock loads TLR
 		if(!pwm && (t.tcsr & TCSR_TRM))
 			t.count = (t.tlr - 1) & 0xffffff;
 	}
-	update_irq(param);
-	schedule(param);
 }
 
 void dsp563xx_timers_device::update_irq(int i)
@@ -180,6 +225,7 @@ void dsp563xx_timers_device::irq_ack(u8 vector)
 
 template<int I> u32 dsp563xx_timers_device::tcsr_r()
 {
+	sync(I);
 	return m_t[I].tcsr;
 }
 
