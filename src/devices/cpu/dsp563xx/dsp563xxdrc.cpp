@@ -6,8 +6,7 @@
 // Each instruction becomes calls to the interpreter's handlers, with only the checks they need
 // around them.  Common ALU operations and parallel moves are compiled natively, their flags
 // computed only when something reads them.  A write tap on program memory finds code that changes.
-// REP, WAIT, fast interrupts, code outside plain memory and code that has changed run in the
-// interpreter.
+// REP, WAIT, code outside plain memory and code that has changed run in the interpreter.
 
 #include "emu.h"
 #include "dsp563xx.h"
@@ -17,7 +16,7 @@
 void dsp563xx_device::drc_init()
 {
 	m_drcuml = std::make_unique<drcuml_state>(*this, DRC_CACHE_SIZE);
-	m_drcuml->initialize(DRCUML_OPTION_NO_FPU, 1, 24, 0, DRC_MAX_SEQUENCE);
+	m_drcuml->initialize(DRCUML_OPTION_NO_FPU, 2, 24, 0, DRC_MAX_SEQUENCE);
 	m_core = m_drcuml->cache_alloc_near<core_state>();
 	// in the cache, within reach of the code that passes them
 	m_drc_ctx = m_drcuml->cache_alloc<insn_ctx[]>(DRC_CONTEXTS);
@@ -40,7 +39,7 @@ void dsp563xx_device::drc_init()
 	}
 	m_drc_p_subscription = space(AS_P).add_change_notifier([this] (read_or_write mode) { m_core->m_drc_flush = 1; drc_attention(); });
 	m_drc_p_tap = space(AS_P).install_write_tap(0, 0xffffff, "dsp563xx_drc", [this] (offs_t offset, u32 &data, u32 mem_mask) { drc_code_written(offset); });
-	m_entry = m_nocode = m_out_of_cycles = m_interp = m_flush_exit = nullptr;
+	m_entry = m_nocode = m_out_of_cycles = m_interp = m_flush_exit = m_fast_entry = m_fast_nocode = nullptr;
 	m_drc_ctx_used = 0;
 	m_core->m_drc_flush = 1;
 }
@@ -167,12 +166,19 @@ void dsp563xx_device::drc_flush()
 	alloc(m_out_of_cycles, "out_of_cycles");
 	alloc(m_interp, "interp");
 	alloc(m_flush_exit, "flush_exit");
+	alloc(m_fast_entry, "fast_entry");
+	alloc(m_fast_nocode, "fast_nocode");
 
 	drcuml_block &block(m_drcuml->begin_block(64));
 
 	UML_HANDLE(block, *m_entry);
 	UML_MOV(block, I0, mem(&m_core->m_pc));
 	UML_HASHJMP(block, 0, I0, *m_nocode);
+
+	// a fast interrupt's words are compiled apart, in mode 1
+	UML_HANDLE(block, *m_fast_entry);
+	UML_MOV(block, I0, mem(&m_core->m_pc));
+	UML_HASHJMP(block, 1, I0, *m_fast_nocode);
 
 	// these take the program counter as the exception parameter
 	auto exit_at = [&] (code_handle &h, int code) {
@@ -185,6 +191,7 @@ void dsp563xx_device::drc_flush()
 	exit_at(*m_out_of_cycles, EXECUTE_OUT_OF_CYCLES);
 	exit_at(*m_interp, EXECUTE_INTERPRET);
 	exit_at(*m_flush_exit, EXECUTE_CONTINUE);
+	exit_at(*m_fast_nocode, EXECUTE_MISSING_FAST);
 
 	block.end();
 }
@@ -676,6 +683,87 @@ void dsp563xx_device::drc_compile(offs_t pc)
 	}
 }
 
+void dsp563xx_device::drc_fast_irq_after(void *param)
+{
+	static_cast<dsp563xx_device *>(param)->fast_irq_after();
+}
+
+// The words of a fast interrupt, as the interpreter runs them: plain instructions only, through
+// their handlers, the interrupt's end checked after each
+void dsp563xx_device::drc_compile_fast(offs_t pc)
+{
+	using namespace uml;
+
+	if(m_drc_ctx_used + 2 > DRC_CONTEXTS)
+		drc_flush();
+
+	for(;;) {
+		try {
+			drcuml_block &block(m_drcuml->begin_block(128));
+			offs_t cur = pc;
+			UML_HASH(block, 1, pc);
+			for(int n = 0; n != 2; n++) {
+				u32 *const op = m_p.direct(cur);
+				u32 *const ext = m_p.direct(cur + 1);
+				decoded d;
+				if(op)
+					decode_slow(d, *op);
+				if(!op || m_drc_modified[cur] || (d.ex && (!ext || m_drc_modified[(cur + 1) & 0xffffff])) ||
+				   (d.props & (PROP_NPC | PROP_REP | PROP_WAIT | PROP_MR)) ||
+				   m_drc_loop_ends[cur] || (d.ex && m_drc_loop_ends[(cur + 1) & 0xffffff])) {
+					UML_EXIT(block, n ? EXECUTE_CONTINUE : EXECUTE_INTERPRET);
+					break;
+				}
+				offs_t const next = (cur + (d.ex ? 2 : 1)) & 0xffffff;
+				drc_mark_compiled(cur);
+				if(d.ex)
+					drc_mark_compiled(cur + 1);
+				insn_ctx &ctx = m_drc_ctx[m_drc_ctx_used++];
+				ctx.cpu = this;
+				ctx.opcode = *op;
+				ctx.exv = d.ex ? (*ext & 0xffffff) : 0;
+				if(d.props & PROP_PC)
+					UML_MOV(block, mem(&m_core->m_pc), cur);
+				UML_MOV(block, mem(&m_core->m_npc), next);
+				if(d.props & PROP_SKIP)
+					UML_STORE(block, &m_core->m_skip, 0, 0, SIZE_BYTE, SCALE_x1);
+				if(d.first)
+					UML_CALLC(block, d.first, &ctx);
+				if(d.ipar) {
+					if(d.props & PROP_SKIP) {
+						UML_LOAD(block, I0, &m_core->m_skip, 0, SIZE_BYTE, SCALE_x1);
+						UML_CMP(block, I0, 0);
+						UML_CALLCc(block, COND_E, d.ipar, &ctx);
+					} else
+						UML_CALLC(block, d.ipar, &ctx);
+				}
+				if(d.post)
+					UML_CALLC(block, d.post, &ctx);
+				UML_SUB(block, mem(&m_core->m_icount), mem(&m_core->m_icount), 1);
+				UML_MOV(block, mem(&m_core->m_pc), next);
+				UML_CALLC(block, drc_fast_irq_after, this);
+				if(n) {
+					UML_EXIT(block, EXECUTE_CONTINUE);
+					break;
+				}
+				// on to the second word while the interrupt goes on
+				UML_LOAD(block, I0, &m_core->m_irq_fast, 0, SIZE_BYTE, SCALE_x1);
+				UML_CMP(block, I0, 0);
+				block.append().exit(COND_E, EXECUTE_CONTINUE);
+				UML_CMP(block, mem(&m_core->m_icount), mem(&m_core->m_drc_icount_floor));
+				block.append().exit(COND_LE, EXECUTE_OUT_OF_CYCLES);
+				UML_CMP(block, mem(&m_core->m_pc), next);
+				block.append().exit(COND_NE, EXECUTE_CONTINUE);
+				cur = next;
+			}
+			block.end();
+			return;
+		} catch(drcuml_block::abort_compilation &) {
+			drc_flush();
+		}
+	}
+}
+
 void dsp563xx_device::drc_run()
 {
 	bool interpret = false;
@@ -692,6 +780,17 @@ void dsp563xx_device::drc_run()
 		// compiled code leaves interrupts to here
 		if((m_core->m_irq_pending[0] || m_core->m_irq_pending[1]) && !m_core->m_rep && !m_core->m_irq_fast && !interpret)
 			irq_check();
+		if(m_core->m_irq_fast && !interpret && !m_core->m_rep && !m_core->m_wait) {
+			switch(m_drcuml->execute(*m_fast_entry)) {
+			case EXECUTE_MISSING_FAST:
+				drc_compile_fast(m_core->m_pc);
+				break;
+			case EXECUTE_INTERPRET:
+				interpret = true;
+				break;
+			}
+			continue;
+		}
 		if(interpret || m_core->m_rep || m_core->m_irq_fast || m_core->m_wait) {
 			interpret = false;
 			bool const more = drc_step();

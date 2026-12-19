@@ -294,7 +294,8 @@ protected:
 		EXECUTE_OUT_OF_CYCLES = 0,
 		EXECUTE_MISSING_CODE = 1,
 		EXECUTE_INTERPRET = 4,
-		EXECUTE_CONTINUE = 5
+		EXECUTE_CONTINUE = 5,
+		EXECUTE_MISSING_FAST = 6
 	};
 	static constexpr u32 DRC_CACHE_SIZE = 32 * 1024 * 1024;
 	static constexpr u32 DRC_MAX_SEQUENCE = 64;
@@ -303,7 +304,7 @@ protected:
 	static constexpr u32 DRC_UML_PER_COLD = 128;
 	static constexpr u32 DRC_CONTEXTS = 0x10000;
 	std::unique_ptr<drcuml_state> m_drcuml;
-	uml::code_handle *m_entry, *m_nocode, *m_out_of_cycles, *m_interp, *m_flush_exit;
+	uml::code_handle *m_entry, *m_nocode, *m_out_of_cycles, *m_interp, *m_flush_exit, *m_fast_entry, *m_fast_nocode;
 	insn_ctx *m_drc_ctx;
 	std::vector<bool> m_drc_compiled, m_drc_modified, m_drc_watched, m_drc_loop_ends;
 	u32 m_drc_ctx_used;
@@ -319,6 +320,8 @@ protected:
 	void drc_init();
 	void drc_flush();
 	void drc_compile(offs_t pc);
+	void drc_compile_fast(offs_t pc);
+	void fast_irq_after();
 	void drc_run();
 	bool drc_step();
 	void drc_code_written(offs_t address);
@@ -330,6 +333,7 @@ protected:
 	}
 	void drc_mark_compiled(offs_t address);
 	static void drc_interpret(void *param);
+	static void drc_fast_irq_after(void *param);
 	static void drc_loop_end(void *param);
 	static void drc_flags_mpy(void *param);
 	static void drc_read_x(void *param);

@@ -541,6 +541,13 @@ template<bool Debug> inline ATTR_FORCE_INLINE bool dsp563xx_device::step()
 	m_core->m_icount --;
 	m_core->m_pc = m_core->m_npc;
 
+	fast_irq_after();
+	return true;
+}
+
+// after an instruction of a fast interrupt's two words
+void dsp563xx_device::fast_irq_after()
+{
 	if(m_core->m_irq_fast && !m_core->m_rep) {
 		if(m_core->m_sp != m_core->m_irq_sp) {
 			// A JSR among the two vector words forms a long interrupt:
@@ -558,7 +565,6 @@ template<bool Debug> inline ATTR_FORCE_INLINE bool dsp563xx_device::step()
 			m_core->m_irq_fast = false;
 		}
 	}
-	return true;
 }
 
 template<bool Debug> void dsp563xx_device::run()
