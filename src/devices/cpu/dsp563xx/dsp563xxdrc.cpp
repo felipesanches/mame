@@ -25,6 +25,7 @@ void dsp563xx_device::drc_init()
 	m_drc_watched.assign(1 << 16, false);
 	m_drc_loop_ends.assign(1 << 24, false);
 	m_core->m_lz_r = m_core->m_lz_c = m_core->m_lz_l = 0;
+	m_core->m_lz_kind = 0;
 	m_core->m_drc_ea = m_core->m_drc_val = m_core->m_drc_arg0 = m_core->m_drc_arg1 = m_core->m_drc_spill = 0;
 	for(int i = 0; i != 8; i++)
 		drc_modulo(i);
@@ -59,6 +60,9 @@ void dsp563xx_device::drc_code_written(offs_t address)
 // CCR from the last natively computed result: E, U, N, Z and V (and L), and C after an addition
 void dsp563xx_device::drc_flags(bool carry)
 {
+	if(!m_core->m_lz_kind)
+		return;
+	m_core->m_lz_kind = 0;
 	u64 const res = m_core->m_lz_r & 0xffffffffffffff;
 	m_core->m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|(carry ? CCR_C : 0));
 	update_eun56(res);
@@ -253,6 +257,7 @@ void dsp563xx_device::drc_compile(offs_t pc)
 					}
 					UML_DMOV(block, mem(&m_core->m_lz_r), I1);
 					UML_DAND(block, mem(d), I1, mask);
+					UML_MOV(block, mem(&m_core->m_lz_kind), FLAGS_MPY);
 					flags = FLAGS_MPY;
 					break;
 				case 3: case 4: // add, sub
@@ -284,6 +289,7 @@ void dsp563xx_device::drc_compile(offs_t pc)
 					UML_DOR(block, mem(&m_core->m_lz_l), mem(&m_core->m_lz_l), I2);
 					UML_DMOV(block, mem(&m_core->m_lz_r), I1);
 					UML_DAND(block, mem(d), I1, mask);
+					UML_MOV(block, mem(&m_core->m_lz_kind), FLAGS_ADD);
 					flags = FLAGS_ADD;
 					break;
 				case 5: // tfr
@@ -300,6 +306,7 @@ void dsp563xx_device::drc_compile(offs_t pc)
 					UML_DSHL(block, I1, I1, 8);
 					UML_DSAR(block, I1, I1, 8);
 					UML_DMOV(block, mem(&m_core->m_lz_r), I1);
+					UML_MOV(block, mem(&m_core->m_lz_kind), FLAGS_MPY);
 					flags = FLAGS_MPY;
 					break;
 				}

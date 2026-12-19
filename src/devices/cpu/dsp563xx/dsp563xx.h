@@ -255,6 +255,8 @@ protected:
 		int m_drc_icount_floor;
 		// the last natively computed ALU result whose flags are not in CCR yet
 		u64 m_lz_r, m_lz_c, m_lz_l;
+		// set by each native operation, cleared once its flags are in CCR: code entered from elsewhere finds it clear
+		u32 m_lz_kind;
 		// arguments and results of the recompiled code's slow paths
 		u32 m_drc_ea, m_drc_val, m_drc_arg0, m_drc_arg1;
 		// modulo addressing for the recompiled code: the mask, and M and M+1 shifted into bits 31-8
