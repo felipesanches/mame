@@ -7,6 +7,9 @@
 #include "dsp563xx.h"
 #include "dsp563xxd.h"
 
+#include <algorithm>
+#include <bit>
+
 dsp563xx_device::dsp563xx_device(const machine_config &mconfig, device_type type, const char *tag, device_t *owner, u32 clock,
 								 address_map_constructor map_p, address_map_constructor map_x, address_map_constructor map_y) :
 	cpu_device(mconfig, type, tag, owner, clock),
@@ -24,9 +27,13 @@ dsp563xx_device::dsp563xx_device(const machine_config &mconfig, device_type type
 
 void dsp563xx_device::device_start()
 {
-	space(AS_P).cache(m_p);
-	space(AS_X).specific(m_x);
-	space(AS_Y).specific(m_y);
+	m_p.set(space(AS_P));
+	m_x.set(space(AS_X));
+	m_y.set(space(AS_Y));
+
+	m_decode_cache = std::make_unique<decoded[]>(DECODE_CACHE_SIZE);
+	for(u32 i = 0; i != DECODE_CACHE_SIZE; i++)
+		m_decode_cache[i].opcode = ~0U;
 
 	using namespace std::placeholders;
 	state_add(STATE_GENPC,     "GENPC",     m_pc).noshow();
@@ -185,6 +192,9 @@ void dsp563xx_device::device_reset()
 	m_iprc = 0;
 	m_iprp = 0;
 	m_irq_pending[0] = m_irq_pending[1] = 0;
+	m_irq_none[0] = m_irq_none[1] = 0;
+	m_irq_none_iprc = m_irq_none_iprp = 0;
+	m_irq_none_mask = 0;
 	m_irq_return = m_irq_vector = m_irq_sp = 0;
 	m_irq_ipl = 0;
 	m_irq_fast = false;
@@ -222,18 +232,27 @@ void dsp563xx_device::irq_ack(u8 vector)
 void dsp563xx_device::irq_check()
 {
 	int const mask = m_mr & 3;
-	int best = -1, best_ipl = -1;
-	for(int i = 0; i != 128; i++) {
-		if(!BIT(m_irq_pending[i >> 6], i & 63))
-			continue;
-		int const ipl = irq_level(i << 1);
-		if(ipl < mask || ipl <= best_ipl)
-			continue;
-		best = i;
-		best_ipl = ipl;
-	}
-	if(best < 0)
+	// nothing was taken last time with the same requests, mask and priorities
+	if(m_irq_pending[0] == m_irq_none[0] && m_irq_pending[1] == m_irq_none[1] && mask == m_irq_none_mask && m_iprc == m_irq_none_iprc && m_iprp == m_irq_none_iprp)
 		return;
+	int best = -1, best_ipl = -1;
+	for(int w = 0; w != 2; w++)
+		for(u64 bits = m_irq_pending[w]; bits; bits &= bits - 1) {
+			int const i = (w << 6) | std::countr_zero(bits);
+			int const ipl = irq_level(i << 1);
+			if(ipl < mask || ipl <= best_ipl)
+				continue;
+			best = i;
+			best_ipl = ipl;
+		}
+	if(best < 0) {
+		m_irq_none[0] = m_irq_pending[0];
+		m_irq_none[1] = m_irq_pending[1];
+		m_irq_none_mask = mask;
+		m_irq_none_iprc = m_iprc;
+		m_irq_none_iprp = m_iprp;
+		return;
+	}
 
 	m_irq_pending[best >> 6] &= ~(u64(1) << (best & 63));
 	m_irq_return = m_pc;
@@ -244,6 +263,86 @@ void dsp563xx_device::irq_check()
 	m_wait = false;
 	m_pc = m_irq_vector;
 	irq_ack(best << 1);
+}
+
+void dsp563xx_device::fast_space::set(address_space &space)
+{
+	m_space = &space;
+	space.specific(m_access);
+	m_read = std::make_unique<u32 *[]>(PAGES);
+	m_write = std::make_unique<u32 *[]>(PAGES);
+	m_read_slow = std::make_unique<bool[]>(PAGES);
+	m_write_slow = std::make_unique<bool[]>(PAGES);
+	m_subscription = space.add_change_notifier([this] (read_or_write mode) { flush(mode); });
+}
+
+void dsp563xx_device::fast_space::flush(read_or_write mode)
+{
+	if(u32(mode) & u32(read_or_write::READ)) {
+		std::fill_n(m_read.get(), PAGES, nullptr);
+		std::fill_n(m_read_slow.get(), PAGES, false);
+	}
+	if(u32(mode) & u32(read_or_write::WRITE)) {
+		std::fill_n(m_write.get(), PAGES, nullptr);
+		std::fill_n(m_write_slow.get(), PAGES, false);
+	}
+}
+
+// A page is direct only if every word in it is plain memory, contiguous
+u32 *dsp563xx_device::fast_space::map_page(offs_t page, bool write) const
+{
+	offs_t const base = page << PAGE_BITS;
+	u32 *const p = static_cast<u32 *>(write ? m_space->get_write_ptr(base) : m_space->get_read_ptr(base));
+	if(!p)
+		return nullptr;
+	for(offs_t i = 1; i <= PAGE_MASK; i++)
+		if(static_cast<u32 *>(write ? m_space->get_write_ptr(base + i) : m_space->get_read_ptr(base + i)) != p + i)
+			return nullptr;
+	return p;
+}
+
+u32 dsp563xx_device::fast_space::read_slow(offs_t address)
+{
+	offs_t const page = (address & 0xffffff) >> PAGE_BITS;
+	if(!m_read_slow[page]) {
+		u32 *const p = map_page(page, false);
+		if(p) {
+			m_read[page] = p;
+			return p[address & PAGE_MASK];
+		}
+		m_read_slow[page] = true;
+	}
+	return m_access.read_dword(address);
+}
+
+void dsp563xx_device::fast_space::write_slow(offs_t address, u32 data)
+{
+	offs_t const page = (address & 0xffffff) >> PAGE_BITS;
+	if(!m_write_slow[page]) {
+		u32 *const p = map_page(page, true);
+		if(p) {
+			m_write[page] = p;
+			p[address & PAGE_MASK] = data;
+			return;
+		}
+		m_write_slow[page] = true;
+	}
+	m_access.write_dword(address, data);
+}
+
+void dsp563xx_device::decode_slow(decoded &d, u32 opcode)
+{
+	u16 kmove = t_move[opcode >> 8];
+	// 12-bit ALU space (0x200000-0x2000ff): ipar wins over move-nop
+	if (kmove && (opcode & 0xffff00) == 0x200000 && t_ipar[opcode & 0xff])
+		kmove = 0;
+	u16 knpar = kmove || opcode >= 0x100000 ? 0 : t_npar[opcode];
+	// below $100000 there is no ALU field: an undefined opcode there executes nothing
+	d.opcode = opcode;
+	d.kmove = kmove;
+	d.knpar = knpar;
+	d.kipar = knpar || (!kmove && opcode < 0x100000) ? 0 : t_ipar[opcode & 0xff];
+	d.ex = BIT(t_move_ex[kmove >> 6], kmove & 0x3f) || BIT(t_npar_ex[knpar >> 6], knpar & 0x3f);
 }
 
 void dsp563xx_device::execute_run()
@@ -258,14 +357,11 @@ void dsp563xx_device::execute_run()
 		debugger_instruction_hook(m_pc);
 		u32 opcode = m_p.read_dword(m_pc);
 		bool loop = (m_mr & MR_LF) && m_pc == m_la;
-		u16 kmove = t_move[opcode >> 8];
-		// 12-bit ALU space (0x200000-0x2000ff): ipar wins over move-nop
-		if (kmove && (opcode & 0xffff00) == 0x200000 && t_ipar[opcode & 0xff])
-			kmove = 0;
-		u16 knpar = kmove || opcode >= 0x100000 ? 0 : t_npar[opcode];
-		// below $100000 there is no ALU field: an undefined opcode there executes nothing
-		u16 kipar = knpar || (!kmove && opcode < 0x100000) ? 0 : t_ipar[opcode & 0xff];
-		bool ex = BIT(t_move_ex[kmove >> 6], kmove & 0x3f) || BIT(t_npar_ex[knpar >> 6], knpar & 0x3f);
+		const decoded &dec = decode(opcode);
+		u16 const kmove = dec.kmove;
+		u16 const knpar = dec.knpar;
+		u16 const kipar = dec.kipar;
+		bool const ex = dec.ex;
 		u32 exv;
 		if(ex) {
 			exv = m_p.read_dword(m_pc+1);

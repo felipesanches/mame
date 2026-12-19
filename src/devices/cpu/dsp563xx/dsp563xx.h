@@ -131,8 +131,43 @@ protected:
 
 	address_space_config m_p_config, m_x_config, m_y_config;
 
-	memory_access<24, 2, -2, ENDIANNESS_LITTLE>::cache m_p;
-	memory_access<24, 2, -2, ENDIANNESS_LITTLE>::specific m_x, m_y;
+	// Accesses plain memory through per-page pointers, everything else
+	// (peripherals, taps, unmapped space) through the address space
+	class fast_space {
+	public:
+		void set(address_space &space) ATTR_COLD;
+
+		ATTR_FORCE_INLINE u32 read_dword(offs_t address) {
+			u32 *const p = m_read[(address & 0xffffff) >> PAGE_BITS];
+			return p ? p[address & PAGE_MASK] : read_slow(address);
+		}
+
+		ATTR_FORCE_INLINE void write_dword(offs_t address, u32 data) {
+			u32 *const p = m_write[(address & 0xffffff) >> PAGE_BITS];
+			if(p)
+				p[address & PAGE_MASK] = data;
+			else
+				write_slow(address, data);
+		}
+
+	private:
+		static constexpr int PAGE_BITS = 8;
+		static constexpr offs_t PAGE_MASK = (1 << PAGE_BITS) - 1;
+		static constexpr offs_t PAGES = 1 << (24 - PAGE_BITS);
+
+		address_space *m_space;
+		memory_access<24, 2, -2, ENDIANNESS_LITTLE>::specific m_access;
+		std::unique_ptr<u32 *[]> m_read, m_write;
+		std::unique_ptr<bool[]> m_read_slow, m_write_slow;
+		util::notifier_subscription m_subscription;
+
+		u32 read_slow(offs_t address);
+		void write_slow(offs_t address, u32 data);
+		u32 *map_page(offs_t page, bool write) const;
+		void flush(read_or_write mode);
+	};
+
+	fast_space m_p, m_x, m_y;
 
 	u64 m_temp;
 	u64 m_a, m_b;
@@ -151,12 +186,31 @@ protected:
 	bool m_skip;
 	u32 m_iprc, m_iprp;
 	u64 m_irq_pending[2];
+	u64 m_irq_none[2];
+	u32 m_irq_none_iprc, m_irq_none_iprp;
+	int m_irq_none_mask;
 	u32 m_irq_return, m_irq_vector, m_irq_sp;
 	u8 m_irq_ipl;
 	bool m_irq_fast;
 	bool m_rep;
 	bool m_wait;
 	int m_icount;
+
+	struct decoded {
+		u32 opcode;
+		u16 kmove, knpar, kipar;
+		bool ex;
+	};
+	static constexpr unsigned DECODE_CACHE_SIZE = 0x1000;
+	std::unique_ptr<decoded[]> m_decode_cache;
+
+	ATTR_FORCE_INLINE const decoded &decode(u32 opcode) {
+		decoded &d = m_decode_cache[(m_pc ^ (m_pc >> 12)) & (DECODE_CACHE_SIZE - 1)];
+		if(d.opcode != opcode)
+			decode_slow(d, opcode);
+		return d;
+	}
+	void decode_slow(decoded &d, u32 opcode);
 
 	inline void set_a(u64 v) { m_a = v & 0xffffffffffffff; }
 	inline void set_ah(u32 v) { set_a(u64(util::sext(v, 24)) << 24); }
@@ -211,7 +265,7 @@ protected:
 	// Accumulator reads to the X and Y data buses go through the data
 	// shifter/limiter: scaled per S1/S0, then saturated to 48 bits, which
 	// sets L
-	inline s64 shift_limit(u64 v) {
+	ATTR_FORCE_INLINE s64 shift_limit(u64 v) {
 		s64 r = util::sext(v, 56);
 		if(m_mr & MR_S1)
 			r *= 2;
@@ -291,7 +345,7 @@ protected:
 
 	inline s32 i3224(u32 v) const { return (s32)(v & 0x7fffff) - (v & 0x800000 ? 0x1000000 : 0); }
 
-	inline u32 calc_modulo_mask(u32 m) const {
+	ATTR_FORCE_INLINE u32 calc_modulo_mask(u32 m) const {
 		m |= m >> 1;
 		m |= m >> 2;
 		m |= m >> 4;
@@ -308,7 +362,12 @@ protected:
 
 	// delta is the signed 24-bit offset: the generated code passes +n for
 	// (Rn)+Nn / (Rn)+ and -n for (Rn)-Nn / (Rn)-, so its sign is the direction.
-	inline u32 calc_add_r(int reg, s32 delta) {
+	ATTR_FORCE_INLINE u32 calc_add_r(int reg, s32 delta) {
+		if((m_m[reg] & 0xffff) == 0xffff)
+			return (m_r[reg] + delta) & 0xffffff;
+		return calc_add_r_mode(reg, delta);
+	}
+	u32 calc_add_r_mode(int reg, s32 delta) {
 		u32 r = m_r[reg];
 		u32 mode = m_m[reg];
 		u32 t = mode & 0xffff;
