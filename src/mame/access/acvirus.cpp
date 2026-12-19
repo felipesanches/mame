@@ -110,7 +110,6 @@ protected:
 		m_rambank(*this, "rambank"),
 		m_row(*this, "ROW%u", 0U),
 		m_leds(*this, "leds"),
-		m_rate_leds(*this, "rate_leds"),
 		m_rate_led(*this, "lfo%u_rate_led", 1U),
 		m_mdin(*this, "mdin"),
 		m_dac(*this, "dac%u", 0U),
@@ -137,8 +136,6 @@ protected:
 	u8 m_an_select;
 
 private:
-	template<int N> void rate_led_w(int state) { m_rate_leds->write_element(0, N, state); }
-
 	memory_share_creator<u8> m_banked_ram;
 	required_device<nvram_device> m_banked_nvram;
 	required_device<dsp563xx_device> m_dsp;
@@ -146,7 +143,6 @@ private:
 	required_memory_bank m_rambank;
 	required_ioport_array<8> m_row;
 	required_device<pwm_display_device> m_leds;
-	required_device<pwm_display_device> m_rate_leds;
 	output_finder<2> m_rate_led;
 	required_device<midi_port_device> m_mdin;
 	required_device_array<dac_16bit_r2r_twos_complement_device, 2> m_dac;
@@ -168,6 +164,10 @@ private:
 	void p5_w(u8 data);
 
 	void audio_w(offs_t offset, u32 data);
+
+	void rate_led(int n, u32 on);
+	template<int N> void rate_led_w(u32 duty) { rate_led(N, duty); }
+	template<int N> void rate_led_low_w(u32 duty) { rate_led(N, 0x10000 - duty); }
 
 	void red_palette_init(palette_device &palette) ATTR_COLD;
 	void green_palette_init(palette_device &palette) ATTR_COLD;
@@ -219,6 +219,18 @@ private:
 	u8 p6_r();
 };
 
+
+// The LFO 1 and LFO 2 RATE LEDs are not in the matrix: the DSP dims them with two of its timers in PWM mode, one
+// output each, so each LED's brightness follows its LFO.  Outputs lfo1_rate_led and lfo2_rate_led give the level,
+// 0 (off) to 8 (full).
+void acvirus_state::rate_led(int n, u32 on)
+{
+	static constexpr u32 LEVELS[8] = { 327, 1310, 3276, 6553, 13107, 22937, 36044, 52428 }; // 0.005 to 0.8 of $10000
+	int level = 0;
+	while (level < 8 && on > LEVELS[level])
+		level++;
+	m_rate_led[n] = level;
+}
 
 void acvirus_state::machine_start()
 {
@@ -425,18 +437,6 @@ void acvirus_state::virus_common(machine_config &config)
 
 	PWM_DISPLAY(config, m_leds).set_size(16, 13);
 
-	// The LFO 1 and LFO 2 RATE LEDs are not in the matrix: the DSP dims them with two of its timers in PWM
-	// mode, one output each, so each LED's brightness follows its LFO.  Outputs lfo1_rate_led and
-	// lfo2_rate_led give the level, 0 (off) to 8 (full).
-	PWM_DISPLAY(config, m_rate_leds).set_size(1, 2);
-	m_rate_leds->set_bri_levels(0.005, 0.02, 0.05, 0.1);
-	m_rate_leds->set_bri_one(4, 0.2);
-	m_rate_leds->set_bri_one(5, 0.35);
-	m_rate_leds->set_bri_one(6, 0.55);
-	m_rate_leds->set_bri_one(7, 0.8);
-	m_rate_leds->set_bri_maximum(1.0);
-	m_rate_leds->output_x().set([this] (offs_t offset, u64 data) { m_rate_led[offset >> 6] = data; });
-
 	SPEAKER(config, "speaker", 2).front();
 	DAC_16BIT_R2R_TWOS_COMPLEMENT(config, m_dac[0]).add_route(ALL_OUTPUTS, "speaker", 1.0, 0);
 	DAC_16BIT_R2R_TWOS_COMPLEMENT(config, m_dac[1]).add_route(ALL_OUTPUTS, "speaker", 1.0, 1);
@@ -455,8 +455,8 @@ void acvirus_state::virusa_common(machine_config &config)
 	// timer 1 dims the LFO 1 RATE LED and timer 0 the LFO 2 one.  The A's DSP program sets INV on both but
 	// idles them near the end of the period like the later models, so the LEDs must light while TIO is low
 	// (inferred, not checked on a board)
-	dsp.tio_callback<1>().set(FUNC(acvirus_state::rate_led_w<0>)).invert();
-	dsp.tio_callback<0>().set(FUNC(acvirus_state::rate_led_w<1>)).invert();
+	dsp.tio_duty_callback<1>().set(FUNC(acvirus_state::rate_led_low_w<0>));
+	dsp.tio_duty_callback<0>().set(FUNC(acvirus_state::rate_led_low_w<1>));
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
@@ -475,8 +475,8 @@ void acvirus_state::virusb_common(machine_config &config)
 	dsp56362_device &dsp(DSP56362(config, m_dsp, 108_MHz_XTAL));
 	dsp.set_esai_sckt_clock(3'000'000); // as on the C, not measured
 	dsp.esai_tx_callback().set(FUNC(acvirus_state::audio_w));
-	dsp.tio_callback<1>().set(FUNC(acvirus_state::rate_led_w<0>)); // LFO 1 RATE LED
-	dsp.tio_callback<2>().set(FUNC(acvirus_state::rate_led_w<1>)); // LFO 2 RATE LED
+	dsp.tio_duty_callback<1>().set(FUNC(acvirus_state::rate_led_w<0>)); // LFO 1 RATE LED
+	dsp.tio_duty_callback<2>().set(FUNC(acvirus_state::rate_led_w<1>)); // LFO 2 RATE LED
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
@@ -499,8 +499,8 @@ void acvirus_state::virusc_common(machine_config &config)
 	// the sample rate other emulations of these firmwares use; not measured on hardware
 	dsp.set_esai_sckt_clock(3'000'000);
 	dsp.esai_tx_callback().set(FUNC(acvirus_state::audio_w));
-	dsp.tio_callback<1>().set(FUNC(acvirus_state::rate_led_w<0>)); // LFO 1 RATE LED
-	dsp.tio_callback<2>().set(FUNC(acvirus_state::rate_led_w<1>)); // LFO 2/3 RATE LED
+	dsp.tio_duty_callback<1>().set(FUNC(acvirus_state::rate_led_w<0>)); // LFO 1 RATE LED
+	dsp.tio_duty_callback<2>().set(FUNC(acvirus_state::rate_led_w<1>)); // LFO 2/3 RATE LED
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::virusc_dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);

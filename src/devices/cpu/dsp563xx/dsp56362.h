@@ -20,6 +20,7 @@ public:
 	auto esai_tx_callback() { return m_esai.lookup()->tx_callback(); }
 	auto esai_rx_callback() { return m_esai.lookup()->rx_callback(); }
 	template<int N> auto tio_callback() { return m_timers.lookup()->tio_callback<N>(); }
+	template<int N> auto tio_duty_callback() { return m_timers.lookup()->tio_duty_callback<N>(); }
 
 protected:
 	virtual void device_start() override ATTR_COLD;

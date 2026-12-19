@@ -27,6 +27,9 @@ public:
 	// TIO0-TIO2 output pins (driven in PWM mode only)
 	template<int N> auto tio_callback() { return m_tio_cb[N].bind(); }
 
+	// share of the time TIO0-TIO2 are high in PWM mode, $10000 for always, updated when the program changes it
+	template<int N> auto tio_duty_callback() { return m_duty_cb[N].bind(); }
+
 protected:
 	virtual void device_start() override ATTR_COLD;
 	virtual void device_reset() override ATTR_COLD;
@@ -47,12 +50,14 @@ private:
 		u32 tcsr, tlr, tcpr;
 		u32 count;          // counter value at base
 		bool tio;           // TIO pin level
+		u32 duty;           // last duty reported
 		attotime base;      // time of the last update
 		emu_timer *event;
 	};
 
 	required_device<dsp563xx_device> m_cpu;
 	devcb_write_line::array<3> m_tio_cb;
+	devcb_write32::array<3> m_duty_cb;
 	timer m_t[3];
 	u32 m_tplr;
 	u8 m_vector;
@@ -61,8 +66,9 @@ private:
 	bool running(int i) const;
 	u32 mode(int i) const { return (m_t[i].tcsr >> 4) & 15; }
 	bool observed(int i) const;
-	u32 next_event(int i) const;
-	void count_event(int i);
+	static u32 next_event(timer const &t);
+	static bool count_event(timer &t);
+	void update_duty(int i);
 	void advance(int i, u64 ticks);
 	void sync(int i);
 	void schedule(int i);

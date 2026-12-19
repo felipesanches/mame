@@ -34,6 +34,7 @@ dsp563xx_timers_device::dsp563xx_timers_device(const machine_config &mconfig, co
 	device_t(mconfig, DSP563XX_TIMERS, tag, owner, clock),
 	m_cpu(*this, DEVICE_SELF_OWNER),
 	m_tio_cb(*this),
+	m_duty_cb(*this),
 	m_vector(0x54)
 {
 }
@@ -43,12 +44,14 @@ void dsp563xx_timers_device::device_start()
 	for(int i = 0; i != 3; i++) {
 		m_t[i].event = timer_alloc(FUNC(dsp563xx_timers_device::event), this);
 		m_t[i].tio = false;
+		m_t[i].duty = ~0U;
 		save_item(NAME(m_t[i].tcsr), i);
 		save_item(NAME(m_t[i].tlr), i);
 		save_item(NAME(m_t[i].tcpr), i);
 		save_item(NAME(m_t[i].count), i);
 		save_item(NAME(m_t[i].base), i);
 		save_item(NAME(m_t[i].tio), i);
+		save_item(NAME(m_t[i].duty), i);
 	}
 	save_item(NAME(m_tplr));
 }
@@ -62,6 +65,8 @@ void dsp563xx_timers_device::device_reset()
 		m_t[i].event->adjust(attotime::never);
 		update_irq(i);
 		set_tio(i, false);
+		m_t[i].duty = ~0U;
+		update_duty(i);
 	}
 }
 
@@ -104,9 +109,8 @@ bool dsp563xx_timers_device::observed(int i) const
 }
 
 // ticks to the next compare match or wrap past $ffffff
-u32 dsp563xx_timers_device::next_event(int i) const
+u32 dsp563xx_timers_device::next_event(timer const &t)
 {
-	timer const &t = m_t[i];
 	u32 const to_cmp = ((t.tcpr - t.count) & 0xffffff) ? ((t.tcpr - t.count) & 0xffffff) : 0x1000000;
 	u32 const to_ovf = 0x1000000 - t.count;
 	return std::min(to_cmp, to_ovf);
@@ -118,7 +122,7 @@ void dsp563xx_timers_device::advance(int i, u64 ticks)
 	bool period_start = false, start_tio = false;
 	u64 start_ticks = 0;
 	while(ticks) {
-		u32 const step = next_event(i);
+		u32 const step = next_event(t);
 		if(ticks < step) {
 			t.count = (t.count + ticks) & 0xffffff;
 			return;
@@ -126,7 +130,8 @@ void dsp563xx_timers_device::advance(int i, u64 ticks)
 		t.count = (t.count + step) & 0xffffff;
 		ticks -= step;
 		bool const wrap = !t.count;
-		count_event(i);
+		if(count_event(t))
+			m_tio_cb[i](t.tio ? 1 : 0);
 		// a reloading PWM with both flags set repeats itself from each wrap: skip whole periods
 		if(wrap && mode(i) == 7 && (t.tcsr & TCSR_TRM) && (t.tcsr & TCSR_TOF) && (t.tcsr & TCSR_TCF)) {
 			if(period_start) {
@@ -162,11 +167,11 @@ void dsp563xx_timers_device::sync(int i)
 void dsp563xx_timers_device::schedule(int i)
 {
 	timer &t = m_t[i];
-	if(!running(i) || !observed(i)) {
+	if(!running(i) || !observed(i))
 		t.event->adjust(attotime::never);
-		return;
-	}
-	t.event->adjust(t.base + tick_period(i) * next_event(i) - machine().time(), i);
+	else
+		t.event->adjust(t.base + tick_period(i) * next_event(t) - machine().time(), i);
+	update_duty(i);
 }
 
 TIMER_CALLBACK_MEMBER(dsp563xx_timers_device::event)
@@ -176,14 +181,15 @@ TIMER_CALLBACK_MEMBER(dsp563xx_timers_device::event)
 	schedule(param);
 }
 
-void dsp563xx_timers_device::count_event(int i)
+// the compare match or wrap at the current count; returns whether TIO changed
+bool dsp563xx_timers_device::count_event(timer &t)
 {
-	timer &t = m_t[i];
-	bool const pwm = mode(i) == 7;
+	bool const pwm = ((t.tcsr >> 4) & 15) == 7;
+	bool const tio = t.tio;
 	if(t.count == 0) {
 		t.tcsr |= TCSR_TOF;
 		if(pwm) {
-			set_tio(i, !t.tio);
+			t.tio = !t.tio;
 			// PWM reloads on overflow
 			if(t.tcsr & TCSR_TRM)
 				t.count = t.tlr;
@@ -192,10 +198,42 @@ void dsp563xx_timers_device::count_event(int i)
 	if(t.count == t.tcpr) {
 		t.tcsr |= TCSR_TCF;
 		if(pwm)
-			set_tio(i, !t.tio);
+			t.tio = !t.tio;
 		// the timer and watchdog modes reload on compare: the next clock loads TLR
 		if(!pwm && (t.tcsr & TCSR_TRM))
 			t.count = (t.tlr - 1) & 0xffffff;
+	}
+	return t.tio != tio;
+}
+
+// the share of the next two counter periods TIO spends high
+void dsp563xx_timers_device::update_duty(int i)
+{
+	if(m_duty_cb[i].isunset())
+		return;
+	timer t = m_t[i];
+	u32 duty = t.tio ? 0x10000 : 0;
+	if(running(i) && mode(i) == 7) {
+		u64 const period = ((t.tcsr & TCSR_TRM) && t.tlr) ? 0x1000000 - t.tlr : 0x1000000;
+		u64 left = 2 * period, high = 0;
+		while(left) {
+			u32 const step = next_event(t);
+			if(left < step) {
+				if(t.tio)
+					high += left;
+				break;
+			}
+			if(t.tio)
+				high += step;
+			t.count = (t.count + step) & 0xffffff;
+			left -= step;
+			count_event(t);
+		}
+		duty = high * 0x10000 / (2 * period);
+	}
+	if(duty != m_t[i].duty) {
+		m_t[i].duty = duty;
+		m_duty_cb[i](duty);
 	}
 }
 
