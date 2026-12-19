@@ -21,11 +21,25 @@ dsp563xx_device::dsp563xx_device(const machine_config &mconfig, device_type type
 {
 }
 
+void dsp563xx_device::add_fastram(int spacenum, offs_t start, offs_t end)
+{
+	if(start > end || end > 0xffffff)
+		throw emu_fatalerror("%s: add_fastram range %x-%x is outside the 24-bit space", tag(), start, end);
+	if(started())
+		throw emu_fatalerror("%s: add_fastram after start", tag());
+	switch(spacenum) {
+	case AS_P: m_p.add_fastram(start, end); break;
+	case AS_X: m_x.add_fastram(start, end); break;
+	case AS_Y: m_y.add_fastram(start, end); break;
+	default: throw emu_fatalerror("%s: add_fastram on unknown space %d", tag(), spacenum);
+	}
+}
+
 void dsp563xx_device::device_start()
 {
-	space(AS_P).cache(m_p);
-	space(AS_X).specific(m_x);
-	space(AS_Y).specific(m_y);
+	m_p.set(space(AS_P));
+	m_x.set(space(AS_X));
+	m_y.set(space(AS_Y));
 
 	m_irq_level = -1;
 	m_irq_vector = 0;
@@ -227,6 +241,80 @@ void dsp563xx_device::interrupt_flow()
 		// a change of flow without a JSR, not allowed in a fast interrupt
 		m_irq_fast = false;
 	}
+}
+
+void dsp563xx_fast_space::set(address_space &space)
+{
+	m_space = &space;
+	space.specific(m_access);
+	m_read = std::make_unique<u32 *[]>(PAGES);
+	m_write = std::make_unique<u32 *[]>(PAGES);
+	m_read_slow = std::make_unique<bool[]>(PAGES);
+	m_write_slow = std::make_unique<bool[]>(PAGES);
+	m_fast = std::make_unique<bool[]>(PAGES);
+	for(auto const &[start, end] : m_fastram) {
+		for(offs_t p = (start + PAGE_MASK) >> PAGE_BITS; p < (end + 1) >> PAGE_BITS; p++)
+			m_fast[p] = true;
+	}
+	m_subscription = space.add_change_notifier([this] (read_or_write mode) { flush(mode); });
+}
+
+void dsp563xx_fast_space::flush(read_or_write mode)
+{
+	if(u32(mode) & u32(read_or_write::READ)) {
+		std::fill_n(m_read.get(), PAGES, nullptr);
+		std::fill_n(m_read_slow.get(), PAGES, false);
+	}
+	if(u32(mode) & u32(read_or_write::WRITE)) {
+		std::fill_n(m_write.get(), PAGES, nullptr);
+		std::fill_n(m_write_slow.get(), PAGES, false);
+	}
+}
+
+// A declared page is direct only while every word in it is memory, contiguous: a tap
+// or a watchpoint makes it go through the address space
+u32 *dsp563xx_fast_space::map_page(offs_t page, bool write)
+{
+	if(!m_fast[page])
+		return nullptr;
+	offs_t const base = page << PAGE_BITS;
+	u32 *const p = static_cast<u32 *>(write ? m_space->get_write_ptr(base) : m_space->get_read_ptr(base));
+	if(!p)
+		return nullptr;
+	for(offs_t i = 1; i <= PAGE_MASK; i++) {
+		if(static_cast<u32 *>(write ? m_space->get_write_ptr(base + i) : m_space->get_read_ptr(base + i)) != p + i)
+			return nullptr;
+	}
+	return p;
+}
+
+u32 dsp563xx_fast_space::read_slow(offs_t address)
+{
+	offs_t const page = (address & 0xffffff) >> PAGE_BITS;
+	if(!m_read_slow[page]) {
+		u32 *const p = map_page(page, false);
+		if(p) {
+			m_read[page] = p;
+			return p[address & PAGE_MASK];
+		}
+		m_read_slow[page] = true;
+	}
+	return m_access.read_dword(address);
+}
+
+void dsp563xx_fast_space::write_slow(offs_t address, u32 data)
+{
+	offs_t const page = (address & 0xffffff) >> PAGE_BITS;
+	if(!m_write_slow[page]) {
+		u32 *const p = map_page(page, true);
+		if(p) {
+			m_write[page] = p;
+			p[address & PAGE_MASK] = data;
+			return;
+		}
+		m_write_slow[page] = true;
+	}
+	m_access.write_dword(address, data);
 }
 
 void dsp563xx_device::execute_run()

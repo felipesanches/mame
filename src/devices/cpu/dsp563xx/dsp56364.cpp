@@ -17,6 +17,9 @@ dsp56364_device::dsp56364_device(const machine_config &mconfig, const char *tag,
 					address_map_constructor(FUNC(dsp56364_device::x_map), this),
 					address_map_constructor(FUNC(dsp56364_device::y_map), this))
 {
+	add_fastram(AS_P, 0x000000, 0x0001ff);
+	add_fastram(AS_X, 0x000000, 0x0003ff);
+	add_fastram(AS_Y, 0x000000, 0x0005ff);
 }
 
 void dsp56364_device::device_start()

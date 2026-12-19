@@ -22,6 +22,9 @@ dsp56362_device::dsp56362_device(const machine_config &mconfig, const char *tag,
 	m_portd_in(*this, 0),
 	m_portd_out(*this)
 {
+	add_fastram(AS_P, 0x000000, 0x0015ff);
+	add_fastram(AS_X, 0x000000, 0x0015ff);
+	add_fastram(AS_Y, 0x000000, 0x0015ff);
 }
 
 void dsp56362_device::device_start()

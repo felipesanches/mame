@@ -12,6 +12,12 @@
 #include "intc.h"
 #include "shi.h"
 
+#include <algorithm>
+#include <array>
+#include <memory>
+#include <utility>
+#include <vector>
+
 enum {
 	DSP563XX_PC, DSP563XX_LA, DSP563XX_LC,
 	DSP563XX_SR, DSP563XX_EMR, DSP563XX_MR, DSP563XX_CCR, DSP563XX_OMR,
@@ -22,6 +28,46 @@ enum {
 	DSP563XX_N0, DSP563XX_N1, DSP563XX_N2, DSP563XX_N3, DSP563XX_N4, DSP563XX_N5, DSP563XX_N6, DSP563XX_N7,
 	DSP563XX_M0, DSP563XX_M1, DSP563XX_M2, DSP563XX_M3, DSP563XX_M4, DSP563XX_M5, DSP563XX_M6, DSP563XX_M7,
 	DSP563XX_SP, DSP563XX_SC,
+};
+
+// A 24-bit word address space whose declared memory pages are read and written
+// through pointers; any other page goes through the address space
+class dsp563xx_fast_space {
+public:
+	void add_fastram(offs_t start, offs_t end) ATTR_COLD { m_fastram.emplace_back(start, end); }
+	void set(address_space &space) ATTR_COLD;
+
+	ATTR_FORCE_INLINE u32 read_dword(offs_t address) {
+		u32 *const p = m_read[(address & 0xffffff) >> PAGE_BITS];
+		return p ? p[address & PAGE_MASK] : read_slow(address);
+	}
+
+	ATTR_FORCE_INLINE void write_dword(offs_t address, u32 data) {
+		u32 *const p = m_write[(address & 0xffffff) >> PAGE_BITS];
+		if(p)
+			p[address & PAGE_MASK] = data;
+		else
+			write_slow(address, data);
+	}
+
+private:
+	static constexpr u32 PAGE_BITS = 8;
+	static constexpr offs_t PAGE_MASK = util::make_bitmask<offs_t>(PAGE_BITS);
+	static constexpr offs_t PAGES = 1 << (24 - PAGE_BITS);
+
+	address_space *m_space;
+	memory_access<24, 2, -2, ENDIANNESS_LITTLE>::specific m_access;
+	std::unique_ptr<u32 *[]> m_read, m_write;
+	std::unique_ptr<bool[]> m_read_slow, m_write_slow;
+	std::vector<std::pair<offs_t, offs_t>> m_fastram;
+	// per page: wholly inside a range given to add_fastram
+	std::unique_ptr<bool[]> m_fast;
+	util::notifier_subscription m_subscription;
+
+	u32 read_slow(offs_t address);
+	void write_slow(offs_t address, u32 data);
+	u32 *map_page(offs_t page, bool write);
+	void flush(read_or_write mode);
 };
 
 class dsp563xx_device : public cpu_device {
@@ -40,6 +86,11 @@ public:
 	};
 
 	void set_hard_omr(u8 mode);
+
+	// Lets the core access [start, end] of a space through pointers: the chip's internal RAM, or external
+	// RAM of the system.  Only for plain RAM or ROM that no memory bank maps: a bank switch sends no change
+	// notification.
+	void add_fastram(int spacenum, offs_t start, offs_t end) ATTR_COLD;
 
 	void hi08_w(offs_t offset, u8 data) { m_hi08->write(offset, data); }
 	u8 hi08_r(offs_t offset)            { return m_hi08->read(offset); }
@@ -127,8 +178,7 @@ protected:
 
 	address_space_config m_p_config, m_x_config, m_y_config;
 
-	memory_access<24, 2, -2, ENDIANNESS_LITTLE>::cache m_p;
-	memory_access<24, 2, -2, ENDIANNESS_LITTLE>::specific m_x, m_y;
+	dsp563xx_fast_space m_p, m_x, m_y;
 
 	u64 m_temp;
 	u64 m_a, m_b;

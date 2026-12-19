@@ -20,6 +20,9 @@ dsp56303_device::dsp56303_device(const machine_config &mconfig, const char *tag,
 	m_essi(*this, "essi%u", 0U),
 	m_timers(*this, "timers")
 {
+	add_fastram(AS_P, 0x000000, 0x000fff);
+	add_fastram(AS_X, 0x000000, 0x0007ff);
+	add_fastram(AS_Y, 0x000000, 0x0007ff);
 }
 
 void dsp56303_device::device_start()
