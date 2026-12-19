@@ -26,8 +26,13 @@ dsp563xx_device::dsp563xx_device(const machine_config &mconfig, device_type type
 
 void dsp563xx_device::device_post_load()
 {
-	if(m_drcuml)
+	m_core->m_irq_none[0] = m_core->m_irq_none[1] = 0;
+	if(m_drcuml) {
+		m_core->m_drc_flush = 1;
 		set_la(m_core->m_la);
+		for(int i = 0; i != 8; i++)
+			drc_modulo(i);
+	}
 }
 
 void dsp563xx_device::device_start()
@@ -190,7 +195,8 @@ void dsp563xx_device::do_hi08_hrrq(int state)
 
 void dsp563xx_device::device_reset()
 {
-	std::fill(m_core->m_m.begin(), m_core->m_m.end(), 0xffffff);
+	for(int i = 0; i != 8; i++)
+		set_m(i, 0xffffff);
 	m_core->m_omr = 0x000300 | m_hard_omr;
 	m_core->m_emr = 0xc0;
 	m_core->m_mr = 0x03;

@@ -28,8 +28,6 @@ void dsp563xx_device::drc_init()
 	m_core->m_lz_r = m_core->m_lz_c = m_core->m_lz_l = 0;
 	m_core->m_lz_kind = 0;
 	m_core->m_drc_ea = m_core->m_drc_val = m_core->m_drc_arg0 = m_core->m_drc_arg1 = m_core->m_drc_spill = 0;
-	for(int i = 0; i != 8; i++)
-		drc_modulo(i);
 	m_drc_regions = { 0, 0 };
 	for(fast_space *fs : { &m_x, &m_y }) {
 		u32 *read[2], *write[2];
@@ -806,9 +804,6 @@ void dsp563xx_device::drc_run()
 {
 	bool interpret = false;
 	m_drc_running = true;
-	// M may have changed outside set_m(): reset, state load, debugger
-	for(int i = 0; i != 8; i++)
-		drc_modulo(i);
 	while(m_core->m_icount > 0) {
 		m_core->m_drc_icount_floor = 0;
 		if(m_core->m_drc_flush) {
