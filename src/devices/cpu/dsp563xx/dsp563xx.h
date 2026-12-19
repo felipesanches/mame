@@ -262,7 +262,7 @@ protected:
 		// arguments and results of the recompiled code's slow paths
 		u32 m_drc_ea, m_drc_val, m_drc_arg0, m_drc_arg1;
 		// modulo addressing for the recompiled code: the mask, and M and M+1 shifted into bits 31-8
-		std::array<u32, 8> m_drc_mod_mask, m_drc_mod_m8, m_drc_mod_size8;
+		std::array<u32, 8> m_drc_mod_mask, m_drc_mod_m8, m_drc_mod_size8, m_drc_mod_on;
 		u32 m_drc_spill, m_drc_mask;
 	};
 	core_state *m_core;
@@ -322,6 +322,7 @@ protected:
 		m_core->m_drc_mod_mask[index] = calc_modulo_mask(m_core->m_m[index]);
 		m_core->m_drc_mod_m8[index] = m_core->m_m[index] << 8;
 		m_core->m_drc_mod_size8[index] = (m_core->m_m[index] + 1) << 8;
+		m_core->m_drc_mod_on[index] = (m_core->m_m[index] & 0xffff) != 0xffff;
 	}
 	void drc_map_changed();
 	void drc_tap();

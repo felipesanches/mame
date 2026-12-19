@@ -474,9 +474,7 @@ void dsp563xx_device::drc_compile(offs_t pc)
 			// r += delta, modulo M; natively when M is linear: kind 1 +1, 2 -1, 3 +n, 4 -n
 			auto addr = [&] (int r, int kind) {
 				code_label const slow = label++, resume = label++;
-				UML_MOV(block, I0, mem(&m_core->m_m[r]));
-				UML_AND(block, I0, I0, 0xffff);
-				UML_CMP(block, I0, 0xffff);
+				UML_CMP(block, mem(&m_core->m_drc_mod_on[r]), 0);
 				UML_JMPc(block, COND_NE, slow);
 				UML_MOV(block, I0, mem(&m_core->m_r[r]));
 				if(kind == 1)
@@ -740,9 +738,7 @@ void dsp563xx_device::drc_compile(offs_t pc)
 						int const r = iv[b];
 						s32 const o = iv[c];
 						code_label const slow = label++, resume = label++;
-						UML_MOV(block, I0, mem(&m_core->m_m[r]));
-						UML_AND(block, I0, I0, 0xffff);
-						UML_CMP(block, I0, 0xffff);
+						UML_CMP(block, mem(&m_core->m_drc_mod_on[r]), 0);
 						UML_JMPc(block, COND_NE, slow);
 						UML_ADD(block, ireg(a), mem(&m_core->m_r[r]), u32(o));
 						UML_AND(block, ireg(a), ireg(a), 0xffffff);
