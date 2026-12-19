@@ -37,8 +37,12 @@ void dsp563xx_device::drc_init()
 		}
 		fs->native(&m_drc_regions, read, write);
 	}
-	m_drc_p_subscription = space(AS_P).add_change_notifier([this] (read_or_write mode) { m_core->m_drc_flush = 1; drc_attention(); });
-	m_drc_p_tap = space(AS_P).install_write_tap(0, 0xffffff, "dsp563xx_drc", [this] (offs_t offset, u32 &data, u32 mem_mask) { drc_code_written(offset, mem_mask == 0xffffffff ? data : ~m_p.read_dword(offset)); });
+	m_drc_p_subscription = space(AS_P).add_change_notifier([this] (read_or_write mode) { if(!m_drc_tapping) { m_drc_retap = true; drc_map_changed(); } });
+	// compiled code holds the X and Y memory it found
+	m_drc_x_subscription = space(AS_X).add_change_notifier([this] (read_or_write mode) { drc_map_changed(); });
+	m_drc_y_subscription = space(AS_Y).add_change_notifier([this] (read_or_write mode) { drc_map_changed(); });
+	m_drc_tapping = false;
+	m_drc_retap = true;
 	m_entry = m_nocode = m_out_of_cycles = m_interp = m_flush_exit = m_fast_entry = m_fast_nocode = nullptr;
 	m_drc_ctx_used = 0;
 	m_core->m_drc_flush = 1;
@@ -56,6 +60,22 @@ void dsp563xx_device::drc_code_written(offs_t address, u32 data)
 		m_core->m_drc_flush = 1;
 		drc_attention();
 	}
+}
+
+// memory installed in P after the tap replaces it there
+void dsp563xx_device::drc_tap()
+{
+	m_drc_tapping = true;
+	m_drc_p_tap.remove();
+	m_drc_p_tap = space(AS_P).install_write_tap(0, 0xffffff, "dsp563xx_drc", [this] (offs_t offset, u32 &data, u32 mem_mask) { drc_code_written(offset, mem_mask == 0xffffffff ? data : ~m_p.read_dword(offset)); });
+	m_drc_tapping = false;
+	m_drc_retap = false;
+}
+
+void dsp563xx_device::drc_map_changed()
+{
+	m_core->m_drc_flush = 1;
+	drc_attention();
 }
 
 // CCR from the last natively computed result: E, U, N, Z and V (and L), and C after an addition
@@ -194,6 +214,8 @@ void dsp563xx_device::drc_flush()
 {
 	using namespace uml;
 
+	if(m_drc_retap)
+		drc_tap();
 	m_drcuml->reset();
 	m_drc_ctx_used = 0;
 	m_drc_compiled.assign(1 << 24, false);
@@ -537,16 +559,41 @@ void dsp563xx_device::drc_compile(offs_t pc)
 				}
 				bool const other = m_drc_regions[region ^ 1];
 				code_label const slow = label++, resume = label++;
-				UML_SHR(block, I0, a, 8);
-				UML_LOAD(block, I0, fs.native_read(region), I0, SIZE_DWORD, SCALE_x4);
-				UML_CMP(block, I0, fast_space::NATIVE_NONE);
-				UML_JMPc(block, COND_E, slow);
-				UML_ADD(block, I0, I0, a);
-				UML_LOAD(block, I0, reinterpret_cast<void *>(m_drc_regions[region]), I0, SIZE_DWORD, SCALE_x4);
+				offs_t lo = 0, hi = 0;
+				u32 *base = nullptr;
+				bool const ranged = guessed >= 0 && fs.range(guess, false, lo, hi, base);
+				if(ranged) {
+					// the memory around the guess, in one piece
+					uml::parameter idx = a;
+					if(lo) {
+						UML_SUB(block, I0, a, lo);
+						idx = I0;
+					}
+					UML_CMP(block, idx, hi - lo);
+					UML_JMPc(block, COND_AE, slow);
+					UML_LOAD(block, I0, base, idx, SIZE_DWORD, SCALE_x4);
+				} else {
+					UML_SHR(block, I0, a, 8);
+					UML_LOAD(block, I0, fs.native_read(region), I0, SIZE_DWORD, SCALE_x4);
+					UML_CMP(block, I0, fast_space::NATIVE_NONE);
+					UML_JMPc(block, COND_E, slow);
+					UML_ADD(block, I0, I0, a);
+					UML_LOAD(block, I0, reinterpret_cast<void *>(m_drc_regions[region]), I0, SIZE_DWORD, SCALE_x4);
+				}
 				UML_LABEL(block, resume);
-				cold.push_back([&block, &label, &fs, this, slow, resume, y, a, region, other] () {
-					code_label const call = label++;
+				cold.push_back([&block, &label, &fs, this, slow, resume, y, a, region, other, ranged] () {
+					code_label const call = label++, next = label++;
 					UML_LABEL(block, slow);
+					if(ranged) {
+						UML_SHR(block, I0, a, 8);
+						UML_LOAD(block, I0, fs.native_read(region), I0, SIZE_DWORD, SCALE_x4);
+						UML_CMP(block, I0, fast_space::NATIVE_NONE);
+						UML_JMPc(block, COND_E, next);
+						UML_ADD(block, I0, I0, a);
+						UML_LOAD(block, I0, reinterpret_cast<void *>(m_drc_regions[region]), I0, SIZE_DWORD, SCALE_x4);
+						UML_JMP(block, resume);
+					}
+					UML_LABEL(block, next);
 					if(other) {
 						UML_SHR(block, I0, a, 8);
 						UML_LOAD(block, I0, fs.native_read(region ^ 1), I0, SIZE_DWORD, SCALE_x4);
@@ -576,16 +623,41 @@ void dsp563xx_device::drc_compile(offs_t pc)
 				}
 				bool const other = m_drc_regions[region ^ 1];
 				code_label const slow = label++, resume = label++;
-				UML_SHR(block, I0, a, 8);
-				UML_LOAD(block, I0, fs.native_write(region), I0, SIZE_DWORD, SCALE_x4);
-				UML_CMP(block, I0, fast_space::NATIVE_NONE);
-				UML_JMPc(block, COND_E, slow);
-				UML_ADD(block, I0, I0, a);
-				UML_STORE(block, reinterpret_cast<void *>(m_drc_regions[region]), I0, v, SIZE_DWORD, SCALE_x4);
+				offs_t lo = 0, hi = 0;
+				u32 *base = nullptr;
+				bool const ranged = guessed >= 0 && fs.range(guess, true, lo, hi, base);
+				if(ranged) {
+					// the memory around the guess, in one piece
+					uml::parameter idx = a;
+					if(lo) {
+						UML_SUB(block, I0, a, lo);
+						idx = I0;
+					}
+					UML_CMP(block, idx, hi - lo);
+					UML_JMPc(block, COND_AE, slow);
+					UML_STORE(block, base, idx, v, SIZE_DWORD, SCALE_x4);
+				} else {
+					UML_SHR(block, I0, a, 8);
+					UML_LOAD(block, I0, fs.native_write(region), I0, SIZE_DWORD, SCALE_x4);
+					UML_CMP(block, I0, fast_space::NATIVE_NONE);
+					UML_JMPc(block, COND_E, slow);
+					UML_ADD(block, I0, I0, a);
+					UML_STORE(block, reinterpret_cast<void *>(m_drc_regions[region]), I0, v, SIZE_DWORD, SCALE_x4);
+				}
 				UML_LABEL(block, resume);
-				cold.push_back([&block, &label, &fs, this, slow, resume, y, a, v, region, other] () {
-					code_label const call = label++;
+				cold.push_back([&block, &label, &fs, this, slow, resume, y, a, v, region, other, ranged] () {
+					code_label const call = label++, next = label++;
 					UML_LABEL(block, slow);
+					if(ranged) {
+						UML_SHR(block, I0, a, 8);
+						UML_LOAD(block, I0, fs.native_write(region), I0, SIZE_DWORD, SCALE_x4);
+						UML_CMP(block, I0, fast_space::NATIVE_NONE);
+						UML_JMPc(block, COND_E, next);
+						UML_ADD(block, I0, I0, a);
+						UML_STORE(block, reinterpret_cast<void *>(m_drc_regions[region]), I0, v, SIZE_DWORD, SCALE_x4);
+						UML_JMP(block, resume);
+					}
+					UML_LABEL(block, next);
 					if(other) {
 						UML_SHR(block, I0, a, 8);
 						UML_LOAD(block, I0, fs.native_write(region ^ 1), I0, SIZE_DWORD, SCALE_x4);

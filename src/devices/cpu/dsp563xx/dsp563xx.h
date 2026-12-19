@@ -183,6 +183,8 @@ protected:
 		void native(std::array<uintptr_t, 2> *regions, u32 *const read[2], u32 *const write[2]) ATTR_COLD;
 		int native_region(offs_t address);
 		int native_write_region(offs_t address);
+		// the addresses [lo, hi) around address that are plain memory in one piece, from base
+		bool range(offs_t address, bool write, offs_t &lo, offs_t &hi, u32 *&base);
 		u32 *native_read(int region) const { return m_nread[region]; }
 		u32 *native_write(int region) const { return m_nwrite[region]; }
 
@@ -311,16 +313,19 @@ protected:
 	insn_ctx *m_drc_ctx;
 	std::vector<bool> m_drc_compiled, m_drc_modified, m_drc_watched, m_drc_loop_ends;
 	u32 m_drc_ctx_used;
-	bool m_drc_running;
+	bool m_drc_running, m_drc_retap, m_drc_tapping;
 	std::array<uintptr_t, 2> m_drc_regions;
+	util::notifier_subscription m_drc_p_subscription, m_drc_x_subscription, m_drc_y_subscription;
+	memory_passthrough_handler m_drc_p_tap;
+
 	void drc_modulo(int index) {
 		m_core->m_drc_mod_mask[index] = calc_modulo_mask(m_core->m_m[index]);
 		m_core->m_drc_mod_m8[index] = m_core->m_m[index] << 8;
 		m_core->m_drc_mod_size8[index] = (m_core->m_m[index] + 1) << 8;
 	}
-	util::notifier_subscription m_drc_p_subscription;
-	memory_passthrough_handler m_drc_p_tap;
-	void drc_init();
+	void drc_map_changed();
+	void drc_tap();
+	void drc_init() ATTR_COLD;
 	void drc_flush();
 	void drc_compile(offs_t pc);
 	void drc_compile_fast(offs_t pc);

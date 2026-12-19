@@ -378,6 +378,31 @@ int dsp563xx_device::fast_space::native_write_region(offs_t address)
 	return m_write[page] ? region_of(m_write[page]) : -1;
 }
 
+bool dsp563xx_device::fast_space::range(offs_t address, bool write, offs_t &lo, offs_t &hi, u32 *&base)
+{
+	auto ptr = [&] (offs_t page) -> u32 * {
+		offs_t const a = page << PAGE_BITS;
+		if(write) {
+			native_write_region(a);
+			return m_write[page];
+		}
+		return direct(a) ? m_read[page] : nullptr;
+	};
+	offs_t const page = (address & 0xffffff) >> PAGE_BITS;
+	u32 *const p = ptr(page);
+	if(!p)
+		return false;
+	offs_t first = page, last = page;
+	while(first && page - first < 64 && ptr(first - 1) == p - ((page - first + 1) << PAGE_BITS))
+		first--;
+	while(last != PAGES - 1 && last - page < 64 && ptr(last + 1) == p + ((last + 1 - page) << PAGE_BITS))
+		last++;
+	lo = first << PAGE_BITS;
+	hi = (last + 1) << PAGE_BITS;
+	base = p - ((page - first) << PAGE_BITS);
+	return true;
+}
+
 void dsp563xx_device::fast_space::watch(offs_t address, std::function<void (offs_t, u32)> callback)
 {
 	offs_t const page = (address & 0xffffff) >> PAGE_BITS;
