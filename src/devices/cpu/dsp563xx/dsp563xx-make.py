@@ -1269,14 +1269,22 @@ class ISA:
         return [(~(a ^ o) & 0xffffff & ~free, a & ~free) for a, o in zip(ands, ors)]
 
     def gen_interp_functions(self, f, insts, post, name, params, caller, fixed=None):
-        import io
+        import io, re
         table = []
+        props = []
         for i in range(len(insts)):
             body = ''
             if insts[i] != None:
                 b = io.StringIO()
                 insts[i].generate_code(b, post)
                 body = b.getvalue()
+            # what the recompiler must handle around the call
+            p = 0
+            for bit, pat in enumerate([r'\bm_pc\b', r'\bm_npc\b', r'\bm_skip\b', r'\bm_rep\b', r'\bm_wait\b', r'\bm_p\.write',
+                                       r'\bm_e?mr\s*[|&^]?=(?!=)|\bset_(sr|mr|emr)\(']):
+                if re.search(pat, body):
+                    p |= 1 << bit
+            props.append(p)
             if body.strip() == '':
                 table.append('nullptr')
                 continue
@@ -1291,6 +1299,11 @@ class ISA:
         print('const dsp563xx_device::op_fn dsp563xx_device::t_%s[%d] = {' % (name, len(table)), file=f)
         for t in table:
             print('\t%s,' % t, file=f)
+        print('};', file=f)
+        print('', file=f)
+        print('const u8 dsp563xx_device::t_%s_props[%d] = {' % (name, len(props)), file=f)
+        for i in range(0, len(props), 32):
+            print('\t%s' % ''.join('%d,' % p for p in props[i:i+32]), file=f)
         print('};', file=f)
         print('', file=f)
 

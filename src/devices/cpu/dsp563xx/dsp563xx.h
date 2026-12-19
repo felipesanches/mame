@@ -11,6 +11,14 @@
 #include "hi08.h"
 #include "shi.h"
 
+#include "cpu/drcuml.h"
+
+#include <algorithm>
+#include <array>
+#include <functional>
+#include <memory>
+#include <vector>
+
 enum {
 	DSP563XX_PC, DSP563XX_LA, DSP563XX_LC,
 	DSP563XX_SR, DSP563XX_EMR, DSP563XX_MR, DSP563XX_CCR, DSP563XX_OMR,
@@ -83,6 +91,7 @@ protected:
 					address_map_constructor map_p, address_map_constructor map_x, address_map_constructor map_y);
 
 	virtual void device_start() override ATTR_COLD;
+	virtual void device_post_load() override ATTR_COLD;
 	virtual void device_reset() override ATTR_COLD;
 
 	virtual u32 execute_min_cycles() const noexcept override { return 1; }
@@ -104,24 +113,39 @@ protected:
 	void irq_check();
 
 	u32 iprc_r() { return m_core->m_iprc; }
-	void iprc_w(u32 data) { m_core->m_iprc = data & 0xffffff; }
+	void iprc_w(u32 data) { m_core->m_iprc = data & 0xffffff; drc_attention(); }
 	u32 iprp_r() { return m_core->m_iprp; }
-	void iprp_w(u32 data) { m_core->m_iprp = data & 0xffffff; }
+	void iprp_w(u32 data) { m_core->m_iprp = data & 0xffffff; drc_attention(); }
 
 	// DMA status (family manual 10.5.3.7): no DMA channel is modelled, so all six read as done and
 	// idle, as after reset
 	u32 dstr_r() { return 0x00003f; }
 
-	using op_fn = void (*)(dsp563xx_device &cpu, u32 opcode, u32 exv);
+	// what a handler works on: the recompiler keeps one per compiled instruction
+	struct insn_ctx {
+		dsp563xx_device *cpu;
+		u32 opcode, exv;
+	};
+	using op_fn = void (*)(void *ctx);
 	static const op_fn t_op_ipar[], t_op_pre_move[], t_op_post_move[], t_op_npar[];
+	enum : u8 {
+		PROP_PC = 0x01,
+		PROP_NPC = 0x02,
+		PROP_SKIP = 0x04,
+		PROP_REP = 0x08,
+		PROP_WAIT = 0x10,
+		PROP_PWRITE = 0x20,
+		PROP_MR = 0x40
+	};
+	static const u8 t_op_ipar_props[], t_op_pre_move_props[], t_op_post_move_props[], t_op_npar_props[];
 	template<u16 K> void op_ipar();
 	template<u16 K> void op_pre_move(u32 opcode, u32 exv);
 	template<u16 K> void op_post_move(u32 opcode, u32 exv);
 	template<u16 K> void op_npar(u32 opcode, u32 exv);
-	template<u16 K> static void call_ipar(dsp563xx_device &cpu, u32 opcode, u32 exv) { cpu.op_ipar<K>(); }
-	template<u16 K> static void call_pre_move(dsp563xx_device &cpu, u32 opcode, u32 exv) { cpu.op_pre_move<K>(opcode, exv); }
-	template<u16 K> static void call_post_move(dsp563xx_device &cpu, u32 opcode, u32 exv) { cpu.op_post_move<K>(opcode, exv); }
-	template<u16 K> static void call_npar(dsp563xx_device &cpu, u32 opcode, u32 exv) { cpu.op_npar<K>(opcode, exv); }
+	template<u16 K> static void call_ipar(void *ctx) { static_cast<insn_ctx *>(ctx)->cpu->op_ipar<K>(); }
+	template<u16 K> static void call_pre_move(void *ctx) { auto &c = *static_cast<insn_ctx *>(ctx); c.cpu->op_pre_move<K>(c.opcode, c.exv); }
+	template<u16 K> static void call_post_move(void *ctx) { auto &c = *static_cast<insn_ctx *>(ctx); c.cpu->op_post_move<K>(c.opcode, c.exv); }
+	template<u16 K> static void call_npar(void *ctx) { auto &c = *static_cast<insn_ctx *>(ctx); c.cpu->op_npar<K>(c.opcode, c.exv); }
 
 	void unhandled(const char *inst);
 
@@ -142,6 +166,12 @@ protected:
 	class fast_space {
 	public:
 		void set(address_space &space) ATTR_COLD;
+
+		// the word in plain memory at address, or nullptr
+		u32 *direct(offs_t address);
+
+		// writes to a watched page call back first
+		void watch(offs_t address, std::function<void (offs_t)> callback);
 
 		ATTR_FORCE_INLINE u32 read_dword(offs_t address) {
 			u32 *const p = m_read[(address & 0xffffff) >> PAGE_BITS];
@@ -164,7 +194,8 @@ protected:
 		address_space *m_space;
 		memory_access<24, 2, -2, ENDIANNESS_LITTLE>::specific m_access;
 		std::unique_ptr<u32 *[]> m_read, m_write;
-		std::unique_ptr<bool[]> m_read_slow, m_write_slow;
+		std::unique_ptr<bool[]> m_read_slow, m_write_slow, m_watched;
+		std::function<void (offs_t)> m_watch_callback;
 		util::notifier_subscription m_subscription;
 
 		u32 read_slow(offs_t address);
@@ -202,6 +233,8 @@ protected:
 		bool m_rep;
 		bool m_wait;
 		int m_icount;
+		u32 m_drc_flush;
+		int m_drc_icount_floor;
 	};
 	core_state *m_core;
 	core_state m_local_core;
@@ -212,6 +245,7 @@ protected:
 	struct decoded {
 		u32 opcode;
 		bool ex;
+		u8 props;
 		op_fn first, ipar, post;
 	};
 	static constexpr u32 DECODE_CACHE_SIZE = 0x2000;
@@ -224,7 +258,43 @@ protected:
 		return d;
 	}
 	void decode_slow(decoded &d, u32 opcode);
+	void loop_end();
+	template<bool Debug> bool step();
 	template<bool Debug> void run();
+
+	// recompiler
+	enum {
+		EXECUTE_OUT_OF_CYCLES = 0,
+		EXECUTE_MISSING_CODE = 1,
+		EXECUTE_INTERPRET = 4,
+		EXECUTE_CONTINUE = 5
+	};
+	static constexpr u32 DRC_CACHE_SIZE = 32 * 1024 * 1024;
+	static constexpr u32 DRC_MAX_SEQUENCE = 64;
+	static constexpr u32 DRC_CONTEXTS = 0x10000;
+	std::unique_ptr<drcuml_state> m_drcuml;
+	uml::code_handle *m_entry, *m_nocode, *m_out_of_cycles, *m_interp, *m_flush_exit;
+	insn_ctx *m_drc_ctx;
+	std::vector<bool> m_drc_compiled, m_drc_modified, m_drc_watched, m_drc_loop_ends;
+	u32 m_drc_ctx_used;
+	bool m_drc_running;
+	util::notifier_subscription m_drc_p_subscription;
+	memory_passthrough_handler m_drc_p_tap;
+	void drc_init();
+	void drc_flush();
+	void drc_compile(offs_t pc);
+	void drc_run();
+	bool drc_step();
+	void drc_code_written(offs_t address);
+	void drc_new_loop_end(offs_t address);
+	// the run stops after this instruction, at the next check of the cycle count
+	void drc_attention() {
+		if(m_drc_running)
+			m_core->m_drc_icount_floor = m_core->m_icount;
+	}
+	void drc_mark_compiled(offs_t address);
+	static void drc_interpret(void *param);
+	static void drc_loop_end(void *param);
 
 	inline void set_a(u64 v) { m_core->m_a = v & 0xffffffffffffff; }
 	inline void set_ah(u32 v) { set_a(u64(util::sext(v, 24)) << 24); }
@@ -259,7 +329,11 @@ protected:
 	inline void set_n(int index, u32 v) { m_core->m_n[index] = v & 0xffffff; }
 	inline void set_m(int index, u32 v) { m_core->m_m[index] = v & 0xffffff; }
 	inline void set_ep(u32 v) { m_core->m_ep = v; }
-	inline void set_la(u32 v) { m_core->m_la = v; }
+	inline void set_la(u32 v) {
+		m_core->m_la = v;
+		if(m_drcuml && !m_drc_loop_ends[v & 0xffffff])
+			drc_new_loop_end(v);
+	}
 	inline void set_lc(u32 v) { m_core->m_lc = v & 0xffffff; }
 	inline void set_omr(u32 v) { m_core->m_omr = v; }
 	inline void set_sc(u32 v) { m_core->m_sc = v; }

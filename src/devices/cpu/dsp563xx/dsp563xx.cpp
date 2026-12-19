@@ -7,7 +7,6 @@
 #include "dsp563xx.h"
 #include "dsp563xxd.h"
 
-#include <algorithm>
 #include <bit>
 
 dsp563xx_device::dsp563xx_device(const machine_config &mconfig, device_type type, const char *tag, device_t *owner, u32 clock,
@@ -25,12 +24,23 @@ dsp563xx_device::dsp563xx_device(const machine_config &mconfig, device_type type
 {
 }
 
+void dsp563xx_device::device_post_load()
+{
+	if(m_drcuml)
+		set_la(m_core->m_la);
+}
+
 void dsp563xx_device::device_start()
 {
 	m_core = &m_local_core;
 	m_p.set(space(AS_P));
 	m_x.set(space(AS_X));
 	m_y.set(space(AS_Y));
+
+	m_drc_running = false;
+	m_core->m_drc_icount_floor = 0;
+	if(allow_drc())
+		drc_init();
 
 	m_decode_cache = std::make_unique<decoded[]>(DECODE_CACHE_SIZE);
 	for(u32 i = 0; i != DECODE_CACHE_SIZE; i++)
@@ -202,6 +212,7 @@ void dsp563xx_device::device_reset()
 	m_core->m_pc = get_reset_vector();
 	m_core->m_rep = false;
 	m_core->m_wait = false;
+	m_core->m_drc_flush = 1;
 }
 
 void dsp563xx_device::unhandled(const char *inst)
@@ -212,9 +223,10 @@ void dsp563xx_device::unhandled(const char *inst)
 void dsp563xx_device::irq_set(u8 vector, bool state)
 {
 	u32 const i = vector >> 1;
-	if(state)
+	if(state) {
 		m_core->m_irq_pending[i >> 6] |= u64(1) << (i & 63);
-	else
+		drc_attention();
+	} else
 		m_core->m_irq_pending[i >> 6] &= ~(u64(1) << (i & 63));
 }
 
@@ -274,6 +286,7 @@ void dsp563xx_device::fast_space::set(address_space &space)
 	m_write = std::make_unique<u32 *[]>(PAGES);
 	m_read_slow = std::make_unique<bool[]>(PAGES);
 	m_write_slow = std::make_unique<bool[]>(PAGES);
+	m_watched = std::make_unique<bool[]>(PAGES);
 	m_subscription = space.add_change_notifier([this] (read_or_write mode) { flush(mode); });
 }
 
@@ -285,8 +298,17 @@ void dsp563xx_device::fast_space::flush(read_or_write mode)
 	}
 	if(u32(mode) & u32(read_or_write::WRITE)) {
 		std::fill_n(m_write.get(), PAGES, nullptr);
-		std::fill_n(m_write_slow.get(), PAGES, false);
+		std::copy_n(m_watched.get(), PAGES, m_write_slow.get());
 	}
+}
+
+void dsp563xx_device::fast_space::watch(offs_t address, std::function<void (offs_t)> callback)
+{
+	offs_t const page = (address & 0xffffff) >> PAGE_BITS;
+	m_watch_callback = std::move(callback);
+	m_watched[page] = true;
+	m_write[page] = nullptr;
+	m_write_slow[page] = true;
 }
 
 // A page is direct only if every word in it is plain memory, contiguous
@@ -300,6 +322,16 @@ u32 *dsp563xx_device::fast_space::map_page(offs_t page, bool write) const
 		if(static_cast<u32 *>(write ? m_space->get_write_ptr(base + i) : m_space->get_read_ptr(base + i)) != p + i)
 			return nullptr;
 	return p;
+}
+
+u32 *dsp563xx_device::fast_space::direct(offs_t address)
+{
+	offs_t const page = (address & 0xffffff) >> PAGE_BITS;
+	if(!m_read[page] && !m_read_slow[page]) {
+		m_read[page] = map_page(page, false);
+		m_read_slow[page] = !m_read[page];
+	}
+	return m_read[page] ? m_read[page] + (address & PAGE_MASK) : nullptr;
 }
 
 u32 dsp563xx_device::fast_space::read_slow(offs_t address)
@@ -319,6 +351,8 @@ u32 dsp563xx_device::fast_space::read_slow(offs_t address)
 void dsp563xx_device::fast_space::write_slow(offs_t address, u32 data)
 {
 	offs_t const page = (address & 0xffffff) >> PAGE_BITS;
+	if(m_watched[page])
+		m_watch_callback(address);
 	if(!m_write_slow[page]) {
 		u32 *const p = map_page(page, true);
 		if(p) {
@@ -345,96 +379,122 @@ void dsp563xx_device::decode_slow(decoded &d, u32 opcode)
 	d.first = kmove ? t_op_pre_move[kmove] : t_op_npar[knpar];
 	d.ipar = t_op_ipar[kipar];
 	d.post = t_op_post_move[kmove];
+	d.props = (kmove ? t_op_pre_move_props[kmove] | t_op_post_move_props[kmove] : t_op_npar_props[knpar]) | t_op_ipar_props[kipar];
 }
 
 void dsp563xx_device::execute_run()
 {
 	if(machine().debug_flags & DEBUG_FLAG_ENABLED)
 		run<true>();
+	else if(m_drcuml)
+		drc_run();
 	else
 		run<false>();
 }
 
-template<bool Debug> void dsp563xx_device::run()
+inline ATTR_FORCE_INLINE void dsp563xx_device::loop_end()
 {
-	while(m_core->m_icount > 0) {
-		if((m_core->m_irq_pending[0] || m_core->m_irq_pending[1]) && !m_core->m_rep && !m_core->m_irq_fast)
-			irq_check();
-		if(m_core->m_wait) {
-			m_core->m_icount = 0;
-			break;
-		}
-		if(Debug)
-			debugger_instruction_hook(m_core->m_pc);
-		u32 opcode = m_p.read_dword(m_core->m_pc);
-		bool loop = (m_core->m_mr & MR_LF) && m_core->m_pc == m_core->m_la;
-		const decoded &dec = decode(opcode);
-		op_fn const first = dec.first;
-		op_fn const ipar = dec.ipar;
-		op_fn const post = dec.post;
-		bool const ex = dec.ex;
-		u32 exv;
-		if(ex) {
-			exv = m_p.read_dword(m_core->m_pc+1);
-			loop = loop || ((m_core->m_mr & MR_LF) && m_core->m_pc+1 == m_core->m_la);
-		} else
-			exv = 0;
-		if(m_core->m_rep) {
-			if(m_core->m_lc != 1)
-				m_core->m_lc = m_core->m_lc ? m_core->m_lc-1 : 0xffff;
-			else {
-				m_core->m_lc = m_core->m_temp_lc;
-				m_core->m_rep = false;
-			}
-		}
-		// The last pass of a repeated instruction carries on as normal, so
-		// a repeated instruction at LA still ends its DO loop iteration
-		if(!m_core->m_rep) {
-			m_core->m_npc = (m_core->m_pc + (ex ? 2 : 1)) & 0xffffff;
-			if(loop) {
-				if(m_core->m_lc != 1 || (m_core->m_emr & EMR_FV)) {
-					m_core->m_lc = m_core->m_lc ? m_core->m_lc-1 : 0xffff;
-					m_core->m_npc = get_ssh();
-				} else {
-					// LF and FV are the only SR bits restored at the end of a loop
-					m_core->m_mr = (m_core->m_mr & ~MR_LF) | ((get_ssl() >> 8) & MR_LF);
-					m_core->m_emr = (m_core->m_emr & ~EMR_FV) | ((get_ssl() >> 16) & EMR_FV);
-					dec_sp();
-					set_la(get_ssh());
-					set_lc(get_ssl());
-					dec_sp();
-				}
-			}
-		}
-		m_core->m_skip = false;
-		if(first)
-			first(*this, opcode, exv);
-		if(ipar && !m_core->m_skip)
-			ipar(*this, opcode, exv);
-		if(post)
-			post(*this, opcode, exv);
-		m_core->m_icount --;
-		m_core->m_pc = m_core->m_npc;
-
-		if(m_core->m_irq_fast && !m_core->m_rep) {
-			if(m_core->m_sp != m_core->m_irq_sp) {
-				// A JSR among the two vector words forms a long interrupt:
-				// it stacks the interrupted PC, clears LF, S1:S0 and SA, and
-				// raises the mask above the interrupt's IPL
-				set_ssh(m_core->m_irq_return);
-				m_core->m_mr = (m_core->m_mr & ~(MR_LF | MR_S1 | MR_S0 | 3)) | std::min(m_core->m_irq_ipl + 1, 3);
-				m_core->m_emr &= ~EMR_SA;
-				m_core->m_irq_fast = false;
-			} else if(m_core->m_pc == m_core->m_irq_vector + 2) {
-				m_core->m_pc = m_core->m_irq_return;
-				m_core->m_irq_fast = false;
-			} else if(m_core->m_pc != m_core->m_irq_vector + 1) {
-				// change of flow without a JSR: not allowed in a fast interrupt
-				m_core->m_irq_fast = false;
-			}
-		}
+	if(m_core->m_lc != 1 || (m_core->m_emr & EMR_FV)) {
+		m_core->m_lc = m_core->m_lc ? m_core->m_lc-1 : 0xffff;
+		m_core->m_npc = get_ssh();
+	} else {
+		// LF and FV are the only SR bits restored at the end of a loop
+		m_core->m_mr = (m_core->m_mr & ~MR_LF) | ((get_ssl() >> 8) & MR_LF);
+		m_core->m_emr = (m_core->m_emr & ~EMR_FV) | ((get_ssl() >> 16) & EMR_FV);
+		dec_sp();
+		set_la(get_ssh());
+		set_lc(get_ssl());
+		dec_sp();
 	}
 }
+
+void dsp563xx_device::drc_loop_end(void *param)
+{
+	static_cast<dsp563xx_device *>(param)->loop_end();
+}
+
+// one instruction, or false when waiting for an interrupt
+template<bool Debug> inline ATTR_FORCE_INLINE bool dsp563xx_device::step()
+{
+	if((m_core->m_irq_pending[0] || m_core->m_irq_pending[1]) && !m_core->m_rep && !m_core->m_irq_fast)
+		irq_check();
+	if(m_core->m_wait) {
+		m_core->m_icount = 0;
+		return false;
+	}
+	if(Debug)
+		debugger_instruction_hook(m_core->m_pc);
+	u32 opcode = m_p.read_dword(m_core->m_pc);
+	bool loop = (m_core->m_mr & MR_LF) && m_core->m_pc == m_core->m_la;
+	const decoded &dec = decode(opcode);
+	op_fn const first = dec.first;
+	op_fn const ipar = dec.ipar;
+	op_fn const post = dec.post;
+	bool const ex = dec.ex;
+	u32 exv;
+	if(ex) {
+		exv = m_p.read_dword(m_core->m_pc+1) & 0xffffff;
+		loop = loop || ((m_core->m_mr & MR_LF) && m_core->m_pc+1 == m_core->m_la);
+	} else
+		exv = 0;
+	if(m_core->m_rep) {
+		if(m_core->m_lc != 1)
+			m_core->m_lc = m_core->m_lc ? m_core->m_lc-1 : 0xffff;
+		else {
+			m_core->m_lc = m_core->m_temp_lc;
+			m_core->m_rep = false;
+		}
+	}
+	// The last pass of a repeated instruction carries on as normal, so
+	// a repeated instruction at LA still ends its DO loop iteration
+	if(!m_core->m_rep) {
+		m_core->m_npc = (m_core->m_pc + (ex ? 2 : 1)) & 0xffffff;
+		if(loop)
+			loop_end();
+	}
+	m_core->m_skip = false;
+	insn_ctx ctx{ this, opcode, exv };
+	if(first)
+		first(&ctx);
+	if(ipar && !m_core->m_skip)
+		ipar(&ctx);
+	if(post)
+		post(&ctx);
+	m_core->m_icount --;
+	m_core->m_pc = m_core->m_npc;
+
+	if(m_core->m_irq_fast && !m_core->m_rep) {
+		if(m_core->m_sp != m_core->m_irq_sp) {
+			// A JSR among the two vector words forms a long interrupt:
+			// it stacks the interrupted PC, clears LF, S1:S0 and SA, and
+			// raises the mask above the interrupt's IPL
+			set_ssh(m_core->m_irq_return);
+			m_core->m_mr = (m_core->m_mr & ~(MR_LF | MR_S1 | MR_S0 | 3)) | std::min(m_core->m_irq_ipl + 1, 3);
+			m_core->m_emr &= ~EMR_SA;
+			m_core->m_irq_fast = false;
+		} else if(m_core->m_pc == m_core->m_irq_vector + 2) {
+			m_core->m_pc = m_core->m_irq_return;
+			m_core->m_irq_fast = false;
+		} else if(m_core->m_pc != m_core->m_irq_vector + 1) {
+			// change of flow without a JSR: not allowed in a fast interrupt
+			m_core->m_irq_fast = false;
+		}
+	}
+	return true;
+}
+
+template<bool Debug> void dsp563xx_device::run()
+{
+	while(m_core->m_icount > 0)
+		if(!step<Debug>())
+			break;
+}
+
+bool dsp563xx_device::drc_step()
+{
+	return step<false>();
+}
+
 
 device_memory_interface::space_config_vector dsp563xx_device::memory_space_config() const
 {

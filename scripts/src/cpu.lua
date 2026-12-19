@@ -13,7 +13,7 @@
 -- Dynamic recompiler objects
 --------------------------------------------------
 
-DRC_CPUS = { "ADSP21062", "ARM7", "DSP16", "DSPP", "E1", "MB86235", "MIPS3", "POWERPC", "SH", "SWP30", "UNSP" }
+DRC_CPUS = { "ADSP21062", "ARM7", "DSP16", "DSP563XX", "DSPP", "E1", "MB86235", "MIPS3", "POWERPC", "SH", "SWP30", "UNSP" }
 CPU_INCLUDE_DRC = false
 for i, v in ipairs(DRC_CPUS) do
 	if (CPUS[v]~=null) then
@@ -4580,6 +4580,7 @@ if CPUS["DSP563XX"] then
 		MAME_DIR .. "src/devices/cpu/dsp563xx/dsp563xx-interp.cpp",
 		MAME_DIR .. "src/devices/cpu/dsp563xx/dsp563xx.cpp",
 		MAME_DIR .. "src/devices/cpu/dsp563xx/dsp563xx.h",
+		MAME_DIR .. "src/devices/cpu/dsp563xx/dsp563xxdrc.cpp",
 		MAME_DIR .. "src/devices/cpu/dsp563xx/dsp56303.cpp",
 		MAME_DIR .. "src/devices/cpu/dsp563xx/dsp56303.h",
 		MAME_DIR .. "src/devices/cpu/dsp563xx/dsp56311.cpp",
