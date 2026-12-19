@@ -27,7 +27,7 @@ void dsp563xx_device::drc_init()
 	m_drc_loop_ends.assign(1 << 24, false);
 	m_core->m_lz_r = m_core->m_lz_c = m_core->m_lz_l = 0;
 	m_core->m_lz_kind = 0;
-	m_core->m_drc_ea = m_core->m_drc_val = m_core->m_drc_arg0 = m_core->m_drc_arg1 = m_core->m_drc_spill = 0;
+	m_core->m_drc_ea = m_core->m_drc_val = m_core->m_drc_arg0 = m_core->m_drc_arg1 = m_core->m_drc_spill = m_core->m_drc_mask = 0;
 	m_drc_regions = { 0, 0 };
 	for(fast_space *fs : { &m_x, &m_y }) {
 		u32 *read[2], *write[2];
@@ -785,6 +785,10 @@ void dsp563xx_device::drc_compile(offs_t pc)
 				// the ALU part, natively, unless a conditional move may skip it
 				u32 const native = (props & PROP_SKIP) ? 0 : d.alu;
 				auto body = [&] (bool looping, code_label done) {
+					if(props & PROP_MR) {
+						UML_LOAD(block, I0, &m_core->m_mr, 0, SIZE_BYTE, SCALE_x1);
+						UML_AND(block, mem(&m_core->m_drc_mask), I0, 3);
+					}
 					if((d.first_props & PROP_CCR) && !(native && d.alu_first))
 						settle(flags);
 					if(d.ipar && !native && (d.ipar_props & PROP_CCR))
@@ -849,9 +853,13 @@ void dsp563xx_device::drc_compile(offs_t pc)
 						UML_OR(block, I1, I1, I2);
 						block.append().exit(COND_NZ, EXECUTE_INTERPRET);
 					}
-					// a new interrupt mask: drc_run checks for interrupts
-					if(props & PROP_MR)
-						UML_EXIT(block, EXECUTE_CONTINUE);
+					// a lower interrupt mask: drc_run checks for interrupts
+					if(props & PROP_MR) {
+						UML_LOAD(block, I1, &m_core->m_mr, 0, SIZE_BYTE, SCALE_x1);
+						UML_AND(block, I1, I1, 3);
+						UML_CMP(block, I1, mem(&m_core->m_drc_mask));
+						block.append().exit(COND_B, EXECUTE_CONTINUE);
+					}
 					UML_CMP(block, mem(&m_core->m_icount), mem(&m_core->m_drc_icount_floor));
 					block.append().exit(COND_LE, EXECUTE_OUT_OF_CYCLES);
 					if(flow) {

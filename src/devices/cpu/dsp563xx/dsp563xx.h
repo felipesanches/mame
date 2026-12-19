@@ -261,7 +261,7 @@ protected:
 		u32 m_drc_ea, m_drc_val, m_drc_arg0, m_drc_arg1;
 		// modulo addressing for the recompiled code: the mask, and M and M+1 shifted into bits 31-8
 		std::array<u32, 8> m_drc_mod_mask, m_drc_mod_m8, m_drc_mod_size8;
-		u32 m_drc_spill;
+		u32 m_drc_spill, m_drc_mask;
 	};
 	core_state *m_core;
 	core_state m_local_core;
