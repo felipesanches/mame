@@ -112,10 +112,16 @@ protected:
 	// idle, as after reset
 	u32 dstr_r() { return 0x00003f; }
 
-	void execute_ipar(u16 kipar);
-	void execute_pre_move(u16 kmove, u32 opcode, u32 exv);
-	void execute_post_move(u16 kmove, u32 opcode, u32 exv);
-	void execute_npar(u16 knpar, u32 opcode, u32 exv);
+	using op_fn = void (*)(dsp563xx_device &cpu, u32 opcode, u32 exv);
+	static const op_fn t_op_ipar[], t_op_pre_move[], t_op_post_move[], t_op_npar[];
+	template<u16 K> void op_ipar();
+	template<u16 K> void op_pre_move(u32 opcode, u32 exv);
+	template<u16 K> void op_post_move(u32 opcode, u32 exv);
+	template<u16 K> void op_npar(u32 opcode, u32 exv);
+	template<u16 K> static void call_ipar(dsp563xx_device &cpu, u32 opcode, u32 exv) { cpu.op_ipar<K>(); }
+	template<u16 K> static void call_pre_move(dsp563xx_device &cpu, u32 opcode, u32 exv) { cpu.op_pre_move<K>(opcode, exv); }
+	template<u16 K> static void call_post_move(dsp563xx_device &cpu, u32 opcode, u32 exv) { cpu.op_post_move<K>(opcode, exv); }
+	template<u16 K> static void call_npar(dsp563xx_device &cpu, u32 opcode, u32 exv) { cpu.op_npar<K>(opcode, exv); }
 
 	void unhandled(const char *inst);
 
@@ -196,10 +202,11 @@ protected:
 	bool m_wait;
 	int m_icount;
 
+	// first is the pre-move or the non-parallel instruction
 	struct decoded {
 		u32 opcode;
-		u16 kmove, knpar, kipar;
 		bool ex;
+		op_fn first, ipar, post;
 	};
 	static constexpr unsigned DECODE_CACHE_SIZE = 0x1000;
 	std::unique_ptr<decoded[]> m_decode_cache;
@@ -211,6 +218,7 @@ protected:
 		return d;
 	}
 	void decode_slow(decoded &d, u32 opcode);
+	template<bool Debug> void run();
 
 	inline void set_a(u64 v) { m_a = v & 0xffffffffffffff; }
 	inline void set_ah(u32 v) { set_a(u64(util::sext(v, 24)) << 24); }

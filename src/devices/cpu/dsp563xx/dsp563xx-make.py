@@ -1256,6 +1256,44 @@ class ISA:
         self.gen_ex_array(f, self.cnpars)
         print("};", file=f)
 
+    # opcode bits that are the same in every opcode dispatching to each index
+    def fixed_bits(self, table, count, shift, exclude=None):
+        ands = [0xffffff] * count
+        ors = [0] * count
+        for i in range(len(table)):
+            k = table[i]
+            if k and (exclude is None or not exclude(i)):
+                ands[k] &= i << shift
+                ors[k] |= i << shift
+        free = (1 << shift) - 1
+        return [(~(a ^ o) & 0xffffff & ~free, a & ~free) for a, o in zip(ands, ors)]
+
+    def gen_interp_functions(self, f, insts, post, name, params, caller, fixed=None):
+        import io
+        table = []
+        for i in range(len(insts)):
+            body = ''
+            if insts[i] != None:
+                b = io.StringIO()
+                insts[i].generate_code(b, post)
+                body = b.getvalue()
+            if body.strip() == '':
+                table.append('nullptr')
+                continue
+            print('template<> inline void dsp563xx_device::%s<%d>(%s) // %s' % (name, i, params, insts[i].name), file=f)
+            print('{', file=f)
+            if fixed and fixed[i][0] and 'opcode' in body:
+                print('\topcode = (opcode & 0x%06x) | 0x%06x;' % (~fixed[i][0] & 0xffffff, fixed[i][1]), file=f)
+            print(body.replace('\n\t\t', '\n\t')[1:] if body.startswith('\t\t') else body, end='', file=f)
+            print('}', file=f)
+            print('', file=f)
+            table.append('&dsp563xx_device::%s<%d>' % (caller, i))
+        print('const dsp563xx_device::op_fn dsp563xx_device::t_%s[%d] = {' % (name, len(table)), file=f)
+        for t in table:
+            print('\t%s,' % t, file=f)
+        print('};', file=f)
+        print('', file=f)
+
     def gen_interp(self, fname):
         f = open(fname, "wt")
         print("// license:BSD-3-Clause", file=f)
@@ -1266,33 +1304,13 @@ class ISA:
         print("#include \"emu.h\"", file=f)
         print("#include \"dsp563xx.h\"", file=f)
         print("", file=f)
-        print("void dsp563xx_device::execute_ipar(u16 kipar)", file=f)
-        print("{", file=f)
-        print("\tswitch(kipar) {", file=f)
-        self.gen_interp_switch(f, self.cipars, False)
-        print("\t}", file=f)
-        print("}", file=f)
-        print("", file=f)
-        print("void dsp563xx_device::execute_pre_move(u16 kmove, u32 opcode, u32 exv)", file=f)
-        print("{", file=f)
-        print("\tswitch(kmove) {", file=f)
-        self.gen_interp_switch(f, self.cmoves, False)
-        print("\t}", file=f)
-        print("}", file=f)
-        print("", file=f)
-        print("void dsp563xx_device::execute_post_move(u16 kmove, u32 opcode, u32 exv)", file=f)
-        print("{", file=f)
-        print("\tswitch(kmove) {", file=f)
-        self.gen_interp_switch(f, self.cmoves, True)
-        print("\t}", file=f)
-        print("}", file=f)
-        print("", file=f)
-        print("void dsp563xx_device::execute_npar(u16 knpar, u32 opcode, u32 exv)", file=f)
-        print("{", file=f)
-        print("\tswitch(knpar) {", file=f)
-        self.gen_interp_switch(f, self.cnpars, False)
-        print("\t}", file=f)
-        print("}", file=f)
+        mp = '[[maybe_unused]] u32 opcode, [[maybe_unused]] u32 exv'
+        self.gen_interp_functions(f, self.cipars, False, 'op_ipar', '', 'call_ipar')
+        fmove = self.fixed_bits(self.cmove, len(self.cmoves), 8)
+        fnpar = self.fixed_bits(self.cnpar[:0x100000], len(self.cnpars), 0, lambda o: self.cmove[o >> 8] != 0)
+        self.gen_interp_functions(f, self.cmoves, False, 'op_pre_move', mp, 'call_pre_move', fmove)
+        self.gen_interp_functions(f, self.cmoves, True, 'op_post_move', mp, 'call_post_move', fmove)
+        self.gen_interp_functions(f, self.cnpars, False, 'op_npar', mp, 'call_npar', fnpar)
 
 isa = ISA()
 isa.load("dsp563xx.lst")

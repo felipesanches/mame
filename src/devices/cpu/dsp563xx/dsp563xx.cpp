@@ -338,29 +338,39 @@ void dsp563xx_device::decode_slow(decoded &d, u32 opcode)
 		kmove = 0;
 	u16 knpar = kmove || opcode >= 0x100000 ? 0 : t_npar[opcode];
 	// below $100000 there is no ALU field: an undefined opcode there executes nothing
+	u16 const kipar = knpar || (!kmove && opcode < 0x100000) ? 0 : t_ipar[opcode & 0xff];
 	d.opcode = opcode;
-	d.kmove = kmove;
-	d.knpar = knpar;
-	d.kipar = knpar || (!kmove && opcode < 0x100000) ? 0 : t_ipar[opcode & 0xff];
 	d.ex = BIT(t_move_ex[kmove >> 6], kmove & 0x3f) || BIT(t_npar_ex[knpar >> 6], knpar & 0x3f);
+	d.first = kmove ? t_op_pre_move[kmove] : t_op_npar[knpar];
+	d.ipar = t_op_ipar[kipar];
+	d.post = t_op_post_move[kmove];
 }
 
 void dsp563xx_device::execute_run()
 {
+	if(machine().debug_flags & DEBUG_FLAG_ENABLED)
+		run<true>();
+	else
+		run<false>();
+}
+
+template<bool Debug> void dsp563xx_device::run()
+{
 	while(m_icount > 0) {
-		if(!m_rep && !m_irq_fast && (m_irq_pending[0] | m_irq_pending[1]))
+		if((m_irq_pending[0] | m_irq_pending[1]) && !m_rep && !m_irq_fast)
 			irq_check();
 		if(m_wait) {
 			m_icount = 0;
 			break;
 		}
-		debugger_instruction_hook(m_pc);
+		if(Debug)
+			debugger_instruction_hook(m_pc);
 		u32 opcode = m_p.read_dword(m_pc);
 		bool loop = (m_mr & MR_LF) && m_pc == m_la;
 		const decoded &dec = decode(opcode);
-		u16 const kmove = dec.kmove;
-		u16 const knpar = dec.knpar;
-		u16 const kipar = dec.kipar;
+		op_fn const first = dec.first;
+		op_fn const ipar = dec.ipar;
+		op_fn const post = dec.post;
 		bool const ex = dec.ex;
 		u32 exv;
 		if(ex) {
@@ -396,14 +406,12 @@ void dsp563xx_device::execute_run()
 			}
 		}
 		m_skip = false;
-		if(kmove)
-			execute_pre_move(kmove, opcode, exv);
-		if(kipar && !m_skip)
-			execute_ipar(kipar);
-		if(kmove)
-			execute_post_move(kmove, opcode, exv);
-		if(knpar)
-			execute_npar(knpar, opcode, exv);
+		if(first)
+			first(*this, opcode, exv);
+		if(ipar && !m_skip)
+			ipar(*this, opcode, exv);
+		if(post)
+			post(*this, opcode, exv);
 		m_icount --;
 		m_pc = m_npc;
 
