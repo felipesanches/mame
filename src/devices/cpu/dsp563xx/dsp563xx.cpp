@@ -372,7 +372,7 @@ int dsp563xx_device::fast_space::native_write_region(offs_t address)
 	return m_write[page] ? region_of(m_write[page]) : -1;
 }
 
-void dsp563xx_device::fast_space::watch(offs_t address, std::function<void (offs_t)> callback)
+void dsp563xx_device::fast_space::watch(offs_t address, std::function<void (offs_t, u32)> callback)
 {
 	offs_t const page = (address & 0xffffff) >> PAGE_BITS;
 	m_watch_callback = std::move(callback);
@@ -425,7 +425,7 @@ void dsp563xx_device::fast_space::write_slow(offs_t address, u32 data)
 {
 	offs_t const page = (address & 0xffffff) >> PAGE_BITS;
 	if(m_watched[page])
-		m_watch_callback(address);
+		m_watch_callback(address, data);
 	if(!m_write_slow[page]) {
 		u32 *const p = map_page(page, true);
 		if(p) {

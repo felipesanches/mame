@@ -174,7 +174,7 @@ protected:
 		u32 *direct(offs_t address);
 
 		// writes to a watched page call back first
-		void watch(offs_t address, std::function<void (offs_t)> callback);
+		void watch(offs_t address, std::function<void (offs_t, u32)> callback);
 
 		// For the recompiler: per region, the word offset of each page of plain memory from the
 		// region's base, less the page's first address, or NATIVE_NONE
@@ -208,7 +208,7 @@ protected:
 		memory_access<24, 2, -2, ENDIANNESS_LITTLE>::specific m_access;
 		std::unique_ptr<u32 *[]> m_read, m_write;
 		std::unique_ptr<bool[]> m_read_slow, m_write_slow, m_watched;
-		std::function<void (offs_t)> m_watch_callback;
+		std::function<void (offs_t, u32)> m_watch_callback;
 		util::notifier_subscription m_subscription;
 		std::array<uintptr_t, 2> *m_regions = nullptr;
 		u32 *m_nread[2] = { nullptr, nullptr }, *m_nwrite[2] = { nullptr, nullptr };
@@ -326,7 +326,7 @@ protected:
 	void fast_irq_after();
 	void drc_run();
 	bool drc_step();
-	void drc_code_written(offs_t address);
+	void drc_code_written(offs_t address, u32 data);
 	void drc_new_loop_end(offs_t address);
 	// the run stops after this instruction, at the next check of the cycle count
 	void drc_attention() {

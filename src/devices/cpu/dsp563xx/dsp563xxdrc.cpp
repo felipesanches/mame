@@ -5,8 +5,9 @@
 //
 // Each instruction becomes calls to the interpreter's handlers, with only the checks they need
 // around them.  Common ALU operations and parallel moves are compiled natively, their flags
-// computed only when something reads them.  A write tap on program memory finds code that changes.
-// REP, WAIT, code outside plain memory and code that has changed run in the interpreter.
+// computed only when something reads them.  A write tap on program memory finds code that changes;
+// it is compiled as it is and interpreted when it differs.  REP, WAIT and code outside plain memory
+// run in the interpreter.
 
 #include "emu.h"
 #include "dsp563xx.h"
@@ -39,18 +40,20 @@ void dsp563xx_device::drc_init()
 		fs->native(&m_drc_regions, read, write);
 	}
 	m_drc_p_subscription = space(AS_P).add_change_notifier([this] (read_or_write mode) { m_core->m_drc_flush = 1; drc_attention(); });
-	m_drc_p_tap = space(AS_P).install_write_tap(0, 0xffffff, "dsp563xx_drc", [this] (offs_t offset, u32 &data, u32 mem_mask) { drc_code_written(offset); });
+	m_drc_p_tap = space(AS_P).install_write_tap(0, 0xffffff, "dsp563xx_drc", [this] (offs_t offset, u32 &data, u32 mem_mask) { drc_code_written(offset, mem_mask == 0xffffffff ? data : ~m_p.read_dword(offset)); });
 	m_entry = m_nocode = m_out_of_cycles = m_interp = m_flush_exit = m_fast_entry = m_fast_nocode = nullptr;
 	m_drc_ctx_used = 0;
 	m_core->m_drc_flush = 1;
 }
 
-// a write over compiled code ends the run after the writing instruction: the
-// cycle count drops to zero and drc_run gives the cycles back
-void dsp563xx_device::drc_code_written(offs_t address)
+// a write that changes compiled code ends the run after the writing instruction
+void dsp563xx_device::drc_code_written(offs_t address, u32 data)
 {
 	address &= 0xffffff;
 	if(m_drc_compiled[address] && !m_drc_modified[address]) {
+		u32 const *const p = m_p.direct(address);
+		if(p && *p == data)
+			return;
 		m_drc_modified[address] = true;
 		m_core->m_drc_flush = 1;
 		drc_attention();
@@ -145,10 +148,22 @@ void dsp563xx_device::drc_mark_compiled(offs_t address)
 	void *const p = space(AS_P).get_read_ptr(address);
 	if(!p)
 		return;
-	if(space(AS_X).get_write_ptr(address) == p)
-		m_x.watch(address, [this] (offs_t a) { drc_code_written(a); });
-	if(space(AS_Y).get_write_ptr(address) == p)
-		m_y.watch(address, [this] (offs_t a) { drc_code_written(a); });
+	// FIXME: X and Y writes to code are seen only where they map the same memory at the same address as P,
+	// and writes by other bus masters straight into shared memory are not seen at all
+	bool watched = false;
+	if(space(AS_X).get_write_ptr(address) == p) {
+		m_x.watch(address, [this] (offs_t a, u32 data) { drc_code_written(a, data); });
+		watched = true;
+	}
+	if(space(AS_Y).get_write_ptr(address) == p) {
+		m_y.watch(address, [this] (offs_t a, u32 data) { drc_code_written(a, data); });
+		watched = true;
+	}
+	// code compiled before stores to this page directly
+	if(watched) {
+		m_core->m_drc_flush = 1;
+		drc_attention();
+	}
 }
 
 void dsp563xx_device::drc_interpret(void *param)
@@ -529,10 +544,9 @@ void dsp563xx_device::drc_compile(offs_t pc)
 				decoded d;
 				if(op)
 					decode_slow(d, *op);
-				if(!op || m_drc_modified[cur] || (d.ex && !ext)) {
-					// interpreted, then on to wherever it went
-					settle(flags);
-					UML_MOV(block, mem(&m_core->m_pc), cur);
+				// interpreted, then on to wherever it went, its address in I0
+				auto interpret = [&block, this] (offs_t pc) {
+					UML_MOV(block, mem(&m_core->m_pc), pc);
 					UML_CALLC(block, drc_interpret, this);
 					UML_LOAD(block, I0, &m_core->m_rep, 0, SIZE_BYTE, SCALE_x1);
 					UML_LOAD(block, I1, &m_core->m_wait, 0, SIZE_BYTE, SCALE_x1);
@@ -544,6 +558,10 @@ void dsp563xx_device::drc_compile(offs_t pc)
 					UML_MOV(block, I0, mem(&m_core->m_pc));
 					UML_CMP(block, mem(&m_core->m_icount), mem(&m_core->m_drc_icount_floor));
 					block.append().exit(COND_LE, EXECUTE_OUT_OF_CYCLES);
+				};
+				if(!op || (d.ex && !ext)) {
+					settle(flags);
+					interpret(cur);
 					UML_HASHJMP(block, 0, I0, *m_nocode);
 					if(op)
 						drc_mark_compiled(cur);
@@ -558,6 +576,19 @@ void dsp563xx_device::drc_compile(offs_t pc)
 				ctx.cpu = this;
 				ctx.opcode = opcode;
 				ctx.exv = d.ex ? (*ext & 0xffffff) : 0;
+				// code that changes: compiled as it is now, interpreted when it differs
+				if(m_drc_modified[cur]) {
+					code_label const changed = label++;
+					UML_LOAD(block, I0, op, 0, SIZE_DWORD, SCALE_x4);
+					UML_CMP(block, I0, opcode);
+					UML_JMPc(block, COND_NE, changed);
+					cold.push_back([&block, &settle, interpret, this, changed, cur, f = flags] () mutable {
+						UML_LABEL(block, changed);
+						settle(f);
+						interpret(cur);
+						UML_HASHJMP(block, 0, I0, *m_nocode);
+					});
+				}
 				if(d.ex) {
 					drc_mark_compiled(cur + 1);
 					// an extension word that changes is a variable: read it each time
