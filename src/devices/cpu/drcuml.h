@@ -24,14 +24,6 @@
 
 
 //**************************************************************************
-//  CONSTANTS
-//**************************************************************************
-
-// these options are passed into drcuml_alloc() and control global behaviors
-
-
-
-//**************************************************************************
 //  TYPE DEFINITIONS
 //**************************************************************************
 
@@ -191,6 +183,11 @@ class drcuml_state
 {
 public:
 	using hash_codeptr = drcbe_interface::hash_codeptr;
+
+	// initialize() flag: the front end uses no floating-point UML and never changes the
+	// floating-point mode (no SETFMOD or RESTORE), so back ends may leave the host's mode
+	// alone around C calls (only the x64 back end does so)
+	static constexpr u32 OPTION_NO_FPU = 0x00000001;
 
 	// construction/destruction
 	drcuml_state(device_t &device, std::size_t cache_bytes);
