@@ -275,7 +275,7 @@ protected:
 	// Accumulator reads to the X and Y data buses go through the data
 	// shifter/limiter: scaled per S1/S0, then saturated to 48 bits, which
 	// sets L
-	inline s64 shift_limit(u64 v) {
+	ATTR_FORCE_INLINE s64 shift_limit(u64 v) {
 		s64 r = util::sext(v, 56);
 		if(m_mr & MR_S1)
 			r *= 2;
@@ -357,7 +357,7 @@ protected:
 
 	inline s32 i3224(u32 v) const { return (s32)(v & 0x7fffff) - (v & 0x800000 ? 0x1000000 : 0); }
 
-	inline u32 calc_modulo_mask(u32 m) const {
+	ATTR_FORCE_INLINE u32 calc_modulo_mask(u32 m) const {
 		m |= m >> 1;
 		m |= m >> 2;
 		m |= m >> 4;
@@ -374,16 +374,18 @@ protected:
 
 	// delta is the signed 24-bit offset: the generated code passes +n for
 	// (Rn)+Nn / (Rn)+ and -n for (Rn)-Nn / (Rn)-, so its sign is the direction.
-	inline u32 calc_add_r(int reg, s32 delta) {
+	ATTR_FORCE_INLINE u32 calc_add_r(int reg, s32 delta) {
+		if((m_m[reg] & 0xffff) == 0xffff)
+			return (m_r[reg] + delta) & 0xffffff;
+		return calc_add_r_mode(reg, delta);
+	}
+	u32 calc_add_r_mode(int reg, s32 delta) {
 		u32 r = m_r[reg];
 		u32 mode = m_m[reg];
 		u32 t = mode & 0xffff;
 		bool add = delta >= 0;
 		u32 n = (add ? (u32)delta : (u32)(-delta)) & 0xffffff;
 
-		if(t == 0xffff) {
-			return (r + delta) & 0xffffff;
-		}
 		if(t == 0) {
 			// bit-reverse mode: operate in the bit-reversed domain
 			u32 br = bitreverse24(r);
@@ -415,21 +417,113 @@ protected:
 
 	inline void add_r(int reg, s32 delta) { m_r[reg] = calc_add_r(reg, delta); }
 
-	u64 do_add56(u64 v1, u64 v2);
+	inline u64 do_add56(u64 v1, u64 v2) {
+		s64 r = util::sext(v2, 56) + v1;
+		u32 const f = flags56(r);
+		m_ccr = (m_ccr & ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C)) | f | ((f & CCR_V) ? CCR_L : 0) | (BIT(v2 + (v1 & 0xffffffffffffff), 56) ? CCR_C : 0);
+		return r;
+	}
 	u64 do_adc56(u64 v1, u64 v2);
-	u64 do_sub56(u64 v1, u64 v2);
+	inline u64 do_sub56(u64 v1, u64 v2) {
+		s64 r = util::sext(v2, 56) - v1;
+		u32 const f = flags56(r);
+		m_ccr = (m_ccr & ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C)) | f | ((f & CCR_V) ? CCR_L : 0) | (BIT(v2 - (v1 & 0xffffffffffffff), 56) ? CCR_C : 0);
+		return r;
+	}
 	u64 do_sbc56(u64 v1, u64 v2);
 
-	void update_eun56(u64 v);
-	void do_mpy56(s64 r);
-	u64 do_rnd56(u64 v);
-	u64 do_asl56(u8 n, u64 v);
-	u64 do_asr56(u8 n, u64 v);
+	// E, U and N of v, as CCR bits; computed without branches: the flags follow the data, which branches
+	// predict badly
+	ATTR_FORCE_INLINE u32 eun56(u64 v) const {
+		int const s = ((m_mr & MR_S0) ? 1 : 0) - ((m_mr & MR_S1) ? 1 : 0);
+
+		// N: sign bit (bit 55)
+		u32 const n = BIT(v, 55);
+
+		// U: unnormalized - top two bits of the integer portion equal
+		u32 const u = ~((v >> (47 + s)) ^ (v >> (46 + s))) & 1;
+
+		// E: extension - integer portion neither all-0 nor all-1
+		u32 const mask = 0x3ff & ~util::make_bitmask<u32>(1 + s);
+		u32 const m2 = u32(v >> 46) & mask;
+		u32 const e = (m2 - 1U) < (mask - 1U);
+
+		return (e ? CCR_E : 0) | (u ? CCR_U : 0) | (n ? CCR_N : 0);
+	}
+	ATTR_FORCE_INLINE void update_eun56(u64 v) {
+		m_ccr = (m_ccr & ~(CCR_E|CCR_U|CCR_N)) | eun56(v);
+	}
+	// E, U, N, Z and V of the 56-bit result r, V from bit 56
+	ATTR_FORCE_INLINE u32 flags56(s64 r) const {
+		u64 const res = u64(r) & 0xffffffffffffff;
+		u32 const v = BIT(r, 56) ^ BIT(res, 55);
+		return eun56(res) | (res ? 0 : CCR_Z) | (v ? CCR_V : 0);
+	}
+	ATTR_FORCE_INLINE void do_mpy56(s64 r) {
+		u32 const f = flags56(r);
+		m_ccr = (m_ccr & ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V)) | f | ((f & CCR_V) ? CCR_L : 0);
+	}
+	// N, Z, E and U of a rounded result (V clear)
+	ATTR_FORCE_INLINE u32 rnd_flags56(u64 v) const {
+		u32 const e9 = BIT(v, 47, 9);
+		return (BIT(v, 55) ? CCR_N : 0) | (v ? 0 : CCR_Z) | ((e9 - 1 < 0x1fe) ? CCR_E : 0) | ((BIT(v, 47) == BIT(v, 46)) ? CCR_U : 0);
+	}
+	inline u64 do_rnd56(u64 v) {
+		u64 r = 0x800000;
+		if(m_mr & MR_S1)
+			r >>= 1;
+		else if(m_mr & MR_S0)
+			r <<= 1;
+		v = (v + r) & 0xffffffffffffff;
+		u64 mask = (r << 1) - 1;
+		if(!(m_emr & EMR_RM))
+			v &= ~((v & mask) ? 0 : (r << 1));
+		v &= ~mask;
+		m_ccr = (m_ccr & ~(CCR_N|CCR_Z|CCR_V|CCR_E|CCR_U)) | rnd_flags56(v);
+		return v;
+	}
+	inline u64 do_asl56(u8 n, u64 v) {
+		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+
+		u64 const vm = v & 0xffffffffffffff;
+		u64 r = (n < 56) ? ((v << n) & 0xffffffffffffff) : 0;
+
+		update_eun56(r);
+		m_ccr |= r ? 0 : CCR_Z;
+		if(n != 0) {
+			// bit 55 changes during the shift unless the top n + 1 bits are all the same
+			u64 const smask = (n < 56) ? 0xffffffffffffff ^ ((1ULL << (56-n)) - 1) : 0xffffffffffffff;
+			u32 const ov = (vm & smask) != (BIT(r, 55) ? smask : 0);
+			m_ccr |= ov ? (CCR_L | CCR_V) : 0;
+		}
+		if(n != 0 && n <= 56)
+			m_ccr |= BIT(v, 56-n) ? CCR_C : 0;
+
+		return r;
+	}
+	inline u64 do_asr56(u8 n, u64 v) {
+		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+
+		s64 sv = util::sext(v, (m_emr & EMR_SA) ? 40 : 56);
+		if(n != 0)
+			m_ccr |= BIT(sv, std::min(n - 1, 63)) ? CCR_C : 0;
+		u64 r = (sv >> std::min<int>(n, 63)) & 0xffffffffffffff;
+
+		update_eun56(r);
+		m_ccr |= r ? 0 : CCR_Z;
+
+		return r;
+	}
 	u32 do_lsl24(u8 n, u32 v);
 	u32 do_lsr24(u8 n, u32 v);
 	u32 do_rol24(u32 v);
 	u32 do_ror24(u32 v);
-	void do_tst56(u64 v);
+	inline void do_tst56(u64 v) {
+		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V);
+
+		update_eun56(v);
+		m_ccr |= v ? 0 : CCR_Z;
+	}
 };
 
 #endif

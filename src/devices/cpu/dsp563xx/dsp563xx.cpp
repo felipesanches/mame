@@ -520,53 +520,6 @@ std::unique_ptr<util::disasm_interface> dsp563xx_device::create_disassembler()
 	return std::make_unique<dsp563xx_disassembler>();
 }
 
-// Compute E, U, N flags from a 56-bit result value (bits 0..55),
-// matching the reference sr_e_update / sr_u_update / sr_n_update.
-// Clears E/U/N first, then sets them.
-void dsp563xx_device::update_eun56(u64 v)
-{
-	m_ccr &= ~(CCR_E|CCR_U|CCR_N);
-
-	int s0 = (m_mr & MR_S0) ? 1 : 0;
-	int s1 = (m_mr & MR_S1) ? 1 : 0;
-
-	// N: sign bit (bit 55)
-	if(BIT(v, 55))
-		m_ccr |= CCR_N;
-
-	// U: unnormalized - top two bits of the integer portion equal
-	int sOffset = s0 - s1;
-	int msb = 47 + sOffset;
-	int lsb = 46 + sOffset;
-	if(BIT(v, msb) == BIT(v, lsb))
-		m_ccr |= CCR_U;
-
-	// E: extension - integer portion neither all-0 nor all-1
-	int lowBit = 1 + s0 - s1;
-	u32 mask = 0x3ff & ~((1u << lowBit) - 1u);
-	u32 d2 = (u32)(v >> 46);
-	u32 m2 = d2 & mask;
-	if(m2 != mask && m2 != 0)
-		m_ccr |= CCR_E;
-}
-
-u64 dsp563xx_device::do_add56(u64 v1, u64 v2)
-{
-	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
-
-	s64 r = util::sext(v2, 56) + v1;
-
-	update_eun56(r);
-	if(!(r & 0xffffffffffffff))
-		m_ccr |= CCR_Z;
-	if(BIT(r, 56) != BIT(r, 55))
-		m_ccr |= CCR_L|CCR_V;
-	if(BIT(v2 + (v1 & 0xffffffffffffff), 56))
-		m_ccr |= CCR_C;
-
-	return r;
-}
-
 // ADC: D = D + S + C, where C is the carry flag (read before the op) added
 // at the accumulator LSB.  Same flag model as do_add56.
 u64 dsp563xx_device::do_adc56(u64 v1, u64 v2)
@@ -609,99 +562,6 @@ u64 dsp563xx_device::do_sbc56(u64 v1, u64 v2)
 		m_ccr |= CCR_C;
 
 	return umask;
-}
-
-u64 dsp563xx_device::do_sub56(u64 v1, u64 v2)
-{
-	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
-
-	s64 r = util::sext(v2, 56) - v1;
-
-	update_eun56(r);
-	if(!(r & 0xffffffffffffff))
-		m_ccr |= CCR_Z;
-	if(BIT(r, 56) != BIT(r, 55))
-		m_ccr |= CCR_L|CCR_V;
-	if(BIT(v2 - (v1 & 0xffffffffffffff), 56))
-		m_ccr |= CCR_C;
-
-	return r;
-}
-
-u64 dsp563xx_device::do_rnd56(u64 v)
-{
-	u64 r = 0x800000;
-	if(m_mr & MR_S1)
-		r >>= 1;
-	else if(m_mr & MR_S0)
-		r <<= 1;
-	v = (v + r) & 0xffffffffffffff;
-	u64 mask = (r << 1) - 1;
-	if(!(m_emr & EMR_RM)) {
-		if(!(v & mask))
-			v &= ~(r << 1);
-	}
-	v &= ~mask;
-	m_ccr &= ~(CCR_N|CCR_Z|CCR_V|CCR_E|CCR_U);
-	if(BIT(v, 55))
-		m_ccr |= CCR_N;
-	if(!v)
-		m_ccr |= CCR_Z;
-	if(BIT(v, 47, 9) != 0 && BIT(v, 47, 9) != 0x1ff)
-		m_ccr |= CCR_E;
-	if(BIT(v, 47) == BIT(v, 46))
-		m_ccr |= CCR_U;
-	return v;
-}
-
-void dsp563xx_device::do_mpy56(s64 r)
-{
-	u64 res = (u64)r & 0xffffffffffffff;
-
-	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V);
-
-	update_eun56(res);
-	if(!res)
-		m_ccr |= CCR_Z;
-	if(BIT(r, 56) != BIT(res, 55))
-		m_ccr |= CCR_L|CCR_V;
-}
-
-u64 dsp563xx_device::do_asl56(u8 n, u64 v)
-{
-	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
-
-	u64 r = (n < 56) ? ((v << n) & 0xffffffffffffff) : 0;
-
-	update_eun56(r);
-	if(!r)
-		m_ccr |= CCR_Z;
-	if(n != 0) {
-		u64 smask = (n < 56) ? 0xffffffffffffff ^ ((1ULL << (56-n)) - 1) : 0xffffffffffffff;
-		u64 vm = v & 0xffffffffffffff;
-		if((vm & smask) != (BIT(r, 55) ? smask : 0))
-			m_ccr |= CCR_L|CCR_V;
-	}
-	if(n != 0 && n <= 56 && BIT(v, 56-n))
-		m_ccr |= CCR_C;
-
-	return r;
-}
-
-u64 dsp563xx_device::do_asr56(u8 n, u64 v)
-{
-	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
-
-	s64 sv = util::sext(v, BIT(m_emr, 1) ? 40 : 56);
-	if(n != 0 && BIT(sv, std::min(n - 1, 63)))
-		m_ccr |= CCR_C;
-	u64 r = (sv >> std::min<int>(n, 63)) & 0xffffffffffffff;
-
-	update_eun56(r);
-	if(!r)
-		m_ccr |= CCR_Z;
-
-	return r;
 }
 
 u32 dsp563xx_device::do_lsl24(u8 n, u32 v)
@@ -760,13 +620,4 @@ u32 dsp563xx_device::do_ror24(u32 v)
 		m_ccr |= CCR_C;
 
 	return res;
-}
-
-void dsp563xx_device::do_tst56(u64 v)
-{
-	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V);
-
-	update_eun56(v);
-	if(!v)
-		m_ccr |= CCR_Z;
 }
