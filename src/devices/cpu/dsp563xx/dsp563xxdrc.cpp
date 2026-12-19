@@ -954,7 +954,25 @@ void dsp563xx_device::drc_compile(offs_t pc)
 					UML_TEST(block, I0, MR_LF);
 					UML_JMPc(block, COND_Z, plain);
 					UML_MOV(block, mem(&m_core->m_npc), next);
-					UML_CALLC(block, drc_loop_end, this);
+					{
+						// another pass: LC down, back to the start; the last pass and FV are loop_end()'s
+						code_label const last = label++, resume = label++;
+						UML_LOAD(block, I0, &m_core->m_emr, 0, SIZE_BYTE, SCALE_x1);
+						UML_TEST(block, I0, EMR_FV);
+						UML_JMPc(block, COND_NZ, last);
+						UML_CMP(block, mem(&m_core->m_lc), 1);
+						UML_JMPc(block, COND_BE, last);
+						UML_SUB(block, mem(&m_core->m_lc), mem(&m_core->m_lc), 1);
+						UML_MOV(block, I0, mem(&m_core->m_sp));
+						UML_LOAD(block, I0, m_core->m_stackh.data(), I0, SIZE_DWORD, SCALE_x4);
+						UML_MOV(block, mem(&m_core->m_npc), I0);
+						UML_LABEL(block, resume);
+						cold.push_back([&block, this, last, resume] () {
+							UML_LABEL(block, last);
+							UML_CALLC(block, drc_loop_end, this);
+							UML_JMP(block, resume);
+						});
+					}
 					// computing the flags again on the way out of this path changes nothing
 					int const before = flags;
 					body(true, done);
