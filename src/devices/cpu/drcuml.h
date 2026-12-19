@@ -185,6 +185,11 @@ protected:
 };
 
 
+// initialize() flag: the front end never changes the floating-point mode (no SETFMOD or
+// RESTORE), so back ends may leave the host's mode alone around C calls
+constexpr u32 DRCUML_OPTION_NO_FPU = 0x00000001;
+
+
 // structure describing UML generation state
 class drcuml_state
 {

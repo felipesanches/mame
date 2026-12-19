@@ -635,6 +635,7 @@ private:
 	u32 *                   m_absmask32;            // absolute value mask (32-bit)
 	u64 *                   m_absmask64;            // absolute value mask (32-bit)
 	u8 *                    m_rbpvalue;             // value of RBP
+	bool const              m_nofpu;                // the front end never changes the FP mode
 
 	x86_entry_point_func    m_entry;                // entry point
 	x86code *               m_exit;                 // exit point
@@ -1040,6 +1041,7 @@ drcbe_x64::drcbe_x64(
 	, m_absmask32((u32 *)cache.alloc_near(16*2 + 15, std::align_val_t(alignof(u32))))
 	, m_absmask64(nullptr)
 	, m_rbpvalue(cache.near() + 0x80)
+	, m_nofpu(flags & DRCUML_OPTION_NO_FPU)
 	, m_entry(nullptr)
 	, m_exit(nullptr)
 	, m_nocode(nullptr)
@@ -2107,12 +2109,16 @@ void drcbe_x64::op_debug(Assembler &a, const instruction &inst)
 		a.short_().jz(skip);
 
 		// perform the call
-		a.ldmxcsr(MABS(&m_near.ssemode));
+		if (!m_nofpu)
+			a.ldmxcsr(MABS(&m_near.ssemode));
 		mov_r64_imm(a, gpq(REG_PARAM1), m_debug_cpu_instruction_hook.obj);
 		mov_reg_param(a, gpd(REG_PARAM2), pcp);
 		smart_call_r64(a, m_debug_cpu_instruction_hook.func, rax);
-		a.movzx(ecx, byte_ptr(rbp, offset_from_rbp(&m_state.fmod)));
-		a.ldmxcsr(ptr(rbp, rcx, 2, offset_from_rbp(&m_near.ssecontrol[0])));
+		if (!m_nofpu)
+		{
+			a.movzx(ecx, byte_ptr(rbp, offset_from_rbp(&m_state.fmod)));
+			a.ldmxcsr(ptr(rbp, rcx, 2, offset_from_rbp(&m_near.ssecontrol[0])));
+		}
 
 		a.bind(skip);
 	}
@@ -2389,11 +2395,15 @@ void drcbe_x64::op_callc(Assembler &a, const instruction &inst)
 	}
 
 	// perform the call
-	a.ldmxcsr(MABS(&m_near.ssemode));
+	if (!m_nofpu)
+		a.ldmxcsr(MABS(&m_near.ssemode));
 	mov_r64_imm(a, gpq(REG_PARAM1), (uintptr_t)paramp.memory());
 	smart_call_r64(a, (x86code *)(uintptr_t)funcp.cfunc(), rax);
-	a.movzx(ecx, byte_ptr(rbp, offset_from_rbp(&m_state.fmod)));
-	a.ldmxcsr(ptr(rbp, rcx, 2, offset_from_rbp(&m_near.ssecontrol[0])));
+	if (!m_nofpu)
+	{
+		a.movzx(ecx, byte_ptr(rbp, offset_from_rbp(&m_state.fmod)));
+		a.ldmxcsr(ptr(rbp, rcx, 2, offset_from_rbp(&m_near.ssecontrol[0])));
+	}
 
 	// resolve the conditional link
 	if (inst.condition() != uml::COND_ALWAYS)
@@ -2444,6 +2454,7 @@ void drcbe_x64::op_setfmod(Assembler &a, const instruction &inst)
 
 	// normalize parameters
 	be_parameter srcp(*this, inst.param(0), PTYPE_MRI);
+	assert(!m_nofpu);
 
 	Label const skip = a.new_label();
 
@@ -2825,6 +2836,7 @@ void drcbe_x64::op_restore(Assembler &a, const instruction &inst)
 
 	// normalize parameters
 	be_parameter srcp(*this, inst.param(0), PTYPE_M);
+	assert(!m_nofpu);
 
 	// copy live state from the destination
 	mov_r64_imm(a, rcx, (uintptr_t)srcp.memory());
@@ -3142,7 +3154,8 @@ void drcbe_x64::op_read(Assembler &a, const instruction &inst)
 	Gp dstreg = dstp.select_register(eax);
 
 	// restore caller's floating point environment
-	a.ldmxcsr(MABS(&m_near.ssemode));
+	if (!m_nofpu)
+		a.ldmxcsr(MABS(&m_near.ssemode));
 
 	// set up a call to the read handler
 	auto const &accessors = m_memory_accessors[spacesizep.space()];
@@ -3265,8 +3278,11 @@ void drcbe_x64::op_read(Assembler &a, const instruction &inst)
 	}
 
 	// restore our rounding mode
-	a.movzx(ecx, byte_ptr(rbp, offset_from_rbp(&m_state.fmod)));
-	a.ldmxcsr(ptr(rbp, rcx, 2, offset_from_rbp(&m_near.ssecontrol[0])));
+	if (!m_nofpu)
+	{
+		a.movzx(ecx, byte_ptr(rbp, offset_from_rbp(&m_state.fmod)));
+		a.ldmxcsr(ptr(rbp, rcx, 2, offset_from_rbp(&m_near.ssecontrol[0])));
+	}
 
 	// move or zero-extend result if necessary
 	if (spacesizep.size() == SIZE_BYTE)
@@ -3318,7 +3334,8 @@ void drcbe_x64::op_readm(Assembler &a, const instruction &inst)
 	Gp dstreg = dstp.select_register(eax);
 
 	// restore caller's floating point environment
-	a.ldmxcsr(MABS(&m_near.ssemode));
+	if (!m_nofpu)
+		a.ldmxcsr(MABS(&m_near.ssemode));
 
 	// set up a call to the read handler
 	auto const &accessors = m_memory_accessors[spacesizep.space()];
@@ -3434,8 +3451,11 @@ void drcbe_x64::op_readm(Assembler &a, const instruction &inst)
 	}
 
 	// restore our rounding mode
-	a.movzx(ecx, byte_ptr(rbp, offset_from_rbp(&m_state.fmod)));
-	a.ldmxcsr(ptr(rbp, rcx, 2, offset_from_rbp(&m_near.ssecontrol[0])));
+	if (!m_nofpu)
+	{
+		a.movzx(ecx, byte_ptr(rbp, offset_from_rbp(&m_state.fmod)));
+		a.ldmxcsr(ptr(rbp, rcx, 2, offset_from_rbp(&m_near.ssecontrol[0])));
+	}
 
 	// move or zero-extend result if necessary
 	if (spacesizep.size() == SIZE_BYTE)
@@ -3483,7 +3503,8 @@ void drcbe_x64::op_write(Assembler &a, const instruction &inst)
 	assert(spacesizep.is_size_space());
 
 	// restore caller's floating point environment
-	a.ldmxcsr(MABS(&m_near.ssemode));
+	if (!m_nofpu)
+		a.ldmxcsr(MABS(&m_near.ssemode));
 
 	// set up a call to the write handler
 	auto const &accessors = m_memory_accessors[spacesizep.space()];
@@ -3596,8 +3617,11 @@ void drcbe_x64::op_write(Assembler &a, const instruction &inst)
 	}
 
 	// restore our rounding mode
-	a.movzx(ecx, byte_ptr(rbp, offset_from_rbp(&m_state.fmod)));
-	a.ldmxcsr(ptr(rbp, rcx, 2, offset_from_rbp(&m_near.ssecontrol[0])));
+	if (!m_nofpu)
+	{
+		a.movzx(ecx, byte_ptr(rbp, offset_from_rbp(&m_state.fmod)));
+		a.ldmxcsr(ptr(rbp, rcx, 2, offset_from_rbp(&m_near.ssecontrol[0])));
+	}
 }
 
 
@@ -3620,7 +3644,8 @@ void drcbe_x64::op_writem(Assembler &a, const instruction &inst)
 	assert(spacesizep.is_size_space());
 
 	// restore caller's floating point environment
-	a.ldmxcsr(MABS(&m_near.ssemode));
+	if (!m_nofpu)
+		a.ldmxcsr(MABS(&m_near.ssemode));
 
 	// set up a call to the write handler
 	auto const &accessors = m_memory_accessors[spacesizep.space()];
@@ -3736,8 +3761,11 @@ void drcbe_x64::op_writem(Assembler &a, const instruction &inst)
 	}
 
 	// restore our rounding mode
-	a.movzx(ecx, byte_ptr(rbp, offset_from_rbp(&m_state.fmod)));
-	a.ldmxcsr(ptr(rbp, rcx, 2, offset_from_rbp(&m_near.ssecontrol[0])));
+	if (!m_nofpu)
+	{
+		a.movzx(ecx, byte_ptr(rbp, offset_from_rbp(&m_state.fmod)));
+		a.ldmxcsr(ptr(rbp, rcx, 2, offset_from_rbp(&m_near.ssecontrol[0])));
+	}
 }
 
 
@@ -5685,7 +5713,8 @@ void drcbe_x64::op_fread(Assembler &a, const instruction &inst)
 	assert((1 << spacep.size()) == inst.size());
 
 	// restore caller's floating point environment
-	a.ldmxcsr(MABS(&m_near.ssemode));
+	if (!m_nofpu)
+		a.ldmxcsr(MABS(&m_near.ssemode));
 
 	// set up a call to the read dword/qword handler
 	auto const &accessors = m_memory_accessors[spacep.space()];
@@ -5695,8 +5724,11 @@ void drcbe_x64::op_fread(Assembler &a, const instruction &inst)
 	smart_call_r64(a, accessor.func, rax);
 
 	// restore our rounding mode
-	a.movzx(ecx, byte_ptr(rbp, offset_from_rbp(&m_state.fmod)));
-	a.ldmxcsr(ptr(rbp, rcx, 2, offset_from_rbp(&m_near.ssecontrol[0])));
+	if (!m_nofpu)
+	{
+		a.movzx(ecx, byte_ptr(rbp, offset_from_rbp(&m_state.fmod)));
+		a.ldmxcsr(ptr(rbp, rcx, 2, offset_from_rbp(&m_near.ssecontrol[0])));
+	}
 
 	// store result
 	if (inst.size() == 4)
@@ -5735,7 +5767,8 @@ void drcbe_x64::op_fwrite(Assembler &a, const instruction &inst)
 	assert((1 << spacep.size()) == inst.size());
 
 	// restore caller's floating point environment
-	a.ldmxcsr(MABS(&m_near.ssemode));
+	if (!m_nofpu)
+		a.ldmxcsr(MABS(&m_near.ssemode));
 
 	// general case
 	auto const &accessors = m_memory_accessors[spacep.space()];
@@ -5762,8 +5795,11 @@ void drcbe_x64::op_fwrite(Assembler &a, const instruction &inst)
 	smart_call_r64(a, accessor.func, rax);
 
 	// restore our rounding mode
-	a.movzx(ecx, byte_ptr(rbp, offset_from_rbp(&m_state.fmod)));
-	a.ldmxcsr(ptr(rbp, rcx, 2, offset_from_rbp(&m_near.ssecontrol[0])));
+	if (!m_nofpu)
+	{
+		a.movzx(ecx, byte_ptr(rbp, offset_from_rbp(&m_state.fmod)));
+		a.ldmxcsr(ptr(rbp, rcx, 2, offset_from_rbp(&m_near.ssecontrol[0])));
+	}
 }
 
 
