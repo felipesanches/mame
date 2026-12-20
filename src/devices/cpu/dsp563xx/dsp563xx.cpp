@@ -116,6 +116,7 @@ void dsp563xx_device::device_start()
 	save_item(NAME(m_core->m_stackh));
 	save_item(NAME(m_core->m_stackl));
 	save_item(NAME(m_core->m_pc));
+	save_item(NAME(m_core->m_npc));
 	save_item(NAME(m_core->m_la));
 	save_item(NAME(m_core->m_lc));
 	save_item(NAME(m_core->m_temp_lc));

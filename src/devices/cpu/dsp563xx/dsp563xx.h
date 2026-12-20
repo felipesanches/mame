@@ -404,8 +404,8 @@ protected:
 	inline void set_sc(u32 v) { m_core->m_sc = v; }
 	inline void set_sp(u32 v) { m_core->m_sp = v; }
 	inline void set_sr(u32 v) { m_core->m_emr = (v >> 16) & 0xff; m_core->m_mr = (v >> 8) & 0xff; m_core->m_ccr = v; }
-	inline void set_ssh(u32 v) { m_core->m_stackh[m_core->m_sp] = v; }
-	inline void set_ssl(u32 v) { m_core->m_stackl[m_core->m_sp] = v; }
+	inline void set_ssh(u32 v) { m_core->m_stackh[m_core->m_sp & 15] = v; }
+	inline void set_ssl(u32 v) { m_core->m_stackl[m_core->m_sp & 15] = v; }
 	inline void set_sz(u32 v) { m_core->m_sz = v; }
 	inline void set_vba(u32 v) { m_core->m_vba = v; }
 	inline void set_ccr(u8 v) { m_core->m_ccr = v; }
@@ -466,8 +466,8 @@ protected:
 	inline u32 get_sc() const { return m_core->m_sc; }
 	inline u32 get_sp() const { return m_core->m_sp; }
 	inline u32 get_sr() const { return (m_core->m_emr << 16) | (m_core->m_mr << 8) | m_core->m_ccr; }
-	inline u32 get_ssh() const { return m_core->m_stackh[m_core->m_sp]; }
-	inline u32 get_ssl() const { return m_core->m_stackl[m_core->m_sp]; }
+	inline u32 get_ssh() const { return m_core->m_stackh[m_core->m_sp & 15]; }
+	inline u32 get_ssl() const { return m_core->m_stackl[m_core->m_sp & 15]; }
 	inline u32 get_sz() const { return m_core->m_sz; }
 	inline u32 get_vba() const { return m_core->m_vba; }
 	inline u8 get_mr() const { return m_core->m_mr; }
@@ -493,8 +493,10 @@ protected:
 	inline bool test_ls() const { return (m_core->m_ccr & CCR_L) == CCR_L; }
 	inline bool test_le() const { return (m_core->m_ccr & CCR_Z) == CCR_Z || (m_core->m_ccr & (CCR_N|CCR_V)) == CCR_V || (m_core->m_ccr & (CCR_N|CCR_V)) == CCR_N; }
 
-	inline void inc_sp() { m_core->m_sp++; }
-	inline void dec_sp() { m_core->m_sp--; }
+	// non-extended mode: a 6-bit counter whose four LSBs address the stack, so an overflow reads $10 and
+	// an underflow $3f; the stack error exception and the stack extension are not modelled
+	inline void inc_sp() { m_core->m_sp = (m_core->m_sp + 1) & 0x3f; }
+	inline void dec_sp() { m_core->m_sp = (m_core->m_sp - 1) & 0x3f; }
 
 	inline s32 i3224(u32 v) const { return (s32)(v & 0x7fffff) - (v & 0x800000 ? 0x1000000 : 0); }
 

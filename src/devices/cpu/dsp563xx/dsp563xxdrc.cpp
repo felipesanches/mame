@@ -963,7 +963,7 @@ void dsp563xx_device::drc_compile(offs_t pc)
 						UML_CMP(block, mem(&m_core->m_lc), 1);
 						UML_JMPc(block, COND_BE, last);
 						UML_SUB(block, mem(&m_core->m_lc), mem(&m_core->m_lc), 1);
-						UML_MOV(block, I0, mem(&m_core->m_sp));
+						UML_AND(block, I0, mem(&m_core->m_sp), 15);
 						UML_LOAD(block, I0, m_core->m_stackh.data(), I0, SIZE_DWORD, SCALE_x4);
 						UML_MOV(block, mem(&m_core->m_npc), I0);
 						UML_LABEL(block, resume);
