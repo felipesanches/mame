@@ -23,6 +23,9 @@ public:
 	template<int N> auto tio_duty_callback() { return m_timers.lookup()->tio_duty_callback<N>(); }
 
 protected:
+	dsp56303_device(const machine_config &mconfig, device_type type, const char *tag, device_t *owner, u32 clock,
+					address_map_constructor map_p, address_map_constructor map_x, address_map_constructor map_y);
+
 	virtual void device_start() override ATTR_COLD;
 	virtual void device_reset() override ATTR_COLD;
 	virtual const tiny_rom_entry *device_rom_region() const override ATTR_COLD;
@@ -34,6 +37,7 @@ protected:
 
 	void p_map(address_map &map);
 	void x_map(address_map &map);
+	void x_peripherals(address_map &map) ATTR_COLD;
 	void y_map(address_map &map);
 
 private:

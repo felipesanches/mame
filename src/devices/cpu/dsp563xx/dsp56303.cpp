@@ -12,10 +12,16 @@ ROM_START( dsp56303 )
 ROM_END
 
 dsp56303_device::dsp56303_device(const machine_config &mconfig, const char *tag, device_t *owner, u32 clock) :
-	dsp563xx_device(mconfig, DSP56303, tag, owner, clock,
+	dsp56303_device(mconfig, DSP56303, tag, owner, clock,
 					address_map_constructor(FUNC(dsp56303_device::p_map), this),
 					address_map_constructor(FUNC(dsp56303_device::x_map), this),
-					address_map_constructor(FUNC(dsp56303_device::y_map), this)),
+					address_map_constructor(FUNC(dsp56303_device::y_map), this))
+{
+}
+
+dsp56303_device::dsp56303_device(const machine_config &mconfig, device_type type, const char *tag, device_t *owner, u32 clock,
+								 address_map_constructor map_p, address_map_constructor map_x, address_map_constructor map_y) :
+	dsp563xx_device(mconfig, type, tag, owner, clock, map_p, map_x, map_y),
 	m_essi(*this, "essi%u", 0U),
 	m_timers(*this, "timers")
 {
@@ -89,6 +95,11 @@ void dsp56303_device::p_map(address_map &map)
 void dsp56303_device::x_map(address_map &map)
 {
 	map(0x000000, 0x0007ff).ram();
+	x_peripherals(map);
+}
+
+void dsp56303_device::x_peripherals(address_map &map)
+{
 	map(0xffff82, 0xffff8f).m(m_timers, FUNC(dsp563xx_timers_device::map));
 	map(0xffffa0, 0xffffaf).m(m_essi[1], FUNC(dsp563xx_essi_device::map));
 	map(0xffffb0, 0xffffbf).m(m_essi[0], FUNC(dsp563xx_essi_device::map));

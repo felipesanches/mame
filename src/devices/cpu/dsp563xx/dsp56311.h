@@ -8,23 +8,19 @@
 
 #pragma once
 
-#include "dsp563xx.h"
+#include "dsp56303.h"
 
-class dsp56311_device : public dsp563xx_device {
+// the DSP56303's peripherals and interrupts, with more memory; the EFCOP is not modelled
+class dsp56311_device : public dsp56303_device {
 public:
 	dsp56311_device(const machine_config &mconfig, const char *tag, device_t *owner, u32 clock);
 
 protected:
-	virtual void device_start() override ATTR_COLD;
-	virtual void device_reset() override ATTR_COLD;
 	virtual const tiny_rom_entry *device_rom_region() const override ATTR_COLD;
-	virtual void device_add_mconfig(machine_config &config) override ATTR_COLD;
 
-	virtual u32 get_reset_vector() const override;
-
-	void p_map(address_map &map);
-	void x_map(address_map &map);
-	void y_map(address_map &map);
+	void p_map(address_map &map) ATTR_COLD;
+	void x_map(address_map &map) ATTR_COLD;
+	void y_map(address_map &map) ATTR_COLD;
 };
 
 DECLARE_DEVICE_TYPE(DSP56311, dsp56311_device)
