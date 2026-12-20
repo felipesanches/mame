@@ -3,12 +3,12 @@
 ....26 abs d                 - d:acc(3)
 	// the minimum has no positive counterpart, stays itself and overflows
 	u64 res = BIT($d, 55) ? (-$d) & 0xffffffffffffff : $d;
-	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V);
+	m_core->m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V);
 	update_eun56(res);
 	if(!res)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	if(res == 0x80000000000000)
-		m_ccr |= CCR_V|CCR_L;
+		m_core->m_ccr |= CCR_V|CCR_L;
 	$d:w(res);
 
 ....21 adc s,d               - s:xyr(4) d:acc(3)
@@ -26,37 +26,37 @@
 ....12 addl s,d              - s:nacc(3) d:acc(3)
 	u64 shifted = ($d << 1) & 0xffffffffffffff;
 	u64 res = (shifted + $s) & 0xffffffffffffff;
-	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+	m_core->m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
 	update_eun56(res);
 	if(!res)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	if((($d ^ shifted) & (1ULL<<55)) || ((res ^ shifted) & (res ^ $s) & (1ULL<<55)))
-		m_ccr |= CCR_V|CCR_L;
+		m_core->m_ccr |= CCR_V|CCR_L;
 	if((shifted + $s) >> 56)
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	$d:w(res);
 
 ....02 addr s,d              - s:nacc(3) d:acc(3)
 	u64 halved = ($d >> 1) | ($d & (1ULL<<55));
 	u64 res = halved + $s;
 	u64 mres = res & 0xffffffffffffff;
-	m_ccr &= ~(CCR_Z|CCR_V|CCR_C);
+	m_core->m_ccr &= ~(CCR_Z|CCR_V|CCR_C);
 	update_eun56(mres);
 	if(!mres)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	if(((res >> 48) ^ (mres >> 48)) & 0xff)
-		m_ccr |= CCR_V|CCR_L;
+		m_core->m_ccr |= CCR_V|CCR_L;
 	if(res >> 56)
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	$d:w(mres);
 
 ....46 and s,d               - s:daos(4) d:acc(3)
 	u32 r = $d:1 & $s;
-	m_ccr = m_ccr & ~(CCR_V|CCR_Z|CCR_N);
+	m_core->m_ccr = m_core->m_ccr & ~(CCR_V|CCR_Z|CCR_N);
 	if(!r) {
-		m_ccr = m_ccr | CCR_Z;
+		m_core->m_ccr = m_core->m_ccr | CCR_Z;
 	} else if(BIT(r, 23)) {
-		m_ccr = m_ccr | CCR_N;
+		m_core->m_ccr = m_core->m_ccr | CCR_N;
 	}
 	$d:w1(r);
 
@@ -68,7 +68,7 @@
 
 ....13 clr d                 - d:acc(3)
 	$d:w(0);
-	m_ccr = (m_ccr & ~(CCR_E|CCR_N|CCR_V)) | (CCR_U|CCR_Z);
+	m_core->m_ccr = (m_core->m_ccr & ~(CCR_E|CCR_N|CCR_V)) | (CCR_U|CCR_Z);
 
 ....05 cmp s,d               - s:nacc(3) d:acc(3)
 	(void)do_sub56(util::sext($s, 56), $d);
@@ -83,20 +83,20 @@
 	u64 am = a < 0 ? (u64)(-a) : (u64)a;
 	u64 bm = b < 0 ? (u64)(-b) : (u64)b;
 	u64 res = (am - bm) & 0xffffffffffffff;
-	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+	m_core->m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
 	update_eun56(res);
 	if(!res)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	if(bm > am)
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 
 ....43 eor s,d               - s:daos(4) d:acc(3)
 	u32 r = $d:1 ^ $s;
-	m_ccr = m_ccr & ~(CCR_V|CCR_Z|CCR_N);
+	m_core->m_ccr = m_core->m_ccr & ~(CCR_V|CCR_Z|CCR_N);
 	if(!r) {
-		m_ccr = m_ccr | CCR_Z;
+		m_core->m_ccr = m_core->m_ccr | CCR_Z;
 	} else if(BIT(r, 23)) {
-		m_ccr = m_ccr | CCR_N;
+		m_core->m_ccr = m_core->m_ccr | CCR_N;
 	}
 	$d:w1(r);
 
@@ -130,9 +130,9 @@
 	s64 b = (s64)util::sext(get_b(), 56);
 	if(a >= b) {
 		set_b(get_a());
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	} else {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	}
 
 ....15 maxm a,b              -
@@ -142,9 +142,9 @@
 	u64 bb = b < 0 ? (u64)(-b) : (u64)b;
 	if(aa >= bb) {
 		set_b(get_a());
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	} else {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	}
 
 ....80 mpy +s1,s2,d          - s1:damo1_a(4) s2:damo1_b(4) d:acc(3) +:sign(2)
@@ -166,32 +166,32 @@
 
 ....36 neg d                 - d:acc(3)
 	u64 res = (0 - $d) & 0xffffffffffffff;
-	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V);
+	m_core->m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V);
 	update_eun56(res);
 	if(!res)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	if($d == (1ULL << 55))
-		m_ccr |= CCR_V|CCR_L;
+		m_core->m_ccr |= CCR_V|CCR_L;
 	$d:w(res);
 
 ....17 not d                 - d:acc(3)
 	u32 a1 = ($d >> 24) & 0xffffff;
 	u32 res1 = ~a1 & 0xffffff;
 	u64 res = ($d & 0xff000000ffffff) | ((u64)res1 << 24);
-	m_ccr &= ~(CCR_N|CCR_Z|CCR_V);
+	m_core->m_ccr &= ~(CCR_N|CCR_Z|CCR_V);
 	if(BIT(res1, 23))
-		m_ccr |= CCR_N;
+		m_core->m_ccr |= CCR_N;
 	if(!res1)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	$d:w(res);
 
 ....42 or s,d                - s:daos(4) d:acc(3)
 	u32 r = $d:1 | $s;
-	m_ccr = m_ccr & ~(CCR_V|CCR_Z|CCR_N);
+	m_core->m_ccr = m_core->m_ccr & ~(CCR_V|CCR_Z|CCR_N);
 	if(!r) {
-		m_ccr = m_ccr | CCR_Z;
+		m_core->m_ccr = m_core->m_ccr | CCR_Z;
 	} else if(BIT(r, 23)) {
-		m_ccr = m_ccr | CCR_N;
+		m_core->m_ccr = m_core->m_ccr | CCR_N;
 	}
 	$d:w1(r);
 
@@ -219,27 +219,27 @@
 ....16 subl s,d              - s:nacc(3) d:acc(3)
 	s64 res = (s64)util::sext($d, 56) * 2 - (s64)util::sext($s, 56);
 	u64 ures = (u64)res & 0xffffffffffffff;
-	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+	m_core->m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
 	update_eun56(ures);
 	if(!ures)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	if(BIT($d, 55) != BIT(ures, 55))
-		m_ccr |= CCR_V|CCR_L;
+		m_core->m_ccr |= CCR_V|CCR_L;
 	if(BIT($d, 55) != BIT(ures, 55))
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	$d:w(ures);
 
 ....06 subr s,d              - s:nacc(3) d:acc(3)
 	s64 res = ((s64)util::sext($d, 56) >> 1) - (s64)util::sext($s, 56);
 	u64 ures = (u64)res & 0xffffffffffffff;
-	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+	m_core->m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
 	update_eun56(ures);
 	if(!ures)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	if(BIT($d, 55) != BIT(ures, 55))
-		m_ccr |= CCR_V|CCR_L;
+		m_core->m_ccr |= CCR_V|CCR_L;
 	if(BIT($d, 55) != BIT(ures, 55))
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	$d:w(ures);
 
 ....01 tfr s,d               - s:daos3(4, 3) d:acc(3)
@@ -255,32 +255,32 @@
 	$d:wb($i);
 
 2000.. s,d                   - s:fvbr1(13) d:fvbr1(8)
-	m_tmp1 = $s:h;
+	m_core->m_tmp1 = $s:h;
 	%p
-	$d:wh(m_tmp1);
+	$d:wh(m_core->m_tmp1);
 
 2040.. ea                    - ea:eam4(8)
 	(void)($ea);
 
 40c0.. xy:ea,d               - d:fvbr1s(20, 16) xy:xyc(19) ea:eam1(8)
-	m_tmp1 = $xy:m.read_dword($ea);
+	m_core->m_tmp1 = $xy:m.read_dword($ea);
 	%p
-	$d:wh(m_tmp1);
+	$d:wh(m_core->m_tmp1);
 
 4040.. s,xy:ea               - s:fvbr1s(20, 16) xy:xyc(19) ea:eam1(8)
-	m_tmp1 = $s:h;
+	m_core->m_tmp1 = $s:h;
 	%p
-	$xy:m.write_dword($ea, m_tmp1);
+	$xy:m.write_dword($ea, m_core->m_tmp1);
 
 40c0.. xy:abs,d              - d:fvbr1s(20, 16) xy:xyc(19) abs:eam1a(8)
-	m_tmp1 = $xy:m.read_dword($abs);
+	m_core->m_tmp1 = $xy:m.read_dword($abs);
 	%p
-	$d:wh(m_tmp1);
+	$d:wh(m_core->m_tmp1);
 
 4040.. s,xy:abs              - s:fvbr1s(20, 16) xy:xyc(19) abs:eam1a(8)
-	m_tmp1 = $s:h;
+	m_core->m_tmp1 = $s:h;
 	%p
-	$xy:m.write_dword($abs, m_tmp1);
+	$xy:m.write_dword($abs, m_core->m_tmp1);
 
 40c0.. #i,d                  - d:fvbr1s(20, 16) i:eam1i(8)
 	%p
@@ -291,178 +291,178 @@
 	$d:wh($i);
 
 4080.. xy:aa,d               - d:fvbr1s(20, 16) xy:xyc(19) aa:asa6(8)
-	m_tmp1 = $xy:m.read_dword($aa);
+	m_core->m_tmp1 = $xy:m.read_dword($aa);
 	%p
-	$d:wh(m_tmp1);
+	$d:wh(m_core->m_tmp1);
 
 4000.. s,xy:aa               - s:fvbr1s(20, 16) xy:xyc(19) aa:asa6(8)
-	m_tmp1 = $s:h;
+	m_core->m_tmp1 = $s:h;
 	%p
-	$xy:m.write_dword($aa, m_tmp1);
+	$xy:m.write_dword($aa, m_core->m_tmp1);
 
 1080.. x:ea,d1 s2,d2         - d1:tbrx(18) s2:acc(17) d2:yreg(16) ea:eam1(8)
-	m_tmp1 = m_x.read_dword($ea);
-	m_tmp2 = $s2:h;
+	m_core->m_tmp1 = m_x.read_dword($ea);
+	m_core->m_tmp2 = $s2:h;
 	%p
-	$d1:wh(m_tmp1);
-	$d2:wh(m_tmp2);
+	$d1:wh(m_core->m_tmp1);
+	$d2:wh(m_core->m_tmp2);
 
 1000.. s1,x:ea s2,d2         - s1:tbrx(18) s2:acc(17) d2:yreg(16) ea:eam1(8)
-	m_tmp1 = $s1:h;
-	m_tmp2 = $s2:h;
+	m_core->m_tmp1 = $s1:h;
+	m_core->m_tmp2 = $s2:h;
 	%p
-	m_x.write_dword($ea, m_tmp1);
-	$d2:wh(m_tmp2);
+	m_x.write_dword($ea, m_core->m_tmp1);
+	$d2:wh(m_core->m_tmp2);
 
 1080.. x:abs,d1 s2,d2        - d1:tbrx(18) s2:acc(17) d2:yreg(16) abs:eam1a(8)
-	m_tmp1 = m_x.read_dword($abs);
-	m_tmp2 = $s2:h;
+	m_core->m_tmp1 = m_x.read_dword($abs);
+	m_core->m_tmp2 = $s2:h;
 	%p
-	$d1:wh(m_tmp1);
-	$d2:wh(m_tmp2);
+	$d1:wh(m_core->m_tmp1);
+	$d2:wh(m_core->m_tmp2);
 
 1000.. s1,x:abs s2,d2        - s1:tbrx(18) s2:acc(17) d2:yreg(16) abs:eam1a(8)
-	m_tmp1 = $s1:h;
-	m_tmp2 = $s2:h;
+	m_core->m_tmp1 = $s1:h;
+	m_core->m_tmp2 = $s2:h;
 	%p
-	m_x.write_dword($abs, m_tmp1);
-	$d2:wh(m_tmp2);
+	m_x.write_dword($abs, m_core->m_tmp1);
+	$d2:wh(m_core->m_tmp2);
 
 
 1080.. #i,d1 s2,d2           - d1:tbrx(18) s2:acc(17) d2:yreg(16) i:eam1i(8)
-	m_tmp1 = $s2:h;
+	m_core->m_tmp1 = $s2:h;
 	%p
-	$d2:wh(m_tmp1);
+	$d2:wh(m_core->m_tmp1);
 	$d1:wh($i);
 
 0800.. a,x:ea x0,a           - ea:eam1(8)
-	m_tmp1 = get_ah();
-	m_tmp2 = get_x0();
+	m_core->m_tmp1 = get_ah();
+	m_core->m_tmp2 = get_x0();
 	%p
-	m_x.write_dword($ea, m_tmp1);
-	set_ah(m_tmp2);
+	m_x.write_dword($ea, m_core->m_tmp1);
+	set_ah(m_core->m_tmp2);
 
 0900.. b,x:ea x0,b           - ea:eam1(8)
-	m_tmp1 = get_bh();
-	m_tmp2 = get_x0();
+	m_core->m_tmp1 = get_bh();
+	m_core->m_tmp2 = get_x0();
 	%p
-	m_x.write_dword($ea, m_tmp1);
-	set_bh(m_tmp2);
+	m_x.write_dword($ea, m_core->m_tmp1);
+	set_bh(m_core->m_tmp2);
 
 0800.. a,x:abs x0,a          - abs:eam1a(8)
-	m_tmp1 = get_ah();
-	m_tmp2 = get_x0();
+	m_core->m_tmp1 = get_ah();
+	m_core->m_tmp2 = get_x0();
 	%p
-	m_x.write_dword($abs, m_tmp1);
-	set_ah(m_tmp2);
+	m_x.write_dword($abs, m_core->m_tmp1);
+	set_ah(m_core->m_tmp2);
 
 0900.. b,x:abs x0,b          - abs:eam1a(8)
-	m_tmp1 = get_bh();
-	m_tmp2 = get_x0();
+	m_core->m_tmp1 = get_bh();
+	m_core->m_tmp2 = get_x0();
 	%p
-	m_x.write_dword($abs, m_tmp1);
-	set_bh(m_tmp2);
+	m_x.write_dword($abs, m_core->m_tmp1);
+	set_bh(m_core->m_tmp2);
 
 10c0.. s1,d1 y:ea,d2         - d2:tbry(16) s1:acc(19) d1:xreg(18) ea:eam1(8)
-	m_tmp1 = $s1:h;
-	m_tmp2 = m_y.read_dword($ea);
+	m_core->m_tmp1 = $s1:h;
+	m_core->m_tmp2 = m_y.read_dword($ea);
 	%p
-	$d1:wh(m_tmp1);
-	$d2:wh(m_tmp2);
+	$d1:wh(m_core->m_tmp1);
+	$d2:wh(m_core->m_tmp2);
 
 1040.. s1,d1 s2,y:ea         - s2:tbry(16) s1:acc(19) d1:xreg(18) ea:eam1(8)
-	m_tmp1 = $s1:h;
-	m_tmp2 = $s2:h;
+	m_core->m_tmp1 = $s1:h;
+	m_core->m_tmp2 = $s2:h;
 	%p
-	$d1:wh(m_tmp1);
-	m_y.write_dword($ea, m_tmp2);
+	$d1:wh(m_core->m_tmp1);
+	m_y.write_dword($ea, m_core->m_tmp2);
 
 10c0.. s1,d1 y:abs,d2        - d2:tbry(16) s1:acc(19) d1:xreg(18) abs:eam1a(8)
-	m_tmp1 = $s1:h;
-	m_tmp2 = m_y.read_dword($abs);
+	m_core->m_tmp1 = $s1:h;
+	m_core->m_tmp2 = m_y.read_dword($abs);
 	%p
-	$d1:wh(m_tmp1);
-	$d2:wh(m_tmp2);
+	$d1:wh(m_core->m_tmp1);
+	$d2:wh(m_core->m_tmp2);
 
 1040.. s1,d1 s2,y:abs        - s2:tbry(16) s1:acc(19) d1:xreg(18) abs:eam1a(8)
-	m_tmp1 = $s1:h;
-	m_tmp2 = $s2:h;
+	m_core->m_tmp1 = $s1:h;
+	m_core->m_tmp2 = $s2:h;
 	%p
-	$d1:wh(m_tmp1);
-	m_y.write_dword($abs, m_tmp2);
+	$d1:wh(m_core->m_tmp1);
+	m_y.write_dword($abs, m_core->m_tmp2);
 
 10c0.. s1,d1 #i,d2           - d2:tbry(16) s1:acc(19) d1:xreg(18) i:eam1i(8)
-	m_tmp1 = $s1:h;
+	m_core->m_tmp1 = $s1:h;
 	%p
-	$d1:wh(m_tmp1);
+	$d1:wh(m_core->m_tmp1);
 	$d2:wh($i);
 
 0880.. a,y:ea y0,a           - ea:eam1(8)
-	m_tmp1 = get_ah();
-	m_tmp2 = get_y0();
+	m_core->m_tmp1 = get_ah();
+	m_core->m_tmp2 = get_y0();
 	%p
-	m_y.write_dword($ea, m_tmp1);
-	set_ah(m_tmp2);
+	m_y.write_dword($ea, m_core->m_tmp1);
+	set_ah(m_core->m_tmp2);
 
 0980.. b,y:ea y0,b           - ea:eam1(8)
-	m_tmp1 = get_bh();
-	m_tmp2 = get_y0();
+	m_core->m_tmp1 = get_bh();
+	m_core->m_tmp2 = get_y0();
 	%p
-	m_y.write_dword($ea, m_tmp1);
-	set_bh(m_tmp2);
+	m_y.write_dword($ea, m_core->m_tmp1);
+	set_bh(m_core->m_tmp2);
 
 0880.. a,y:abs y0,a          - abs:eam1a(8)
-	m_tmp1 = get_ah();
-	m_tmp2 = get_y0();
+	m_core->m_tmp1 = get_ah();
+	m_core->m_tmp2 = get_y0();
 	%p
-	m_y.write_dword($abs, m_tmp1);
-	set_ah(m_tmp2);
+	m_y.write_dword($abs, m_core->m_tmp1);
+	set_ah(m_core->m_tmp2);
 
 0980.. b,y:abs y0,b          - abs:eam1a(8)
-	m_tmp1 = get_bh();
-	m_tmp2 = get_y0();
+	m_core->m_tmp1 = get_bh();
+	m_core->m_tmp2 = get_y0();
 	%p
-	m_y.write_dword($abs, m_tmp1);
-	set_bh(m_tmp2);
+	m_y.write_dword($abs, m_core->m_tmp1);
+	set_bh(m_core->m_tmp2);
 
 40c0.. l:ea,d                - d:lmr(19, 16) ea:eam1(8)
-	m_tmp1 = m_x.read_dword($ea);
-	m_tmp2 = m_y.read_dword($ea);
+	m_core->m_tmp1 = m_x.read_dword($ea);
+	m_core->m_tmp2 = m_y.read_dword($ea);
 	%p
-	$d:wl(u64(m_tmp1) << 24 | m_tmp2);
+	$d:wl(u64(m_core->m_tmp1) << 24 | m_core->m_tmp2);
 
 40c0.. l:abs,d               - d:lmr(19, 16) abs:eam1a(8)
-	m_tmp1 = m_x.read_dword($abs);
-	m_tmp2 = m_y.read_dword($abs);
+	m_core->m_tmp1 = m_x.read_dword($abs);
+	m_core->m_tmp2 = m_y.read_dword($abs);
 	%p
-	$d:wl(u64(m_tmp1) << 24 | m_tmp2);
+	$d:wl(u64(m_core->m_tmp1) << 24 | m_core->m_tmp2);
 
 4080.. l:aa,d                - d:lmr(19, 16) aa:asa6(8)
-	m_tmp1 = m_x.read_dword($aa);
-	m_tmp2 = m_y.read_dword($aa);
+	m_core->m_tmp1 = m_x.read_dword($aa);
+	m_core->m_tmp2 = m_y.read_dword($aa);
 	%p
-	$d:wl(u64(m_tmp1) << 24 | m_tmp2);
+	$d:wl(u64(m_core->m_tmp1) << 24 | m_core->m_tmp2);
 
 4040.. s,l:ea                - s:lmr(19, 16) ea:eam1(8)
-	m_tmp1 = $s:l >> 24;
-	m_tmp2 = $s:l & 0xffffff;
+	m_core->m_tmp1 = $s:l >> 24;
+	m_core->m_tmp2 = $s:l & 0xffffff;
 	%p
-	m_x.write_dword($ea, m_tmp1);
-	m_y.write_dword($ea, m_tmp2);
+	m_x.write_dword($ea, m_core->m_tmp1);
+	m_y.write_dword($ea, m_core->m_tmp2);
 
 4040.. s,l:abs               - s:lmr(19, 16) abs:eam1a(8)
-	m_tmp1 = $s:l >> 24;
-	m_tmp2 = $s:l & 0xffffff;
+	m_core->m_tmp1 = $s:l >> 24;
+	m_core->m_tmp2 = $s:l & 0xffffff;
 	%p
-	m_x.write_dword($abs, m_tmp1);
-	m_y.write_dword($abs, m_tmp2);
+	m_x.write_dword($abs, m_core->m_tmp1);
+	m_y.write_dword($abs, m_core->m_tmp2);
 
 4000.. s,l:aa                - s:lmr(19, 16) aa:asa6(8)
-	m_tmp1 = $s:l >> 24;
-	m_tmp2 = $s:l & 0xffffff;
+	m_core->m_tmp1 = $s:l >> 24;
+	m_core->m_tmp2 = $s:l & 0xffffff;
 	%p
-	m_x.write_dword($aa, m_tmp1);
-	m_y.write_dword($aa, m_tmp2);
+	m_x.write_dword($aa, m_core->m_tmp1);
+	m_y.write_dword($aa, m_core->m_tmp2);
 
 c080.. x:eax,d1 y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) d1:tbrx(18) d2:tbry(16)
 	int _mv_xr = BIT(opcode, 8, 3);
@@ -470,7 +470,7 @@ c080.. x:eax,d1 y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) d1:tbrx(18) d2
 	{
 		int _mv_xmm = BIT(opcode, 11, 2);
 		if (_mv_xmm == 1)
-			add_r(_mv_xr, m_n[_mv_xr]);
+			add_r(_mv_xr, m_core->m_n[_mv_xr]);
 		else if (_mv_xmm == 2)
 			add_r(_mv_xr, -1);
 		else if (_mv_xmm == 3)
@@ -482,17 +482,17 @@ c080.. x:eax,d1 y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) d1:tbrx(18) d2
 	{
 		int _mv_ymm = BIT(opcode, 20, 2);
 		if (_mv_ymm == 1)
-			add_r(_mv_yr, m_n[_mv_yr]);
+			add_r(_mv_yr, m_core->m_n[_mv_yr]);
 		else if (_mv_ymm == 2)
 			add_r(_mv_yr, -1);
 		else if (_mv_ymm == 3)
 			add_r(_mv_yr, 1);
 	}
-	m_tmp1 = m_x.read_dword(_mv_xea);
-	m_tmp2 = m_y.read_dword(_mv_yea);
+	m_core->m_tmp1 = m_x.read_dword(_mv_xea);
+	m_core->m_tmp2 = m_y.read_dword(_mv_yea);
 	%p
-	$d1:wh(m_tmp1);
-	$d2:wh(m_tmp2);
+	$d1:wh(m_core->m_tmp1);
+	$d2:wh(m_core->m_tmp2);
 
 8080.. x:eax,d1 s2,y:eay     - eax:xyeax(8) eay:xyeay(20, 13, 10) d1:tbrx(18) s2:tbry(16)
 	int _mv_xr = BIT(opcode, 8, 3);
@@ -500,7 +500,7 @@ c080.. x:eax,d1 y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) d1:tbrx(18) d2
 	{
 		int _mv_xmm = BIT(opcode, 11, 2);
 		if (_mv_xmm == 1)
-			add_r(_mv_xr, m_n[_mv_xr]);
+			add_r(_mv_xr, m_core->m_n[_mv_xr]);
 		else if (_mv_xmm == 2)
 			add_r(_mv_xr, -1);
 		else if (_mv_xmm == 3)
@@ -512,16 +512,16 @@ c080.. x:eax,d1 y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) d1:tbrx(18) d2
 	{
 		int _mv_ymm = BIT(opcode, 20, 2);
 		if (_mv_ymm == 1)
-			add_r(_mv_yr, m_n[_mv_yr]);
+			add_r(_mv_yr, m_core->m_n[_mv_yr]);
 		else if (_mv_ymm == 2)
 			add_r(_mv_yr, -1);
 		else if (_mv_ymm == 3)
 			add_r(_mv_yr, 1);
 	}
-	m_tmp1 = m_x.read_dword(_mv_xea);
+	m_core->m_tmp1 = m_x.read_dword(_mv_xea);
 	m_y.write_dword(_mv_yea, $s2:h);
 	%p
-	$d1:wh(m_tmp1);
+	$d1:wh(m_core->m_tmp1);
 
 c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2:tbry(16)
 	int _mv_xr = BIT(opcode, 8, 3);
@@ -529,7 +529,7 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	{
 		int _mv_xmm = BIT(opcode, 11, 2);
 		if (_mv_xmm == 1)
-			add_r(_mv_xr, m_n[_mv_xr]);
+			add_r(_mv_xr, m_core->m_n[_mv_xr]);
 		else if (_mv_xmm == 2)
 			add_r(_mv_xr, -1);
 		else if (_mv_xmm == 3)
@@ -541,16 +541,16 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	{
 		int _mv_ymm = BIT(opcode, 20, 2);
 		if (_mv_ymm == 1)
-			add_r(_mv_yr, m_n[_mv_yr]);
+			add_r(_mv_yr, m_core->m_n[_mv_yr]);
 		else if (_mv_ymm == 2)
 			add_r(_mv_yr, -1);
 		else if (_mv_ymm == 3)
 			add_r(_mv_yr, 1);
 	}
 	m_x.write_dword(_mv_xea, $s1:h);
-	m_tmp2 = m_y.read_dword(_mv_yea);
+	m_core->m_tmp2 = m_y.read_dword(_mv_yea);
 	%p
-	$d2:wh(m_tmp2);
+	$d2:wh(m_core->m_tmp2);
 
 8000.. s1,x:eax s2,y:eay     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) s2:tbry(16)
 	int _mv_xr = BIT(opcode, 8, 3);
@@ -558,7 +558,7 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	{
 		int _mv_xmm = BIT(opcode, 11, 2);
 		if (_mv_xmm == 1)
-			add_r(_mv_xr, m_n[_mv_xr]);
+			add_r(_mv_xr, m_core->m_n[_mv_xr]);
 		else if (_mv_xmm == 2)
 			add_r(_mv_xr, -1);
 		else if (_mv_xmm == 3)
@@ -570,7 +570,7 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	{
 		int _mv_ymm = BIT(opcode, 20, 2);
 		if (_mv_ymm == 1)
-			add_r(_mv_yr, m_n[_mv_yr]);
+			add_r(_mv_yr, m_core->m_n[_mv_yr]);
 		else if (_mv_ymm == 2)
 			add_r(_mv_yr, -1);
 		else if (_mv_ymm == 3)
@@ -580,15 +580,15 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	m_y.write_dword(_mv_yea, $s2:h);
 
 2020.. ifcc                  - cc:cc(8)
-	m_ifcc_ccr = get_ccr();
+	m_core->m_ifcc_ccr = get_ccr();
 	if (!$cc)
-		m_skip = true;
+		m_core->m_skip = true;
 	%p
-	set_ccr(m_ifcc_ccr);
+	set_ccr(m_core->m_ifcc_ccr);
 
 2030.. ifcc.u                - cc:cc(8)
 	if (!$cc)
-		m_skip = true;
+		m_core->m_skip = true;
 
 000000                       -
 
@@ -614,21 +614,21 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 
 014086 and #i,d              - i:imm6(8) d:acc(3)
 	u32 r = $d:1 & $i;
-	m_ccr = m_ccr & ~(CCR_V|CCR_Z|CCR_N);
+	m_core->m_ccr = m_core->m_ccr & ~(CCR_V|CCR_Z|CCR_N);
 	if(!r) {
-		m_ccr = m_ccr | CCR_Z;
+		m_core->m_ccr = m_core->m_ccr | CCR_Z;
 	} else if(BIT(r, 23)) {
-		m_ccr = m_ccr | CCR_N;
+		m_core->m_ccr = m_core->m_ccr | CCR_N;
 	}
 	$d:w1(r);
 
 0140c6 and #i,d              - d:acc(3) i:eximm()
 	u32 r = $d:1 & $i;
-	m_ccr = m_ccr & ~(CCR_V|CCR_Z|CCR_N);
+	m_core->m_ccr = m_core->m_ccr & ~(CCR_V|CCR_Z|CCR_N);
 	if(!r) {
-		m_ccr = m_ccr | CCR_Z;
+		m_core->m_ccr = m_core->m_ccr | CCR_Z;
 	} else if(BIT(r, 23)) {
-		m_ccr = m_ccr | CCR_N;
+		m_core->m_ccr = m_core->m_ccr | CCR_N;
 	}
 	$d:w1(r);
 
@@ -649,26 +649,26 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 
 0d1040 bcc x                 - cc:cc(0) x:expcrel() cond
 	if($cc) {
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 050400 bcc x                 - cc:cc(12) x:pcrel(6, 0) cond
 	if($cc) {
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0d1840 bcc r                 - r:ar(8) cc:cc(0) cond
 	if($cc) {
-		m_npc = m_pc + $r;
+		m_core->m_npc = m_core->m_pc + $r;
 	}
 
 0b4000 bchg #n,xy:ea         - ea:eam1(8) xy:xyc(6) n:bit5(0)
 	u32 t = $xy:m.read_dword($ea);
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	}
 	$xy:m.write_dword($ea, t ^ m);
 
@@ -676,9 +676,9 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	u32 t = $xy:m.read_dword($abs);
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	}
 	$xy:m.write_dword($abs, t ^ m);
 
@@ -686,9 +686,9 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	u32 t = $xy:m.read_dword($aa);
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	}
 	$xy:m.write_dword($aa, t ^ m);
 
@@ -696,9 +696,9 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	u32 t = $xy:m.read_dword($pp);
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	}
 	$xy:m.write_dword($pp, t ^ m);
 
@@ -706,9 +706,9 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	u32 t = $xy:m.read_dword($qq);
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	}
 	$xy:m.write_dword($qq, t ^ m);
 
@@ -716,9 +716,9 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	u32 t = $d:h;
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	}
 	$d:wh(t ^ m);
 
@@ -726,100 +726,100 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	u32 t = $xy:m.read_dword($ea);
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 		$xy:m.write_dword($ea, t & ~m);
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	}
 
 0a4000 bclr #n,xy:abs        - abs:eam1a(8) xy:xyc(6) n:bit5(0)
 	u32 t = $xy:m.read_dword($abs);
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 		$xy:m.write_dword($abs, t & ~m);
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	}
 
 0a0000 bclr #n,xy:aa         - aa:asa6(8) xy:xyc(6) n:bit5(0)
 	u32 t = $xy:m.read_dword($aa);
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 		$xy:m.write_dword($aa, t & ~m);
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	}
 
 0a8000 bclr #n,xy:pp         - pp:asa6p(8) xy:xyc(6) n:bit5(0)
 	u32 t = $xy:m.read_dword($pp);
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 		$xy:m.write_dword($pp, t & ~m);
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	}
 
 010000 bclr #n,xy:qq         - qq:asa6q(8) xy:xyc(6) n:bit5(0)
 	u32 t = $xy:m.read_dword($qq);
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 		$xy:m.write_dword($qq, t & ~m);
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	}
 
 0ac040 bclr #n,d             - d:sbr(8) n:bit5(0)
 	u32 t = $d:h;
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	}
 	$d:wh(t & ~m);
 
 0d10c0 bra x                 - x:expcrel()
-	m_npc = $x;
+	m_core->m_npc = $x;
 
 050c00 bra x                 - x:pcrel(6, 0)
-	m_npc = $x;
+	m_core->m_npc = $x;
 
 0d18c0 bra r                 - r:ar(8)
-	m_npc = m_pc + $r;
+	m_core->m_npc = m_core->m_pc + $r;
 
 0c8000 brclr #n,xy:ea,x      - ea:eam1(8) xy:xyc(6) n:bit5(0) x:expcrel() cond
 	if(BIT($xy:m.read_dword($ea), $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 0c8000 brclr #n,xy:abs,x     - abs:eam1a(8) xy:xyc(6) n:bit5(0) x:expcrel() cond
 	if(!BIT($xy:m.read_dword($abs), $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 0c8080 brclr #n,xy:aa,x      - aa:asa6(8) xy:xyc(6) n:bit5(0) x:expcrel() cond
 	if(!BIT($xy:m.read_dword($aa), $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 0cc000 brclr #n,xy:pp,x      - pp:asa6p(8) xy:xyc(6) n:bit5(0) x:expcrel() cond
 	if(!BIT($xy:m.read_dword($pp), $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 048000 brclr #n,xy:qq,x      - qq:asa6q(8) xy:xyc(6) n:bit5(0) x:expcrel() cond
 	if(!BIT($xy:m.read_dword($qq), $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 0cc080 brclr #n,s,x          - s:sbr(8) n:bit5(0) x:expcrel() cond
 	if(!BIT($s:h, $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 000210 brkcc                 - cc:cc(0) cond
 	if($cc) {
-		m_npc = get_la()+1;
-		m_mr = (m_mr & ~MR_LF) | ((get_ssl() >> 8) & MR_LF);
-		m_emr = (m_emr & ~EMR_FV) | ((get_ssl() >> 16) & EMR_FV);
+		m_core->m_npc = get_la()+1;
+		m_core->m_mr = (m_core->m_mr & ~MR_LF) | ((get_ssl() >> 8) & MR_LF);
+		m_core->m_emr = (m_core->m_emr & ~EMR_FV) | ((get_ssl() >> 16) & EMR_FV);
 		dec_sp();
 		set_la(get_ssh());
 		set_lc(get_ssl());
@@ -828,107 +828,107 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 
 0c8020 brset #n,xy:ea,x      - ea:eam1(8) xy:xyc(6) n:bit5(0) x:expcrel() cond
 	if(BIT($xy:m.read_dword($ea), $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 0c8020 brset #n,xy:abs,x     - abs:eam1a(8) xy:xyc(6) n:bit5(0) x:expcrel() cond
 	if(BIT($xy:m.read_dword($abs), $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 0c80a0 brset #n,xy:aa,x      - aa:asa6(8) xy:xyc(6) n:bit5(0) x:expcrel() cond
 	if(BIT($xy:m.read_dword($aa), $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 0cc020 brset #n,xy:pp,x      - pp:asa6p(8) xy:xyc(6) n:bit5(0) x:expcrel() cond
 	if(BIT($xy:m.read_dword($pp), $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 048020 brset #n,xy:qq,x      - qq:asa6q(8) xy:xyc(6) n:bit5(0) x:expcrel() cond
 	if(BIT($xy:m.read_dword($qq), $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 0cc0a0 brset #n,s,x          - s:sbr(8) n:bit5(0) x:expcrel() cond
 	if(BIT($s:h, $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 0d1000 bscc x                - cc:cc(0) x:expcrel() cond over
 	if($cc) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 050000 bscc x                - cc:cc(12) x:pcrel(6, 0) cond over
 	if($cc) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0d1800 bscc r                - r:ar(8) cc:cc(0) cond over
 	if($cc) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = m_pc + $r;
+		m_core->m_npc = m_core->m_pc + $r;
 	}
 
 0d8000 bsclr #n,xy:ea,x      - ea:eam1(8) xy:xyc(6) n:bit5(0) x:expcrel() cond over
 	if(!BIT($xy:m.read_dword($ea), $n)) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0d8000 bsclr #n,xy:abs,x     - abs:eam1a(8) xy:xyc(6) n:bit5(0) x:expcrel() cond over
 	if(!BIT($xy:m.read_dword($abs), $n)) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0d8080 bsclr #n,xy:aa,x      - aa:asa6(8) xy:xyc(6) n:bit5(0) x:expcrel() cond over
 	if(!BIT($xy:m.read_dword($aa), $n)) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0dc000 bsclr #n,xy:pp,x      - pp:asa6p(8) xy:xyc(6) n:bit5(0) x:expcrel() cond over
 	if(!BIT($xy:m.read_dword($pp), $n)) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 048080 bsclr #n,xy:qq,x      - qq:asa6q(8) xy:xyc(6) n:bit5(0) x:expcrel() cond over
 	if(!BIT($xy:m.read_dword($qq), $n)) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0dc080 bsclr #n,s,x          - s:sbr(8) n:bit5(0) x:expcrel() cond over
 	if(!BIT($s:h, $n)) {
 		inc_sp();
-		set_ssh(m_pc+2);
+		set_ssh(m_core->m_pc+2);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0a4020 bset #n,xy:ea         - ea:eam1(8) xy:xyc(6) n:bit5(0)
 	u32 t = $xy:m.read_dword($ea);
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 		$xy:m.write_dword($ea, t | m);
 	}
 
@@ -936,9 +936,9 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	u32 t = $xy:m.read_dword($abs);
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 		$xy:m.write_dword($abs, t | m);
 	}
 
@@ -946,9 +946,9 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	u32 t = $xy:m.read_dword($aa);
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 		$xy:m.write_dword($aa, t | m);
 	}
 
@@ -956,9 +956,9 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	u32 t = $xy:m.read_dword($pp);
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 		$xy:m.write_dword($pp, t | m);
 	}
 
@@ -966,9 +966,9 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	u32 t = $xy:m.read_dword($qq);
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 		$xy:m.write_dword($qq, t | m);
 	}
 
@@ -976,129 +976,129 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	u32 t = $d:h;
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	}
 	$d:wh(t | m);
 
 0d1080 bsr x                 - x:expcrel() over
 	inc_sp();
-	set_ssh(m_npc);
+	set_ssh(m_core->m_npc);
 	set_ssl(get_sr());
-	m_npc = $x;
+	m_core->m_npc = $x;
 
 050800 bsr x                 - x:pcrel(6, 0) over
 	inc_sp();
-	set_ssh(m_npc);
+	set_ssh(m_core->m_npc);
 	set_ssl(get_sr());
-	m_npc = $x;
+	m_core->m_npc = $x;
 
 0d1880 bsr r                 - r:ar(8) over
 	inc_sp();
-	set_ssh(m_npc);
+	set_ssh(m_core->m_npc);
 	set_ssl(get_sr());
-	m_npc = m_pc + $r;
+	m_core->m_npc = m_core->m_pc + $r;
 
 0d8020 bsset #n,xy:ea,x      - ea:eam1(8) xy:xyc(6) n:bit5(0) x:expcrel() cond over
 	if(BIT($xy:m.read_dword($ea), $n)) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0d8020 bsset #n,xy:abs,x     - abs:eam1a(8) xy:xyc(6) n:bit5(0) x:expcrel() cond over
 	if(BIT($xy:m.read_dword($abs), $n)) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0d80a0 bsset #n,xy:aa,x      - aa:asa6(8) xy:xyc(6) n:bit5(0) x:expcrel() cond over
 	if(BIT($xy:m.read_dword($aa), $n)) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0dc020 bsset #n,xy:pp,x      - pp:asa6p(8) xy:xyc(6) n:bit5(0) x:expcrel() cond over
 	if(BIT($xy:m.read_dword($pp), $n)) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0480a0 bsset #n,xy:qq,x      - qq:asa6q(8) xy:xyc(6) n:bit5(0) x:expcrel() cond over
 	if(BIT($xy:m.read_dword($qq), $n)) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0dc0a0 bsset #n,s,x          - s:sbr(8) n:bit5(0) x:expcrel() cond over
 	if(BIT($s:h, $n)) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0b4020 btst #n,xy:ea         - ea:eam1(8) xy:xyc(6) n:bit5(0)
 	u32 t = $xy:m.read_dword($ea);
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	}
 
 0b4020 btst #n,xy:abs        - abs:eam1a(8) xy:xyc(6) n:bit5(0)
 	u32 t = $xy:m.read_dword($abs);
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	}
 
 0b0020 btst #n,xy:aa         - aa:asa6(8) xy:xyc(6) n:bit5(0)
 	u32 t = $xy:m.read_dword($aa);
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	}
 0b8020 btst #n,xy:pp         - pp:asa6p(8) xy:xyc(6) n:bit5(0)
 	u32 t = $xy:m.read_dword($pp);
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	}
 
 014020 btst #n,xy:qq         - qq:asa6q(8) xy:xyc(6) n:bit5(0)
 	u32 t = $xy:m.read_dword($qq);
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	}
 
 0bc060 btst #n,d             - d:sbr(8) n:bit5(0)
 	u32 t = $d:h;
 	u32 m = 1 << $n;
 	if(t & m) {
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	} else {
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	}
 
 0c1e00 clb s,d              - s:acc(1) d:acc(0)
@@ -1113,11 +1113,11 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 		int count = bsr - 54;
 		res = ((u64)(u32)count << 24) & 0xffffffffffffff;
 	}
-	m_ccr &= ~(CCR_N|CCR_Z|CCR_V);
+	m_core->m_ccr &= ~(CCR_N|CCR_Z|CCR_V);
 	if(BIT(res, 47))
-		m_ccr |= CCR_N;
+		m_core->m_ccr |= CCR_N;
 	else if(!res)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	$d:w(res);
 
 014085 cmp #i,d              - i:imm6(8) d:acc(3)
@@ -1129,11 +1129,11 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 0c1ff0 cmpu s1,s2            - s1:daos3(1, 0) s2:acc(0)
 	u64 s1v = $s1 & 0xffffffffffffULL;
 	u64 s2v = $s2 & 0xffffffffffffULL;
-	m_ccr &= ~(CCR_N|CCR_Z|CCR_V|CCR_C);
+	m_core->m_ccr &= ~(CCR_N|CCR_Z|CCR_V|CCR_C);
 	if(s1v == s2v)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	if(s1v > s2v)
-		m_ccr |= (CCR_N|CCR_C);
+		m_core->m_ccr |= (CCR_N|CCR_C);
 000200 debug                 -
 	// TODO: DEBUG
 
@@ -1144,30 +1144,30 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 
 00000a dec d                 - d:acc(0)
 	u64 res = ($d - 1) & 0xffffffffffffff;
-	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+	m_core->m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
 	update_eun56(res);
 	if(!res)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	if(res == (0x007fffffffffffff))
-		m_ccr |= CCR_V|CCR_L;
+		m_core->m_ccr |= CCR_V|CCR_L;
 	if($d == 0)
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	$d:w(res);
 
 018040 div s,d               - s:daos(4) d:acc(3)
 	u64 msbOld = BIT($d, 55);
 	u64 c = msbOld ^ BIT($s, 23);
-	d = ((d << 1) | (m_ccr & CCR_C)) & 0xffffffffffffff;
+	d = ((d << 1) | (m_core->m_ccr & CCR_C)) & 0xffffffffffffff;
 	u64 msbNew = BIT(d, 55);
 	s64 se = util::sext(s, 24);
 	u64 res = c ? (d + ((u64)se << 24)) : (d - ((u64)se << 24));
 	u64 nd = ((res >> 8) & 0xffffffffffff) << 8 | (d & 0xff);
 	$d:w(nd);
-	m_ccr &= ~(CCR_C | CCR_V);
+	m_core->m_ccr &= ~(CCR_C | CCR_V);
 	if(!BIT(nd, 55))
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	if(msbNew != msbOld)
-		m_ccr |= CCR_V | CCR_L;
+		m_core->m_ccr |= CCR_V | CCR_L;
 
 012480 dmacss +s1,s2,d       - ss:ss(8, 6) d:acc(5) +:sign(4) s1:damo4_a(0) s2:damo4_b(0)
 	s64 p;
@@ -1186,69 +1186,69 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 
 064000 do xy:ea,expr         - ea:eam1(8) xy:xyc(6) expr:exabs()
 	u32 lc = $xy:m.read_dword($ea) & 0xffffff;
-	if(lc == 0 && !(m_mr & MR_SC))
-		m_npc = $expr + 1;
+	if(lc == 0 && !(m_core->m_mr & MR_SC))
+		m_core->m_npc = $expr + 1;
 	else {
 		inc_sp();
 		set_ssh(get_la());
 		set_ssl(get_lc());
 		set_lc(lc);
 		inc_sp();
-		set_ssh(m_pc+2);
+		set_ssh(m_core->m_pc+2);
 		set_ssl(get_sr());
 		set_la($expr);
-		m_mr |= MR_LF;
-		m_emr &= ~EMR_FV;
+		m_core->m_mr |= MR_LF;
+		m_core->m_emr &= ~EMR_FV;
 	}
 
 060000 do xy:aa,expr         - aa:asa6(8) xy:xyc(6) expr:exabs()
 	u32 lc = $xy:m.read_dword($aa) & 0xffffff;
-	if(lc == 0 && !(m_mr & MR_SC))
-		m_npc = $expr + 1;
+	if(lc == 0 && !(m_core->m_mr & MR_SC))
+		m_core->m_npc = $expr + 1;
 	else {
 		inc_sp();
 		set_ssh(get_la());
 		set_ssl(get_lc());
 		set_lc(lc);
 		inc_sp();
-		set_ssh(m_pc+2);
+		set_ssh(m_core->m_pc+2);
 		set_ssl(get_sr());
 		set_la($expr);
-		m_mr |= MR_LF;
-		m_emr &= ~EMR_FV;
+		m_core->m_mr |= MR_LF;
+		m_core->m_emr &= ~EMR_FV;
 	}
 
 060080 do #i,expr            - i:imm12(0, 8) expr:exabs()
-	if($i == 0 && !(m_mr & MR_SC))
-		m_npc = $expr + 1;
+	if($i == 0 && !(m_core->m_mr & MR_SC))
+		m_core->m_npc = $expr + 1;
 	else {
 		inc_sp();
 		set_ssh(get_la());
 		set_ssl(get_lc());
 		set_lc($i);
 		inc_sp();
-		set_ssh(m_pc+2);
+		set_ssh(m_core->m_pc+2);
 		set_ssl(get_sr());
 		set_la($expr);
-		m_mr |= MR_LF;
-		m_emr &= ~EMR_FV;
+		m_core->m_mr |= MR_LF;
+		m_core->m_emr &= ~EMR_FV;
 	}
 
 06c000 do s,expr             - s:sbr_nos(8) expr:exabs()
 	u32 lc = $s:h;
-	if(lc == 0 && !(m_mr & MR_SC))
-		m_npc = $expr + 1;
+	if(lc == 0 && !(m_core->m_mr & MR_SC))
+		m_core->m_npc = $expr + 1;
 	else {
 		inc_sp();
 		set_ssh(get_la());
 		set_ssl(get_lc());
 		set_lc(lc);
 		inc_sp();
-		set_ssh(m_pc+2);
+		set_ssh(m_core->m_pc+2);
 		set_ssl(get_sr());
 		set_la($expr);
-		m_mr |= MR_LF;
-		m_emr &= ~EMR_FV;
+		m_core->m_mr |= MR_LF;
+		m_core->m_emr &= ~EMR_FV;
 	}
 
 000203 do forever,expr       - expr:exabs()
@@ -1256,77 +1256,77 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	set_ssh(get_la());
 	set_ssl(get_lc());
 	inc_sp();
-	set_ssh(m_pc+2);
+	set_ssh(m_core->m_pc+2);
 	set_ssl(get_sr());
 	set_la($expr);
-	m_mr |= MR_LF;
-	m_emr |= EMR_FV;
+	m_core->m_mr |= MR_LF;
+	m_core->m_emr |= EMR_FV;
 
 064010 dor xy:ea,expr        - ea:eam1(8) xy:xyc(6) expr:expcrel()
 	u32 lc = $xy:m.read_dword($ea) & 0xffffff;
-	if(lc == 0 && !(m_mr & MR_SC))
-		m_npc = $expr + 1;
+	if(lc == 0 && !(m_core->m_mr & MR_SC))
+		m_core->m_npc = $expr + 1;
 	else {
 		inc_sp();
 		set_ssh(get_la());
 		set_ssl(get_lc());
 		set_lc(lc);
 		inc_sp();
-		set_ssh(m_pc+2);
+		set_ssh(m_core->m_pc+2);
 		set_ssl(get_sr());
 		set_la($expr);
-		m_mr |= MR_LF;
-		m_emr &= ~EMR_FV;
+		m_core->m_mr |= MR_LF;
+		m_core->m_emr &= ~EMR_FV;
 	}
 
 060010 dor xy:aa,expr        - aa:asa6(8) xy:xyc(6) expr:expcrel()
 	u32 lc = $xy:m.read_dword($aa) & 0xffffff;
-	if(lc == 0 && !(m_mr & MR_SC))
-		m_npc = $expr + 1;
+	if(lc == 0 && !(m_core->m_mr & MR_SC))
+		m_core->m_npc = $expr + 1;
 	else {
 		inc_sp();
 		set_ssh(get_la());
 		set_ssl(get_lc());
 		set_lc(lc);
 		inc_sp();
-		set_ssh(m_pc+2);
+		set_ssh(m_core->m_pc+2);
 		set_ssl(get_sr());
 		set_la($expr);
-		m_mr |= MR_LF;
-		m_emr &= ~EMR_FV;
+		m_core->m_mr |= MR_LF;
+		m_core->m_emr &= ~EMR_FV;
 	}
 
 060090 dor #i,expr           - i:imm12(0, 8) expr:expcrel()
-	if($i == 0 && !(m_mr & MR_SC))
-		m_npc = $expr + 1;
+	if($i == 0 && !(m_core->m_mr & MR_SC))
+		m_core->m_npc = $expr + 1;
 	else {
 		inc_sp();
 		set_ssh(get_la());
 		set_ssl(get_lc());
 		set_lc($i);
 		inc_sp();
-		set_ssh(m_pc+2);
+		set_ssh(m_core->m_pc+2);
 		set_ssl(get_sr());
 		set_la($expr);
-		m_mr |= MR_LF;
-		m_emr &= ~EMR_FV;
+		m_core->m_mr |= MR_LF;
+		m_core->m_emr &= ~EMR_FV;
 	}
 
 06c010 dor s,expr            - s:sbr_nos(8) expr:expcrel()
 	u32 lc = $s:h;
-	if(lc == 0 && !(m_mr & MR_SC))
-		m_npc = $expr + 1;
+	if(lc == 0 && !(m_core->m_mr & MR_SC))
+		m_core->m_npc = $expr + 1;
 	else {
 		inc_sp();
 		set_ssh(get_la());
 		set_ssl(get_lc());
 		set_lc(lc);
 		inc_sp();
-		set_ssh(m_pc+2);
+		set_ssh(m_core->m_pc+2);
 		set_ssl(get_sr());
 		set_la($expr);
-		m_mr |= MR_LF;
-		m_emr &= ~EMR_FV;
+		m_core->m_mr |= MR_LF;
+		m_core->m_emr &= ~EMR_FV;
 	}
 
 000202 dor forever,expr      - expr:expcrel()
@@ -1334,16 +1334,16 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	set_ssh(get_la());
 	set_ssl(get_lc());
 	inc_sp();
-	set_ssh(m_pc+2);
+	set_ssh(m_core->m_pc+2);
 	set_ssl(get_sr());
 	set_la($expr);
-	m_mr |= MR_LF;
-	m_emr |= EMR_FV;
+	m_core->m_mr |= MR_LF;
+	m_core->m_emr |= EMR_FV;
 
 00008c enddo                 -
 	u32 saved_sr = get_ssl();
-	m_mr = (m_mr & ~MR_LF) | (BIT(saved_sr, 15) ? MR_LF : 0);
-	m_emr = (m_emr & ~EMR_FV) | (BIT(saved_sr, 16) ? EMR_FV : 0);
+	m_core->m_mr = (m_core->m_mr & ~MR_LF) | (BIT(saved_sr, 15) ? MR_LF : 0);
+	m_core->m_emr = (m_core->m_emr & ~EMR_FV) | (BIT(saved_sr, 16) ? EMR_FV : 0);
 	dec_sp();
 	set_la(get_ssh());
 	set_lc(get_ssl());
@@ -1351,21 +1351,21 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 
 014083 eor #i,d              - i:imm6(8) d:acc(3)
 	u32 r = $d:1 ^ $i;
-	m_ccr = m_ccr & ~(CCR_V|CCR_Z|CCR_N);
+	m_core->m_ccr = m_core->m_ccr & ~(CCR_V|CCR_Z|CCR_N);
 	if(!r) {
-		m_ccr = m_ccr | CCR_Z;
+		m_core->m_ccr = m_core->m_ccr | CCR_Z;
 	} else if(BIT(r, 23)) {
-		m_ccr = m_ccr | CCR_N;
+		m_core->m_ccr = m_core->m_ccr | CCR_N;
 	}
 	$d:w1(r);
 
 0140c3 eor #i,d              - d:acc(3) i:eximm()
 	u32 r = $d:1 ^ $i;
-	m_ccr = m_ccr & ~(CCR_V|CCR_Z|CCR_N);
+	m_core->m_ccr = m_core->m_ccr & ~(CCR_V|CCR_Z|CCR_N);
 	if(!r) {
-		m_ccr = m_ccr | CCR_Z;
+		m_core->m_ccr = m_core->m_ccr | CCR_Z;
 	} else if(BIT(r, 23)) {
-		m_ccr = m_ccr | CCR_N;
+		m_core->m_ccr = m_core->m_ccr | CCR_N;
 	}
 	$d:w1(r);
 
@@ -1379,10 +1379,10 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 			r |= ~((1ULL << width) - 1);
 		r &= 0xffffffffffffffULL;
 	}
-	m_ccr &= ~(CCR_V|CCR_C|CCR_Z);
+	m_core->m_ccr &= ~(CCR_V|CCR_C|CCR_Z);
 	update_eun56(r);
 	if(!r)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	$d:w(r);
 
 0c1800 extract #co,s2,d      - s2:acc(4) d:acc(0) co:exco()
@@ -1395,30 +1395,30 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 			r |= ~((1ULL << width) - 1);
 		r &= 0xffffffffffffffULL;
 	}
-	m_ccr &= ~(CCR_V|CCR_C|CCR_Z);
+	m_core->m_ccr &= ~(CCR_V|CCR_C|CCR_Z);
 	update_eun56(r);
 	if(!r)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	$d:w(r);
 
 0c1a80 extractu s1,s2,d      - s1:actrl(1) s2:acc(4) d:acc(0)
 	int width = ($s1 >> 12) & 0x3f;
 	int offset = $s1 & 0x3f;
 	u64 r = width ? ($s2 >> offset) & ((1ULL << width) - 1) : 0;
-	m_ccr &= ~(CCR_V|CCR_C);
+	m_core->m_ccr &= ~(CCR_V|CCR_C);
 	update_eun56(r);
 	if(!r)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	$d:w(r);
 
 0c1880 extractu #co,s2,d     - s2:acc(4) d:acc(0) co:exco()
 	int width = (exv >> 12) & 0x3f;
 	int offset = exv & 0x3f;
 	u64 r = width ? ($s2 >> offset) & ((1ULL << width) - 1) : 0;
-	m_ccr &= ~(CCR_V|CCR_C);
+	m_core->m_ccr &= ~(CCR_V|CCR_C);
 	update_eun56(r);
 	if(!r)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	$d:w(r);
 
 000005 illegal               -
@@ -1426,14 +1426,14 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 
 000008 inc d                 - d:acc(0)
 	u64 res = ($d + 1) & 0xffffffffffffff;
-	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+	m_core->m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
 	update_eun56(res);
 	if(!res)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	if(res == (1ULL << 55))
-		m_ccr |= CCR_V|CCR_L;
+		m_core->m_ccr |= CCR_V|CCR_L;
 	if(res == 0)
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	$d:w(res);
 
 0c1b00 insert s1,s2,d        - s1:actrl(1) s2:dao3b(4) d:acc(0)
@@ -1443,10 +1443,10 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	u64 mask = width ? ((1ULL << width) - 1) : 0;
 	u64 v = $d & ~(mask << offset);
 	v |= ((u64)$s2 & mask) << offset;
-	m_ccr &= ~(CCR_V|CCR_C);
+	m_core->m_ccr &= ~(CCR_V|CCR_C);
 	update_eun56(v);
 	if(!v)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	$d:w(v);
 
 0c1900 insert #co,s2,d       - s2:dao3b(4) d:acc(0) co:exco()
@@ -1455,200 +1455,200 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	u64 mask = width ? ((1ULL << width) - 1) : 0;
 	u64 v = $d & ~(mask << offset);
 	v |= ((u64)$s2 & mask) << offset;
-	m_ccr &= ~(CCR_V|CCR_C);
+	m_core->m_ccr &= ~(CCR_V|CCR_C);
 	update_eun56(v);
 	if(!v)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	$d:w(v);
 
 0e0000 jcc x                 - cc:cc(12) x:abs12(0) cond
 	if($cc) {
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0ac0a0 jcc ea                - ea:eam1(8) cc:cc(0) cond
 	if($cc) {
-		m_npc = $ea;
+		m_core->m_npc = $ea;
 	}
 
 0ac0a0 jcc abs               - abs:eam1a(8) cc:cc(0) cond
 	if($cc) {
-		m_npc = $abs;
+		m_core->m_npc = $abs;
 	}
 
 0a4080 jclr #n,xy:ea,x       - ea:eam1(8) xy:xyc(6) n:bit5(0) x:exabs() cond
 	if(!BIT($xy:m.read_dword($ea), $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 0a0080 jclr #n,xy:aa,x       - aa:asa6(8) xy:xyc(6) n:bit5(0) x:exabs() cond
 	if(!BIT($xy:m.read_dword($aa), $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 0a8080 jclr #n,xy:pp,x       - pp:asa6p(8) xy:xyc(6) n:bit5(0) x:exabs() cond
 	if(!BIT($xy:m.read_dword($pp), $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 018080 jclr #n,xy:qq,x       - qq:asa6q(8) xy:xyc(6) n:bit5(0) x:exabs() cond
 	if(!BIT($xy:m.read_dword($qq), $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 0ac000 jclr #n,s,x           - s:sbr(8) n:bit5(0) x:exabs() cond
 	if(!BIT($s:h, $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 0ac080 jmp ea                - ea:eam1(8)
-	m_npc = $ea;
+	m_core->m_npc = $ea;
 
 0ac080 jmp abs               - abs:eam1a(8)
-	m_npc = $abs;
+	m_core->m_npc = $abs;
 
 0c0000 jmp x                 - x:abs12(0)
-	m_npc = $x;
+	m_core->m_npc = $x;
 
 0f0000 jscc x                - cc:cc(12) x:abs12(0) cond over
 	if($cc) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0bc0a0 jscc ea               - ea:eam1(8) cc:cc(0) cond over
 	if($cc) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $ea;
+		m_core->m_npc = $ea;
 	}
 
 0bc0a0 jscc abs              - abs:eam1a(8) cc:cc(0) cond over
 	if($cc) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $abs;
+		m_core->m_npc = $abs;
 	}
 
 0b4080 jsclr #n,xy:ea,x      - ea:eam1(8) xy:xyc(6) n:bit5(0) x:exabs() cond over
 	if(!BIT($xy:m.read_dword($ea), $n)) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0b0080 jsclr #n,xy:aa,x      - aa:asa6(8) xy:xyc(6) n:bit5(0) x:exabs() cond over
 	if(!BIT($xy:m.read_dword($aa), $n)) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0b8080 jsclr #n,xy:pp,x      - pp:asa6p(8) xy:xyc(6) n:bit5(0) x:exabs() cond over
 	if(!BIT($xy:m.read_dword($pp), $n)) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 01c080 jsclr #n,xy:qq,x      - qq:asa6q(8) xy:xyc(6) n:bit5(0) x:exabs() cond over
 	if(!BIT($xy:m.read_dword($qq), $n)) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0bc000 jsclr #n,s,x          - s:sbr(8) n:bit5(0) x:exabs() cond over
 	if(!BIT($s:h, $n)) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0a40a0 jset #n,xy:ea,x       - ea:eam1(8) xy:xyc(6) n:bit5(0) x:exabs() cond
 	if(BIT($xy:m.read_dword($ea), $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 0a00a0 jset #n,xy:aa,x       - aa:asa6(8) xy:xyc(6) n:bit5(0) x:exabs() cond
 	if(BIT($xy:m.read_dword($aa), $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 0a80a0 jset #n,xy:pp,x       - pp:asa6p(8) xy:xyc(6) n:bit5(0) x:exabs() cond
 	if(BIT($xy:m.read_dword($pp), $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 0180a0 jset #n,xy:qq,x       - qq:asa6q(8) xy:xyc(6) n:bit5(0) x:exabs() cond
 	if(BIT($xy:m.read_dword($qq), $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 0ac020 jset #n,s,x           - s:sbr(8) n:bit5(0) x:exabs() cond
 	if(BIT($s:h, $n))
-		m_npc = $x;
+		m_core->m_npc = $x;
 
 0bc080 jsr ea                - ea:eam1(8) over
 	inc_sp();
-	set_ssh(m_npc);
+	set_ssh(m_core->m_npc);
 	set_ssl(get_sr());
-	m_npc = $ea;
+	m_core->m_npc = $ea;
 
 0bc080 jsr abs               - abs:eam1a(8) over
 	inc_sp();
-	set_ssh(m_npc);
+	set_ssh(m_core->m_npc);
 	set_ssl(get_sr());
-	m_npc = $abs;
+	m_core->m_npc = $abs;
 
 0d0000 jsr x                 - x:abs12(0) over
 	inc_sp();
-	set_ssh(m_npc);
+	set_ssh(m_core->m_npc);
 	set_ssl(get_sr());
-	m_npc = $x;
+	m_core->m_npc = $x;
 
 0b40a0 jsset #n,xy:ea,x      - ea:eam1(8) xy:xyc(6) n:bit5(0) x:exabs() cond over
 	if(BIT($xy:m.read_dword($ea), $n)) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0b00a0 jsset #n,xy:aa,x      - aa:asa6(8) xy:xyc(6) n:bit5(0) x:exabs() cond over
 	if(BIT($xy:m.read_dword($aa), $n)) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0b80a0 jsset #n,xy:pp,x      - pp:asa6p(8) xy:xyc(6) n:bit5(0) x:exabs() cond over
 	if(BIT($xy:m.read_dword($pp), $n)) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 01c0a0 jsset #n,xy:qq,x      - qq:asa6q(8) xy:xyc(6) n:bit5(0) x:exabs() cond over
 	if(BIT($xy:m.read_dword($qq), $n)) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 0bc020 jsset #n,s,x          - s:sbr(8) n:bit5(0) x:exabs() cond over
 	if(BIT($s:h, $n)) {
 		inc_sp();
-		set_ssh(m_npc);
+		set_ssh(m_core->m_npc);
 		set_ssl(get_sr());
-		m_npc = $x;
+		m_core->m_npc = $x;
 	}
 
 04c000 lra r,d               - r:ar(8) d:fvbr1(0)
-	$d:w(m_pc + $r);
+	$d:w(m_core->m_pc + $r);
 
 044040 lra #i,d              - d:fvbr1(0) i:expcrel()
 	$d:w($i);
@@ -1719,11 +1719,11 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 0c1b80 merge s,d             - s:dao3(1) d:acc(0)
 	u32 nf = (($s & 0xfff) << 12) | ((($d >> 24) & 0xfff));
 	$d:w(($d & 0xff000000ffffffULL) | ((u64)nf << 24));
-	m_ccr &= ~(CCR_N|CCR_Z|CCR_V);
+	m_core->m_ccr &= ~(CCR_N|CCR_Z|CCR_V);
 	if(BIT(nf, 23))
-		m_ccr |= CCR_N;
+		m_core->m_ccr |= CCR_N;
 	if(!nf)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 
 05c020 movec xy:ea,d1        - ea:eam1(8) xy:xyc(6) d1:fvbr2(0)
 	$d1:w($xy:m.read_dword($ea));
@@ -1905,49 +1905,49 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 
 01d815 norm r,d              - r:ar(8) d:acc(3)
 	int _ri = BIT(opcode, 8, 3) & 7;
-	u32 _rm = (m_mr & MR_SC) ? 0xffff : 0xffffff;
-	u32 _c = m_ccr & CCR_C;
-	if(m_ccr & CCR_E) {
+	u32 _rm = (m_core->m_mr & MR_SC) ? 0xffff : 0xffffff;
+	u32 _c = m_core->m_ccr & CCR_C;
+	if(m_core->m_ccr & CCR_E) {
 		$d:w(do_asr56(1, $d));
 		set_r(_ri, (get_r(_ri) + 1) & _rm);
-	} else if((m_ccr & CCR_U) && !(m_ccr & CCR_Z)) {
+	} else if((m_core->m_ccr & CCR_U) && !(m_core->m_ccr & CCR_Z)) {
 		$d:w(do_asl56(1, $d));
 		set_r(_ri, (get_r(_ri) - 1) & _rm);
 	}
-	m_ccr = (m_ccr & ~CCR_C) | _c;
+	m_core->m_ccr = (m_core->m_ccr & ~CCR_C) | _c;
 
 0c1e20 normf s,d             - s:actrl(1) d:acc(0)
-	bool c = BIT(m_ccr, CCR_C);
+	bool c = BIT(m_core->m_ccr, CCR_C);
 	if(BIT($s, 23))
 		$d:w(do_asl56((u8)((u32)(-util::sext($s, 24)) & 0x3fffffff), $d));
 	else
 		$d:w(do_asr56((u8)($s & 0xff), $d));
 	if(c)
 	{
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 	}
 	else
 	{
-		m_ccr &= ~CCR_C;
+		m_core->m_ccr &= ~CCR_C;
 	}
 
 014082 or #i,d               - i:imm6(8) d:acc(3)
 	u32 r = $d:1 | $i;
-	m_ccr = m_ccr & ~(CCR_V|CCR_Z|CCR_N);
+	m_core->m_ccr = m_core->m_ccr & ~(CCR_V|CCR_Z|CCR_N);
 	if(!r) {
-		m_ccr = m_ccr | CCR_Z;
+		m_core->m_ccr = m_core->m_ccr | CCR_Z;
 	} else if(BIT(r, 23)) {
-		m_ccr = m_ccr | CCR_N;
+		m_core->m_ccr = m_core->m_ccr | CCR_N;
 	}
 	$d:w1(r);
 
 0140c2 or #i,d               - d:acc(3) i:eximm()
 	u32 r = $d:1 | $i;
-	m_ccr = m_ccr & ~(CCR_V|CCR_Z|CCR_N);
+	m_core->m_ccr = m_core->m_ccr & ~(CCR_V|CCR_Z|CCR_N);
 	if(!r) {
-		m_ccr = m_ccr | CCR_Z;
+		m_core->m_ccr = m_core->m_ccr | CCR_Z;
 	} else if(BIT(r, 23)) {
-		m_ccr = m_ccr | CCR_N;
+		m_core->m_ccr = m_core->m_ccr | CCR_N;
 	}
 	$d:w1(r);
 
@@ -1982,24 +1982,24 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	// TODO: PUNLOCKR
 
 064020 rep xy:ea             - ea:eam1(8) xy:xyc(6)
-	m_temp_lc = get_lc();
+	m_core->m_temp_lc = get_lc();
 	set_lc($xy:m.read_dword($ea));
-	m_rep = true;
+	m_core->m_rep = true;
 
 060020 rep xy:aa             - aa:asa6(8) xy:xyc(6)
-	m_temp_lc = get_lc();
+	m_core->m_temp_lc = get_lc();
 	set_lc($xy:m.read_dword($aa));
-	m_rep = true;
+	m_core->m_rep = true;
 
 0600a0 rep #i                - i:imm12(0, 8)
-	m_temp_lc = get_lc();
+	m_core->m_temp_lc = get_lc();
 	set_lc($i);
-	m_rep = true;
+	m_core->m_rep = true;
 
 06c020 rep s                 - s:sbr(8)
-	m_temp_lc = get_lc();
+	m_core->m_temp_lc = get_lc();
 	set_lc($s:h);
-	m_rep = true;
+	m_core->m_rep = true;
 
 000084 reset                 -
 	// Software reset: only the interrupt priority register and on-chip
@@ -2007,12 +2007,12 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	// execution continues with the next instruction (manual 13-161).
 
 000004 rti                   - out
-	m_npc = get_ssh();
+	m_core->m_npc = get_ssh();
 	set_sr(get_ssl());
 	dec_sp();
 
 00000c rts                   - out
-	m_npc = get_ssh();
+	m_core->m_npc = get_ssh();
 	dec_sp();
 
 000087 stop                  -
@@ -2057,4 +2057,4 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	m_y.write_dword($abs, ((($s & 0xffffff) << 1) | $i) & 0xffffff);
 
 000086 wait                  -
-	m_wait = true;
+	m_core->m_wait = true;

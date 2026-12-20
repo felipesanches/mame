@@ -30,17 +30,17 @@ void dsp56303_device::device_start()
 int dsp56303_device::irq_level(u8 vector) const
 {
 	if(vector == m_hi08->host_command_vector())
-		return ipr_level(m_iprp, 0);
+		return ipr_level(m_core->m_iprp, 0);
 	if(vector >= 0x24 && vector <= 0x2e)
-		return ipr_level(m_iprp, 8);
+		return ipr_level(m_core->m_iprp, 8);
 	if(vector >= 0x30 && vector <= 0x3a)
-		return ipr_level(m_iprp, 2);
+		return ipr_level(m_core->m_iprp, 2);
 	if(vector >= 0x40 && vector <= 0x4a)
-		return ipr_level(m_iprp, 4);
+		return ipr_level(m_core->m_iprp, 4);
 	if(vector >= 0x50 && vector <= 0x58)
-		return ipr_level(m_iprp, 6);
+		return ipr_level(m_core->m_iprp, 6);
 	if(vector >= 0x60 && vector <= 0x64)
-		return ipr_level(m_iprp, 0);
+		return ipr_level(m_core->m_iprp, 0);
 	return -1;
 }
 
@@ -53,7 +53,7 @@ void dsp56303_device::irq_ack(u8 vector)
 
 u32 dsp56303_device::get_reset_vector() const
 {
-	return (m_omr & 15) == 0 ? 0xc00000 : (m_omr & 15) == 8 ? 0x008000 : 0xff0000;
+	return (m_core->m_omr & 15) == 0 ? 0xc00000 : (m_core->m_omr & 15) == 8 ? 0x008000 : 0xff0000;
 }
 
 void dsp56303_device::device_reset()

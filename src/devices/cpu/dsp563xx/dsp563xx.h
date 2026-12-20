@@ -103,10 +103,10 @@ protected:
 	static int ipr_level(u32 ipr, int shift) { u32 v = (ipr >> shift) & 3; return v ? int(v) - 1 : -1; }
 	void irq_check();
 
-	u32 iprc_r() { return m_iprc; }
-	void iprc_w(u32 data) { m_iprc = data & 0xffffff; }
-	u32 iprp_r() { return m_iprp; }
-	void iprp_w(u32 data) { m_iprp = data & 0xffffff; }
+	u32 iprc_r() { return m_core->m_iprc; }
+	void iprc_w(u32 data) { m_core->m_iprc = data & 0xffffff; }
+	u32 iprp_r() { return m_core->m_iprp; }
+	void iprp_w(u32 data) { m_core->m_iprp = data & 0xffffff; }
 
 	// DMA status (family manual 10.5.3.7): no DMA channel is modelled, so all six read as done and
 	// idle, as after reset
@@ -175,32 +175,38 @@ protected:
 
 	fast_space m_p, m_x, m_y;
 
-	u64 m_temp;
-	u64 m_a, m_b;
-	u32 m_tmp1, m_tmp2;
-	std::array<u32, 16> m_stackh, m_stackl;
-	u32 m_pc, m_la, m_lc, m_temp_lc, m_vba;
-	u32 m_x0, m_x1, m_y0, m_y1;
-	u32 m_ep;
-	u32 m_omr;
-	u32 m_sp, m_sz;
-	std::array<u32, 8> m_r, m_m, m_n;
+	// the CPU state, in the recompiler's cache when it runs, so that its code reaches it with short offsets
+	struct core_state {
+		u64 m_temp;
+		u64 m_a, m_b;
+		u32 m_tmp1, m_tmp2;
+		std::array<u32, 16> m_stackh, m_stackl;
+		u32 m_pc, m_la, m_lc, m_temp_lc, m_vba;
+		u32 m_x0, m_x1, m_y0, m_y1;
+		u32 m_ep;
+		u32 m_omr;
+		u32 m_sp, m_sz;
+		std::array<u32, 8> m_r, m_m, m_n;
+		u32 m_npc;
+		u8 m_sc, m_emr, m_mr, m_ccr;
+		u8 m_ifcc_ccr; // saved CCR for ifcc (restored in post-move)
+		bool m_skip;
+		u32 m_iprc, m_iprp;
+		u64 m_irq_pending[2];
+		u64 m_irq_none[2];
+		u32 m_irq_none_iprc, m_irq_none_iprp;
+		int m_irq_none_mask;
+		u32 m_irq_return, m_irq_vector, m_irq_sp;
+		u8 m_irq_ipl;
+		bool m_irq_fast;
+		bool m_rep;
+		bool m_wait;
+		int m_icount;
+	};
+	core_state *m_core;
+	core_state m_local_core;
 
-	u32 m_npc;
-	u8 m_sc, m_emr, m_mr, m_ccr, m_hard_omr;
-	u8 m_ifcc_ccr; // saved CCR for ifcc (restored in post-move)
-	bool m_skip;
-	u32 m_iprc, m_iprp;
-	u64 m_irq_pending[2];
-	u64 m_irq_none[2];
-	u32 m_irq_none_iprc, m_irq_none_iprp;
-	int m_irq_none_mask;
-	u32 m_irq_return, m_irq_vector, m_irq_sp;
-	u8 m_irq_ipl;
-	bool m_irq_fast;
-	bool m_rep;
-	bool m_wait;
-	int m_icount;
+	u8 m_hard_omr;
 
 	// first is the pre-move or the non-parallel instruction
 	struct decoded {
@@ -212,7 +218,7 @@ protected:
 	std::unique_ptr<decoded[]> m_decode_cache;
 
 	ATTR_FORCE_INLINE const decoded &decode(u32 opcode) {
-		decoded &d = m_decode_cache[(m_pc ^ (m_pc >> 12)) & (DECODE_CACHE_SIZE - 1)];
+		decoded &d = m_decode_cache[(m_core->m_pc ^ (m_core->m_pc >> 12)) & (DECODE_CACHE_SIZE - 1)];
 		if(d.opcode != opcode)
 			decode_slow(d, opcode);
 		return d;
@@ -220,136 +226,136 @@ protected:
 	void decode_slow(decoded &d, u32 opcode);
 	template<bool Debug> void run();
 
-	inline void set_a(u64 v) { m_a = v & 0xffffffffffffff; }
+	inline void set_a(u64 v) { m_core->m_a = v & 0xffffffffffffff; }
 	inline void set_ah(u32 v) { set_a(u64(util::sext(v, 24)) << 24); }
-	inline void set_af(u8 v) { m_a = (u64(util::sext(v, 8)) << 40) & 0xffffffffffffff; }
-	inline void set_a2(u8 v) { m_a = (m_a & 0x00ffffffffffff) | (u64(v) << 48); }
+	inline void set_af(u8 v) { m_core->m_a = (u64(util::sext(v, 8)) << 40) & 0xffffffffffffff; }
+	inline void set_a2(u8 v) { m_core->m_a = (m_core->m_a & 0x00ffffffffffff) | (u64(v) << 48); }
 	inline u64 tfr56(u32 v24) const { u64 se = util::sext(v24, 24); return (se << 24) & 0xffffffffffffff; } // tfr 24bit->acc (a1 field + sign byte, a0=0)
-	inline void set_a1(u32 v) { m_a = (m_a & 0xff000000ffffff) | (u64(v & 0xffffff) << 24); }
-	inline void set_a0(u32 v) { m_a = (m_a & 0xffffffff000000) | u64(v & 0xffffff); }
+	inline void set_a1(u32 v) { m_core->m_a = (m_core->m_a & 0xff000000ffffff) | (u64(v & 0xffffff) << 24); }
+	inline void set_a0(u32 v) { m_core->m_a = (m_core->m_a & 0xffffffff000000) | u64(v & 0xffffff); }
 	inline void set_a10(u64 v) { set_a(util::sext(v, 48)); }
 	inline void set_al(u64 v) { set_a(util::sext(v, 48)); }
-	inline void set_b(u64 v) { m_b = v & 0xffffffffffffff; }
+	inline void set_b(u64 v) { m_core->m_b = v & 0xffffffffffffff; }
 	inline void set_bh(u32 v) { set_b(u64(util::sext(v, 24)) << 24); }
-	inline void set_bf(u64 v) { m_b = (u64(util::sext(v, 8)) << 40) & 0xffffffffffffff; }
-	inline void set_b2(u8 v) { m_b = (m_b & 0x00ffffffffffff) | (u64(v) << 48); }
-	inline void set_b1(u32 v) { m_b = (m_b & 0xff000000ffffff) | (u64(v & 0xffffff) << 24); }
-	inline void set_b0(u32 v) { m_b = (m_b & 0xffffffff000000) | u64(v & 0xffffff); }
+	inline void set_bf(u64 v) { m_core->m_b = (u64(util::sext(v, 8)) << 40) & 0xffffffffffffff; }
+	inline void set_b2(u8 v) { m_core->m_b = (m_core->m_b & 0x00ffffffffffff) | (u64(v) << 48); }
+	inline void set_b1(u32 v) { m_core->m_b = (m_core->m_b & 0xff000000ffffff) | (u64(v & 0xffffff) << 24); }
+	inline void set_b0(u32 v) { m_core->m_b = (m_core->m_b & 0xffffffff000000) | u64(v & 0xffffff); }
 	inline void set_b10(u64 v) { set_b(util::sext(v, 48)); }
 	inline void set_bl(u64 v) { set_b(util::sext(v, 48)); }
 	inline void set_ab(u64 v) { set_ah(v >> 24); set_bh(v); }
 	inline void set_ba(u64 v) { set_bh(v >> 24); set_ah(v); }
-	inline void set_x0(u32 v) { m_x0 = v & 0xffffff; }
-	inline void set_x0f(u8 v) { m_x0 = u32(v) << 16; }
-	inline void set_x1(u32 v) { m_x1 = v & 0xffffff; }
-	inline void set_x1f(u8 v) { m_x1 = u32(v) << 16; }
-	inline void set_y0(u32 v) { m_y0 = v & 0xffffff; }
-	inline void set_y0f(u8 v) { m_y0 = u32(v) << 16; }
-	inline void set_y1(u32 v) { m_y1 = v & 0xffffff; }
-	inline void set_y1f(u8 v) { m_y1 = u32(v) << 16; }
-	inline void set_x(u64 v) { m_x1 = v >> 24; m_x0 = v & 0xffffff; }
-	inline void set_y(u64 v) { m_y1 = v >> 24; m_y0 = v & 0xffffff; }
-	inline void set_r(int index, u32 v) { m_r[index] = v & 0xffffff; }
-	inline void set_n(int index, u32 v) { m_n[index] = v & 0xffffff; }
-	inline void set_m(int index, u32 v) { m_m[index] = v & 0xffffff; }
-	inline void set_ep(u32 v) { m_ep = v; }
-	inline void set_la(u32 v) { m_la = v; }
-	inline void set_lc(u32 v) { m_lc = v & 0xffffff; }
-	inline void set_omr(u32 v) { m_omr = v; }
-	inline void set_sc(u32 v) { m_sc = v; }
-	inline void set_sp(u32 v) { m_sp = v; }
-	inline void set_sr(u32 v) { m_emr = (v >> 16) & 0xff; m_mr = (v >> 8) & 0xff; m_ccr = v; }
-	inline void set_ssh(u32 v) { m_stackh[m_sp] = v; }
-	inline void set_ssl(u32 v) { m_stackl[m_sp] = v; }
-	inline void set_sz(u32 v) { m_sz = v; }
-	inline void set_vba(u32 v) { m_vba = v; }
-	inline void set_ccr(u8 v) { m_ccr = v; }
-	inline void set_mr(u8 v) { m_mr = v; }
-	inline void set_emr(u8 v) { m_emr = v & 0xfb; }
-	inline void set_com(u8 v) { m_omr = (m_omr & 0xffff00) | v; }
-	inline void set_eom(u8 v) { m_omr = (m_omr & 0xff00ff) | (v << 8); }
-	inline void set_scs(u8 v) { m_omr = (m_omr & 0x00ffff) | (v << 16); }
+	inline void set_x0(u32 v) { m_core->m_x0 = v & 0xffffff; }
+	inline void set_x0f(u8 v) { m_core->m_x0 = u32(v) << 16; }
+	inline void set_x1(u32 v) { m_core->m_x1 = v & 0xffffff; }
+	inline void set_x1f(u8 v) { m_core->m_x1 = u32(v) << 16; }
+	inline void set_y0(u32 v) { m_core->m_y0 = v & 0xffffff; }
+	inline void set_y0f(u8 v) { m_core->m_y0 = u32(v) << 16; }
+	inline void set_y1(u32 v) { m_core->m_y1 = v & 0xffffff; }
+	inline void set_y1f(u8 v) { m_core->m_y1 = u32(v) << 16; }
+	inline void set_x(u64 v) { m_core->m_x1 = v >> 24; m_core->m_x0 = v & 0xffffff; }
+	inline void set_y(u64 v) { m_core->m_y1 = v >> 24; m_core->m_y0 = v & 0xffffff; }
+	inline void set_r(int index, u32 v) { m_core->m_r[index] = v & 0xffffff; }
+	inline void set_n(int index, u32 v) { m_core->m_n[index] = v & 0xffffff; }
+	inline void set_m(int index, u32 v) { m_core->m_m[index] = v & 0xffffff; }
+	inline void set_ep(u32 v) { m_core->m_ep = v; }
+	inline void set_la(u32 v) { m_core->m_la = v; }
+	inline void set_lc(u32 v) { m_core->m_lc = v & 0xffffff; }
+	inline void set_omr(u32 v) { m_core->m_omr = v; }
+	inline void set_sc(u32 v) { m_core->m_sc = v; }
+	inline void set_sp(u32 v) { m_core->m_sp = v; }
+	inline void set_sr(u32 v) { m_core->m_emr = (v >> 16) & 0xff; m_core->m_mr = (v >> 8) & 0xff; m_core->m_ccr = v; }
+	inline void set_ssh(u32 v) { m_core->m_stackh[m_core->m_sp] = v; }
+	inline void set_ssl(u32 v) { m_core->m_stackl[m_core->m_sp] = v; }
+	inline void set_sz(u32 v) { m_core->m_sz = v; }
+	inline void set_vba(u32 v) { m_core->m_vba = v; }
+	inline void set_ccr(u8 v) { m_core->m_ccr = v; }
+	inline void set_mr(u8 v) { m_core->m_mr = v; }
+	inline void set_emr(u8 v) { m_core->m_emr = v & 0xfb; }
+	inline void set_com(u8 v) { m_core->m_omr = (m_core->m_omr & 0xffff00) | v; }
+	inline void set_eom(u8 v) { m_core->m_omr = (m_core->m_omr & 0xff00ff) | (v << 8); }
+	inline void set_scs(u8 v) { m_core->m_omr = (m_core->m_omr & 0x00ffff) | (v << 16); }
 
 	// Accumulator reads to the X and Y data buses go through the data
 	// shifter/limiter: scaled per S1/S0, then saturated to 48 bits, which
 	// sets L
 	ATTR_FORCE_INLINE s64 shift_limit(u64 v) {
 		s64 r = util::sext(v, 56);
-		if(m_mr & MR_S1)
+		if(m_core->m_mr & MR_S1)
 			r *= 2;
-		else if(m_mr & MR_S0)
+		else if(m_core->m_mr & MR_S0)
 			r >>= 1;
 		if(r > 0x7fffffffffffLL) {
-			m_ccr |= CCR_L;
+			m_core->m_ccr |= CCR_L;
 			r = 0x7fffffffffffLL;
 		} else if(r < -0x800000000000LL) {
-			m_ccr |= CCR_L;
+			m_core->m_ccr |= CCR_L;
 			r = -0x800000000000LL;
 		}
 		return r;
 	}
 
-	inline u64 get_a() const { return m_a; }
-	inline u32 get_ah() { return (shift_limit(m_a) >> 24) & 0xffffff; }
-	inline u32 get_a2() const { return m_a >> 48; }
-	inline u32 get_a1() const { return (m_a >> 24) & 0xffffff; }
-	inline u32 get_a0() const { return m_a & 0xffffff; }
-	inline u64 get_a10() const { return m_a & 0xffffffffffff; }
-	inline u64 get_al() { return shift_limit(m_a) & 0xffffffffffff; }
-	inline u64 get_b() const { return m_b; }
-	inline u32 get_bh() { return (shift_limit(m_b) >> 24) & 0xffffff; }
-	inline u32 get_b2() const { return m_b >> 48; }
-	inline u32 get_b1() const { return (m_b >> 24) & 0xffffff; }
-	inline u32 get_b0() const { return m_b & 0xffffff; }
-	inline u64 get_b10() const { return m_b & 0xffffffffffff; }
-	inline u64 get_bl() { return shift_limit(m_b) & 0xffffffffffff; }
+	inline u64 get_a() const { return m_core->m_a; }
+	inline u32 get_ah() { return (shift_limit(m_core->m_a) >> 24) & 0xffffff; }
+	inline u32 get_a2() const { return m_core->m_a >> 48; }
+	inline u32 get_a1() const { return (m_core->m_a >> 24) & 0xffffff; }
+	inline u32 get_a0() const { return m_core->m_a & 0xffffff; }
+	inline u64 get_a10() const { return m_core->m_a & 0xffffffffffff; }
+	inline u64 get_al() { return shift_limit(m_core->m_a) & 0xffffffffffff; }
+	inline u64 get_b() const { return m_core->m_b; }
+	inline u32 get_bh() { return (shift_limit(m_core->m_b) >> 24) & 0xffffff; }
+	inline u32 get_b2() const { return m_core->m_b >> 48; }
+	inline u32 get_b1() const { return (m_core->m_b >> 24) & 0xffffff; }
+	inline u32 get_b0() const { return m_core->m_b & 0xffffff; }
+	inline u64 get_b10() const { return m_core->m_b & 0xffffffffffff; }
+	inline u64 get_bl() { return shift_limit(m_core->m_b) & 0xffffffffffff; }
 	inline u64 get_ab() { return u64(get_ah()) << 24 | get_bh(); }
 	inline u64 get_ba() { return u64(get_bh()) << 24 | get_ah(); }
-	inline u32 get_x0() const { return m_x0; }
-	inline u32 get_x1() const { return m_x1; }
-	inline u64 get_x() const { return u64(m_x1) << 24 | m_x0; }
-	inline u32 get_y0() const { return m_y0; }
-	inline u32 get_y1() const { return m_y1; }
-	inline u64 get_y() const { return u64(m_y1) << 24 | m_y0; }
-	inline u32 get_r(int index) const { return m_r[index]; }
-	inline u32 get_n(int index) const { return m_n[index]; }
-	inline u32 get_m(int index) const { return m_m[index]; }
-	inline u32 get_ep() const { return m_ep; }
-	inline u32 get_la() const { return m_la; }
-	inline u32 get_lc() const { return m_lc; }
-	inline u32 get_omr() const { return m_omr; }
-	inline u32 get_sc() const { return m_sc; }
-	inline u32 get_sp() const { return m_sp; }
-	inline u32 get_sr() const { return (m_emr << 16) | (m_mr << 8) | m_ccr; }
-	inline u32 get_ssh() const { return m_stackh[m_sp]; }
-	inline u32 get_ssl() const { return m_stackl[m_sp]; }
-	inline u32 get_sz() const { return m_sz; }
-	inline u32 get_vba() const { return m_vba; }
-	inline u8 get_mr() const { return m_mr; }
-	inline u8 get_ccr() const { return m_ccr; }
-	inline u8 get_com() const { return m_omr; }
-	inline u8 get_eom() const { return m_omr >> 8; }
-	inline u8 get_scs() const { return m_omr >> 16; }
+	inline u32 get_x0() const { return m_core->m_x0; }
+	inline u32 get_x1() const { return m_core->m_x1; }
+	inline u64 get_x() const { return u64(m_core->m_x1) << 24 | m_core->m_x0; }
+	inline u32 get_y0() const { return m_core->m_y0; }
+	inline u32 get_y1() const { return m_core->m_y1; }
+	inline u64 get_y() const { return u64(m_core->m_y1) << 24 | m_core->m_y0; }
+	inline u32 get_r(int index) const { return m_core->m_r[index]; }
+	inline u32 get_n(int index) const { return m_core->m_n[index]; }
+	inline u32 get_m(int index) const { return m_core->m_m[index]; }
+	inline u32 get_ep() const { return m_core->m_ep; }
+	inline u32 get_la() const { return m_core->m_la; }
+	inline u32 get_lc() const { return m_core->m_lc; }
+	inline u32 get_omr() const { return m_core->m_omr; }
+	inline u32 get_sc() const { return m_core->m_sc; }
+	inline u32 get_sp() const { return m_core->m_sp; }
+	inline u32 get_sr() const { return (m_core->m_emr << 16) | (m_core->m_mr << 8) | m_core->m_ccr; }
+	inline u32 get_ssh() const { return m_core->m_stackh[m_core->m_sp]; }
+	inline u32 get_ssl() const { return m_core->m_stackl[m_core->m_sp]; }
+	inline u32 get_sz() const { return m_core->m_sz; }
+	inline u32 get_vba() const { return m_core->m_vba; }
+	inline u8 get_mr() const { return m_core->m_mr; }
+	inline u8 get_ccr() const { return m_core->m_ccr; }
+	inline u8 get_com() const { return m_core->m_omr; }
+	inline u8 get_eom() const { return m_core->m_omr >> 8; }
+	inline u8 get_scs() const { return m_core->m_omr >> 16; }
 
-	inline bool test_cc() const { return (m_ccr & CCR_C) == 0; }
-	inline bool test_ge() const { return (m_ccr & (CCR_N|CCR_V)) == 0 || (m_ccr & (CCR_N|CCR_V)) == (CCR_N|CCR_V); }
-	inline bool test_ne() const { return (m_ccr & CCR_Z) == 0; }
-	inline bool test_pl() const { return (m_ccr & CCR_N) == 0; }
-	inline bool test_nn() const { return (m_ccr & CCR_Z) == 0 && (m_ccr & (CCR_U|CCR_E)) != 0; }
-	inline bool test_ec() const { return (m_ccr & CCR_E) == 0; }
-	inline bool test_lc() const { return (m_ccr & CCR_L) == 0; }
-	inline bool test_gt() const { return (m_ccr & CCR_Z) == 0 && ((m_ccr & (CCR_N|CCR_V)) == 0 || (m_ccr & (CCR_N|CCR_V)) == (CCR_N|CCR_V)); }
-	inline bool test_cs() const { return (m_ccr & CCR_C) == CCR_C; }
-	inline bool test_lt() const { return (m_ccr & (CCR_N|CCR_V)) == CCR_V || (m_ccr & (CCR_N|CCR_V)) == CCR_N; }
-	inline bool test_eq() const { return (m_ccr & CCR_Z) == CCR_Z; }
-	inline bool test_mi() const { return (m_ccr & CCR_N) == CCR_N; }
-	inline bool test_nr() const { return (m_ccr & CCR_Z) == CCR_Z || (m_ccr & (CCR_U|CCR_E)) == 0; }
-	inline bool test_es() const { return (m_ccr & CCR_E) == CCR_E; }
-	inline bool test_ls() const { return (m_ccr & CCR_L) == CCR_L; }
-	inline bool test_le() const { return (m_ccr & CCR_Z) == CCR_Z || (m_ccr & (CCR_N|CCR_V)) == CCR_V || (m_ccr & (CCR_N|CCR_V)) == CCR_N; }
+	inline bool test_cc() const { return (m_core->m_ccr & CCR_C) == 0; }
+	inline bool test_ge() const { return (m_core->m_ccr & (CCR_N|CCR_V)) == 0 || (m_core->m_ccr & (CCR_N|CCR_V)) == (CCR_N|CCR_V); }
+	inline bool test_ne() const { return (m_core->m_ccr & CCR_Z) == 0; }
+	inline bool test_pl() const { return (m_core->m_ccr & CCR_N) == 0; }
+	inline bool test_nn() const { return (m_core->m_ccr & CCR_Z) == 0 && (m_core->m_ccr & (CCR_U|CCR_E)) != 0; }
+	inline bool test_ec() const { return (m_core->m_ccr & CCR_E) == 0; }
+	inline bool test_lc() const { return (m_core->m_ccr & CCR_L) == 0; }
+	inline bool test_gt() const { return (m_core->m_ccr & CCR_Z) == 0 && ((m_core->m_ccr & (CCR_N|CCR_V)) == 0 || (m_core->m_ccr & (CCR_N|CCR_V)) == (CCR_N|CCR_V)); }
+	inline bool test_cs() const { return (m_core->m_ccr & CCR_C) == CCR_C; }
+	inline bool test_lt() const { return (m_core->m_ccr & (CCR_N|CCR_V)) == CCR_V || (m_core->m_ccr & (CCR_N|CCR_V)) == CCR_N; }
+	inline bool test_eq() const { return (m_core->m_ccr & CCR_Z) == CCR_Z; }
+	inline bool test_mi() const { return (m_core->m_ccr & CCR_N) == CCR_N; }
+	inline bool test_nr() const { return (m_core->m_ccr & CCR_Z) == CCR_Z || (m_core->m_ccr & (CCR_U|CCR_E)) == 0; }
+	inline bool test_es() const { return (m_core->m_ccr & CCR_E) == CCR_E; }
+	inline bool test_ls() const { return (m_core->m_ccr & CCR_L) == CCR_L; }
+	inline bool test_le() const { return (m_core->m_ccr & CCR_Z) == CCR_Z || (m_core->m_ccr & (CCR_N|CCR_V)) == CCR_V || (m_core->m_ccr & (CCR_N|CCR_V)) == CCR_N; }
 
-	inline void inc_sp() { m_sp++; }
-	inline void dec_sp() { m_sp--; }
+	inline void inc_sp() { m_core->m_sp++; }
+	inline void dec_sp() { m_core->m_sp--; }
 
 	inline s32 i3224(u32 v) const { return (s32)(v & 0x7fffff) - (v & 0x800000 ? 0x1000000 : 0); }
 
@@ -371,13 +377,13 @@ protected:
 	// delta is the signed 24-bit offset: the generated code passes +n for
 	// (Rn)+Nn / (Rn)+ and -n for (Rn)-Nn / (Rn)-, so its sign is the direction.
 	ATTR_FORCE_INLINE u32 calc_add_r(int reg, s32 delta) {
-		if((m_m[reg] & 0xffff) == 0xffff)
-			return (m_r[reg] + delta) & 0xffffff;
+		if((m_core->m_m[reg] & 0xffff) == 0xffff)
+			return (m_core->m_r[reg] + delta) & 0xffffff;
 		return calc_add_r_mode(reg, delta);
 	}
 	u32 calc_add_r_mode(int reg, s32 delta) {
-		u32 r = m_r[reg];
-		u32 mode = m_m[reg];
+		u32 r = m_core->m_r[reg];
+		u32 mode = m_core->m_m[reg];
 		u32 t = mode & 0xffff;
 		bool add = delta >= 0;
 		u32 n = (add ? (u32)delta : (u32)(-delta)) & 0xffffff;
@@ -414,28 +420,28 @@ protected:
 		return (fixed | temp) & 0xffffff;
 	}
 
-	inline void add_r(int reg, s32 delta) { m_r[reg] = calc_add_r(reg, delta); }
+	inline void add_r(int reg, s32 delta) { m_core->m_r[reg] = calc_add_r(reg, delta); }
 
 	inline u64 do_add56(u64 v1, u64 v2) {
-		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+		m_core->m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
 
 		s64 r = util::sext(v2, 56) + v1;
 
 		update_eun56(r);
 		u32 const v = BIT(r, 56) ^ BIT(r, 55);
-		m_ccr |= (u32(!(r & 0xffffffffffffff)) << 2) | (v << 6) | (v << 1) | u32(BIT(v2 + (v1 & 0xffffffffffffff), 56));
+		m_core->m_ccr |= (u32(!(r & 0xffffffffffffff)) << 2) | (v << 6) | (v << 1) | u32(BIT(v2 + (v1 & 0xffffffffffffff), 56));
 
 		return r;
 	}
 	u64 do_adc56(u64 v1, u64 v2);
 	inline u64 do_sub56(u64 v1, u64 v2) {
-		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+		m_core->m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
 
 		s64 r = util::sext(v2, 56) - v1;
 
 		update_eun56(r);
 		u32 const v = BIT(r, 56) ^ BIT(r, 55);
-		m_ccr |= (u32(!(r & 0xffffffffffffff)) << 2) | (v << 6) | (v << 1) | u32(BIT(v2 - (v1 & 0xffffffffffffff), 56));
+		m_core->m_ccr |= (u32(!(r & 0xffffffffffffff)) << 2) | (v << 6) | (v << 1) | u32(BIT(v2 - (v1 & 0xffffffffffffff), 56));
 
 		return r;
 	}
@@ -443,7 +449,7 @@ protected:
 
 	// computed without branches: the flags follow the data, which branches predict badly
 	ATTR_FORCE_INLINE void update_eun56(u64 v) {
-		int const s = BIT(m_mr, 2) - BIT(m_mr, 3);
+		int const s = BIT(m_core->m_mr, 2) - BIT(m_core->m_mr, 3);
 
 		// N: sign bit (bit 55)
 		u32 const n = BIT(v, 55);
@@ -456,62 +462,62 @@ protected:
 		u32 const m2 = u32(v >> 46) & mask;
 		u32 const e = (m2 - 1u) < (mask - 1u);
 
-		m_ccr = (m_ccr & ~(CCR_E|CCR_U|CCR_N)) | (e << 5) | (u << 4) | (n << 3);
+		m_core->m_ccr = (m_core->m_ccr & ~(CCR_E|CCR_U|CCR_N)) | (e << 5) | (u << 4) | (n << 3);
 	}
 	ATTR_FORCE_INLINE void do_mpy56(s64 r) {
 		u64 res = (u64)r & 0xffffffffffffff;
 
-		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V);
+		m_core->m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V);
 
 		update_eun56(res);
 		u32 const v = BIT(r, 56) ^ BIT(res, 55);
-		m_ccr |= (u32(!res) << 2) | (v << 6) | (v << 1);
+		m_core->m_ccr |= (u32(!res) << 2) | (v << 6) | (v << 1);
 	}
 	inline u64 do_rnd56(u64 v) {
 		u64 r = 0x800000;
-		if(m_mr & MR_S1)
+		if(m_core->m_mr & MR_S1)
 			r >>= 1;
-		else if(m_mr & MR_S0)
+		else if(m_core->m_mr & MR_S0)
 			r <<= 1;
 		v = (v + r) & 0xffffffffffffff;
 		u64 mask = (r << 1) - 1;
-		if(!(m_emr & EMR_RM))
+		if(!(m_core->m_emr & EMR_RM))
 			v &= ~((r << 1) & -u64(!(v & mask)));
 		v &= ~mask;
 		u32 const e9 = BIT(v, 47, 9);
-		m_ccr = (m_ccr & ~(CCR_N|CCR_Z|CCR_V|CCR_E|CCR_U))
+		m_core->m_ccr = (m_core->m_ccr & ~(CCR_N|CCR_Z|CCR_V|CCR_E|CCR_U))
 				| (u32(BIT(v, 55)) << 3) | (u32(!v) << 2) | (u32(e9 - 1 < 0x1fe) << 5) | ((~u32(BIT(v, 47) ^ BIT(v, 46)) & 1) << 4);
 		return v;
 	}
 	inline u64 do_asl56(u8 n, u64 v) {
-		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+		m_core->m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
 
 		u64 const vm = v & 0xffffffffffffff;
 		u64 r = (n < 56) ? ((v << n) & 0xffffffffffffff) : 0;
 
 		update_eun56(r);
-		m_ccr |= u32(!r) << 2;
+		m_core->m_ccr |= u32(!r) << 2;
 		if(n != 0) {
 			// bit 55 changes during the shift unless the top n + 1 bits are all the same
 			u64 const smask = (n < 56) ? 0xffffffffffffff ^ ((1ULL << (56-n)) - 1) : 0xffffffffffffff;
 			u32 const ov = (vm & smask) != (smask & -u64(BIT(r, 55)));
-			m_ccr |= (ov << 6) | (ov << 1);
+			m_core->m_ccr |= (ov << 6) | (ov << 1);
 		}
 		if(n != 0 && n <= 56)
-			m_ccr |= u32(BIT(v, 56-n));
+			m_core->m_ccr |= u32(BIT(v, 56-n));
 
 		return r;
 	}
 	inline u64 do_asr56(u8 n, u64 v) {
-		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+		m_core->m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
 
-		s64 sv = util::sext(v, BIT(m_emr, 1) ? 40 : 56);
+		s64 sv = util::sext(v, BIT(m_core->m_emr, 1) ? 40 : 56);
 		if(n != 0)
-			m_ccr |= u32(BIT(sv, std::min(n - 1, 63)));
+			m_core->m_ccr |= u32(BIT(sv, std::min(n - 1, 63)));
 		u64 r = (sv >> std::min<int>(n, 63)) & 0xffffffffffffff;
 
 		update_eun56(r);
-		m_ccr |= u32(!r) << 2;
+		m_core->m_ccr |= u32(!r) << 2;
 
 		return r;
 	}
@@ -520,10 +526,10 @@ protected:
 	u32 do_rol24(u32 v);
 	u32 do_ror24(u32 v);
 	inline void do_tst56(u64 v) {
-		m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V);
+		m_core->m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V);
 
 		update_eun56(v);
-		m_ccr |= u32(!v) << 2;
+		m_core->m_ccr |= u32(!v) << 2;
 	}
 };
 

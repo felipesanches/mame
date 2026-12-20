@@ -349,7 +349,7 @@ class Function:
             elif mode == 'asaq':
                 return '0xffff80 + BIT(opcode, %d, %d)' % (params[0], self.bcount)
             elif mode == 'pcrel':
-                return '(m_pc + util::sext(BIT(opcode, %d, %d), %d)) & 0xffffff' % (params[0], self.bcount)
+                return '(m_core->m_pc + util::sext(BIT(opcode, %d, %d), %d)) & 0xffffff' % (params[0], self.bcount)
             else:
                 print('unsupported range on %s %s' % (mode, self.name))
         elif self.values[0] == 'split-range':
@@ -365,13 +365,13 @@ class Function:
             elif mode == 'asaq':
                 return '0xffff80 + bitswap<%d>(opcode%s%s)' % (self.bcount, self.brange(params[0], b1), self.brange(params[1], b2))
             elif mode == 'pcrel':
-                return '(m_pc + util::sext(bitswap<%d>(opcode%s%s), %d)) & 0xffffff' % (self.bcount, self.brange(params[0], b1), self.brange(params[1], b2), self.bcount)
+                return '(m_core->m_pc + util::sext(bitswap<%d>(opcode%s%s), %d)) & 0xffffff' % (self.bcount, self.brange(params[0], b1), self.brange(params[1], b2), self.bcount)
             else:
                 print('unsupported split-range on %s %s' % (mode, self.name))
         elif self.name == 'exabs' or self.name == 'eximm' or self.name == 'exoff' or self.name == 'exco' or self.name == 'eam1a' or self.name == 'eam1i':
             return 'exv'
         elif self.name == 'expcrel':
-            return '(m_pc+exv) & 0xffffff'
+            return '(m_core->m_pc+exv) & 0xffffff'
         else:
             print('unsupported get_value_expression on %s %s' % (self.values[0], self.name))
         return ''
@@ -754,16 +754,16 @@ class Source:
                         is_lua = idstr == 'lua'
                         if inst == '(r)-n':
                             if is_lua:
-                                print('\t\tu32 %s = calc_add_r(%s_r, -m_n[%s_r]);' % (slot, slot, slot), file=f)
+                                print('\t\tu32 %s = calc_add_r(%s_r, -m_core->m_n[%s_r]);' % (slot, slot, slot), file=f)
                             else:
                                 print('\t\tu32 %s = get_r(%s_r);' % (slot, slot), file=f)
-                                print('\t\tadd_r(%s_r, -m_n[%s_r]);' % (slot, slot), file=f)
+                                print('\t\tadd_r(%s_r, -m_core->m_n[%s_r]);' % (slot, slot), file=f)
                         elif inst == '(r)+n':
                             if is_lua:
-                                print('\t\tu32 %s = calc_add_r(%s_r, m_n[%s_r]);' % (slot, slot, slot), file=f)
+                                print('\t\tu32 %s = calc_add_r(%s_r, m_core->m_n[%s_r]);' % (slot, slot, slot), file=f)
                             else:
                                 print('\t\tu32 %s = get_r(%s_r);' % (slot, slot), file=f)
-                                print('\t\tadd_r(%s_r, m_n[%s_r]);' % (slot, slot), file=f)
+                                print('\t\tadd_r(%s_r, m_core->m_n[%s_r]);' % (slot, slot), file=f)
                         elif inst == '(r)-':
                             if is_lua:
                                 print('\t\tu32 %s = calc_add_r(%s_r, -1);' % (slot, slot), file=f)
@@ -779,7 +779,7 @@ class Source:
                         elif inst == '(r)':
                             print('\t\tu32 %s = get_r(%s_r);' % (slot, slot), file=f)
                         elif inst == '(r+n)':
-                            print('\t\tu32 %s = calc_add_r(%s_r, m_n[%s_r]);' % (slot, slot, slot), file=f)
+                            print('\t\tu32 %s = calc_add_r(%s_r, m_core->m_n[%s_r]);' % (slot, slot, slot), file=f)
                         elif inst == '-(r)':
                             if not is_lua:
                                 print('\t\tadd_r(%s_r, -1);' % (slot), file=f)
