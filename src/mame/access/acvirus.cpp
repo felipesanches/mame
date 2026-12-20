@@ -110,6 +110,7 @@ protected:
 		m_rambank(*this, "rambank"),
 		m_row(*this, "ROW%u", 0U),
 		m_leds(*this, "leds"),
+		m_rate_pwm(*this, "rate_pwm"),
 		m_rate_led(*this, "lfo%u_rate_led", 1U),
 		m_mdin(*this, "mdin"),
 		m_dac(*this, "dac%u", 0U),
@@ -143,6 +144,7 @@ private:
 	required_memory_bank m_rambank;
 	required_ioport_array<8> m_row;
 	required_device<pwm_display_device> m_leds;
+	optional_device<pwm_display_device> m_rate_pwm;
 	output_finder<2> m_rate_led;
 	required_device<midi_port_device> m_mdin;
 	required_device_array<dac_16bit_r2r_twos_complement_device, 2> m_dac;
@@ -166,8 +168,8 @@ private:
 	void audio_w(offs_t offset, u32 data);
 
 	void rate_led(int n, u32 on);
-	template<int N> void rate_led_w(u32 duty) { rate_led(N, duty); }
 	template<int N> void rate_led_low_w(u32 duty) { rate_led(N, 0x10000 - duty); }
+	void rate_pwm(machine_config &config, dsp56362_device &dsp) ATTR_COLD;
 
 	void red_palette_init(palette_device &palette) ATTR_COLD;
 	void green_palette_init(palette_device &palette) ATTR_COLD;
@@ -220,16 +222,29 @@ private:
 };
 
 
-// The LFO 1 and LFO 2 RATE LEDs are not in the matrix: the DSP dims them with two of its timers in PWM mode, one
-// output each, so each LED's brightness follows its LFO.  Outputs lfo1_rate_led and lfo2_rate_led give the level,
-// 0 (off) to 8 (full).
+// The LFO 1 and LFO 2 RATE LEDs are not in the matrix: the DSP dims them by PWM, so each LED's brightness
+// follows its LFO.  Outputs lfo1_rate_led and lfo2_rate_led give the level, 0 (off) to 8 (full).
+// Thresholds of the levels, as shares of the time lit:
+constexpr double RATE_LEVELS[8] = { 0.005, 0.02, 0.05, 0.1, 0.2, 0.35, 0.55, 0.8 };
+
 void acvirus_state::rate_led(int n, u32 on)
 {
-	static constexpr u32 LEVELS[8] = { 327, 1310, 3276, 6553, 13107, 22937, 36044, 52428 }; // 0.005 to 0.8 of $10000
 	int level = 0;
-	while (level < 8 && on > LEVELS[level])
+	while (level < 8 && on > RATE_LEVELS[level] * 0x10000)
 		level++;
 	m_rate_led[n] = level;
+}
+
+// The DSP56362 has no timer pins for this.  The B and C DSP programs run timers 1 and 2 with compare and overflow
+// interrupts whose handlers set PD0 (LFO 1) and PD1 (LFO 2) on overflow and clear them on compare.  As on the A,
+// the LEDs must light while the pins are low (inferred, not checked on a board).
+void acvirus_state::rate_pwm(machine_config &config, dsp56362_device &dsp)
+{
+	PWM_DISPLAY(config, m_rate_pwm).set_size(1, 2);
+	for (int i = 0; i < 8; i++)
+		m_rate_pwm->set_bri_one(i, RATE_LEVELS[i]);
+	m_rate_pwm->output_x().set([this] (offs_t offset, u8 data) { m_rate_led[offset >> 6] = data; });
+	dsp.portd_out_callback().set([this] (u8 data) { m_rate_pwm->write_row(0, ~data & 3); });
 }
 
 void acvirus_state::machine_start()
@@ -475,8 +490,7 @@ void acvirus_state::virusb_common(machine_config &config)
 	dsp56362_device &dsp(DSP56362(config, m_dsp, 108_MHz_XTAL));
 	dsp.set_esai_sckt_clock(3'000'000); // as on the C, not measured
 	dsp.esai_tx_callback().set(FUNC(acvirus_state::audio_w));
-	dsp.tio_duty_callback<1>().set(FUNC(acvirus_state::rate_led_w<0>)); // LFO 1 RATE LED
-	dsp.tio_duty_callback<2>().set(FUNC(acvirus_state::rate_led_w<1>)); // LFO 2 RATE LED
+	rate_pwm(config, dsp);
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
@@ -499,8 +513,7 @@ void acvirus_state::virusc_common(machine_config &config)
 	// the sample rate other emulations of these firmwares use; not measured on hardware
 	dsp.set_esai_sckt_clock(3'000'000);
 	dsp.esai_tx_callback().set(FUNC(acvirus_state::audio_w));
-	dsp.tio_duty_callback<1>().set(FUNC(acvirus_state::rate_led_w<0>)); // LFO 1 RATE LED
-	dsp.tio_duty_callback<2>().set(FUNC(acvirus_state::rate_led_w<1>)); // LFO 2/3 RATE LED
+	rate_pwm(config, dsp); // PD1 is the LFO 2/3 RATE LED
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::virusc_dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);

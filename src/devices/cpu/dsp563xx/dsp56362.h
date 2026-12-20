@@ -19,8 +19,9 @@ public:
 	void set_esai_sckt_clock(u32 clock) { m_esai.lookup()->set_sckt_clock(clock); }
 	auto esai_tx_callback() { return m_esai.lookup()->tx_callback(); }
 	auto esai_rx_callback() { return m_esai.lookup()->rx_callback(); }
-	template<int N> auto tio_callback() { return m_timers.lookup()->tio_callback<N>(); }
-	template<int N> auto tio_duty_callback() { return m_timers.lookup()->tio_duty_callback<N>(); }
+	// only timer 0 has a pin
+	auto tio_callback() { return m_timers.lookup()->tio_callback<0>(); }
+	auto tio_duty_callback() { return m_timers.lookup()->tio_duty_callback<0>(); }
 	auto portd_in_callback() { return m_portd_in.bind(); }
 	auto portd_out_callback() { return m_portd_out.bind(); }
 
