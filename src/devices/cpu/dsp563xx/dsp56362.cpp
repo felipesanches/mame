@@ -17,13 +17,22 @@ dsp56362_device::dsp56362_device(const machine_config &mconfig, const char *tag,
 					address_map_constructor(FUNC(dsp56362_device::x_map), this),
 					address_map_constructor(FUNC(dsp56362_device::y_map), this)),
 	m_esai(*this, "esai"),
-	m_timers(*this, "timers")
+	m_timers(*this, "timers"),
+	m_portd_in(*this, 0),
+	m_portd_out(*this),
+	m_pcrd(0),
+	m_prrd(0),
+	m_pdrd(0)
 {
 }
 
 void dsp56362_device::device_start()
 {
 	dsp563xx_device::device_start();
+
+	save_item(NAME(m_pcrd));
+	save_item(NAME(m_prrd));
+	save_item(NAME(m_pdrd));
 }
 
 // IPRP: ESAI ESL1:0, SHI SHL1:0, HDI08 HDL1:0, DAX DAL1:0, timers TAL1:0
@@ -59,6 +68,43 @@ u32 dsp56362_device::get_reset_vector() const
 void dsp56362_device::device_reset()
 {
 	dsp563xx_device::device_reset();
+
+	m_pcrd = m_prrd = m_pdrd = 0;
+	portd_update();
+}
+
+// Port D: the DAX pins ACI (PD0) and ADO (PD1) as GPIO.  A pin is an output when its PRRD bit is set and its
+// PCRD bit clear, an input when only its PCRD bit is set (DSP56362 UM table 10-6).  The DAX is not emulated.
+// Pins not driven are passed to the output callback as 1.
+u32 dsp56362_device::pdrd_r()
+{
+	u8 const out = m_prrd & ~m_pcrd & 3;
+	u8 const in = m_pcrd & ~m_prrd & 3;
+	return (m_pdrd & out) | (in ? m_portd_in() & in : 0);
+}
+
+void dsp56362_device::pdrd_w(u32 data)
+{
+	m_pdrd = data & 3;
+	portd_update();
+}
+
+void dsp56362_device::prrd_w(u32 data)
+{
+	m_prrd = data & 3;
+	portd_update();
+}
+
+void dsp56362_device::pcrd_w(u32 data)
+{
+	m_pcrd = data & 3;
+	portd_update();
+}
+
+void dsp56362_device::portd_update()
+{
+	u8 const out = m_prrd & ~m_pcrd & 3;
+	m_portd_out((m_pdrd & out) | (~out & 3));
 }
 
 const tiny_rom_entry *dsp56362_device::device_rom_region() const
@@ -92,6 +138,9 @@ void dsp56362_device::x_map(address_map &map)
 	map(0xffff90, 0xffff94).m(m_shi, FUNC(dsp5636x_shi_device::map));
 	map(0xffffa0, 0xffffbf).m(m_esai, FUNC(dsp5636x_esai_device::map));
 	map(0xffffc2, 0xffffc7).m(m_hi08, FUNC(hi08_device::map));
+	map(0xffffd5, 0xffffd5).rw(FUNC(dsp56362_device::pdrd_r), FUNC(dsp56362_device::pdrd_w));
+	map(0xffffd6, 0xffffd6).rw(FUNC(dsp56362_device::prrd_r), FUNC(dsp56362_device::prrd_w));
+	map(0xffffd7, 0xffffd7).rw(FUNC(dsp56362_device::pcrd_r), FUNC(dsp56362_device::pcrd_w));
 	map(0xfffff4, 0xfffff4).r(FUNC(dsp56362_device::dstr_r));
 	map(0xfffffe, 0xfffffe).rw(FUNC(dsp56362_device::iprp_r), FUNC(dsp56362_device::iprp_w));
 	map(0xffffff, 0xffffff).rw(FUNC(dsp56362_device::iprc_r), FUNC(dsp56362_device::iprc_w));

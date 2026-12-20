@@ -21,6 +21,8 @@ public:
 	auto esai_rx_callback() { return m_esai.lookup()->rx_callback(); }
 	template<int N> auto tio_callback() { return m_timers.lookup()->tio_callback<N>(); }
 	template<int N> auto tio_duty_callback() { return m_timers.lookup()->tio_duty_callback<N>(); }
+	auto portd_in_callback() { return m_portd_in.bind(); }
+	auto portd_out_callback() { return m_portd_out.bind(); }
 
 protected:
 	virtual void device_start() override ATTR_COLD;
@@ -39,6 +41,17 @@ protected:
 private:
 	required_device<dsp5636x_esai_device> m_esai;
 	required_device<dsp563xx_timers_device> m_timers;
+	devcb_read8 m_portd_in;
+	devcb_write8 m_portd_out;
+	u32 m_pcrd, m_prrd, m_pdrd;
+
+	u32 pdrd_r();
+	void pdrd_w(u32 data);
+	u32 prrd_r() { return m_prrd; }
+	void prrd_w(u32 data);
+	u32 pcrd_r() { return m_pcrd; }
+	void pcrd_w(u32 data);
+	void portd_update();
 };
 
 DECLARE_DEVICE_TYPE(DSP56362, dsp56362_device)
