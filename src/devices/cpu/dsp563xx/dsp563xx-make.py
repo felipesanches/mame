@@ -1154,7 +1154,7 @@ class ISA:
 
     def gen_interp_switch(self, f, insts, post):
         for i in range(len(insts)):
-            print('\tcase %d: { // %s' % (i, '-' if i == 0 else insts[i].name), file=f)
+            print(('\tcase %d: { // %s' % (i, '-' if i == 0 else insts[i].name)).rstrip(), file=f)
             if insts[i] == None:
                 print("\t\tbreak;", file=f)
                 print("\t\t}", file=f)
