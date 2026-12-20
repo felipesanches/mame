@@ -8,6 +8,7 @@
 #include "dsp563xxd.h"
 
 #include <bit>
+#include <unordered_set>
 
 dsp563xx_device::dsp563xx_device(const machine_config &mconfig, device_type type, const char *tag, device_t *owner, u32 clock,
 								 address_map_constructor map_p, address_map_constructor map_x, address_map_constructor map_y) :
@@ -296,11 +297,13 @@ void dsp563xx_device::fast_space::set(address_space &space)
 	m_read_slow = std::make_unique<bool[]>(PAGES);
 	m_write_slow = std::make_unique<bool[]>(PAGES);
 	m_watched = std::make_unique<bool[]>(PAGES);
+	m_banked = std::make_unique<u8[]>(PAGES);
 	m_subscription = space.add_change_notifier([this] (read_or_write mode) { flush(mode); });
 }
 
 void dsp563xx_device::fast_space::flush(read_or_write mode)
 {
+	m_banks_found = false;
 	if(u32(mode) & u32(read_or_write::READ)) {
 		std::fill_n(m_read.get(), PAGES, nullptr);
 		std::fill_n(m_read_slow.get(), PAGES, false);
@@ -414,9 +417,32 @@ void dsp563xx_device::fast_space::watch(offs_t address, std::function<void (offs
 	native_page(page);
 }
 
-// A page is direct only if every word in it is plain memory, contiguous
-u32 *dsp563xx_device::fast_space::map_page(offs_t page, bool write) const
+// A memory bank sends no change notification when its entry changes, so the pages it backs are never direct
+void dsp563xx_device::fast_space::find_banks()
 {
+	std::fill_n(m_banked.get(), PAGES, 0);
+	std::unordered_set<std::string> names;
+	for(auto const &b : m_space->device().machine().memory().banks())
+		names.insert(b.second->name());
+	if(!names.empty()) {
+		std::vector<memory_entry> maps[2];
+		m_space->dump_maps(maps[0], maps[1]);
+		for(int i = 0; i != 2; i++)
+			for(memory_entry const &e : maps[i])
+				if(names.count(e.entry->name()))
+					for(offs_t p = (e.start & 0xffffff) >> PAGE_BITS; p <= (e.end & 0xffffff) >> PAGE_BITS; p++)
+						m_banked[p] |= 1 << i;
+	}
+	m_banks_found = true;
+}
+
+// A page is direct only if every word in it is plain memory, contiguous
+u32 *dsp563xx_device::fast_space::map_page(offs_t page, bool write)
+{
+	if(!m_banks_found)
+		find_banks();
+	if(BIT(m_banked[page], write))
+		return nullptr;
 	offs_t const base = page << PAGE_BITS;
 	u32 *const p = static_cast<u32 *>(write ? m_space->get_write_ptr(base) : m_space->get_read_ptr(base));
 	if(!p)

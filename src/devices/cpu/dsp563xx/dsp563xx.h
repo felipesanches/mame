@@ -17,6 +17,7 @@
 #include <array>
 #include <functional>
 #include <memory>
+#include <string>
 #include <vector>
 
 enum {
@@ -210,6 +211,9 @@ protected:
 		memory_access<24, 2, -2, ENDIANNESS_LITTLE>::specific m_access;
 		std::unique_ptr<u32 *[]> m_read, m_write;
 		std::unique_ptr<bool[]> m_read_slow, m_write_slow, m_watched;
+		// per page: bit 0 read, bit 1 write, backed by a memory bank
+		std::unique_ptr<u8[]> m_banked;
+		bool m_banks_found = false;
 		std::function<void (offs_t, u32)> m_watch_callback;
 		util::notifier_subscription m_subscription;
 		std::array<uintptr_t, 2> *m_regions = nullptr;
@@ -220,7 +224,8 @@ protected:
 
 		u32 read_slow(offs_t address);
 		void write_slow(offs_t address, u32 data);
-		u32 *map_page(offs_t page, bool write) const;
+		void find_banks();
+		u32 *map_page(offs_t page, bool write);
 		void flush(read_or_write mode);
 	};
 
