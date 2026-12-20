@@ -49,6 +49,7 @@ private:
 	struct timer {
 		u32 tcsr, tlr, tcpr;
 		u32 count;          // counter value at base
+		bool preload;       // the next clock loads TLR
 		bool tio;           // TIO pin level
 		u32 duty;           // last duty reported
 		attotime base;      // time of the last update
@@ -64,13 +65,15 @@ private:
 
 	attotime tick_period(int i) const;
 	bool running(int i) const;
-	u32 mode(int i) const { return (m_t[i].tcsr >> 4) & 15; }
+	u32 mode(int i) const { return timer_mode(m_t[i]); }
 	bool observed(int i) const;
+	static u32 timer_mode(timer const &t) { return (t.tcsr >> 4) & 15; }
 	static u32 next_event(timer const &t);
 	static bool count_event(timer &t);
 	void update_duty(int i);
-	void advance(int i, u64 ticks);
-	void sync(int i);
+	void advance(int i, timer &t, u64 ticks, bool callbacks);
+	void sync(int i, timer &t, bool callbacks);
+	void sync(int i) { sync(i, m_t[i], true); }
 	void schedule(int i);
 	void update_irq(int i);
 	void set_tio(int i, bool state);

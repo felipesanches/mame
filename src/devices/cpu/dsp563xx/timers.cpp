@@ -49,6 +49,7 @@ void dsp563xx_timers_device::device_start()
 		save_item(NAME(m_t[i].tlr), i);
 		save_item(NAME(m_t[i].tcpr), i);
 		save_item(NAME(m_t[i].count), i);
+		save_item(NAME(m_t[i].preload), i);
 		save_item(NAME(m_t[i].base), i);
 		save_item(NAME(m_t[i].tio), i);
 		save_item(NAME(m_t[i].duty), i);
@@ -61,6 +62,7 @@ void dsp563xx_timers_device::device_reset()
 	m_tplr = 0;
 	for(int i = 0; i != 3; i++) {
 		m_t[i].tcsr = m_t[i].tlr = m_t[i].tcpr = m_t[i].count = 0;
+		m_t[i].preload = false;
 		m_t[i].base = machine().time();
 		m_t[i].event->adjust(attotime::never);
 		update_irq(i);
@@ -108,32 +110,35 @@ bool dsp563xx_timers_device::observed(int i) const
 	return (m_t[i].tcsr & (TCSR_TOIE | TCSR_TCIE)) || (mode(i) == 7 && !m_tio_cb[i].isunset());
 }
 
-// ticks to the next compare match or wrap past $ffffff
+// ticks to the next TLR load, compare match or wrap past $ffffff
 u32 dsp563xx_timers_device::next_event(timer const &t)
 {
+	if(t.preload)
+		return 1;
 	u32 const to_cmp = ((t.tcpr - t.count) & 0xffffff) ? ((t.tcpr - t.count) & 0xffffff) : 0x1000000;
 	u32 const to_ovf = 0x1000000 - t.count;
 	return std::min(to_cmp, to_ovf);
 }
 
-void dsp563xx_timers_device::advance(int i, u64 ticks)
+void dsp563xx_timers_device::advance(int i, timer &t, u64 ticks, bool callbacks)
 {
-	timer &t = m_t[i];
-	bool period_start = false, start_tio = false;
-	u64 start_ticks = 0;
+	bool period_start = false, start_tio = false, reloaded = false;
+	u64 start_ticks = 0, reload_ticks = 0;
+	u32 reload_tcsr = 0;
 	while(ticks) {
 		u32 const step = next_event(t);
 		if(ticks < step) {
 			t.count = (t.count + ticks) & 0xffffff;
 			return;
 		}
+		bool const load = t.preload;
 		t.count = (t.count + step) & 0xffffff;
 		ticks -= step;
-		bool const wrap = !t.count;
-		if(count_event(t))
+		bool const wrap = !load && !t.count;
+		if(count_event(t) && callbacks)
 			m_tio_cb[i](t.tio ? 1 : 0);
 		// a reloading PWM with both flags set repeats itself from each wrap: skip whole periods
-		if(wrap && mode(i) == 7 && (t.tcsr & TCSR_TRM) && (t.tcsr & TCSR_TOF) && (t.tcsr & TCSR_TCF)) {
+		if(wrap && timer_mode(t) == 7 && (t.tcsr & TCSR_TRM) && (t.tcsr & TCSR_TOF) && (t.tcsr & TCSR_TCF)) {
 			if(period_start) {
 				u64 const period = start_ticks - ticks;
 				if(BIT(ticks / period, 0) && t.tio != start_tio)
@@ -144,24 +149,38 @@ void dsp563xx_timers_device::advance(int i, u64 ticks)
 			start_ticks = ticks;
 			start_tio = t.tio;
 		}
+		// so does a reloading timer or watchdog from each TLR load once its flags stop changing
+		if(load && timer_mode(t) != 7 && (t.tcsr & TCSR_TRM)) {
+			if(reloaded && t.tcsr == reload_tcsr)
+				ticks %= reload_ticks - ticks;
+			reloaded = true;
+			reload_ticks = ticks;
+			reload_tcsr = t.tcsr;
+		}
 	}
 }
 
 // bring the counter up to the current time
-void dsp563xx_timers_device::sync(int i)
+void dsp563xx_timers_device::sync(int i, timer &t, bool callbacks)
 {
-	timer &t = m_t[i];
 	attotime const now = machine().time();
-	if(running(i) && now > t.base) {
-		attotime const period = tick_period(i);
-		attotime const elapsed = now - t.base;
-		u64 const ticks = elapsed.seconds() < 8
-				? u64(elapsed.as_attoseconds() / period.as_attoseconds())
-				: u64(elapsed.as_double() / period.as_double());
-		advance(i, ticks);
-		t.base += period * u32(ticks);
-	} else
+	if(!running(i)) {
 		t.base = now;
+		return;
+	}
+	if(now <= t.base)
+		return;
+	attotime const period = tick_period(i);
+	attotime const elapsed = now - t.base;
+	u64 const ticks = elapsed.seconds() < 8
+			? u64(elapsed.as_attoseconds() / period.as_attoseconds())
+			: u64(elapsed.as_double() / period.as_double());
+	advance(i, t, ticks, callbacks);
+	for(u64 left = ticks; left; ) {
+		u32 const n = u32(std::min<u64>(left, 0xffffffff));
+		t.base += period * n;
+		left -= n;
+	}
 }
 
 void dsp563xx_timers_device::schedule(int i)
@@ -181,12 +200,17 @@ TIMER_CALLBACK_MEMBER(dsp563xx_timers_device::event)
 	schedule(param);
 }
 
-// the compare match or wrap at the current count; returns whether TIO changed
+// the TLR load, compare match or wrap at the current count; returns whether TIO changed
 bool dsp563xx_timers_device::count_event(timer &t)
 {
-	bool const pwm = ((t.tcsr >> 4) & 15) == 7;
+	bool const load = t.preload;
+	if(load) {
+		t.preload = false;
+		t.count = t.tlr;
+	}
+	bool const pwm = timer_mode(t) == 7;
 	bool const tio = t.tio;
-	if(t.count == 0) {
+	if(!load && t.count == 0) {
 		t.tcsr |= TCSR_TOF;
 		if(pwm) {
 			t.tio = !t.tio;
@@ -201,7 +225,7 @@ bool dsp563xx_timers_device::count_event(timer &t)
 			t.tio = !t.tio;
 		// the timer and watchdog modes reload on compare: the next clock loads TLR
 		if(!pwm && (t.tcsr & TCSR_TRM))
-			t.count = (t.tlr - 1) & 0xffffff;
+			t.preload = true;
 	}
 	return t.tio != tio;
 }
@@ -263,6 +287,11 @@ void dsp563xx_timers_device::irq_ack(u8 vector)
 
 template<int I> u32 dsp563xx_timers_device::tcsr_r()
 {
+	if(machine().side_effects_disabled()) {
+		timer t = m_t[I];
+		sync(I, t, false);
+		return t.tcsr;
+	}
 	sync(I);
 	return m_t[I].tcsr;
 }
@@ -278,8 +307,9 @@ template<int I> void dsp563xx_timers_device::tcsr_w(u32 data)
 	if(!(t.tcsr & TCSR_TE))
 		t.tcsr &= ~(TCSR_TOF | TCSR_TCF);
 	else if(!was_on) {
-		// the first clock after TE loads TLR
-		t.count = (t.tlr - 1) & 0xffffff;
+		// setting TE clears the counter, and the first clock loads TLR
+		t.count = 0;
+		t.preload = true;
 		t.base = machine().time();
 		if(mode(I) == 7)
 			set_tio(I, t.tcsr & TCSR_INV);
@@ -292,6 +322,9 @@ template<int I> void dsp563xx_timers_device::tlr_w(u32 data)
 {
 	sync(I);
 	m_t[I].tlr = data & 0xffffff;
+	// a watchdog reloads on each TLR write, unless a load is pending anyway
+	if(running(I) && (mode(I) == 9 || mode(I) == 10) && !m_t[I].preload)
+		m_t[I].count = m_t[I].tlr;
 	schedule(I);
 }
 
@@ -304,7 +337,11 @@ template<int I> void dsp563xx_timers_device::tcpr_w(u32 data)
 
 template<int I> u32 dsp563xx_timers_device::tcr_r()
 {
-	// sync() only brings the counter up to date, so the debugger may run it too
+	if(machine().side_effects_disabled()) {
+		timer t = m_t[I];
+		sync(I, t, false);
+		return t.count;
+	}
 	sync(I);
 	return m_t[I].count;
 }
