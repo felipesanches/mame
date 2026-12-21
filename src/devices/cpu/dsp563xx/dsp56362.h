@@ -9,12 +9,16 @@
 #pragma once
 
 #include "dsp563xx.h"
+#include "esai.h"
 #include "timers.h"
 
-class dsp56362_device : public dsp563xx_device {
+class dsp56362_device : public dsp563xx_device, public device_mixer_interface {
 public:
 	dsp56362_device(const machine_config &mconfig, const char *tag, device_t *owner, u32 clock);
 
+	// sound outputs as dsp5636x_esai_device numbers them
+	void set_esai_sckt_clock(u32 clock) { m_esai.lookup()->set_sckt_clock(clock); }
+	auto esai_rx_callback() { return m_esai.lookup()->rx_callback(); }
 	// timers 1 and 2 have no pins on this chip
 	auto tio_callback() { return m_timers.lookup()->tio_callback<0>(); }
 	// port D: PD0 and PD1
@@ -35,6 +39,7 @@ protected:
 	void x_map(address_map &map);
 	void y_map(address_map &map);
 
+	required_device<dsp5636x_esai_device> m_esai;
 	required_device<dsp563xx_timers_device> m_timers;
 
 private:
