@@ -9,12 +9,16 @@
 #pragma once
 
 #include "dsp563xx.h"
+#include "essi.h"
 #include "timers.h"
 
-class dsp56311_device : public dsp563xx_device {
+class dsp56311_device : public dsp563xx_device, public device_mixer_interface {
 public:
 	dsp56311_device(const machine_config &mconfig, const char *tag, device_t *owner, u32 clock);
 
+	// sound outputs: ESSI0's 0-5, ESSI1's 6-11, as dsp563xx_essi_device numbers them
+	template <int N> void set_essi_sck_clock(u32 clock) { m_essi[N].lookup()->set_sck_clock(clock); }
+	template <int N> auto essi_rx_callback() { return m_essi[N].lookup()->rx_callback(); }
 	template <int N> auto tio_callback() { return m_timers.lookup()->tio_callback<N>(); }
 
 protected:
@@ -31,6 +35,7 @@ protected:
 	void x_map(address_map &map);
 	void y_map(address_map &map);
 
+	required_device_array<dsp563xx_essi_device, 2> m_essi;
 	required_device<dsp563xx_timers_device> m_timers;
 };
 
