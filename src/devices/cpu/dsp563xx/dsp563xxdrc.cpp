@@ -121,7 +121,7 @@ dsp563xx_recompiler::dsp563xx_recompiler(dsp563xx_device &cpu) :
 	m_next_label(1),
 	m_flags(FLAGS_DONE)
 {
-	m_drcuml->initialize(0, 2, 24, 0, MAX_SEQUENCE);
+	m_drcuml->initialize(drcuml_state::OPTION_NO_FPU, 2, 24, 0, MAX_SEQUENCE);
 	// the registers move into the cache, where compiled code reaches them with short offsets
 	m_core = m_cpu.m_core = m_drcuml->cache_alloc_near<dsp563xx_core_state>();
 	m_state = m_drcuml->cache_alloc_near<drc_state>();
