@@ -4594,6 +4594,8 @@ if CPUS["DSP563XX"] then
 		MAME_DIR .. "src/devices/cpu/dsp563xx/intc.h",
 		MAME_DIR .. "src/devices/cpu/dsp563xx/shi.cpp",
 		MAME_DIR .. "src/devices/cpu/dsp563xx/shi.h",
+		MAME_DIR .. "src/devices/cpu/dsp563xx/timers.cpp",
+		MAME_DIR .. "src/devices/cpu/dsp563xx/timers.h",
 	}
 end
 

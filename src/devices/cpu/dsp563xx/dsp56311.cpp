@@ -15,13 +15,20 @@ dsp56311_device::dsp56311_device(const machine_config &mconfig, const char *tag,
 	dsp563xx_device(mconfig, DSP56311, tag, owner, clock,
 					address_map_constructor(FUNC(dsp56311_device::p_map), this),
 					address_map_constructor(FUNC(dsp56311_device::x_map), this),
-					address_map_constructor(FUNC(dsp56311_device::y_map), this))
+					address_map_constructor(FUNC(dsp56311_device::y_map), this)),
+	m_timers(*this, "timers")
 {
 }
 
 void dsp56311_device::device_start()
 {
 	dsp563xx_device::device_start();
+}
+
+void dsp56311_device::interrupt_taken(u8 vector)
+{
+	m_hi08->interrupt_taken(vector);
+	m_timers->interrupt_taken(vector);
 }
 
 u32 dsp56311_device::get_reset_vector() const
@@ -41,7 +48,10 @@ void dsp56311_device::device_add_mconfig(machine_config &config)
 	m_intc->set_sources(dsp563xx_intc_device::DSP56303_SOURCES);
 	HI08(config, m_hi08);
 	m_hi08->set_intc(m_intc);
-	m_intc->ack_callback().set(m_hi08, FUNC(hi08_device::interrupt_taken));
+	m_intc->ack_callback().set(FUNC(dsp56311_device::interrupt_taken));
+	DSP563XX_TIMERS(config, m_timers, DERIVED_CLOCK(1, 1));
+	m_timers->set_intc(m_intc);
+	m_timers->set_vector_base(0x24);
 }
 
 const tiny_rom_entry *dsp56311_device::device_rom_region() const
@@ -59,6 +69,7 @@ void dsp56311_device::p_map(address_map &map)
 void dsp56311_device::x_map(address_map &map)
 {
 	map(0x000000, 0x00bfff).ram();
+	map(0xffff82, 0xffff8f).m(m_timers, FUNC(dsp563xx_timers_device::map));
 	map(0xffffc2, 0xffffc7).m(m_hi08, FUNC(hi08_device::map));
 	map(0xfffff4, 0xfffff4).r(FUNC(dsp56311_device::dstr_r));
 	map(0xfffffe, 0xfffffe).rw(m_intc, FUNC(dsp563xx_intc_device::iprp_r), FUNC(dsp563xx_intc_device::iprp_w));

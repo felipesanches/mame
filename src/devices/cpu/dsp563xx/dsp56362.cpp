@@ -16,6 +16,7 @@ dsp56362_device::dsp56362_device(const machine_config &mconfig, const char *tag,
 					address_map_constructor(FUNC(dsp56362_device::p_map), this),
 					address_map_constructor(FUNC(dsp56362_device::x_map), this),
 					address_map_constructor(FUNC(dsp56362_device::y_map), this)),
+	m_timers(*this, "timers"),
 	m_portd_in(*this, 0),
 	m_portd_out(*this)
 {
@@ -31,6 +32,12 @@ void dsp56362_device::device_start()
 	save_item(NAME(m_prrd));
 	save_item(NAME(m_pdrd));
 	save_item(NAME(m_portd_pins));
+}
+
+void dsp56362_device::interrupt_taken(u8 vector)
+{
+	m_hi08->interrupt_taken(vector);
+	m_timers->interrupt_taken(vector);
 }
 
 u32 dsp56362_device::get_reset_vector() const
@@ -96,7 +103,10 @@ void dsp56362_device::device_add_mconfig(machine_config &config)
 	m_intc->set_sources(dsp563xx_intc_device::DSP56362_SOURCES);
 	HI08(config, m_hi08);
 	m_hi08->set_intc(m_intc);
-	m_intc->ack_callback().set(m_hi08, FUNC(hi08_device::interrupt_taken));
+	m_intc->ack_callback().set(FUNC(dsp56362_device::interrupt_taken));
+	DSP563XX_TIMERS(config, m_timers, DERIVED_CLOCK(1, 1));
+	m_timers->set_intc(m_intc);
+	m_timers->set_vector_base(0x54);
 	DSP5636X_SHI(config, m_shi);
 	m_shi->miso_callback().set(FUNC(dsp56362_device::do_miso));
 	m_shi->hreq_callback().set(FUNC(dsp56362_device::do_hreq));
@@ -112,6 +122,7 @@ void dsp56362_device::p_map(address_map &map)
 void dsp56362_device::x_map(address_map &map)
 {
 	map(0x000000, 0x0015ff).ram();
+	map(0xffff82, 0xffff8f).m(m_timers, FUNC(dsp563xx_timers_device::map));
 	map(0xffff90, 0xffff94).m(m_shi, FUNC(dsp5636x_shi_device::map));
 	map(0xffffb3, 0xffffb3).lr32(NAME([]() -> u32 { return 0x008000; })); // ESAI status
 	map(0xffffc2, 0xffffc7).m(m_hi08, FUNC(hi08_device::map));

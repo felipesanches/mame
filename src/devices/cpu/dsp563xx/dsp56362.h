@@ -9,11 +9,14 @@
 #pragma once
 
 #include "dsp563xx.h"
+#include "timers.h"
 
 class dsp56362_device : public dsp563xx_device {
 public:
 	dsp56362_device(const machine_config &mconfig, const char *tag, device_t *owner, u32 clock);
 
+	// timers 1 and 2 have no pins on this chip
+	auto tio_callback() { return m_timers.lookup()->tio_callback<0>(); }
 	// port D: PD0 and PD1
 	auto portd_in_callback() { return m_portd_in.bind(); }
 	auto portd_out_callback() { return m_portd_out.bind(); }
@@ -26,9 +29,13 @@ protected:
 
 	virtual u32 get_reset_vector() const override;
 
+	void interrupt_taken(u8 vector);
+
 	void p_map(address_map &map);
 	void x_map(address_map &map);
 	void y_map(address_map &map);
+
+	required_device<dsp563xx_timers_device> m_timers;
 
 private:
 	devcb_read8 m_portd_in;
