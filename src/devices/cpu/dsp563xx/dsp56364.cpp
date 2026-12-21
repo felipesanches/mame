@@ -42,6 +42,8 @@ const tiny_rom_entry *dsp56364_device::device_rom_region() const
 
 void dsp56364_device::device_add_mconfig(machine_config &config)
 {
+	DSP563XX_INTC(config, m_intc);
+	m_intc->set_cpu(*this);
 	DSP5636X_SHI(config, m_shi);
 	m_shi->miso_callback().set(FUNC(dsp56364_device::do_miso));
 	m_shi->hreq_callback().set(FUNC(dsp56364_device::do_hreq));
@@ -59,6 +61,8 @@ void dsp56364_device::x_map(address_map &map)
 	map(0x000000, 0x0003ff).ram();
 	map(0xffff90, 0xffff94).m(m_shi, FUNC(dsp5636x_shi_device::map));
 	map(0xfffff4, 0xfffff4).r(FUNC(dsp56364_device::dstr_r));
+	map(0xfffffe, 0xfffffe).rw(m_intc, FUNC(dsp563xx_intc_device::iprp_r), FUNC(dsp563xx_intc_device::iprp_w));
+	map(0xffffff, 0xffffff).rw(m_intc, FUNC(dsp563xx_intc_device::iprc_r), FUNC(dsp563xx_intc_device::iprc_w));
 }
 
 void dsp56364_device::y_map(address_map &map)

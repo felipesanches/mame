@@ -9,6 +9,7 @@
 #pragma once
 
 #include "hi08.h"
+#include "intc.h"
 #include "shi.h"
 
 enum {
@@ -31,6 +32,13 @@ public:
 		AS_Y = AS_IO,
 	};
 
+	enum {
+		IRQA_LINE = 0,
+		IRQB_LINE,
+		IRQC_LINE,
+		IRQD_LINE
+	};
+
 	void set_hard_omr(u8 mode);
 
 	void hi08_w(offs_t offset, u8 data) { m_hi08->write(offset, data); }
@@ -41,6 +49,9 @@ public:
 	void mosi_w(int state) { m_shi->mosi_w(state); }
 	auto miso_callback()   { return m_miso_callback.bind(); }
 	auto hreq_callback()   { return m_hreq_callback.bind(); }
+
+	// from the interrupt controller: the highest pending request, or level -1 for none
+	void set_interrupt(int level, u8 vector) { m_irq_level = level; m_irq_vector = vector; }
 
 protected:
 	enum {
@@ -81,6 +92,7 @@ protected:
 
 	virtual u32 execute_min_cycles() const noexcept override { return 1; }
 	virtual u32 execute_max_cycles() const noexcept override { return 5; }
+	virtual void execute_set_input(int inputnum, int state) override;
 	virtual void execute_run() override;
 	virtual space_config_vector memory_space_config() const override;
 	virtual void state_import(const device_state_entry &entry) override;
@@ -100,10 +112,13 @@ protected:
 	void execute_npar(u16 knpar, u32 opcode, u32 exv);
 
 	void unhandled(const char *inst);
+	void take_interrupt();
+	void interrupt_flow();
 
 	void do_miso(int state);
 	void do_hreq(int state);
 
+	required_device<dsp563xx_intc_device> m_intc;
 	optional_device<hi08_device> m_hi08;
 	optional_device<dsp5636x_shi_device> m_shi;
 	devcb_write_line m_hreq_callback, m_miso_callback;
@@ -128,6 +143,10 @@ protected:
 	u8 m_sc, m_emr, m_mr, m_ccr, m_hard_omr;
 	u8 m_ifcc_ccr; // saved CCR for ifcc (restored in post-move)
 	bool m_skip;
+	s8 m_irq_level;
+	u8 m_irq_vector, m_irq_ipl;
+	u32 m_irq_return, m_irq_address, m_irq_sp;
+	bool m_irq_fast;
 	bool m_rep;
 	int m_icount;
 
@@ -173,7 +192,7 @@ protected:
 	inline void set_ssh(u32 v) { m_stackh[m_sp & 15] = v; }
 	inline void set_ssl(u32 v) { m_stackl[m_sp & 15] = v; }
 	inline void set_sz(u32 v) { m_sz = v; }
-	inline void set_vba(u32 v) { m_vba = v; }
+	inline void set_vba(u32 v) { m_vba = v & 0xffff00; }
 	inline void set_ccr(u8 v) { m_ccr = v; }
 	inline void set_mr(u8 v) { m_mr = v; }
 	inline void set_emr(u8 v) { m_emr = v & 0xfb; }

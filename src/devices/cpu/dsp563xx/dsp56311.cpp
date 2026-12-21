@@ -36,6 +36,9 @@ void dsp56311_device::device_reset()
 
 void dsp56311_device::device_add_mconfig(machine_config &config)
 {
+	DSP563XX_INTC(config, m_intc);
+	m_intc->set_cpu(*this);
+	m_intc->set_sources(dsp563xx_intc_device::DSP56303_SOURCES);
 	HI08(config, m_hi08);
 }
 
@@ -56,6 +59,8 @@ void dsp56311_device::x_map(address_map &map)
 	map(0x000000, 0x00bfff).ram();
 	map(0xffffc2, 0xffffc7).m(m_hi08, FUNC(hi08_device::map));
 	map(0xfffff4, 0xfffff4).r(FUNC(dsp56311_device::dstr_r));
+	map(0xfffffe, 0xfffffe).rw(m_intc, FUNC(dsp563xx_intc_device::iprp_r), FUNC(dsp563xx_intc_device::iprp_w));
+	map(0xffffff, 0xffffff).rw(m_intc, FUNC(dsp563xx_intc_device::iprc_r), FUNC(dsp563xx_intc_device::iprc_w));
 }
 
 void dsp56311_device::y_map(address_map &map)

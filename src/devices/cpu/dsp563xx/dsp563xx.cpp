@@ -10,6 +10,7 @@
 dsp563xx_device::dsp563xx_device(const machine_config &mconfig, device_type type, const char *tag, device_t *owner, u32 clock,
 								 address_map_constructor map_p, address_map_constructor map_x, address_map_constructor map_y) :
 	cpu_device(mconfig, type, tag, owner, clock),
+	m_intc(*this, "intc"),
 	m_hi08(*this, "hi08"),
 	m_shi(*this, "shi"),
 	m_hreq_callback(*this),
@@ -25,6 +26,9 @@ void dsp563xx_device::device_start()
 	space(AS_P).cache(m_p);
 	space(AS_X).specific(m_x);
 	space(AS_Y).specific(m_y);
+
+	m_irq_level = -1;
+	m_irq_vector = 0;
 
 	using namespace std::placeholders;
 	state_add(STATE_GENPC,     "GENPC",     m_pc).noshow();
@@ -96,6 +100,13 @@ void dsp563xx_device::device_start()
 	save_item(NAME(m_lc));
 	save_item(NAME(m_temp_lc));
 	save_item(NAME(m_vba));
+	save_item(NAME(m_irq_level));
+	save_item(NAME(m_irq_vector));
+	save_item(NAME(m_irq_ipl));
+	save_item(NAME(m_irq_return));
+	save_item(NAME(m_irq_address));
+	save_item(NAME(m_irq_sp));
+	save_item(NAME(m_irq_fast));
 	save_item(NAME(m_x0));
 	save_item(NAME(m_x1));
 	save_item(NAME(m_y0));
@@ -162,6 +173,9 @@ void dsp563xx_device::device_reset()
 	m_la = 0;
 	m_lc = 0;
 	m_vba = 0;
+	m_irq_ipl = 0;
+	m_irq_return = m_irq_address = m_irq_sp = 0;
+	m_irq_fast = false;
 	m_pc = get_reset_vector();
 	m_rep = false;
 }
@@ -171,9 +185,53 @@ void dsp563xx_device::unhandled(const char *inst)
 	logerror("Unhandled instruction %s\n", inst);
 }
 
+void dsp563xx_device::execute_set_input(int inputnum, int state)
+{
+	if(inputnum == INPUT_LINE_NMI)
+		m_intc->set_input(dsp563xx_intc_device::INPUT_NMI, state == ASSERT_LINE);
+	else if(inputnum >= IRQA_LINE && inputnum <= IRQD_LINE)
+		m_intc->set_input(dsp563xx_intc_device::INPUT_IRQA + inputnum - IRQA_LINE, state == ASSERT_LINE);
+	else
+		logerror("input line %d does not exist\n", inputnum);
+}
+
+// The two words at the vector run as a fast interrupt (family manual 2.3.2.5)
+void dsp563xx_device::take_interrupt()
+{
+	m_irq_return = m_pc;
+	m_irq_address = (m_vba + m_irq_vector) & 0xffffff;
+	m_irq_sp = m_sp;
+	m_irq_ipl = m_irq_level;
+	m_irq_fast = true;
+	m_pc = m_irq_address;
+	m_intc->interrupt_taken(m_irq_vector);
+}
+
+// After each instruction of a fast interrupt
+void dsp563xx_device::interrupt_flow()
+{
+	if(m_sp != m_irq_sp) {
+		// A JSR among the two vector words forms a long interrupt: it stacks the interrupted
+		// PC, clears LF, S1:S0 and SA, and raises the mask above the interrupt's IPL
+		set_ssh(m_irq_return);
+		m_mr = (m_mr & ~(MR_LF | MR_S1 | MR_S0 | 3)) | std::min(m_irq_ipl + 1, 3);
+		m_emr &= ~EMR_SA;
+		m_irq_fast = false;
+	} else if(m_pc == m_irq_address + 2) {
+		m_pc = m_irq_return;
+		m_irq_fast = false;
+	} else if(m_pc != m_irq_address + 1) {
+		// a change of flow without a JSR, not allowed in a fast interrupt
+		m_irq_fast = false;
+	}
+}
+
 void dsp563xx_device::execute_run()
 {
 	while(m_icount > 0) {
+		// the interrupt mask I1:I0 lets IPLs at or above it through
+		if(m_irq_level >= (m_mr & 3) && !m_rep && !m_irq_fast)
+			take_interrupt();
 		debugger_instruction_hook(m_pc);
 		u32 opcode = m_p.read_dword(m_pc);
 		bool loop = (m_mr & MR_LF) && m_pc == m_la;
@@ -230,6 +288,8 @@ void dsp563xx_device::execute_run()
 			execute_npar(knpar, opcode, exv);
 		m_icount --;
 		m_pc = m_npc;
+		if(m_irq_fast && !m_rep)
+			interrupt_flow();
 	}
 }
 
