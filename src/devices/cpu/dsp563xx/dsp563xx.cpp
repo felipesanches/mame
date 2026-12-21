@@ -96,14 +96,14 @@ void dsp563xx_device::device_start()
 	state_add(DSP563XX_N5, "N5", m_core->m_n[5]).formatstr("%06X");
 	state_add(DSP563XX_N6, "N6", m_core->m_n[6]).formatstr("%06X");
 	state_add(DSP563XX_N7, "N7", m_core->m_n[7]).formatstr("%06X");
-	state_add(DSP563XX_M0, "M0", m_core->m_m[0]).formatstr("%06X");
-	state_add(DSP563XX_M1, "M1", m_core->m_m[1]).formatstr("%06X");
-	state_add(DSP563XX_M2, "M2", m_core->m_m[2]).formatstr("%06X");
-	state_add(DSP563XX_M3, "M3", m_core->m_m[3]).formatstr("%06X");
-	state_add(DSP563XX_M4, "M4", m_core->m_m[4]).formatstr("%06X");
-	state_add(DSP563XX_M5, "M5", m_core->m_m[5]).formatstr("%06X");
-	state_add(DSP563XX_M6, "M6", m_core->m_m[6]).formatstr("%06X");
-	state_add(DSP563XX_M7, "M7", m_core->m_m[7]).formatstr("%06X");
+	state_add(DSP563XX_M0, "M0", m_core->m_m[0]).formatstr("%06X").callimport();
+	state_add(DSP563XX_M1, "M1", m_core->m_m[1]).formatstr("%06X").callimport();
+	state_add(DSP563XX_M2, "M2", m_core->m_m[2]).formatstr("%06X").callimport();
+	state_add(DSP563XX_M3, "M3", m_core->m_m[3]).formatstr("%06X").callimport();
+	state_add(DSP563XX_M4, "M4", m_core->m_m[4]).formatstr("%06X").callimport();
+	state_add(DSP563XX_M5, "M5", m_core->m_m[5]).formatstr("%06X").callimport();
+	state_add(DSP563XX_M6, "M6", m_core->m_m[6]).formatstr("%06X").callimport();
+	state_add(DSP563XX_M7, "M7", m_core->m_m[7]).formatstr("%06X").callimport();
 	state_add(DSP563XX_VBA, "VBA", m_core->m_vba).formatstr("%06X");
 	state_add(DSP563XX_EP, "EP", m_core->m_ep).formatstr("%06X");
 	state_add(DSP563XX_SP, "SP", m_core->m_sp).formatstr("%02X");
@@ -192,7 +192,8 @@ void dsp563xx_device::device_post_load()
 
 void dsp563xx_device::device_reset()
 {
-	std::fill(m_core->m_m.begin(), m_core->m_m.end(), 0xffffff);
+	for(int i = 0; i != 8; i++)
+		set_m(i, 0xffffff);
 	m_core->m_omr = 0x000300 | m_hard_omr;
 	m_core->m_emr = 0xc0;
 	m_core->m_mr = 0x03;
@@ -219,6 +220,11 @@ void dsp563xx_device::set_interrupt(int level, u8 vector)
 		m_drc->stop_soon();
 	m_core->m_irq_level = level;
 	m_core->m_irq_vector = vector;
+}
+
+void dsp563xx_device::drc_modulo_changed(int index)
+{
+	m_drc->modulo_changed(index);
 }
 
 void dsp563xx_device::drc_loop_address_changed(offs_t address)
@@ -295,11 +301,116 @@ void dsp563xx_fast_space::flush(read_or_write mode)
 	if(u32(mode) & u32(read_or_write::READ)) {
 		std::fill_n(m_read.get(), PAGES, nullptr);
 		std::fill_n(m_read_slow.get(), PAGES, false);
+		if(m_regions) {
+			for(int i = 0; i != 2; i++)
+				std::fill_n(m_nread[i], PAGES, NATIVE_NONE);
+		}
 	}
 	if(u32(mode) & u32(read_or_write::WRITE)) {
 		std::fill_n(m_write.get(), PAGES, nullptr);
 		std::copy_n(m_watched.get(), PAGES, m_write_slow.get());
+		if(m_regions) {
+			for(int i = 0; i != 2; i++)
+				std::fill_n(m_nwrite[i], PAGES, NATIVE_NONE);
+		}
 	}
+}
+
+void dsp563xx_fast_space::native(std::array<uintptr_t, 2> *regions, u32 *const read[2], u32 *const write[2])
+{
+	m_regions = regions;
+	for(int i = 0; i != 2; i++) {
+		m_nread[i] = read[i];
+		m_nwrite[i] = write[i];
+	}
+	for(offs_t page = 0; page != PAGES; page++)
+		native_page(page);
+}
+
+// The region a page of host memory is in, from its base up to REGION_SPAN: a new region starts 4 GB
+// below the first page in it
+int dsp563xx_fast_space::region_of(u32 const *p)
+{
+	uintptr_t const a = reinterpret_cast<uintptr_t>(p);
+	for(int i = 0; i != 2; i++) {
+		if((*m_regions)[i] && u64(a) - (*m_regions)[i] < REGION_SPAN - (PAGE_MASK + 1) * 4)
+			return i;
+	}
+	for(int i = 0; i != 2; i++) {
+		if(!(*m_regions)[i]) {
+			(*m_regions)[i] = u64(a) >= (u64(1) << 32) ? uintptr_t(u64(a) - (u64(1) << 32)) : REGION_LOW_BASE;
+			return i;
+		}
+	}
+	return -1;
+}
+
+void dsp563xx_fast_space::native_entry(offs_t page, u32 const *p, u32 *const table[2])
+{
+	if(!p)
+		return;
+	int const i = region_of(p);
+	if(i >= 0)
+		table[i][page] = u32((reinterpret_cast<uintptr_t>(p) - (*m_regions)[i]) / 4) - (page << PAGE_BITS);
+}
+
+void dsp563xx_fast_space::native_page(offs_t page)
+{
+	if(!m_regions)
+		return;
+	for(int i = 0; i != 2; i++) {
+		m_nread[i][page] = NATIVE_NONE;
+		m_nwrite[i][page] = NATIVE_NONE;
+	}
+	native_entry(page, m_read[page], m_nread);
+	native_entry(page, m_write[page], m_nwrite);
+}
+
+int dsp563xx_fast_space::native_region(offs_t address)
+{
+	u32 const *const p = direct(address);
+	return p ? region_of(p) : -1;
+}
+
+int dsp563xx_fast_space::native_write_region(offs_t address)
+{
+	offs_t const page = (address & 0xffffff) >> PAGE_BITS;
+	if(!m_write[page] && !m_write_slow[page]) {
+		m_write[page] = map_page(page, true);
+		m_write_slow[page] = !m_write[page];
+		native_page(page);
+	}
+	return m_write[page] ? region_of(m_write[page]) : -1;
+}
+
+u32 *dsp563xx_fast_space::range_page(offs_t page, bool write)
+{
+	offs_t const a = page << PAGE_BITS;
+	if(write) {
+		native_write_region(a);
+		return m_write[page];
+	}
+	return direct(a) ? m_read[page] : nullptr;
+}
+
+bool dsp563xx_fast_space::range(offs_t address, bool write, offs_t &lo, offs_t &hi, u32 *&base)
+{
+	offs_t const page = (address & 0xffffff) >> PAGE_BITS;
+	u32 *const p = range_page(page, write);
+	if(!p)
+		return false;
+	// pages one block of host memory holds, compared as addresses: p - n may be outside any block
+	uintptr_t const a = reinterpret_cast<uintptr_t>(p);
+	uintptr_t const page_size = (PAGE_MASK + 1) * sizeof(u32);
+	offs_t first = page, last = page;
+	while(first && page - first < 64 && reinterpret_cast<uintptr_t>(range_page(first - 1, write)) == a - (page - first + 1) * page_size)
+		first--;
+	while(last != PAGES - 1 && last - page < 64 && reinterpret_cast<uintptr_t>(range_page(last + 1, write)) == a + (last + 1 - page) * page_size)
+		last++;
+	lo = first << PAGE_BITS;
+	hi = (last + 1) << PAGE_BITS;
+	base = p - ((page - first) << PAGE_BITS);
+	return true;
 }
 
 void dsp563xx_fast_space::watch(offs_t address)
@@ -308,6 +419,7 @@ void dsp563xx_fast_space::watch(offs_t address)
 	m_watched[page] = true;
 	m_write[page] = nullptr;
 	m_write_slow[page] = true;
+	native_page(page);
 }
 
 // A declared page is direct only while every word in it is memory, contiguous: a tap
@@ -333,6 +445,7 @@ u32 *dsp563xx_fast_space::direct(offs_t address)
 	if(!m_read[page] && !m_read_slow[page]) {
 		m_read[page] = map_page(page, false);
 		m_read_slow[page] = !m_read[page];
+		native_page(page);
 	}
 	return m_read[page] ? m_read[page] + (address & PAGE_MASK) : nullptr;
 }
@@ -344,6 +457,7 @@ u32 dsp563xx_fast_space::read_slow(offs_t address)
 		u32 *const p = map_page(page, false);
 		if(p) {
 			m_read[page] = p;
+			native_page(page);
 			return p[address & PAGE_MASK];
 		}
 		m_read_slow[page] = true;
@@ -360,6 +474,7 @@ void dsp563xx_fast_space::write_slow(offs_t address, u32 data)
 		u32 *const p = map_page(page, true);
 		if(p) {
 			m_write[page] = p;
+			native_page(page);
 			p[address & PAGE_MASK] = data;
 			return;
 		}
@@ -534,6 +649,10 @@ void dsp563xx_device::state_import(const device_state_entry &entry)
 	case DSP563XX_X: set_x(m_core->m_temp); break;
 	case DSP563XX_Y: set_y(m_core->m_temp); break;
 	case DSP563XX_LA: set_la(m_core->m_la); break;
+	case DSP563XX_M0: case DSP563XX_M1: case DSP563XX_M2: case DSP563XX_M3:
+	case DSP563XX_M4: case DSP563XX_M5: case DSP563XX_M6: case DSP563XX_M7:
+		set_m(entry.index() - DSP563XX_M0, m_core->m_m[entry.index() - DSP563XX_M0]);
+		break;
 	default:
 		logerror("Unhandled state import %d\n", entry.index());
 	}

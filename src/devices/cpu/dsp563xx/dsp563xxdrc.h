@@ -13,6 +13,7 @@
 
 #include "cpu/drcuml.h"
 
+#include <array>
 #include <memory>
 #include <vector>
 
@@ -27,6 +28,7 @@ public:
 
 	// the run stops after this instruction, at the next check of the cycle count
 	void stop_soon();
+	void modulo_changed(int index);
 	void loop_address_changed(offs_t address);
 
 private:
@@ -40,6 +42,7 @@ private:
 	};
 
 	// defined in dsp563xxdrc.cpp
+	enum lazy_flags : u32;
 	struct drc_state;
 	enum cold_kind : u8;
 	struct cold_path;
@@ -65,18 +68,31 @@ private:
 	// addresses LA has named
 	std::vector<bool> m_loop_ends;
 	bool m_running, m_retap, m_tapping;
-	util::notifier_subscription m_p_subscription;
+	// the two regions of host memory compiled code reaches X and Y memory in
+	std::array<uintptr_t, 2> m_regions;
+	util::notifier_subscription m_p_subscription, m_x_subscription, m_y_subscription;
 	memory_passthrough_handler m_p_tap;
 
 	// while compiling a block
 	drcuml_block *m_block;
 	uml::code_label m_next_label;
 	std::vector<cold_path> m_cold;
+	lazy_flags m_flags;
 
 	// the C functions compiled code calls: param is the recompiler
 	static void c_interpret(void *param);
 	static void c_interrupt_flow(void *param);
 	static void c_loop_end(void *param);
+	// Space: 0 X, 1 Y; Acc: 0 A, 1 B
+	template <int Space> static void c_read(void *param);
+	template <int Space> static void c_write(void *param);
+	static void c_add_r(void *param);
+	static void c_calc_add_r(void *param);
+	template <int Acc> static void c_limit(void *param);
+	static void c_flags_mpy(void *param);
+	static void c_flags_add(void *param);
+	static void c_flags_rnd(void *param);
+	void flags(bool carry);
 
 	void map_changed();
 	void tap();
@@ -91,10 +107,30 @@ private:
 	uml::code_label new_label() { return m_next_label++; }
 	void compile(offs_t pc);
 	void compile_fast(offs_t pc);
+	void emit_settle_flags(lazy_flags &flags);
+	void emit_keep_carry();
+	void emit_load24(uml::parameter dst, int reg, int shift);
+	void emit_load56(uml::parameter dst, u64 *acc);
+	void emit_alu(const dsp563xx_native::alu &alu, u32 opcode);
+	void emit_multiply(const dsp563xx_native::alu &alu, u32 opcode);
+	void emit_add(const dsp563xx_native::alu &alu);
+	void emit_asr(const dsp563xx_native::alu &alu);
+	void emit_abs_neg(const dsp563xx_native::alu &alu);
+	void emit_round_multiply(const dsp563xx_native::alu &alu, u32 opcode);
+	void emit_tfr(const dsp563xx_native::alu &alu);
+	void emit_tst(const dsp563xx_native::alu &alu);
+	void emit_add_delta(uml::parameter dst, int r, dsp563xx_native::uop_update update);
+	void emit_update_r(int r, dsp563xx_native::uop_update update);
+	void emit_read(int space, uml::parameter address, offs_t predicted_address, bool address_is_constant);
+	void emit_write(int space, uml::parameter address, uml::parameter value, offs_t predicted_address, bool address_is_constant);
+	void emit_native_access(int space, bool write, uml::parameter address, uml::parameter value, int region, uml::code_label miss);
+	void emit_uops(const dsp563xx_native::uop *u, const drc_insn &insn, dsp563xx_insn &operands);
 	void emit_interpret(offs_t pc);
 	void emit_loop_end(const drc_insn &insn);
 	void emit_body(const drc_insn &insn, dsp563xx_insn &operands, bool looping, uml::code_label done);
 	void emit_cold(const cold_path &cold);
+	void emit_cold_modulo(const cold_path &cold);
+	void emit_cold_access(const cold_path &cold, bool write);
 };
 
 #endif // MAME_CPU_DSP563XX_DSP563XXDRC_H

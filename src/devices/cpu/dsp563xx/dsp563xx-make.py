@@ -368,13 +368,22 @@ class Function:
                 return '(m_core->m_pc + util::sext(bitswap<%d>(opcode%s%s), %d)) & 0xffffff' % (self.bcount, self.brange(params[0], b1), self.brange(params[1], b2), self.bcount)
             else:
                 print('unsupported split-range on %s %s' % (mode, self.name))
-        elif self.name == 'exabs' or self.name == 'eximm' or self.name == 'exoff' or self.name == 'exco' or self.name == 'eam1a' or self.name == 'eam1i':
+        elif self.is_extension():
             return 'exv'
         elif self.name == 'expcrel':
             return '(m_core->m_pc+exv) & 0xffffff'
         else:
             print('unsupported get_value_expression on %s %s' % (self.values[0], self.name))
         return ''
+
+    def bit_field(self, params):
+        """(position, width) when the value is a plain field of the opcode, as BIT(opcode, position, width)"""
+        if self.values[0] == 'single' or (self.values[0] == 'range' and self.values[2] in ('imm', 'bit', 'shift', 'abs')):
+            return params[0], self.bcount
+        return None
+
+    def is_extension(self):
+        return self.name in ('exabs', 'eximm', 'exoff', 'exco', 'eam1a', 'eam1i')
 
     def param(self, params):
         if self.values[0] == "single":
@@ -540,6 +549,9 @@ class Slot:
     def get_value_expression(self):
         return self.func.get_value_expression(self.params)
 
+    def bit_field(self):
+        return self.func.bit_field(self.params)
+
 class Variant:
     def __init__(self, inst, cid, has_ex):
         self.inst = inst
@@ -562,16 +574,20 @@ class Variant:
                     self.name += '[' + s.name + ']'
 
     def generate_code(self, f, post):
+        """Prints the handler's C++; returns its micro-operations (a NativeMove)"""
+        native = NativeMove()
         if self.inst.unhandled():
             if self.name != '':
                 print('\t\tunhandled("%s");' % self.name, file=f)
         else:
-            self.inst.source[SourceType.interp_post if post else SourceType.interp_pre].gen(f, self.slots, self.inst.slots, self.inst.mnemonic)
+            self.inst.source[SourceType.interp_post if post else SourceType.interp_pre].gen(f, self.slots, self.inst.slots, self.inst.mnemonic, native)
+        return native
 
 class MoveStatement:
     """A statement of a move, written in dsp563xx.lst as '@dst = src', '@rn v = pos, bits' (v is the
     address register number in BIT(opcode, pos, bits)) or '@use $s' (the slot is computed for its side
-    effect alone).  The generator prints its C++.  An operand is tmp1 or tmp2; memory, x:[addr], y:[addr], p:[addr] or $s:[addr] for the
+    effect alone).  The generator prints its C++ and NativeMove makes its micro-operations from this one
+    description.  An operand is tmp1 or tmp2; memory, x:[addr], y:[addr], p:[addr] or $s:[addr] for the
     space slot s names; a register by name (ah is A through the limiter, x0, ...); or a slot, $s or
     $s:h, as destination $d:wh.  addr is $a, $a + $b, or rel(v, $o): R[v] plus $o, R unchanged."""
     REGS = ['x0', 'x1', 'y0', 'y1', 'a0', 'a1', 'b0', 'b1', 'ah', 'bh']
@@ -664,6 +680,7 @@ class MoveStatement:
 class Source:
     def __init__(self):
         self.text = []
+        self.stmts = []
         self.slots = {}
 
     def empty(self):
@@ -731,7 +748,9 @@ class Source:
         return r
 
     def add(self, line):
-        self.text.append(self.parse(MoveStatement(line[1:]).cxx() if line.startswith('@') else line))
+        st = MoveStatement(line[1:]) if line.startswith('@') else None
+        self.stmts.append(st)
+        self.text.append(self.parse(st.cxx() if st else line))
 
     def expand(self, line, slots, islots, regs24=None):
         global NormalRegs
@@ -799,30 +818,35 @@ class Source:
                     sys.exit(1)
         return s
 
-    def ab_scan_gen(self, f, slot, inst, line, changes):
+    def ab_scan_gen(self, f, slot, inst, line, changes, native):
         for e in line:
             if type(e) == list and e[0] == slot and e[1] == SlotMode.read:
                 if e[2] not in changes:
                     changes.append(e[2])
                     if e[2] == SlotChange.none:
                         print('\t\tu64 %s = get_%s();' % (slot, inst), file=f)
+                        native.fail()
                     elif e[2] == SlotChange.sel1:
                         print('\t\tu32 %s_1 = get_%s1();' % (slot, inst), file=f)
+                        native.reg(slot + '_1', inst + '1')
                     elif e[2] == SlotChange.bus24:
                         print('\t\tu32 %s_h = get_%sh();' % (slot, inst), file=f)
+                        native.limit(slot + '_h', inst)
                     elif e[2] == SlotChange.bus48:
                         print('\t\tu64 %s_l = get_%sl();' % (slot, inst), file=f)
+                        native.fail()
                     else:
                         print("unhandled SlotChange %d" % e[2])
+                        native.fail()
             if type(e) == list:
-                self.ab_scan_gen(f, slot, inst, e[3], changes)
+                self.ab_scan_gen(f, slot, inst, e[3], changes, native)
 
-    def gen_xy_address(self, f, slot, islots):
+    def gen_xy_address(self, f, slot, islots, native):
         # The addresses of a dual X:Y move, decoded when the instruction runs: one handler serves every
         # register and update mode.  Y's register is in the other bank than X's.
         sinfo = islots[slot]
         if sinfo.func.name == 'xyeax':
-            rpos, rbits, mpos = sinfo.params[0], 3, sinfo.params[0] + 3
+            rpos, rbits, mpos, xslot = sinfo.params[0], 3, sinfo.params[0] + 3, None
             print('\t\tint %s_r = BIT(opcode, %d, %d);' % (slot, rpos, rbits), file=f)
         else:
             mpos, rpos, rbits = sinfo.params[0], sinfo.params[1], 2
@@ -835,8 +859,11 @@ class Source:
         print('\t\tcase 2: add_r(%s_r, -1); break;' % slot, file=f)
         print('\t\tcase 3: add_r(%s_r, 1); break;' % slot, file=f)
         print('\t\t}', file=f)
+        native.xy_address(slot, xslot, rpos, rbits, mpos)
 
-    def gen(self, f, slots, islots, idstr=''):
+    def gen(self, f, slots, islots, idstr='', native=None):
+        if native is None:
+            native = NativeMove()
         regs24 = set()
         xy_addresses = []
         for slot, sinfo in self.slots.items():
@@ -849,23 +876,28 @@ class Source:
                         if inst == 'a' or inst == 'b':
                             changes = []
                             for line in self.text:
-                                self.ab_scan_gen(f, slot, inst, line, changes)
+                                self.ab_scan_gen(f, slot, inst, line, changes, native)
                         elif inst == 'a10' or inst == 'b10' or inst == 'ab' or inst == 'ba' or inst == 'x' or inst == 'y':
                             print('\t\tu64 %s = get_%s();' % (slot, inst), file=f)
+                            native.fail()
                         else:
                             if inst in ('a2', 'b2'):
                                 print('\t\tu32 %s = (u32)util::sext(get_%s(), 8);' % (slot, inst), file=f)
+                                native.fail()
                             elif inst in ('x0', 'x1', 'y0', 'y1') and idstr in ('cmpu', 'cmpm'):
                                 print('\t\tu64 %s = (u64)util::sext(get_%s(), 24) << 24;' % (slot, inst), file=f)
+                                native.fail()
                             else:
                                 print('\t\tu32 %s = get_%s();' % (slot, inst), file=f)
+                                native.reg(slot, inst)
                             if inst in ('x0', 'x1', 'y0', 'y1'):
                                 regs24.add(slot)
                     elif inst in ArrayRegs:
-                        si = islots[slot].get_value_expression() + ' & 7'
                         print('\t\tu32 %s = get_%s(%s & 7);' % (slot, inst, islots[slot].get_value_expression()), file=f)
+                        native.array_reg(slot, inst, islots[slot].bit_field())
                     elif inst in IndirectRegs:
                         print('\t\tint %s_r = %s & 7;' % (slot, islots[slot].get_value_expression()), file=f)
+                        native.ivar_reg(slot + '_r', islots[slot].bit_field())
                         is_lua = idstr == 'lua'
                         if inst == '(r)-n':
                             if is_lua:
@@ -902,21 +934,31 @@ class Source:
                         else:
                             print("Unimplemented IndirectRegs %s" % inst)
                             sys.exit(1)
+                        native.indirect(slot, slot + '_r', inst, is_lua)
                     elif islots[slot].func.name == 'cc':
                         print('\t\tbool %s = test_%s();' % (slot, inst), file=f)
+                        native.fail()
                     elif islots[slot].func.name == 'sign':
                         print('\t\tbool neg = %s;' % (1 if inst == '-' else 0), file=f)
+                        native.fail()
                     else:
                         print("instanciated slot (read)", slot, inst)
                 else:
                     print('\t\tu32 %s = %s;' % (slot, islots[slot].get_value_expression()), file=f)
+                    native.value(slot, islots[slot])
 
         for slot in xy_addresses:
-            self.gen_xy_address(f, slot, islots)
+            self.gen_xy_address(f, slot, islots, native)
 
-        for line in self.text:
-            s = '\t\t' + self.expand(line, slots, islots, regs24)
-            print(s, file=f)
+        # the variable a slot reference expands to
+        name = lambda t: self.expand(Source().parse(t), slots, islots, regs24)
+        for line, st in zip(self.text, self.stmts):
+            s = self.expand(line, slots, islots, regs24)
+            print('\t\t' + s, file=f)
+            if st:
+                native.move(st, slots, name)
+            elif not s.startswith('//'):
+                native.fail()
 
 class Instruction:
     def __init__(self, idx, mode, head, ditable, dtable, citable, ctable):
@@ -1442,12 +1484,23 @@ class ISA:
         native.gen_props(f, self.cmoves, False, 'op_pre_move')
         native.gen_props(f, self.cmoves, True, 'op_post_move')
         native.gen_props(f, self.cnpars, False, 'op_npar')
+        native.gen_alu(f, self.cipars, 'ipar')
+        native.gen_alu(f, self.cnpars, 'npar')
+        native.gen_uops(f, self.cmoves, False, 'pre_move')
+        native.gen_uops(f, self.cmoves, True, 'post_move')
+        native.gen_uops(f, self.cnpars, False, 'npar')
+        native.check()
         native.gen_header('dsp563xx-native.h')
 
 # What the recompiler (dsp563xxdrc.cpp) knows about each generated handler, written into the tables of
-# dsp563xx-interp.cpp and the enumerations of dsp563xx-native.h: its properties, what the recompiler
-# must handle around the call, from the state members its C++ names and the functions it calls, each
-# listed with what it does (Native.MEMBERS, Native.CALLS)
+# dsp563xx-interp.cpp and the enumerations of dsp563xx-native.h:
+#  - its properties: what the recompiler must handle around the call, from the state members its C++
+#    names and the functions it calls, each listed with what it does (Native.MEMBERS, Native.CALLS)
+#  - the ALU operations compiled natively, by mnemonic and operand registers (Native.alu())
+#  - the parallel moves compiled natively, as micro-operations (NativeMove): Source.gen() reports the
+#    addressing modes and register reads it prints, and the move's statements, written in dsp563xx.lst
+#    as MoveStatements, give both the C++ and the micro-operations.  A move with any other statement
+#    is called.
 
 CXX_OPERATORS = ['<<=', '>>=', '->', '::', '==', '!=', '<=', '>=', '&&', '||', '<<', '>>', '++', '--',
                  '+=', '-=', '*=', '/=', '%=', '|=', '&=', '^=']
@@ -1483,6 +1536,217 @@ def cxx_tokens(text):
             i += len(op)
     return tokens
 
+class NotNative(Exception):
+    pass
+
+def native_step(f):
+    """A step of a NativeMove: nothing once the move is not native, and a statement outside the
+    subset makes it not native"""
+    def step(self, *args):
+        if self.ok:
+            try:
+                f(self, *args)
+            except NotNative:
+                self.ok = False
+    return step
+
+class NativeMove:
+    """The micro-operations (dsp563xx_native::uop) of one move handler, collected while Source.gen() prints
+    its C++.  A slot is one of the UML integer registers I1 to I4, holding an address or a value; an
+    ivar is a number known when compiling (a register number, an offset)."""
+    SLOTS = 4  # I1 to I4: UOP_SLOTS in dsp563xx-native.h
+    IVARS = 8  # UOP_IVARS in dsp563xx-native.h
+    REGS = ['x0', 'x1', 'y0', 'y1', 'a0', 'a1', 'b0', 'b1']
+    # the 7-bit (R+offset) offset UOP_OFFSET7 decodes: sda7(11, 6)
+    OFFSET7 = ('sda7', [11, 6])
+
+    def __init__(self):
+        self.ok = True
+        self.uops = []
+        self.slots = {}
+        self.ivars = {}
+
+    def fail(self):
+        self.ok = False
+
+    def add(self, op, a=0, b=0, c=0, d=0):
+        self.uops.append((op, a, b, c, d))
+
+    def slot(self, var):
+        if var not in self.slots:
+            if len(self.slots) == self.SLOTS:
+                raise NotNative
+            self.slots[var] = len(self.slots) + 1
+        return self.slots[var]
+
+    def ivar(self, var):
+        if var not in self.ivars:
+            if len(self.ivars) == self.IVARS:
+                raise NotNative
+            self.ivars[var] = len(self.ivars)
+        return self.ivars[var]
+
+    def known(self, table, var):
+        if var not in table:
+            raise NotNative
+        return table[var]
+
+    def operand(self, reg):
+        """The operand (dsp563xx_native::operand) of a register: ah and bh are the accumulators"""
+        return Native.OPERANDS.index(reg[0] if reg in ('ah', 'bh') else reg)
+
+    def get(self, var, reg):
+        if reg in ('ah', 'bh'):
+            self.add('LIMIT', self.slot(var), self.operand(reg))
+        else:
+            self.add('REG', self.slot(var), self.operand(reg))
+
+    # what Source.gen() prints before the move's text
+
+    @native_step
+    def reg(self, var, reg):
+        if reg not in self.REGS:
+            raise NotNative
+        self.get(var, reg)
+
+    @native_step
+    def limit(self, var, acc):
+        self.get(var, acc + 'h')
+
+    @native_step
+    def array_reg(self, var, reg, field):
+        if reg != 'r' or field is None:
+            raise NotNative
+        r = self.ivar('_rn')
+        self.add('IVAR_REG', r, *field)
+        self.add('GETR', self.slot(var), r)
+
+    @native_step
+    def ivar_reg(self, var, field):
+        if field is None:
+            raise NotNative
+        self.add('IVAR_REG', self.ivar(var), *field)
+
+    @native_step
+    def indirect(self, var, rvar, mode, lua):
+        r = self.known(self.ivars, rvar)
+        update = {'(r)-n': 'SUB_N', '(r)+n': 'ADD_N', '(r)-': 'DEC', '(r)+': 'INC', '(r)': None, '-(r)': None}
+        if mode not in update or (lua and mode != '(r)' and mode != '-(r)'):
+            raise NotNative
+        if mode == '-(r)' and not lua:
+            self.add('UPDATE', r, Native.update('DEC'))
+        self.add('GETR', self.slot(var), r)
+        if update[mode]:
+            self.add('UPDATE', r, Native.update(update[mode]))
+
+    @native_step
+    def value(self, var, sinfo):
+        field = sinfo.bit_field()
+        if field is not None:
+            self.add('CONST', self.slot(var), *field)
+        elif sinfo.func.is_extension():
+            self.add('EXTENSION', self.slot(var))
+        elif (sinfo.func.name, sinfo.params) == self.OFFSET7:
+            self.add('OFFSET7', self.ivar(var))
+        else:
+            raise NotNative
+
+    @native_step
+    def xy_address(self, var, xvar, rpos, rbits, mpos):
+        r = self.ivar(var + '_r')
+        if xvar is None:
+            self.add('IVAR', r, rpos, rbits)
+        else:
+            self.add('IVAR_OTHER_BANK', r, rpos, rbits, self.known(self.ivars, xvar + '_r'))
+        self.add('GETR', self.slot(var), r)
+        self.add('UPDATE_BY_MODE', r, mpos, 2)
+
+    # the move's statements
+
+    @native_step
+    def move(self, st, slots, name):
+        """The micro-operations of st, a MoveStatement; slots: the variant's slot instances; name(t):
+        the variable slot reference t expands to"""
+        if st.kind == 'use':
+            return
+        if st.kind == 'rn':
+            self.add('IVAR_REG', self.ivar(st.var), st.pos, st.bits)
+            return
+        d, v = st.dst, st.src
+        if d[0] == 'tmp':
+            if v[0] == 'mem':
+                self.read(d[1], v, slots, name)
+            elif v[0] == 'reg':
+                if v[1] not in self.REGS + ['ah', 'bh']:
+                    raise NotNative
+                var = 'tmp%d' % d[1]
+                self.get(var, v[1])
+                self.add('TMP', d[1], self.slots[var])
+            elif v[0] == 'slot':
+                self.add('TMP', d[1], self.known(self.slots, name(v[1])))
+            else:
+                raise NotNative
+        elif d[0] == 'mem':
+            space = self.space(d[1], slots)
+            ea = self.address(d[2], name)
+            if v[0] == 'tmp':
+                self.add('WRITE_TMP', v[1], space, ea)
+            elif v[0] == 'slot':
+                self.add('WRITE', self.known(self.slots, name(v[1])), space, ea)
+            else:
+                raise NotNative
+        else:
+            reg = self.operand(d[1] if d[0] == 'reg' else self.written(d[1], slots))
+            if v[0] == 'tmp':
+                n = v[1]
+            elif v[0] == 'mem':
+                n = 1
+                self.read(n, v, slots, name)
+            else:
+                raise NotNative
+            self.add('SETR', reg, n)
+
+    def written(self, t, slots):
+        """The register a destination slot reference writes, if SETR can"""
+        sname, mode = t[1:].split(':')
+        reg = slots.get(sname)
+        # as Source.expand() writes them: set_x0() unless a byte, set_ah() for bits 47-24
+        if reg in ('x0', 'x1', 'y0', 'y1') and mode != 'wb':
+            return reg
+        if reg in ('a', 'b') and mode == 'wh':
+            return reg + 'h'
+        raise NotNative
+
+    def space(self, space, slots):
+        # X or Y: 0 or 1
+        if space.startswith('$'):
+            space = slots.get(space[1:])
+        if space not in ('x', 'y'):
+            raise NotNative
+        return int(space == 'y')
+
+    def read(self, n, v, slots, name):
+        # tmp[n] = memory
+        space = self.space(v[1], slots)
+        ea = self.address(v[2], name)
+        self.add('READ', n, space, ea)
+
+    def address(self, a, name):
+        """The slot holding a memory address: a value, the sum of two, or R plus an offset"""
+        if a[0] == 'rel':
+            r = self.known(self.ivars, a[1])
+            o = self.known(self.ivars, name(a[2]))
+            ea = self.slot('_ea')
+            self.add('EA_OFFSET', ea, r, o)
+            return ea
+        x = self.known(self.slots, name(a[1]))
+        if a[0] == 'sum':
+            y = self.known(self.slots, name(a[2]))
+            ea = self.slot('_ea')
+            self.add('SUM', ea, x, y)
+            return ea
+        return x
+
 class Native:
     # prop: what a handler does that the recompiler handles around its call
     PROPS = [
@@ -1492,13 +1756,14 @@ class Native:
         'PROP_REP',  # starts a REP, which the interpreter runs
         'PROP_WAIT', # WAIT, which the interpreter runs
         'PROP_MR',   # writes MR or EMR: the interrupt mask may drop, which lets an interrupt in
+        'PROP_CCR',  # reads or writes CCR, or the modes the flags depend on: flags computed lazily must be in CCR first
     ]
 
     # The props of each state member a handler names; 'MR' is PROP_MR when the handler assigns it.
     # A member not listed stops the generator: list it with what it does.
     MEMBERS = {
         'm_pc': ['PROP_PC'], 'm_npc': ['PROP_NPC'], 'm_skip': ['PROP_SKIP'], 'm_rep': ['PROP_REP'],
-        'm_wait': ['PROP_WAIT'], 'm_ccr': [], 'm_mr': ['MR'], 'm_emr': ['MR'],
+        'm_wait': ['PROP_WAIT'], 'm_ccr': ['PROP_CCR'], 'm_mr': ['PROP_CCR', 'MR'], 'm_emr': ['PROP_CCR', 'MR'],
         'm_core': [], 'm_tmp1': [], 'm_tmp2': [], 'm_n': [], 'm_x': [], 'm_y': [], 'm_p': [],
         'm_temp_lc': [], 'm_ifcc_ccr': [],
     }
@@ -1509,22 +1774,23 @@ class Native:
         # C++ and MAME, and memory accesses
         'if': [], 'for': [], 'switch': [], 'u64': [], 'BIT': [], 'sext': [], 'read_dword': [], 'write_dword': [],
         # the flags
-        'get_ccr': [], 'set_ccr': [], 'get_sr': [], 'set_sr': ['PROP_MR'],
-        'get_mr': [], 'set_mr': ['PROP_MR'], 'set_emr': ['PROP_MR'],
-        'update_eun56': [],
+        'get_ccr': ['PROP_CCR'], 'set_ccr': ['PROP_CCR'], 'get_sr': ['PROP_CCR'], 'set_sr': ['PROP_CCR', 'PROP_MR'],
+        'get_mr': ['PROP_CCR'], 'set_mr': ['PROP_CCR', 'PROP_MR'], 'set_emr': ['PROP_CCR', 'PROP_MR'],
+        'update_eun56': ['PROP_CCR'],
         # the ALU helpers set the flags, and read the scaling mode
-        'do_adc56': [], 'do_add56': [], 'do_asl56': [], 'do_asr56': [],
-        'do_lsl24': [], 'do_lsr24': [], 'do_mpy56': [], 'do_rnd56': [],
-        'do_rol24': [], 'do_ror24': [], 'do_sbc56': [], 'do_sub56': [],
-        'do_tst56': [],
+        'do_adc56': ['PROP_CCR'], 'do_add56': ['PROP_CCR'], 'do_asl56': ['PROP_CCR'], 'do_asr56': ['PROP_CCR'],
+        'do_lsl24': ['PROP_CCR'], 'do_lsr24': ['PROP_CCR'], 'do_mpy56': ['PROP_CCR'], 'do_rnd56': ['PROP_CCR'],
+        'do_rol24': ['PROP_CCR'], 'do_ror24': ['PROP_CCR'], 'do_sbc56': ['PROP_CCR'], 'do_sub56': ['PROP_CCR'],
+        'do_tst56': ['PROP_CCR'],
         # the conditions read the flags
-        'test_cc': [], 'test_cs': [], 'test_ec': [], 'test_eq': [],
-        'test_es': [], 'test_ge': [], 'test_gt': [], 'test_le': [],
-        'test_ls': [], 'test_lt': [], 'test_mi': [], 'test_ne': [],
-        'test_nn': [], 'test_nr': [], 'test_pl': [],
-        # through the data shifter and limiter
+        'test_cc': ['PROP_CCR'], 'test_cs': ['PROP_CCR'], 'test_ec': ['PROP_CCR'], 'test_eq': ['PROP_CCR'],
+        'test_es': ['PROP_CCR'], 'test_ge': ['PROP_CCR'], 'test_gt': ['PROP_CCR'], 'test_le': ['PROP_CCR'],
+        'test_ls': ['PROP_CCR'], 'test_lt': ['PROP_CCR'], 'test_mi': ['PROP_CCR'], 'test_ne': ['PROP_CCR'],
+        'test_nn': ['PROP_CCR'], 'test_nr': ['PROP_CCR'], 'test_pl': ['PROP_CCR'],
+        # through the data shifter and limiter: L only ever gets set, which commutes with flags computed
+        # lazily, and the scaling mode is not lazy
         'get_ah': [], 'get_bh': [], 'get_al': [], 'get_bl': [], 'get_ab': [], 'get_ba': [],
-        # the other registers; set_la() tells the recompiler itself
+        # the other registers; set_m() and set_la() tell the recompiler themselves
         'get_a': [], 'get_a0': [], 'get_a1': [], 'get_a2': [], 'get_a10': [], 'get_b': [], 'get_b0': [],
         'get_b1': [], 'get_b2': [], 'get_b10': [], 'get_x': [], 'get_x0': [], 'get_x1': [], 'get_y': [],
         'get_y0': [], 'get_y1': [], 'get_r': [], 'get_n': [], 'get_m': [], 'get_ep': [], 'get_la': [],
@@ -1538,6 +1804,63 @@ class Native:
         'set_com': [], 'set_eom': [], 'set_sc': [], 'set_sp': [], 'set_ssh': [], 'set_ssl': [], 'set_sz': [],
         'set_vba': [], 'tfr56': [], 'add_r': [], 'calc_add_r': [], 'inc_sp': [], 'dec_sp': [],
     }
+
+    # operand: the registers natively compiled code names; imm is the immediate of
+    # mac/mpy #i, 0x800000 >> BIT(opcode, 8, 5)
+    OPERANDS = ['x0', 'x1', 'y0', 'y1', 'a', 'b', 'x', 'y', 'imm', 'a0', 'a1', 'b0', 'b1']
+
+    # alu_op
+    ALU_OPS = ['none', 'mac', 'mpy', 'add', 'sub', 'tfr', 'tst', 'cmp', 'asr', 'abs', 'neg', 'maccr', 'mpyr']
+
+    # uop_op, in order, with what the fields a, b, c and d mean.  A slot is one of
+    # the UML integer registers I1 to I4, holding an address or a value; an ivar is a number known
+    # when compiling (a register number, an offset); tmp is m_tmp1 or m_tmp2; space is 0 for X, 1
+    # for Y
+    UOPS = [
+        ('END', 'end of the list'),
+        ('IVAR', 'ivar[a] = BIT(opcode, b, c)'),
+        ('IVAR_REG', 'ivar[a] = BIT(opcode, b, c) & 7: an address register number'),
+        ('IVAR_OTHER_BANK', 'ivar[a] = BIT(opcode, b, c) + (ivar[d] >= 4 ? 0 : 4): the second address register of a dual X:Y move, in the other bank than ivar[d]'),
+        ('GETR', 'slot[a] = R[ivar[b]]'),
+        ('UPDATE_BY_MODE', 'R[ivar[a]] updated by the mode in BIT(opcode, b, c): 0 none, 1 +N, 2 -1, 3 +1'),
+        ('UPDATE', 'R[ivar[a]] updated by b, a uop_update'),
+        ('READ', 'tmp[a] = memory in space b at slot[c]'),
+        ('EXTENSION', 'slot[a] = the extension word'),
+        ('CONST', 'slot[a] = BIT(opcode, b, c)'),
+        ('REG', 'slot[a] = register b: OPD_X0 to OPD_Y1, OPD_A0 to OPD_B1'),
+        ('LIMIT', 'slot[a] = bits 47-24 of accumulator b (OPD_A or OPD_B) through the data shifter and limiter'),
+        ('TMP', 'tmp[a] = slot[b]'),
+        ('WRITE', 'memory in space b at slot[c] = slot[a]'),
+        ('WRITE_TMP', 'memory in space b at slot[c] = tmp[a]'),
+        ('SETR', 'register a (OPD_X0 to OPD_Y1, or OPD_A or OPD_B, bits 47-24, sign extended) = tmp[b]'),
+        ('OFFSET7', 'ivar[a] = the 7-bit offset of (R+offset), sign extended'),
+        ('EA_OFFSET', 'slot[a] = R[ivar[b]] + ivar[c], modulo M, R unchanged'),
+        ('SUM', 'slot[a] = (slot[b] + slot[c]) & 0xffffff'),
+    ]
+
+    # uop_update
+    UPDATES = [('INC', '+1'), ('DEC', '-1'), ('ADD_N', '+N'), ('SUB_N', '-N')]
+
+    @staticmethod
+    def update(name):
+        return [u[0] for u in Native.UPDATES].index(name)
+
+    # How many handlers are compiled natively.  A change to dsp563xx.lst that moves a handler out of
+    # what the recompiler compiles natively changes these: update them once that is intended.
+    COUNTS = {
+        'ipar alu': 184,
+        'npar alu': 64,
+        'pre_move uops': 2194,
+        'post_move uops': 1756,
+        'npar uops': 92,
+    }
+
+    MULTIPLIES = ('mac', 'mpy', 'maccr', 'mpyr')
+    REG24 = ('x0', 'x1', 'y0', 'y1')
+    ACC = ('a', 'b')
+
+    def __init__(self):
+        self.counts = {k: 0 for k in self.COUNTS}
 
     def props(self, body, name):
         """The props of a handler, from the members it names and the functions it calls (MEMBERS, CALLS)"""
@@ -1558,6 +1881,68 @@ class Native:
                 p.update(self.CALLS[a])
         return sum(1 << self.PROPS.index(q) for q in p)
 
+    def operands(self, v):
+        """The operands of variant v as the disassembler shows them: per operand, the list of its
+        parts, a register name where the variant fixes it, the Slot otherwise, and any literal text"""
+        ops = [[]]
+        for s in v.inst.segs[1:]:
+            if type(s) == Slot:
+                ops[-1].append(v.slots.get(s.name, s))
+            else:
+                for k, piece in enumerate(s.split(',')):
+                    if k:
+                        ops.append([])
+                    if piece.strip():
+                        ops[-1].append(piece.strip())
+        return ops
+
+    def alu(self, v):
+        """(op, s1, s2, d, negate) of the ALU operation compiled natively for variant v, or None"""
+        mn = v.inst.mnemonic
+        ops = self.operands(v)
+        reg = lambda op, regs: op[0] if len(op) == 1 and op[0] in regs else None
+        if mn in self.MULTIPLIES and len(ops) == 3 and len(ops[0]) == 2 and ops[0][0] in ('+', '-') and ops[0][1] in self.REG24:
+            d = reg(ops[2], self.ACC)
+            s2 = reg(ops[1], self.REG24)
+            if s2 is None and len(ops[1]) == 2 and ops[1][0] == '#' and type(ops[1][1]) == Slot and (ops[1][1].func.name, ops[1][1].params) == ('imm5m', [8]):
+                s2 = 'imm'
+            if d and s2:
+                return (mn, ops[0][1], s2, d, ops[0][0] == '-')
+        if len(ops) == 2:
+            d = reg(ops[1], self.ACC)
+            s = reg(ops[0], self.REG24 + (('x', 'y', 'a', 'b') if mn in ('add', 'sub') else ('a', 'b')))
+            if mn in ('add', 'sub', 'tfr', 'cmp') and d and s and s != d:
+                return (mn, s, 'x0', d, False)
+        if len(ops) == 1 and mn in ('tst', 'asr', 'abs', 'neg'):
+            d = reg(ops[0], self.ACC)
+            if d:
+                return (mn, 'x0', 'x0', d, False)
+        return None
+
+    def gen_alu(self, f, insts, name):
+        descs = []
+        for i in range(len(insts)):
+            d = self.alu(insts[i]) if insts[i] is not None else None
+            if d:
+                self.counts[name + ' alu'] += 1
+            descs.append(d)
+        print('', file=f)
+        print('const dsp563xx_native::alu dsp563xx_native::op_%s_alu[%d] = {' % (name, len(descs)), file=f)
+        line = []
+        for i, d in enumerate(descs):
+            if d:
+                if line:
+                    print('\t%s' % ' '.join(line), file=f)
+                    line = []
+                print('\t{ ALU_%s, OPD_%s, OPD_%s, OPD_%s, %s }, // %d: %s' % (d[0].upper(), d[1].upper(), d[2].upper(), d[3].upper(), 'true' if d[4] else 'false', i, insts[i].name), file=f)
+            else:
+                line.append('{},')
+                if len(line) == 16:
+                    print('\t%s' % ' '.join(line), file=f)
+                    line = []
+        if line:
+            print('\t%s' % ' '.join(line), file=f)
+        print('};', file=f)
 
     def gen_props(self, f, insts, post, name):
         import io
@@ -1575,6 +1960,53 @@ class Native:
             print('\t%s' % ''.join('%d,' % p for p in props[i:i+32]), file=f)
         print('};', file=f)
 
+    def format_uop(self, u):
+        fields = [str(x) for x in u[1:]]
+        if u[0] in ('REG', 'LIMIT'):
+            fields[1] = 'OPD_' + self.OPERANDS[u[2]].upper()
+        elif u[0] == 'SETR':
+            fields[0] = 'OPD_' + self.OPERANDS[u[1]].upper()
+        elif u[0] == 'UPDATE':
+            fields[1] = 'UPDATE_' + self.UPDATES[u[2]][0]
+        while fields and fields[-1] == '0':
+            fields.pop()
+        return '{ %s },' % ', '.join(['UOP_' + u[0]] + fields)
+
+    def gen_uops(self, f, insts, post, name):
+        import io
+        index, lines, count = [], [], 1
+        for i in range(len(insts)):
+            uops = None
+            if insts[i] != None and not insts[i].inst.unhandled():
+                b = io.StringIO()
+                native = insts[i].generate_code(b, post)
+                if b.getvalue().strip() and native.ok:
+                    uops = native.uops
+            # an empty list for a handler that does nothing: nothing to call
+            if uops is not None:
+                self.counts[name + ' uops'] += 1
+                index.append(count)
+                count += len(uops) + 1
+                lines.append('\t%s {}, // %d: %s' % (' '.join(self.format_uop(u) for u in uops), i, insts[i].name))
+            else:
+                index.append(0)
+        print('', file=f)
+        print('const u16 dsp563xx_native::op_%s_native[%d] = {' % (name, len(index)), file=f)
+        for i in range(0, len(index), 16):
+            print('\t%s' % ''.join('%d,' % p for p in index[i:i+16]), file=f)
+        print('};', file=f)
+        print('', file=f)
+        print('const dsp563xx_native::uop dsp563xx_native::%s_uops[%d] = {' % (name, count), file=f)
+        print('\t{},', file=f)
+        for l in lines:
+            print(l, file=f)
+        print('};', file=f)
+
+    def check(self):
+        bad = [k for k in self.COUNTS if self.COUNTS[k] != self.counts[k]]
+        if bad:
+            sys.exit('dsp563xx-make.py: the recompiler compiles a different number of handlers natively than expected: %s; found %s' % (', '.join(bad), self.counts))
+
     def gen_header(self, fname):
         f = open(fname, "wt")
         print("// license:BSD-3-Clause", file=f)
@@ -1591,14 +2023,60 @@ class Native:
         print("", file=f)
         print("namespace dsp563xx_native {", file=f)
         print("", file=f)
+        print("// the most slots (UML I1 to I4, numbered from 1) and integer variables one handler's micro-operations use", file=f)
+        print("constexpr int UOP_SLOTS = %d;" % NativeMove.SLOTS, file=f)
+        print("constexpr int UOP_IVARS = %d;" % NativeMove.IVARS, file=f)
+        print("", file=f)
         print("// what a handler touches, that the recompiler handles around its call", file=f)
         print("enum prop : u8 {", file=f)
         for bit, name in enumerate(self.PROPS):
             print("\t%s = 0x%02x," % (name, 1 << bit), file=f)
         print("};", file=f)
         print("", file=f)
-        print("// per handler: its prop bits", file=f)
+        print("// the registers natively compiled code names; OPD_IMM is the immediate of mac/mpy #i, 0x800000 >> BIT(opcode, 8, 5)", file=f)
+        print("enum operand : u8 {", file=f)
+        for o in self.OPERANDS:
+            print("\tOPD_%s," % o.upper(), file=f)
+        print("};", file=f)
+        print("", file=f)
+        print("// the ALU operations compiled natively", file=f)
+        print("enum alu_op : u8 {", file=f)
+        for o in self.ALU_OPS:
+            print("\tALU_%s," % o.upper(), file=f)
+        print("};", file=f)
+        print("", file=f)
+        print("// d = s1 * s2 (negated if negate) for the multiplications, d = d op s1 otherwise", file=f)
+        print("struct alu {", file=f)
+        print("\talu_op op;", file=f)
+        print("\toperand s1, s2, d;", file=f)
+        print("\tbool negate;", file=f)
+        print("};", file=f)
+        print("", file=f)
+        print("// Parallel moves compiled natively, as micro-operations.  A slot is one of the UML integer registers", file=f)
+        print("// I1 to I4, holding an address or a value; an ivar is a number known when compiling (a register", file=f)
+        print("// number, an offset); tmp is m_tmp1 or m_tmp2; space is 0 for X, 1 for Y", file=f)
+        print("enum uop_op : u8 {", file=f)
+        for name, doc in self.UOPS:
+            print("\tUOP_%s, // %s" % (name, doc), file=f)
+        print("};", file=f)
+        print("", file=f)
+        print("struct uop {", file=f)
+        print("\tuop_op op;", file=f)
+        print("\tu8 a, b, c, d;", file=f)
+        print("};", file=f)
+        print("", file=f)
+        print("// how UOP_UPDATE changes R", file=f)
+        print("enum uop_update : u8 {", file=f)
+        for name, doc in self.UPDATES:
+            print("\tUPDATE_%s, // %s" % (name, doc), file=f)
+        print("};", file=f)
+        print("", file=f)
+        print("// per handler: its prop bits, its natively compiled ALU operation, and the index of its", file=f)
+        print("// micro-operations in the *_uops tables (0 for none)", file=f)
         print("extern const u8 op_ipar_props[], op_pre_move_props[], op_post_move_props[], op_npar_props[];", file=f)
+        print("extern const alu op_ipar_alu[], op_npar_alu[];", file=f)
+        print("extern const u16 op_pre_move_native[], op_post_move_native[], op_npar_native[];", file=f)
+        print("extern const uop pre_move_uops[], post_move_uops[], npar_uops[];", file=f)
         print("", file=f)
         print("} // namespace dsp563xx_native", file=f)
         print("", file=f)

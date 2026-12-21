@@ -45,6 +45,20 @@ public:
 	void set_watch_callback(std::function<void (offs_t, u32)> callback) ATTR_COLD { m_watch_callback = std::move(callback); }
 	void watch(offs_t address);
 
+	// For the recompiler, which keeps two regions of host memory: per region, for each page of plain
+	// memory in it, the page's offset in words from the region's base less the page's first address,
+	// or NATIVE_NONE
+	static constexpr u32 NATIVE_NONE = 0x80000000;
+	static constexpr offs_t NATIVE_PAGES = 1 << 16;
+	void native(std::array<uintptr_t, 2> *regions, u32 *const read[2], u32 *const write[2]) ATTR_COLD;
+	// the region holding the page of address, or -1
+	int native_region(offs_t address);
+	int native_write_region(offs_t address);
+	// the addresses [lo, hi) around address that are plain memory in one piece, from base
+	bool range(offs_t address, bool write, offs_t &lo, offs_t &hi, u32 *&base);
+	u32 *native_read(int region) const { return m_nread[region]; }
+	u32 *native_write(int region) const { return m_nwrite[region]; }
+
 	ATTR_FORCE_INLINE u32 read_dword(offs_t address) {
 		u32 *const p = m_read[(address & 0xffffff) >> PAGE_BITS];
 		return p ? p[address & PAGE_MASK] : read_slow(address);
@@ -62,6 +76,11 @@ private:
 	static constexpr u32 PAGE_BITS = 8;
 	static constexpr offs_t PAGE_MASK = util::make_bitmask<offs_t>(PAGE_BITS);
 	static constexpr offs_t PAGES = 1 << (24 - PAGE_BITS);
+	// compiled code indexes a region with a signed 32-bit count of words, the UML LOAD and STORE
+	// index on every back end: so a region spans 8 GB
+	static constexpr u64 REGION_SPAN = u64(1) << 33;
+	// the base of a region for memory below 4 GB: not 0, which means no region
+	static constexpr uintptr_t REGION_LOW_BASE = 4;
 
 	address_space *m_space;
 	memory_access<24, 2, -2, ENDIANNESS_LITTLE>::specific m_access;
@@ -72,6 +91,13 @@ private:
 	std::unique_ptr<bool[]> m_fast;
 	std::function<void (offs_t, u32)> m_watch_callback;
 	util::notifier_subscription m_subscription;
+	std::array<uintptr_t, 2> *m_regions = nullptr;
+	u32 *m_nread[2] = { nullptr, nullptr }, *m_nwrite[2] = { nullptr, nullptr };
+
+	int region_of(u32 const *p);
+	void native_page(offs_t page);
+	void native_entry(offs_t page, u32 const *p, u32 *const table[2]);
+	u32 *range_page(offs_t page, bool write);
 
 	u32 read_slow(offs_t address);
 	void write_slow(offs_t address, u32 data);
@@ -238,6 +264,7 @@ protected:
 	template<bool Debug> bool step();
 	template<bool Debug> void run();
 	bool interpret_one();
+	void drc_modulo_changed(int index);
 	void drc_loop_address_changed(offs_t address);
 
 	void do_miso(int state);
@@ -294,7 +321,11 @@ protected:
 	inline void set_y(u64 v) { m_core->m_y1 = v >> 24; m_core->m_y0 = v & 0xffffff; }
 	inline void set_r(int index, u32 v) { m_core->m_r[index] = v & 0xffffff; }
 	inline void set_n(int index, u32 v) { m_core->m_n[index] = v & 0xffffff; }
-	inline void set_m(int index, u32 v) { m_core->m_m[index] = v & 0xffffff; }
+	inline void set_m(int index, u32 v) {
+		m_core->m_m[index] = v & 0xffffff;
+		if(m_drc)
+			drc_modulo_changed(index);
+	}
 	inline void set_ep(u32 v) { m_core->m_ep = v; }
 	inline void set_la(u32 v) {
 		m_core->m_la = v;
