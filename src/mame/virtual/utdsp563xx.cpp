@@ -110,6 +110,7 @@ private:
 	required_device<dsp56311_device> m_cpu;
 	required_region_ptr<u16> m_font;
 	required_ioport m_control;
+	memory_share_creator<u32> m_code;
 
 	dsp563xx_disassembler m_disassembler;
 
@@ -149,7 +150,6 @@ private:
 	u64 reg_expected_value(u32 index) const;
 	u64 reg_actual_value(u32 index) const;
 
-	u32 code_r(offs_t address);
 	u32 done_r();
 	u32 jmp0_r();
 	void trigger_test(bool stop = false);
@@ -173,19 +173,8 @@ utdsp563xx_state::utdsp563xx_state(const machine_config &mconfig, device_type ty
 	, m_cpu(*this, "cpu")
 	, m_font(*this, "font")
 	, m_control(*this, "CONTROL")
+	, m_code(*this, "code", 0xfff * 4, ENDIANNESS_LITTLE)
 {
-}
-
-u32 utdsp563xx_state::code_r(offs_t address)
-{
-	auto i = m_p_data.find(address);
-	if(i != m_p_data.end())
-		return i->second;
-
-	u32 clen = m_code_end - m_code_start;
-	if(address >= clen)
-		return 0x0c0fff;
-	return code[m_code_start + address];
 }
 
 u32 utdsp563xx_state::done_r()
@@ -227,11 +216,17 @@ u32 utdsp563xx_state::done_r()
 
 u32 utdsp563xx_state::jmp0_r()
 {
+	if(machine().side_effects_disabled())
+		return 0x0c0000; // jmp 0
+
 	for(int i = m_pre_start; i != m_pre_end; i++) {
 		u64 val = reg_expected_value(i);
 		if(regs[i].m_reg >= MEM_P) {
-			auto &area = regs[i].m_reg == MEM_P ? m_p_data : regs[i].m_reg == MEM_X ? m_x_data : m_y_data;
-			area[regs[i].m_value >> 24] = val;
+			offs_t const offset = regs[i].m_value >> 24;
+			if(regs[i].m_reg == MEM_P && offset < m_code.length())
+				m_code[offset] = val;
+			else
+				(regs[i].m_reg == MEM_P ? m_p_data : regs[i].m_reg == MEM_X ? m_x_data : m_y_data)[offset] = val;
 
 		} else if(regs[i].m_reg >= F_CCR_C) {
 			u32 sr = m_cpu->state_int(DSP563XX_SR);
@@ -250,7 +245,6 @@ u32 utdsp563xx_state::jmp0_r()
 void utdsp563xx_state::p_map(address_map &map)
 {
 	map(0x000000*4, 0xffffff*4).rw(FUNC(utdsp563xx_state::p_r), FUNC(utdsp563xx_state::p_w));
-	map(0x000000*4, 0x000ffe*4).r(FUNC(utdsp563xx_state::code_r));
 	map(0x000fff*4, 0x000fff*4).r(FUNC(utdsp563xx_state::done_r));
 	map(0xc00000*4, 0xc00000*4).r(FUNC(utdsp563xx_state::jmp0_r));
 }
@@ -398,6 +392,8 @@ u64 utdsp563xx_state::reg_actual_value(u32 index) const
 	if(regs[index].m_reg >= MEM_P) {
 		offs_t offset = rval >> 24;
 		rval &= 0xffffff;
+		if(regs[index].m_reg == MEM_P && offset < m_code.length())
+			return m_code[offset];
 		const auto &area = regs[index].m_reg == MEM_P ? m_p_data : regs[index].m_reg == MEM_X ? m_x_data : m_y_data;
 		auto i = area.find(offset);
 		if(i != area.end())
@@ -523,6 +519,8 @@ void utdsp563xx_state::machine_reset()
 
 	// Have to do it there otherwise the internal maps override our stuff
 	m_cpu->space(dsp563xx_device::AS_P).install_device(0, 0xffffff, *this, &utdsp563xx_state::p_map);
+	// plain memory, so that the recompiler compiles the tests
+	m_cpu->space(dsp563xx_device::AS_P).install_ram(0x000000, 0x000ffe, m_code.target());
 	m_cpu->space(dsp563xx_device::AS_X).install_readwrite_handler(0, 0xffffff, emu::rw_delegate(*this, FUNC(utdsp563xx_state::x_r)), emu::rw_delegate(*this, FUNC(utdsp563xx_state::x_w)));
 	m_cpu->space(dsp563xx_device::AS_Y).install_readwrite_handler(0, 0xffffff, emu::rw_delegate(*this, FUNC(utdsp563xx_state::y_r)), emu::rw_delegate(*this, FUNC(utdsp563xx_state::y_w)));
 	m_cur_block = 0;
@@ -690,6 +688,9 @@ void utdsp563xx_state::trigger_test(bool stop)
 	m_pre_end = tl.m_pre_end;
 	m_post_start = tl.m_post_start;
 	m_post_end = tl.m_post_end;
+	u32 const clen = m_code_end - m_code_start;
+	for(u32 i = 0; i != m_code.length(); i++)
+		m_code[i] = i < clen ? code[m_code_start + i] : 0x0c0fff;
 	m_p_data.clear();
 	m_x_data.clear();
 	m_y_data.clear();

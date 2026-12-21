@@ -14,6 +14,7 @@
 
 #include <algorithm>
 #include <array>
+#include <functional>
 #include <memory>
 #include <utility>
 #include <vector>
@@ -37,6 +38,13 @@ public:
 	void add_fastram(offs_t start, offs_t end) ATTR_COLD { m_fastram.emplace_back(start, end); }
 	void set(address_space &space) ATTR_COLD;
 
+	// the word in plain memory at address, or nullptr
+	u32 *direct(offs_t address);
+
+	// writes to a watched page call back first
+	void set_watch_callback(std::function<void (offs_t, u32)> callback) ATTR_COLD { m_watch_callback = std::move(callback); }
+	void watch(offs_t address);
+
 	ATTR_FORCE_INLINE u32 read_dword(offs_t address) {
 		u32 *const p = m_read[(address & 0xffffff) >> PAGE_BITS];
 		return p ? p[address & PAGE_MASK] : read_slow(address);
@@ -58,10 +66,11 @@ private:
 	address_space *m_space;
 	memory_access<24, 2, -2, ENDIANNESS_LITTLE>::specific m_access;
 	std::unique_ptr<u32 *[]> m_read, m_write;
-	std::unique_ptr<bool[]> m_read_slow, m_write_slow;
+	std::unique_ptr<bool[]> m_read_slow, m_write_slow, m_watched;
 	std::vector<std::pair<offs_t, offs_t>> m_fastram;
 	// per page: wholly inside a range given to add_fastram
 	std::unique_ptr<bool[]> m_fast;
+	std::function<void (offs_t, u32)> m_watch_callback;
 	util::notifier_subscription m_subscription;
 
 	u32 read_slow(offs_t address);
@@ -94,6 +103,15 @@ struct dsp563xx_core_state {
 	bool m_rep;
 	bool m_wait;
 	int m_icount;
+};
+
+class dsp563xx_device;
+class dsp563xx_recompiler;
+
+// What a handler works on: the recompiler keeps one per compiled instruction
+struct dsp563xx_insn {
+	dsp563xx_device *cpu;
+	u32 opcode, exv;
 };
 
 class dsp563xx_device : public cpu_device {
@@ -130,7 +148,7 @@ public:
 	auto hi08_hrrq_callback() { return m_hi08.lookup()->hrrq_callback(); }
 
 	// from the interrupt controller: the highest pending request, or level -1 for none
-	void set_interrupt(int level, u8 vector) { m_core->m_irq_level = level; m_core->m_irq_vector = vector; }
+	void set_interrupt(int level, u8 vector);
 
 protected:
 	enum {
@@ -178,6 +196,7 @@ protected:
 
 	virtual void device_start() override ATTR_COLD;
 	virtual void device_reset() override ATTR_COLD;
+	virtual void device_post_load() override ATTR_COLD;
 
 	virtual u32 execute_min_cycles() const noexcept override { return 1; }
 	virtual u32 execute_max_cycles() const noexcept override { return 5; }
@@ -200,6 +219,14 @@ protected:
 	template<u16 K> void op_post_move(u32 opcode, u32 exv);
 	template<u16 K> void op_npar(u32 opcode, u32 exv);
 
+	// for the recompiler, which calls handlers with one pointer, to a dsp563xx_insn
+	using call_fn = void (*)(void *insn);
+	static const call_fn t_call_ipar[], t_call_pre_move[], t_call_post_move[], t_call_npar[];
+	template<u16 K> static void call_ipar(void *insn);
+	template<u16 K> static void call_pre_move(void *insn);
+	template<u16 K> static void call_post_move(void *insn);
+	template<u16 K> static void call_npar(void *insn);
+
 	void unhandled(const char *inst);
 	void take_interrupt();
 	void interrupt_flow();
@@ -210,6 +237,8 @@ protected:
 	void loop_end();
 	template<bool Debug> bool step();
 	template<bool Debug> void run();
+	bool interpret_one();
+	void drc_loop_address_changed(offs_t address);
 
 	void do_miso(int state);
 	void do_hreq(int state);
@@ -223,9 +252,14 @@ protected:
 
 	dsp563xx_fast_space m_p, m_x, m_y;
 
+	// in the recompiler's cache when it runs, else m_local_core
 	dsp563xx_core_state *m_core;
 	dsp563xx_core_state m_local_core;
 	u8 m_hard_omr;
+
+	// the recompiler, if MAME's DRC option is on
+	friend class dsp563xx_recompiler;
+	std::unique_ptr<dsp563xx_recompiler> m_drc;
 
 	std::unique_ptr<decoded[]> m_decode_cache;
 
@@ -262,7 +296,11 @@ protected:
 	inline void set_n(int index, u32 v) { m_core->m_n[index] = v & 0xffffff; }
 	inline void set_m(int index, u32 v) { m_core->m_m[index] = v & 0xffffff; }
 	inline void set_ep(u32 v) { m_core->m_ep = v; }
-	inline void set_la(u32 v) { m_core->m_la = v; }
+	inline void set_la(u32 v) {
+		m_core->m_la = v;
+		if(m_drc)
+			drc_loop_address_changed(v);
+	}
 	inline void set_lc(u32 v) { m_core->m_lc = v & 0xffffff; }
 	inline void set_omr(u32 v) { m_core->m_omr = v; }
 	inline void set_sc(u32 v) { m_core->m_sc = v; }

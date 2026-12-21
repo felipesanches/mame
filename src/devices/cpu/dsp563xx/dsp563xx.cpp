@@ -6,6 +6,7 @@
 #include "emu.h"
 #include "dsp563xx.h"
 #include "dsp563xxd.h"
+#include "dsp563xxdrc.h"
 
 dsp563xx_device::dsp563xx_device(const machine_config &mconfig, device_type type, const char *tag, device_t *owner, u32 clock,
 								 address_map_constructor map_p, address_map_constructor map_x, address_map_constructor map_y) :
@@ -42,6 +43,10 @@ void dsp563xx_device::device_start()
 	m_x.set(space(AS_X));
 	m_y.set(space(AS_Y));
 
+	// before the state is registered: the recompiler moves it into its cache
+	if(allow_drc())
+		m_drc = std::make_unique<dsp563xx_recompiler>(*this);
+
 	m_decode_cache = std::make_unique<decoded[]>(DECODE_CACHE_SIZE);
 
 	m_core->m_irq_level = -1;
@@ -52,7 +57,7 @@ void dsp563xx_device::device_start()
 	state_add(STATE_GENPCBASE, "CURPC",     m_core->m_pc).noshow();
 	state_add(STATE_GENFLAGS,  "GENFLAGS",  m_core->m_ccr).formatstr("%8s").noshow();
 	state_add(DSP563XX_PC,     "PC",        m_core->m_pc).formatstr("%06X");
-	state_add(DSP563XX_LA, "LA", m_core->m_la).formatstr("%06X");
+	state_add(DSP563XX_LA, "LA", m_core->m_la).formatstr("%06X").callimport();
 	state_add(DSP563XX_LC, "LC", m_core->m_lc).formatstr("%06X");
 	state_add<u32>(DSP563XX_SR, "SR", std::bind(&dsp563xx_device::get_sr, this), std::bind(&dsp563xx_device::set_sr, this, _1)).formatstr("%06X");
 	state_add(DSP563XX_EMR, "EMR", m_core->m_emr).noshow();
@@ -179,6 +184,12 @@ void dsp563xx_device::do_hreq(int state)
 	m_hreq_callback(state);
 }
 
+void dsp563xx_device::device_post_load()
+{
+	if(m_drc)
+		m_drc->post_load();
+}
+
 void dsp563xx_device::device_reset()
 {
 	std::fill(m_core->m_m.begin(), m_core->m_m.end(), 0xffffff);
@@ -197,6 +208,22 @@ void dsp563xx_device::device_reset()
 	m_core->m_pc = get_reset_vector();
 	m_core->m_rep = false;
 	m_core->m_wait = false;
+	if(m_drc)
+		m_drc->reset();
+}
+
+void dsp563xx_device::set_interrupt(int level, u8 vector)
+{
+	// compiled code only looks for interrupts when it returns
+	if(m_drc && level > m_core->m_irq_level)
+		m_drc->stop_soon();
+	m_core->m_irq_level = level;
+	m_core->m_irq_vector = vector;
+}
+
+void dsp563xx_device::drc_loop_address_changed(offs_t address)
+{
+	m_drc->loop_address_changed(address);
 }
 
 void dsp563xx_device::unhandled(const char *inst)
@@ -254,6 +281,7 @@ void dsp563xx_fast_space::set(address_space &space)
 	m_write = std::make_unique<u32 *[]>(PAGES);
 	m_read_slow = std::make_unique<bool[]>(PAGES);
 	m_write_slow = std::make_unique<bool[]>(PAGES);
+	m_watched = std::make_unique<bool[]>(PAGES);
 	m_fast = std::make_unique<bool[]>(PAGES);
 	for(auto const &[start, end] : m_fastram) {
 		for(offs_t p = (start + PAGE_MASK) >> PAGE_BITS; p < (end + 1) >> PAGE_BITS; p++)
@@ -270,8 +298,16 @@ void dsp563xx_fast_space::flush(read_or_write mode)
 	}
 	if(u32(mode) & u32(read_or_write::WRITE)) {
 		std::fill_n(m_write.get(), PAGES, nullptr);
-		std::fill_n(m_write_slow.get(), PAGES, false);
+		std::copy_n(m_watched.get(), PAGES, m_write_slow.get());
 	}
+}
+
+void dsp563xx_fast_space::watch(offs_t address)
+{
+	offs_t const page = (address & 0xffffff) >> PAGE_BITS;
+	m_watched[page] = true;
+	m_write[page] = nullptr;
+	m_write_slow[page] = true;
 }
 
 // A declared page is direct only while every word in it is memory, contiguous: a tap
@@ -291,6 +327,16 @@ u32 *dsp563xx_fast_space::map_page(offs_t page, bool write)
 	return p;
 }
 
+u32 *dsp563xx_fast_space::direct(offs_t address)
+{
+	offs_t const page = (address & 0xffffff) >> PAGE_BITS;
+	if(!m_read[page] && !m_read_slow[page]) {
+		m_read[page] = map_page(page, false);
+		m_read_slow[page] = !m_read[page];
+	}
+	return m_read[page] ? m_read[page] + (address & PAGE_MASK) : nullptr;
+}
+
 u32 dsp563xx_fast_space::read_slow(offs_t address)
 {
 	offs_t const page = (address & 0xffffff) >> PAGE_BITS;
@@ -308,6 +354,8 @@ u32 dsp563xx_fast_space::read_slow(offs_t address)
 void dsp563xx_fast_space::write_slow(offs_t address, u32 data)
 {
 	offs_t const page = (address & 0xffffff) >> PAGE_BITS;
+	if(m_watched[page])
+		m_watch_callback(address, data);
 	if(!m_write_slow[page]) {
 		u32 *const p = map_page(page, true);
 		if(p) {
@@ -373,6 +421,8 @@ void dsp563xx_device::execute_run()
 {
 	if(machine().debug_flags & DEBUG_FLAG_ENABLED)
 		run<true>();
+	else if(m_drc)
+		m_drc->run();
 	else
 		run<false>();
 }
@@ -457,6 +507,11 @@ template<bool Debug> void dsp563xx_device::run()
 	}
 }
 
+bool dsp563xx_device::interpret_one()
+{
+	return step<false>();
+}
+
 device_memory_interface::space_config_vector dsp563xx_device::memory_space_config() const
 {
 	return space_config_vector {
@@ -478,6 +533,7 @@ void dsp563xx_device::state_import(const device_state_entry &entry)
 	case DSP563XX_B2: set_b2(m_core->m_temp); break;
 	case DSP563XX_X: set_x(m_core->m_temp); break;
 	case DSP563XX_Y: set_y(m_core->m_temp); break;
+	case DSP563XX_LA: set_la(m_core->m_la); break;
 	default:
 		logerror("Unhandled state import %d\n", entry.index());
 	}

@@ -1312,6 +1312,19 @@ class ISA:
         for t in table:
             print('\t%s,' % t, file=f)
         print('};', file=f)
+        # the recompiler's entry points to the same handlers
+        caller = name.replace('op_', 'call_')
+        print('', file=f)
+        print('template<u16 K> void dsp563xx_device::%s(void *insn)' % caller, file=f)
+        print('{', file=f)
+        print('\tauto &i = *static_cast<dsp563xx_insn *>(insn);', file=f)
+        print('\ti.cpu->%s<K>(i.opcode, i.exv);' % name, file=f)
+        print('}', file=f)
+        print('', file=f)
+        print('const dsp563xx_device::call_fn dsp563xx_device::t_%s[%d] = {' % (caller, len(table)), file=f)
+        for t in table:
+            print('\t%s,' % (t if t == 'nullptr' else t.replace('::' + name + '<', '::' + caller + '<')), file=f)
+        print('};', file=f)
 
     def gen_interp(self, fname):
         f = open(fname, "wt")
@@ -1322,6 +1335,7 @@ class ISA:
         print("", file=f)
         print("#include \"emu.h\"", file=f)
         print("#include \"dsp563xx.h\"", file=f)
+        print("#include \"dsp563xx-native.h\"", file=f)
         mp = 'u32 opcode, u32 exv'
         self.gen_interp_functions(f, self.cipars, False, 'op_ipar', mp)
         fmove = self.fixed_bits(self.cmove, len(self.cmoves), 8)
@@ -1329,6 +1343,173 @@ class ISA:
         self.gen_interp_functions(f, self.cmoves, False, 'op_pre_move', mp, fmove)
         self.gen_interp_functions(f, self.cmoves, True, 'op_post_move', mp, fmove)
         self.gen_interp_functions(f, self.cnpars, False, 'op_npar', mp, fnpar)
+
+        native = Native()
+        native.gen_props(f, self.cipars, False, 'op_ipar')
+        native.gen_props(f, self.cmoves, False, 'op_pre_move')
+        native.gen_props(f, self.cmoves, True, 'op_post_move')
+        native.gen_props(f, self.cnpars, False, 'op_npar')
+        native.gen_header('dsp563xx-native.h')
+
+# What the recompiler (dsp563xxdrc.cpp) knows about each generated handler, written into the tables of
+# dsp563xx-interp.cpp and the enumerations of dsp563xx-native.h: its properties, what the recompiler
+# must handle around the call, from the state members its C++ names and the functions it calls, each
+# listed with what it does (Native.MEMBERS, Native.CALLS)
+
+CXX_OPERATORS = ['<<=', '>>=', '->', '::', '==', '!=', '<=', '>=', '&&', '||', '<<', '>>', '++', '--',
+                 '+=', '-=', '*=', '/=', '%=', '|=', '&=', '^=']
+
+def cxx_tokens(text):
+    """C++ text as a list of identifiers, numbers, string literals and operators, without comments"""
+    tokens = []
+    i = 0
+    while i < len(text):
+        c = text[i]
+        if c.isspace():
+            i += 1
+        elif text.startswith('//', i):
+            e = text.find('\n', i)
+            i = len(text) if e < 0 else e
+        elif text.startswith('/*', i):
+            i = text.index('*/', i) + 2
+        elif c.isalnum() or c == '_':
+            e = i
+            while e < len(text) and (text[e].isalnum() or text[e] == '_'):
+                e += 1
+            tokens.append(text[i:e])
+            i = e
+        elif c == '"':
+            e = i + 1
+            while text[e] != '"':
+                e += 2 if text[e] == '\\' else 1
+            tokens.append(text[i:e+1])
+            i = e + 1
+        else:
+            op = next((o for o in CXX_OPERATORS if text.startswith(o, i)), c)
+            tokens.append(op)
+            i += len(op)
+    return tokens
+
+class Native:
+    # prop: what a handler does that the recompiler handles around its call
+    PROPS = [
+        'PROP_PC',   # reads the PC, which compiled code otherwise only has as a constant
+        'PROP_NPC',  # sets the next PC: a change of flow
+        'PROP_SKIP', # a conditional move: the ALU operation runs only if it does not set m_skip
+        'PROP_REP',  # starts a REP, which the interpreter runs
+        'PROP_WAIT', # WAIT, which the interpreter runs
+        'PROP_MR',   # writes MR or EMR: the interrupt mask may drop, which lets an interrupt in
+    ]
+
+    # The props of each state member a handler names; 'MR' is PROP_MR when the handler assigns it.
+    # A member not listed stops the generator: list it with what it does.
+    MEMBERS = {
+        'm_pc': ['PROP_PC'], 'm_npc': ['PROP_NPC'], 'm_skip': ['PROP_SKIP'], 'm_rep': ['PROP_REP'],
+        'm_wait': ['PROP_WAIT'], 'm_ccr': [], 'm_mr': ['MR'], 'm_emr': ['MR'],
+        'm_core': [], 'm_tmp1': [], 'm_tmp2': [], 'm_n': [], 'm_x': [], 'm_y': [], 'm_p': [],
+        'm_temp_lc': [], 'm_ifcc_ccr': [],
+    }
+
+    # The props of each function a handler calls.  A function not listed stops the generator: list it
+    # with what it does, through what it calls too.
+    CALLS = {
+        # C++ and MAME, and memory accesses
+        'if': [], 'for': [], 'switch': [], 'u64': [], 'BIT': [], 'sext': [], 'read_dword': [], 'write_dword': [],
+        # the flags
+        'get_ccr': [], 'set_ccr': [], 'get_sr': [], 'set_sr': ['PROP_MR'],
+        'get_mr': [], 'set_mr': ['PROP_MR'], 'set_emr': ['PROP_MR'],
+        'update_eun56': [],
+        # the ALU helpers set the flags, and read the scaling mode
+        'do_adc56': [], 'do_add56': [], 'do_asl56': [], 'do_asr56': [],
+        'do_lsl24': [], 'do_lsr24': [], 'do_mpy56': [], 'do_rnd56': [],
+        'do_rol24': [], 'do_ror24': [], 'do_sbc56': [], 'do_sub56': [],
+        'do_tst56': [],
+        # the conditions read the flags
+        'test_cc': [], 'test_cs': [], 'test_ec': [], 'test_eq': [],
+        'test_es': [], 'test_ge': [], 'test_gt': [], 'test_le': [],
+        'test_ls': [], 'test_lt': [], 'test_mi': [], 'test_ne': [],
+        'test_nn': [], 'test_nr': [], 'test_pl': [],
+        # through the data shifter and limiter
+        'get_ah': [], 'get_bh': [], 'get_al': [], 'get_bl': [], 'get_ab': [], 'get_ba': [],
+        # the other registers; set_la() tells the recompiler itself
+        'get_a': [], 'get_a0': [], 'get_a1': [], 'get_a2': [], 'get_a10': [], 'get_b': [], 'get_b0': [],
+        'get_b1': [], 'get_b2': [], 'get_b10': [], 'get_x': [], 'get_x0': [], 'get_x1': [], 'get_y': [],
+        'get_y0': [], 'get_y1': [], 'get_r': [], 'get_n': [], 'get_m': [], 'get_ep': [], 'get_la': [],
+        'get_lc': [], 'get_omr': [], 'get_com': [], 'get_eom': [], 'get_sc': [], 'get_sp': [], 'get_ssh': [],
+        'get_ssl': [], 'get_sz': [], 'get_vba': [],
+        'set_a': [], 'set_a0': [], 'set_a1': [], 'set_a2': [], 'set_a10': [], 'set_ab': [], 'set_af': [],
+        'set_ah': [], 'set_al': [], 'set_b': [], 'set_b0': [], 'set_b1': [], 'set_b2': [], 'set_b10': [],
+        'set_ba': [], 'set_bf': [], 'set_bh': [], 'set_bl': [], 'set_x': [], 'set_x0': [], 'set_x0f': [],
+        'set_x1': [], 'set_x1f': [], 'set_y': [], 'set_y0': [], 'set_y0f': [], 'set_y1': [], 'set_y1f': [],
+        'set_r': [], 'set_n': [], 'set_m': [], 'set_ep': [], 'set_la': [], 'set_lc': [], 'set_omr': [],
+        'set_com': [], 'set_eom': [], 'set_sc': [], 'set_sp': [], 'set_ssh': [], 'set_ssl': [], 'set_sz': [],
+        'set_vba': [], 'tfr56': [], 'add_r': [], 'calc_add_r': [], 'inc_sp': [], 'dec_sp': [],
+    }
+
+    def props(self, body, name):
+        """The props of a handler, from the members it names and the functions it calls (MEMBERS, CALLS)"""
+        t = cxx_tokens(body)
+        p = set()
+        for a, b in zip(t, t[1:] + [None]):
+            if a in self.MEMBERS:
+                for q in self.MEMBERS[a]:
+                    if q != 'MR':
+                        p.add(q)
+                    elif b in ('=', '|=', '&=', '^='):
+                        p.add('PROP_MR')
+            elif a.startswith('m_'):
+                sys.exit('dsp563xx-make.py: %s names %s: add it to Native.MEMBERS' % (name, a))
+            elif b == '(' and (a[0].isalpha() or a[0] == '_'):
+                if a not in self.CALLS:
+                    sys.exit('dsp563xx-make.py: %s calls %s: add it to Native.CALLS' % (name, a))
+                p.update(self.CALLS[a])
+        return sum(1 << self.PROPS.index(q) for q in p)
+
+
+    def gen_props(self, f, insts, post, name):
+        import io
+        props = []
+        for i in range(len(insts)):
+            body = ''
+            if insts[i] != None:
+                b = io.StringIO()
+                insts[i].generate_code(b, post)
+                body = b.getvalue()
+            props.append(self.props(body, '%s<%d>' % (name, i)))
+        print('', file=f)
+        print('const u8 dsp563xx_native::%s_props[%d] = {' % (name, len(props)), file=f)
+        for i in range(0, len(props), 32):
+            print('\t%s' % ''.join('%d,' % p for p in props[i:i+32]), file=f)
+        print('};', file=f)
+
+    def gen_header(self, fname):
+        f = open(fname, "wt")
+        print("// license:BSD-3-Clause", file=f)
+        print("// copyright-holders:Olivier Galibert", file=f)
+        print("", file=f)
+        print("// Generated file, do not edit, run dsp563xx-make.py instead", file=f)
+        print("", file=f)
+        print("// What the recompiler knows about the handlers, from the tables in dsp563xx-interp.cpp", file=f)
+        print("", file=f)
+        print("#ifndef MAME_CPU_DSP563XX_DSP563XX_NATIVE_H", file=f)
+        print("#define MAME_CPU_DSP563XX_DSP563XX_NATIVE_H", file=f)
+        print("", file=f)
+        print("#pragma once", file=f)
+        print("", file=f)
+        print("namespace dsp563xx_native {", file=f)
+        print("", file=f)
+        print("// what a handler touches, that the recompiler handles around its call", file=f)
+        print("enum prop : u8 {", file=f)
+        for bit, name in enumerate(self.PROPS):
+            print("\t%s = 0x%02x," % (name, 1 << bit), file=f)
+        print("};", file=f)
+        print("", file=f)
+        print("// per handler: its prop bits", file=f)
+        print("extern const u8 op_ipar_props[], op_pre_move_props[], op_post_move_props[], op_npar_props[];", file=f)
+        print("", file=f)
+        print("} // namespace dsp563xx_native", file=f)
+        print("", file=f)
+        print("#endif // MAME_CPU_DSP563XX_DSP563XX_NATIVE_H", file=f)
 
 isa = ISA()
 isa.load("dsp563xx.lst")
