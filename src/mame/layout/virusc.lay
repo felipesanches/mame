@@ -833,8 +833,8 @@ license:CC0-1.0
 
 <!-- Master volume, definable knobs, transpose -->
 		<element ref="knob_0" id="knob_knob_2"><!-- MASTER VOLUME --><bounds x="99" y="105" width="77" height="77"/></element>
-		<element ref="led" name=""><!-- 0A0 --><bounds x="123" y="233" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 0A3 --><bounds x="168" y="233" width="11" height="11"/></element>
+		<element ref="led" name="0.8"><!-- 0A0 --><bounds x="123" y="233" width="11" height="11"/></element>
+		<element ref="led" name="0.11"><!-- 0A3 --><bounds x="168" y="233" width="11" height="11"/></element>
 		<element ref="button" inputtag="ROW0" inputmask="0x01"><!-- EDIT --><bounds x="106" y="250" width="45" height="45"/></element>
 		<element ref="button" inputtag="ROW0" inputmask="0x08"><!-- ARP ON --><bounds x="151" y="250" width="45" height="45"/></element>
 		<element ref="led" name=""><bounds x="373" y="106" width="11" height="11"/></element>
@@ -842,7 +842,7 @@ license:CC0-1.0
 		<element ref="led" name="0.2"><!-- 0B2 --><bounds x="240" y="127" width="11" height="11"/></element>
 		<element ref="button" inputtag="ROW0" inputmask="0x20"><!-- EDIT --><bounds x="222" y="146" width="45" height="45"/></element>
 		<element ref="button" inputtag="ROW1" inputmask="0x01"><!-- SELECT --><bounds x="267" y="146" width="45" height="45"/></element>
-		<element ref="led" name=""><!-- 1A4 --><bounds x="330" y="130" width="11" height="11"/></element>
+		<element ref="led" name="1.12"><!-- 1A4 --><bounds x="330" y="130" width="11" height="11"/></element>
 		<element ref="led" name="1.0"><!-- 1B0 --><bounds x="330" y="147" width="11" height="11"/></element>
 		<element ref="led" name="1.1"><!-- 1B1 --><bounds x="330" y="164" width="11" height="11"/></element>
 		<element ref="led" name="1.2"><!-- 1B2 --><bounds x="330" y="180" width="11" height="11"/></element>
@@ -856,36 +856,36 @@ license:CC0-1.0
 		<element ref="button" inputtag="ROW0" inputmask="0x40"><!-- SELECT --><bounds x="222" y="250" width="45" height="45"/></element>
 		<element ref="led" name="0.3"><!-- 0B3 --><bounds x="284" y="216" width="11" height="11"/></element>
 		<element ref="led" name="0.4"><!-- 0B4 --><bounds x="284" y="233" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 1A0 --><bounds x="284" y="250" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 1A1 --><bounds x="284" y="267" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 1A2 --><bounds x="284" y="284" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 1A3 --><bounds x="284" y="301" width="11" height="11"/></element>
+		<element ref="led" name="1.8"><!-- 1A0 --><bounds x="284" y="250" width="11" height="11"/></element>
+		<element ref="led" name="1.9"><!-- 1A1 --><bounds x="284" y="267" width="11" height="11"/></element>
+		<element ref="led" name="1.10"><!-- 1A2 --><bounds x="284" y="284" width="11" height="11"/></element>
+		<element ref="led" name="1.11"><!-- 1A3 --><bounds x="284" y="301" width="11" height="11"/></element>
 		<element ref="led" name="1.3"><!-- 1B3 --><bounds x="370" y="216" width="11" height="11"/></element>
 		<element ref="led" name="1.4"><!-- 1B4 --><bounds x="370" y="233" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 2A0 --><bounds x="370" y="250" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 2A1 --><bounds x="370" y="267" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 2A2 --><bounds x="370" y="284" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 2A3 --><bounds x="370" y="301" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 2A4 --><bounds x="459" y="216" width="11" height="11"/></element>
+		<element ref="led" name="2.8"><!-- 2A0 --><bounds x="370" y="250" width="11" height="11"/></element>
+		<element ref="led" name="2.9"><!-- 2A1 --><bounds x="370" y="267" width="11" height="11"/></element>
+		<element ref="led" name="2.10"><!-- 2A2 --><bounds x="370" y="284" width="11" height="11"/></element>
+		<element ref="led" name="2.11"><!-- 2A3 --><bounds x="370" y="301" width="11" height="11"/></element>
+		<element ref="led" name="2.12"><!-- 2A4 --><bounds x="459" y="216" width="11" height="11"/></element>
 		<element ref="led" name="2.0"><!-- 2B0 --><bounds x="459" y="233" width="11" height="11"/></element>
 		<element ref="led" name="2.1"><!-- 2B1 --><bounds x="459" y="250" width="11" height="11"/></element>
 		<element ref="led" name="2.2"><!-- 2B2 --><bounds x="459" y="267" width="11" height="11"/></element>
 		<element ref="led" name="2.3"><!-- 2B3 --><bounds x="459" y="284" width="11" height="11"/></element>
 		<element ref="led" name="3.0"><!-- 3B0 --><bounds x="546" y="216" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 3A0 --><bounds x="546" y="233" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 3A1 --><bounds x="546" y="250" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 3A2 --><bounds x="546" y="267" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 3A3 --><bounds x="546" y="284" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 3A4 --><bounds x="546" y="301" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 0A1 --><bounds x="123" y="362" width="11" height="11"/></element>
+		<element ref="led" name="3.8"><!-- 3A0 --><bounds x="546" y="233" width="11" height="11"/></element>
+		<element ref="led" name="3.9"><!-- 3A1 --><bounds x="546" y="250" width="11" height="11"/></element>
+		<element ref="led" name="3.10"><!-- 3A2 --><bounds x="546" y="267" width="11" height="11"/></element>
+		<element ref="led" name="3.11"><!-- 3A3 --><bounds x="546" y="284" width="11" height="11"/></element>
+		<element ref="led" name="3.12"><!-- 3A4 --><bounds x="546" y="301" width="11" height="11"/></element>
+		<element ref="led" name="0.9"><!-- 0A1 --><bounds x="123" y="362" width="11" height="11"/></element>
 		<element ref="button" inputtag="ROW0" inputmask="0x02"><!-- EDIT --><bounds x="106" y="378" width="45" height="45"/></element>
 		<element ref="button" inputtag="ROW0" inputmask="0x10"><!-- SELECT --><bounds x="151" y="378" width="45" height="45"/></element>
-		<element ref="led" name=""><!-- 0A4 --><bounds x="217" y="377" width="11" height="11"/></element>
+		<element ref="led" name="0.12"><!-- 0A4 --><bounds x="217" y="377" width="11" height="11"/></element>
 		<element ref="led" name="0.0"><!-- 0B0 --><bounds x="217" y="394" width="11" height="11"/></element>
 		<element ref="led" name="0.1"><!-- 0B1 --><bounds x="217" y="411" width="11" height="11"/></element>
 		<element ref="knob_0" id="knob_knob_6"><!-- TYPE / MIX --><bounds x="279" y="361" width="77" height="77"/></element>
 		<element ref="knob_0" id="knob_knob_5"><!-- INTENSITY --><bounds x="378" y="361" width="77" height="77"/></element>
-		<element ref="led" name=""><!-- 0A2 --><bounds x="123" y="473" width="11" height="11"/></element>
+		<element ref="led" name="0.10"><!-- 0A2 --><bounds x="123" y="473" width="11" height="11"/></element>
 		<element ref="button" inputtag="ROW0" inputmask="0x04"><!-- EDIT --><bounds x="106" y="493" width="45" height="45"/></element>
 		<element ref="knob_0" id="knob_knob_1"><!-- SEND --><bounds x="180" y="465" width="77" height="77"/></element>
 		<element ref="knob_0" id="knob_knob_4"><!-- DELAY/REV TIME --><bounds x="279" y="465" width="77" height="77"/></element>
@@ -901,9 +901,9 @@ license:CC0-1.0
 		<element ref="button" inputtag="ROW1" inputmask="0x10"><!-- EDIT --><bounds x="653" y="250" width="45" height="45"/></element>
 		<element ref="button" inputtag="ROW1" inputmask="0x20"><!-- SYNC --><bounds x="698" y="250" width="45" height="45"/></element>
 		<element ref="knob_0" id="knob_knob_14"><!-- FM AMOUNT --><bounds x="762" y="222" width="77" height="77"/></element>
-		<element ref="led" name=""><!-- 5A2 --><bounds x="868" y="230" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 5A3 --><bounds x="913" y="230" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 5A4 --><bounds x="958" y="230" width="11" height="11"/></element>
+		<element ref="led" name="5.10"><!-- 5A2 --><bounds x="868" y="230" width="11" height="11"/></element>
+		<element ref="led" name="5.11"><!-- 5A3 --><bounds x="913" y="230" width="11" height="11"/></element>
+		<element ref="led" name="5.12"><!-- 5A4 --><bounds x="958" y="230" width="11" height="11"/></element>
 		<element ref="button" inputtag="ROW1" inputmask="0x40"><!-- Select OSC 1 --><bounds x="851" y="250" width="45" height="45"/></element>
 		<element ref="button" inputtag="ROW3" inputmask="0x01"><!-- Select OSC 2 --><bounds x="896" y="250" width="45" height="45"/></element>
 		<element ref="button" inputtag="ROW4" inputmask="0x01"><!-- Select OSC 3 --><bounds x="941" y="250" width="45" height="45"/></element>
@@ -913,23 +913,23 @@ license:CC0-1.0
 <!-- The display -->
 		<screen index="0"><bounds x="696" y="370" width="192" height="34"/></screen>
 		<element ref="lcd_cells"><bounds x="696" y="369" width="190" height="34"/></element>
-		<element ref="led" name=""><!-- Edit? 4A0 --><bounds x="493" y="334" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- Global? 4A1 --><bounds x="538" y="334" width="11" height="11"/></element>
+		<element ref="led" name="4.8"><!-- 4A0 --><bounds x="493" y="334" width="11" height="11"/></element>
+		<element ref="led" name="4.9"><!-- 4A1 --><bounds x="538" y="334" width="11" height="11"/></element>
 		<element ref="button" inputtag="ROW1" inputmask="0x04"><!-- EDIT --><bounds x="476" y="351" width="45" height="45"/></element>
 		<element ref="button" inputtag="ROW1" inputmask="0x08"><!-- SYSTEM / MULTI EDIT --><bounds x="521" y="351" width="45" height="45"/></element>
 		<element ref="button" inputtag="ROW2" inputmask="0x01"><!-- RANDOM --><bounds x="582" y="351" width="45" height="45"/></element>
-		<element ref="led" name=""><!-- 4A2 --><bounds x="496" y="432" width="11" height="11"/></element>
+		<element ref="led" name="4.10"><!-- 4A2 --><bounds x="496" y="432" width="11" height="11"/></element>
 		<element ref="button" inputtag="ROW2" inputmask="0x02"><!-- UNDO --><bounds x="582" y="419" width="45" height="45"/></element>
-		<element ref="led" name=""><!-- 4A3 --><bounds x="482" y="476" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 4A4 --><bounds x="500" y="476" width="11" height="11"/></element>
+		<element ref="led" name="4.11"><!-- 4A3 --><bounds x="482" y="476" width="11" height="11"/></element>
+		<element ref="led" name="4.12"><!-- 4A4 --><bounds x="500" y="476" width="11" height="11"/></element>
 		<element ref="led" name="4.0"><!-- 4B0 --><bounds x="518" y="476" width="11" height="11"/></element>
 		<element ref="led" name="4.1"><!-- 4B1 --><bounds x="536" y="476" width="11" height="11"/></element>
 		<element ref="led" name="4.2"><!-- 4B2 --><bounds x="554" y="476" width="11" height="11"/></element>
 		<element ref="button" inputtag="ROW2" inputmask="0x04"><!-- TRANSPOSE [-] --><bounds x="478" y="495" width="45" height="45"/></element>
 		<element ref="button" inputtag="ROW2" inputmask="0x08"><!-- TRANSPOSE [+] --><bounds x="523" y="495" width="45" height="45"/></element>
 		<element ref="button" inputtag="ROW2" inputmask="0x10"><!-- STORE --><bounds x="582" y="495" width="45" height="45"/></element>
-		<element ref="led" name=""><!-- 5A0 --><bounds x="658" y="476" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 5A1 --><bounds x="703" y="476" width="11" height="11"/></element>
+		<element ref="led" name="5.8"><!-- 5A0 --><bounds x="658" y="476" width="11" height="11"/></element>
+		<element ref="led" name="5.9"><!-- 5A1 --><bounds x="703" y="476" width="11" height="11"/></element>
 		<element ref="button" inputtag="ROW2" inputmask="0x20"><!-- MULTI --><bounds x="642" y="495" width="45" height="45"/></element>
 		<element ref="button" inputtag="ROW2" inputmask="0x40"><!-- SINGLE --><bounds x="687" y="495" width="45" height="45"/></element>
 		<element ref="knob_2" id="knob_knob_9"><!-- SOFT KNOB 1 --><bounds x="751" y="467" width="77" height="77"/></element>
@@ -956,13 +956,13 @@ license:CC0-1.0
 		<element ref="button" inputtag="ROW4" inputmask="0x04"><!-- EDIT --><bounds x="1291" y="250" width="45" height="45"/></element>
 		<element ref="button" inputtag="ROW4" inputmask="0x08"><!-- FILT 1 --><bounds x="1336" y="250" width="45" height="45"/></element>
 		<element ref="led" name="5.2"><!-- 5B2 --><bounds x="1392" y="230" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 6A1 --><bounds x="1427" y="230" width="11" height="11"/></element>
+		<element ref="led" name="6.9"><!-- 6A1 --><bounds x="1427" y="230" width="11" height="11"/></element>
 		<element ref="led" name="5.3"><!-- 5B3 --><bounds x="1392" y="248" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 6A2 --><bounds x="1427" y="248" width="11" height="11"/></element>
+		<element ref="led" name="6.10"><!-- 6A2 --><bounds x="1427" y="248" width="11" height="11"/></element>
 		<element ref="led" name="5.4"><!-- 5B4 --><bounds x="1392" y="266" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 6A3 --><bounds x="1427" y="266" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 6A0 --><bounds x="1392" y="284" width="11" height="11"/></element>
-		<element ref="led" name=""><!-- 6A4 --><bounds x="1427" y="284" width="11" height="11"/></element>
+		<element ref="led" name="6.11"><!-- 6A3 --><bounds x="1427" y="266" width="11" height="11"/></element>
+		<element ref="led" name="6.8"><!-- 6A0 --><bounds x="1392" y="284" width="11" height="11"/></element>
+		<element ref="led" name="6.12"><!-- 6A4 --><bounds x="1427" y="284" width="11" height="11"/></element>
 		<element ref="button" inputtag="ROW4" inputmask="0x10"><!-- FILT 2 --><bounds x="1452" y="250" width="45" height="45"/></element>
 		<element ref="led" name="6.0"><!-- 6B0 --><bounds x="1513" y="230" width="11" height="11"/></element>
 		<element ref="led" name="6.1"><!-- 6B1 --><bounds x="1558" y="230" width="11" height="11"/></element>

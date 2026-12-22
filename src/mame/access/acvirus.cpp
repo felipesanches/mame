@@ -108,6 +108,7 @@ protected:
 		m_mdin(*this, "mdin"),
 		m_scan(0),
 		m_led_pattern(0),
+		m_led_pattern_a(0),
 		m_mdin_bit(true),
 		m_lcd_ctrl(0xe0), // P1 resets high
 		m_lcd_data(0xff)
@@ -121,6 +122,7 @@ protected:
 	void virusc_common(machine_config &config) ATTR_COLD;
 
 	u8 p3_r();
+	void virusc_p4_w(u8 data);
 
 	required_device<sab80c535_device> m_maincpu;
 	required_device<hd44780_base_device> m_lcdc;
@@ -161,6 +163,7 @@ private:
 
 	u8 m_scan;
 	u8 m_led_pattern;
+	u8 m_led_pattern_a;
 	bool m_mdin_bit;
 	u8 m_lcd_ctrl;
 	u8 m_lcd_data;
@@ -221,6 +224,7 @@ void acvirus_state::machine_start()
 	save_item(NAME(m_scan));
 	save_item(NAME(m_an_select));
 	save_item(NAME(m_led_pattern));
+	save_item(NAME(m_led_pattern_a));
 	save_item(NAME(m_mdin_bit));
 	save_item(NAME(m_lcd_ctrl));
 	save_item(NAME(m_lcd_data));
@@ -298,11 +302,20 @@ u8 acvirus_state::p4_r()
 
 void acvirus_state::p4_w(u8 data)
 {
-	m_leds->write_mx(data);
+	m_leds->write_mx(data | (u16(m_led_pattern_a) << 8));
 	// logerror("LED write_mx data: %02X\n", data);
 
 	if (BIT(m_scan, 3))
 		m_led_pattern = data;
+}
+
+// The C has a second LED latch: while P4.7 is high it follows P4.0-4, which light LED columns A0-A4 of the
+// selected row (outputs row.8 to row.12) beside the P5.3 latch's B0-B4 (row.0 to row.4).
+void acvirus_state::virusc_p4_w(u8 data)
+{
+	if (BIT(data, 7))
+		m_led_pattern_a = data & 0x1f;
+	p4_w(data);
 }
 
 void acvirus_state::p5_w(u8 data)
@@ -311,7 +324,7 @@ void acvirus_state::p5_w(u8 data)
 	m_rambank->set_entry((data >> 4) & 3);
 
 	m_scan = data & 15;
-	m_leds->matrix(1 << m_scan, m_led_pattern);
+	m_leds->matrix(1 << m_scan, m_led_pattern | (u16(m_led_pattern_a) << 8));
 	// logerror("LED matrix: %d pattern: %02X\n", m_scan, m_led_pattern);
 }
 
@@ -393,7 +406,7 @@ void acvirus_state::virus_common(machine_config &config)
 	HD44780(config, m_lcdc, 270'000); // TODO: clock not measured, datasheet typical clock used
 	m_lcdc->set_lcd_size(2, 16);
 
-	PWM_DISPLAY(config, m_leds).set_size(16, 8);
+	PWM_DISPLAY(config, m_leds).set_size(16, 13);
 
 	SPEAKER(config, "speaker", 2).front();
 }
@@ -473,6 +486,7 @@ void acvirus_desktop_state::virusc(machine_config &config)
 {
 	virusc_common(config);
 	knobs(config);
+	m_maincpu->port_out_cb<4>().set(FUNC(acvirus_desktop_state::virusc_p4_w));
 	config.set_default_layout(layout_virusc);
 }
 
