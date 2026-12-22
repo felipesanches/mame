@@ -17,7 +17,8 @@ dsp563xx_device::dsp563xx_device(const machine_config &mconfig, device_type type
 	m_miso_callback(*this),
 	m_p_config("p", ENDIANNESS_LITTLE, 32, 24, -2, map_p),
 	m_x_config("x", ENDIANNESS_LITTLE, 32, 24, -2, map_x),
-	m_y_config("y", ENDIANNESS_LITTLE, 32, 24, -2, map_y)
+	m_y_config("y", ENDIANNESS_LITTLE, 32, 24, -2, map_y),
+	m_core(&m_local_core)
 {
 }
 
@@ -43,124 +44,124 @@ void dsp563xx_device::device_start()
 
 	m_decode_cache = std::make_unique<decoded[]>(DECODE_CACHE_SIZE);
 
-	m_irq_level = -1;
-	m_irq_vector = 0;
+	m_core->m_irq_level = -1;
+	m_core->m_irq_vector = 0;
 
 	using namespace std::placeholders;
-	state_add(STATE_GENPC,     "GENPC",     m_pc).noshow();
-	state_add(STATE_GENPCBASE, "CURPC",     m_pc).noshow();
-	state_add(STATE_GENFLAGS,  "GENFLAGS",  m_ccr).formatstr("%8s").noshow();
-	state_add(DSP563XX_PC,     "PC",        m_pc).formatstr("%06X");
-	state_add(DSP563XX_LA, "LA", m_la).formatstr("%06X");
-	state_add(DSP563XX_LC, "LC", m_lc).formatstr("%06X");
+	state_add(STATE_GENPC,     "GENPC",     m_core->m_pc).noshow();
+	state_add(STATE_GENPCBASE, "CURPC",     m_core->m_pc).noshow();
+	state_add(STATE_GENFLAGS,  "GENFLAGS",  m_core->m_ccr).formatstr("%8s").noshow();
+	state_add(DSP563XX_PC,     "PC",        m_core->m_pc).formatstr("%06X");
+	state_add(DSP563XX_LA, "LA", m_core->m_la).formatstr("%06X");
+	state_add(DSP563XX_LC, "LC", m_core->m_lc).formatstr("%06X");
 	state_add<u32>(DSP563XX_SR, "SR", std::bind(&dsp563xx_device::get_sr, this), std::bind(&dsp563xx_device::set_sr, this, _1)).formatstr("%06X");
-	state_add(DSP563XX_EMR, "EMR", m_emr).noshow();
-	state_add(DSP563XX_MR, "MR", m_mr).noshow();
-	state_add(DSP563XX_CCR, "CCR", m_ccr).noshow();
-	state_add(DSP563XX_OMR, "OMR", m_omr).formatstr("%06X");
+	state_add(DSP563XX_EMR, "EMR", m_core->m_emr).noshow();
+	state_add(DSP563XX_MR, "MR", m_core->m_mr).noshow();
+	state_add(DSP563XX_CCR, "CCR", m_core->m_ccr).noshow();
+	state_add(DSP563XX_OMR, "OMR", m_core->m_omr).formatstr("%06X");
 	state_add<u32>(DSP563XX_SSH, "SSH", std::bind(&dsp563xx_device::get_ssh, this), std::bind(&dsp563xx_device::set_ssh, this, _1)).formatstr("%06X");
 	state_add<u32>(DSP563XX_SSL, "SSL", std::bind(&dsp563xx_device::get_ssl, this), std::bind(&dsp563xx_device::set_ssl, this, _1)).formatstr("%06X");
-	state_add(DSP563XX_A, "A", m_a).formatstr("%014X");
-	state_add(DSP563XX_B, "B", m_b).formatstr("%014X");
-	state_add(DSP563XX_A0, "A0", m_temp).noshow().callimport().callexport();
-	state_add(DSP563XX_A1, "A1", m_temp).noshow().callimport().callexport();
-	state_add(DSP563XX_A2, "A2", m_temp).noshow().callimport().callexport();
-	state_add(DSP563XX_B0, "B0", m_temp).noshow().callimport().callexport();
-	state_add(DSP563XX_B1, "B1", m_temp).noshow().callimport().callexport();
-	state_add(DSP563XX_B2, "B2", m_temp).noshow().callimport().callexport();
-	state_add(DSP563XX_X0, "X0", m_x0).formatstr("%06X");
-	state_add(DSP563XX_X1, "X1", m_x1).formatstr("%06X");
-	state_add(DSP563XX_Y0, "Y0", m_y0).formatstr("%06X");
-	state_add(DSP563XX_Y1, "Y1", m_y1).formatstr("%06X");
-	state_add(DSP563XX_X, "X", m_temp).noshow().callimport().callexport();
-	state_add(DSP563XX_Y, "Y", m_temp).noshow().callimport().callexport();
-	state_add(DSP563XX_R0, "R0", m_r[0]).formatstr("%06X");
-	state_add(DSP563XX_R1, "R1", m_r[1]).formatstr("%06X");
-	state_add(DSP563XX_R2, "R2", m_r[2]).formatstr("%06X");
-	state_add(DSP563XX_R3, "R3", m_r[3]).formatstr("%06X");
-	state_add(DSP563XX_R4, "R4", m_r[4]).formatstr("%06X");
-	state_add(DSP563XX_R5, "R5", m_r[5]).formatstr("%06X");
-	state_add(DSP563XX_R6, "R6", m_r[6]).formatstr("%06X");
-	state_add(DSP563XX_R7, "R7", m_r[7]).formatstr("%06X");
-	state_add(DSP563XX_N0, "N0", m_n[0]).formatstr("%06X");
-	state_add(DSP563XX_N1, "N1", m_n[1]).formatstr("%06X");
-	state_add(DSP563XX_N2, "N2", m_n[2]).formatstr("%06X");
-	state_add(DSP563XX_N3, "N3", m_n[3]).formatstr("%06X");
-	state_add(DSP563XX_N4, "N4", m_n[4]).formatstr("%06X");
-	state_add(DSP563XX_N5, "N5", m_n[5]).formatstr("%06X");
-	state_add(DSP563XX_N6, "N6", m_n[6]).formatstr("%06X");
-	state_add(DSP563XX_N7, "N7", m_n[7]).formatstr("%06X");
-	state_add(DSP563XX_M0, "M0", m_m[0]).formatstr("%06X");
-	state_add(DSP563XX_M1, "M1", m_m[1]).formatstr("%06X");
-	state_add(DSP563XX_M2, "M2", m_m[2]).formatstr("%06X");
-	state_add(DSP563XX_M3, "M3", m_m[3]).formatstr("%06X");
-	state_add(DSP563XX_M4, "M4", m_m[4]).formatstr("%06X");
-	state_add(DSP563XX_M5, "M5", m_m[5]).formatstr("%06X");
-	state_add(DSP563XX_M6, "M6", m_m[6]).formatstr("%06X");
-	state_add(DSP563XX_M7, "M7", m_m[7]).formatstr("%06X");
-	state_add(DSP563XX_VBA, "VBA", m_vba).formatstr("%06X");
-	state_add(DSP563XX_EP, "EP", m_ep).formatstr("%06X");
-	state_add(DSP563XX_SP, "SP", m_sp).formatstr("%02X");
-	state_add(DSP563XX_SC, "SC", m_sc).formatstr("%02X");
+	state_add(DSP563XX_A, "A", m_core->m_a).formatstr("%014X");
+	state_add(DSP563XX_B, "B", m_core->m_b).formatstr("%014X");
+	state_add(DSP563XX_A0, "A0", m_core->m_temp).noshow().callimport().callexport();
+	state_add(DSP563XX_A1, "A1", m_core->m_temp).noshow().callimport().callexport();
+	state_add(DSP563XX_A2, "A2", m_core->m_temp).noshow().callimport().callexport();
+	state_add(DSP563XX_B0, "B0", m_core->m_temp).noshow().callimport().callexport();
+	state_add(DSP563XX_B1, "B1", m_core->m_temp).noshow().callimport().callexport();
+	state_add(DSP563XX_B2, "B2", m_core->m_temp).noshow().callimport().callexport();
+	state_add(DSP563XX_X0, "X0", m_core->m_x0).formatstr("%06X");
+	state_add(DSP563XX_X1, "X1", m_core->m_x1).formatstr("%06X");
+	state_add(DSP563XX_Y0, "Y0", m_core->m_y0).formatstr("%06X");
+	state_add(DSP563XX_Y1, "Y1", m_core->m_y1).formatstr("%06X");
+	state_add(DSP563XX_X, "X", m_core->m_temp).noshow().callimport().callexport();
+	state_add(DSP563XX_Y, "Y", m_core->m_temp).noshow().callimport().callexport();
+	state_add(DSP563XX_R0, "R0", m_core->m_r[0]).formatstr("%06X");
+	state_add(DSP563XX_R1, "R1", m_core->m_r[1]).formatstr("%06X");
+	state_add(DSP563XX_R2, "R2", m_core->m_r[2]).formatstr("%06X");
+	state_add(DSP563XX_R3, "R3", m_core->m_r[3]).formatstr("%06X");
+	state_add(DSP563XX_R4, "R4", m_core->m_r[4]).formatstr("%06X");
+	state_add(DSP563XX_R5, "R5", m_core->m_r[5]).formatstr("%06X");
+	state_add(DSP563XX_R6, "R6", m_core->m_r[6]).formatstr("%06X");
+	state_add(DSP563XX_R7, "R7", m_core->m_r[7]).formatstr("%06X");
+	state_add(DSP563XX_N0, "N0", m_core->m_n[0]).formatstr("%06X");
+	state_add(DSP563XX_N1, "N1", m_core->m_n[1]).formatstr("%06X");
+	state_add(DSP563XX_N2, "N2", m_core->m_n[2]).formatstr("%06X");
+	state_add(DSP563XX_N3, "N3", m_core->m_n[3]).formatstr("%06X");
+	state_add(DSP563XX_N4, "N4", m_core->m_n[4]).formatstr("%06X");
+	state_add(DSP563XX_N5, "N5", m_core->m_n[5]).formatstr("%06X");
+	state_add(DSP563XX_N6, "N6", m_core->m_n[6]).formatstr("%06X");
+	state_add(DSP563XX_N7, "N7", m_core->m_n[7]).formatstr("%06X");
+	state_add(DSP563XX_M0, "M0", m_core->m_m[0]).formatstr("%06X");
+	state_add(DSP563XX_M1, "M1", m_core->m_m[1]).formatstr("%06X");
+	state_add(DSP563XX_M2, "M2", m_core->m_m[2]).formatstr("%06X");
+	state_add(DSP563XX_M3, "M3", m_core->m_m[3]).formatstr("%06X");
+	state_add(DSP563XX_M4, "M4", m_core->m_m[4]).formatstr("%06X");
+	state_add(DSP563XX_M5, "M5", m_core->m_m[5]).formatstr("%06X");
+	state_add(DSP563XX_M6, "M6", m_core->m_m[6]).formatstr("%06X");
+	state_add(DSP563XX_M7, "M7", m_core->m_m[7]).formatstr("%06X");
+	state_add(DSP563XX_VBA, "VBA", m_core->m_vba).formatstr("%06X");
+	state_add(DSP563XX_EP, "EP", m_core->m_ep).formatstr("%06X");
+	state_add(DSP563XX_SP, "SP", m_core->m_sp).formatstr("%02X");
+	state_add(DSP563XX_SC, "SC", m_core->m_sc).formatstr("%02X");
 
-	save_item(NAME(m_icount));
-	save_item(NAME(m_a));
-	save_item(NAME(m_b));
-	save_item(NAME(m_tmp1));
-	save_item(NAME(m_tmp2));
-	save_item(NAME(m_stackh));
-	save_item(NAME(m_stackl));
-	save_item(NAME(m_pc));
-	save_item(NAME(m_npc));
-	save_item(NAME(m_la));
-	save_item(NAME(m_lc));
-	save_item(NAME(m_temp_lc));
-	save_item(NAME(m_vba));
-	save_item(NAME(m_irq_level));
-	save_item(NAME(m_irq_vector));
-	save_item(NAME(m_irq_ipl));
-	save_item(NAME(m_irq_return));
-	save_item(NAME(m_irq_address));
-	save_item(NAME(m_irq_sp));
-	save_item(NAME(m_irq_fast));
-	save_item(NAME(m_x0));
-	save_item(NAME(m_x1));
-	save_item(NAME(m_y0));
-	save_item(NAME(m_y1));
-	save_item(NAME(m_ep));
-	save_item(NAME(m_omr));
-	save_item(NAME(m_sp));
-	save_item(NAME(m_sz));
-	save_item(NAME(m_r));
-	save_item(NAME(m_m));
-	save_item(NAME(m_n));
-	save_item(NAME(m_sc));
-	save_item(NAME(m_emr));
-	save_item(NAME(m_mr));
-	save_item(NAME(m_ccr));
-	save_item(NAME(m_rep));
-	save_item(NAME(m_wait));
+	save_item(NAME(m_core->m_icount));
+	save_item(NAME(m_core->m_a));
+	save_item(NAME(m_core->m_b));
+	save_item(NAME(m_core->m_tmp1));
+	save_item(NAME(m_core->m_tmp2));
+	save_item(NAME(m_core->m_stackh));
+	save_item(NAME(m_core->m_stackl));
+	save_item(NAME(m_core->m_pc));
+	save_item(NAME(m_core->m_npc));
+	save_item(NAME(m_core->m_la));
+	save_item(NAME(m_core->m_lc));
+	save_item(NAME(m_core->m_temp_lc));
+	save_item(NAME(m_core->m_vba));
+	save_item(NAME(m_core->m_irq_level));
+	save_item(NAME(m_core->m_irq_vector));
+	save_item(NAME(m_core->m_irq_ipl));
+	save_item(NAME(m_core->m_irq_return));
+	save_item(NAME(m_core->m_irq_address));
+	save_item(NAME(m_core->m_irq_sp));
+	save_item(NAME(m_core->m_irq_fast));
+	save_item(NAME(m_core->m_x0));
+	save_item(NAME(m_core->m_x1));
+	save_item(NAME(m_core->m_y0));
+	save_item(NAME(m_core->m_y1));
+	save_item(NAME(m_core->m_ep));
+	save_item(NAME(m_core->m_omr));
+	save_item(NAME(m_core->m_sp));
+	save_item(NAME(m_core->m_sz));
+	save_item(NAME(m_core->m_r));
+	save_item(NAME(m_core->m_m));
+	save_item(NAME(m_core->m_n));
+	save_item(NAME(m_core->m_sc));
+	save_item(NAME(m_core->m_emr));
+	save_item(NAME(m_core->m_mr));
+	save_item(NAME(m_core->m_ccr));
+	save_item(NAME(m_core->m_rep));
+	save_item(NAME(m_core->m_wait));
 
-	std::fill(m_stackh.begin(), m_stackh.end(), 0);
-	std::fill(m_stackl.begin(), m_stackl.end(), 0);
-	std::fill(m_r.begin(), m_r.end(), 0);
-	std::fill(m_n.begin(), m_n.end(), 0);
-	m_a = 0;
-	m_b = 0;
-	m_tmp1 = 0;
-	m_tmp2 = 0;
-	m_x0 = 0;
-	m_x1 = 0;
-	m_y0 = 0;
-	m_y1 = 0;
-	m_sz = 0;
-	m_ep = 0;
-	m_npc = 0;
-	m_skip = false;
-	m_temp_lc = 0;
-	m_temp = 0; // For callimport/callexport use
+	std::fill(m_core->m_stackh.begin(), m_core->m_stackh.end(), 0);
+	std::fill(m_core->m_stackl.begin(), m_core->m_stackl.end(), 0);
+	std::fill(m_core->m_r.begin(), m_core->m_r.end(), 0);
+	std::fill(m_core->m_n.begin(), m_core->m_n.end(), 0);
+	m_core->m_a = 0;
+	m_core->m_b = 0;
+	m_core->m_tmp1 = 0;
+	m_core->m_tmp2 = 0;
+	m_core->m_x0 = 0;
+	m_core->m_x1 = 0;
+	m_core->m_y0 = 0;
+	m_core->m_y1 = 0;
+	m_core->m_sz = 0;
+	m_core->m_ep = 0;
+	m_core->m_npc = 0;
+	m_core->m_skip = false;
+	m_core->m_temp_lc = 0;
+	m_core->m_temp = 0; // For callimport/callexport use
 
-	set_icountptr(m_icount);
+	set_icountptr(m_core->m_icount);
 }
 
 void dsp563xx_device::set_hard_omr(u8 mode)
@@ -180,22 +181,22 @@ void dsp563xx_device::do_hreq(int state)
 
 void dsp563xx_device::device_reset()
 {
-	std::fill(m_m.begin(), m_m.end(), 0xffffff);
-	m_omr = 0x000300 | m_hard_omr;
-	m_emr = 0xc0;
-	m_mr = 0x03;
-	m_ccr = 0x00;
-	m_sp = 0;
-	m_sc = 0;
-	m_la = 0;
-	m_lc = 0;
-	m_vba = 0;
-	m_irq_ipl = 0;
-	m_irq_return = m_irq_address = m_irq_sp = 0;
-	m_irq_fast = false;
-	m_pc = get_reset_vector();
-	m_rep = false;
-	m_wait = false;
+	std::fill(m_core->m_m.begin(), m_core->m_m.end(), 0xffffff);
+	m_core->m_omr = 0x000300 | m_hard_omr;
+	m_core->m_emr = 0xc0;
+	m_core->m_mr = 0x03;
+	m_core->m_ccr = 0x00;
+	m_core->m_sp = 0;
+	m_core->m_sc = 0;
+	m_core->m_la = 0;
+	m_core->m_lc = 0;
+	m_core->m_vba = 0;
+	m_core->m_irq_ipl = 0;
+	m_core->m_irq_return = m_core->m_irq_address = m_core->m_irq_sp = 0;
+	m_core->m_irq_fast = false;
+	m_core->m_pc = get_reset_vector();
+	m_core->m_rep = false;
+	m_core->m_wait = false;
 }
 
 void dsp563xx_device::unhandled(const char *inst)
@@ -216,32 +217,32 @@ void dsp563xx_device::execute_set_input(int inputnum, int state)
 // The two words at the vector run as a fast interrupt (family manual 2.3.2.5)
 void dsp563xx_device::take_interrupt()
 {
-	m_irq_return = m_pc;
-	m_irq_address = (m_vba + m_irq_vector) & 0xffffff;
-	m_irq_sp = m_sp;
-	m_irq_ipl = m_irq_level;
-	m_irq_fast = true;
-	m_wait = false;
-	m_pc = m_irq_address;
-	m_intc->interrupt_taken(m_irq_vector);
+	m_core->m_irq_return = m_core->m_pc;
+	m_core->m_irq_address = (m_core->m_vba + m_core->m_irq_vector) & 0xffffff;
+	m_core->m_irq_sp = m_core->m_sp;
+	m_core->m_irq_ipl = m_core->m_irq_level;
+	m_core->m_irq_fast = true;
+	m_core->m_wait = false;
+	m_core->m_pc = m_core->m_irq_address;
+	m_intc->interrupt_taken(m_core->m_irq_vector);
 }
 
 // After each instruction of a fast interrupt
 void dsp563xx_device::interrupt_flow()
 {
-	if(m_sp != m_irq_sp) {
+	if(m_core->m_sp != m_core->m_irq_sp) {
 		// A JSR among the two vector words forms a long interrupt: it stacks the interrupted
 		// PC, clears LF, S1:S0 and SA, and raises the mask above the interrupt's IPL
-		set_ssh(m_irq_return);
-		m_mr = (m_mr & ~(MR_LF | MR_S1 | MR_S0 | 3)) | std::min(m_irq_ipl + 1, 3);
-		m_emr &= ~EMR_SA;
-		m_irq_fast = false;
-	} else if(m_pc == m_irq_address + 2) {
-		m_pc = m_irq_return;
-		m_irq_fast = false;
-	} else if(m_pc != m_irq_address + 1) {
+		set_ssh(m_core->m_irq_return);
+		m_core->m_mr = (m_core->m_mr & ~(MR_LF | MR_S1 | MR_S0 | 3)) | std::min(m_core->m_irq_ipl + 1, 3);
+		m_core->m_emr &= ~EMR_SA;
+		m_core->m_irq_fast = false;
+	} else if(m_core->m_pc == m_core->m_irq_address + 2) {
+		m_core->m_pc = m_core->m_irq_return;
+		m_core->m_irq_fast = false;
+	} else if(m_core->m_pc != m_core->m_irq_address + 1) {
 		// a change of flow without a JSR, not allowed in a fast interrupt
-		m_irq_fast = false;
+		m_core->m_irq_fast = false;
 	}
 }
 
@@ -333,7 +334,7 @@ dsp563xx_device::~dsp563xx_device()
 
 inline ATTR_FORCE_INLINE const dsp563xx_device::decoded &dsp563xx_device::decode(u32 opcode)
 {
-	decoded &d = m_decode_cache[(m_pc ^ (m_pc >> 12)) & (DECODE_CACHE_SIZE - 1)];
+	decoded &d = m_decode_cache[(m_core->m_pc ^ (m_core->m_pc >> 12)) & (DECODE_CACHE_SIZE - 1)];
 	if(d.opcode != opcode)
 		decode_slow(d, opcode);
 	return d;
@@ -379,13 +380,13 @@ void dsp563xx_device::execute_run()
 // At the end of a DO loop iteration: back to its start, or out of the loop after its last pass
 void dsp563xx_device::loop_end()
 {
-	if(m_lc != 1 || (m_emr & EMR_FV)) {
-		m_lc = m_lc ? m_lc-1 : 0xffff;
-		m_npc = get_ssh();
+	if(m_core->m_lc != 1 || (m_core->m_emr & EMR_FV)) {
+		m_core->m_lc = m_core->m_lc ? m_core->m_lc-1 : 0xffff;
+		m_core->m_npc = get_ssh();
 	} else {
 		// LF and FV are the only SR bits restored at the end of a loop
-		m_mr = (m_mr & ~MR_LF) | ((get_ssl() >> 8) & MR_LF);
-		m_emr = (m_emr & ~EMR_FV) | ((get_ssl() >> 16) & EMR_FV);
+		m_core->m_mr = (m_core->m_mr & ~MR_LF) | ((get_ssl() >> 8) & MR_LF);
+		m_core->m_emr = (m_core->m_emr & ~EMR_FV) | ((get_ssl() >> 16) & EMR_FV);
 		dec_sp();
 		set_la(get_ssh());
 		set_lc(get_ssl());
@@ -397,17 +398,17 @@ void dsp563xx_device::loop_end()
 template<bool Debug> inline ATTR_FORCE_INLINE bool dsp563xx_device::step()
 {
 	// the interrupt mask I1:I0 lets IPLs at or above it through
-	if(m_irq_level >= (m_mr & 3) && !m_rep && !m_irq_fast)
+	if(m_core->m_irq_level >= (m_core->m_mr & 3) && !m_core->m_rep && !m_core->m_irq_fast)
 		take_interrupt();
-	if(m_wait) {
+	if(m_core->m_wait) {
 		debugger_wait_hook();
-		m_icount = 0;
+		m_core->m_icount = 0;
 		return false;
 	}
 	if(Debug)
-		debugger_instruction_hook(m_pc);
-	u32 const opcode = m_p.read_dword(m_pc) & 0xffffff;
-	bool loop = (m_mr & MR_LF) && m_pc == m_la;
+		debugger_instruction_hook(m_core->m_pc);
+	u32 const opcode = m_p.read_dword(m_core->m_pc) & 0xffffff;
+	bool loop = (m_core->m_mr & MR_LF) && m_core->m_pc == m_core->m_la;
 	const decoded &dec = decode(opcode);
 	op_fn const first = dec.first;
 	op_fn const ipar = dec.ipar;
@@ -415,42 +416,42 @@ template<bool Debug> inline ATTR_FORCE_INLINE bool dsp563xx_device::step()
 	bool const ex = dec.ex;
 	u32 exv;
 	if(ex) {
-		exv = m_p.read_dword(m_pc+1) & 0xffffff;
-		loop = loop || ((m_mr & MR_LF) && m_pc+1 == m_la);
+		exv = m_p.read_dword(m_core->m_pc+1) & 0xffffff;
+		loop = loop || ((m_core->m_mr & MR_LF) && m_core->m_pc+1 == m_core->m_la);
 	} else
 		exv = 0;
-	if(m_rep) {
-		if(m_lc != 1)
-			m_lc = m_lc ? m_lc-1 : 0xffff;
+	if(m_core->m_rep) {
+		if(m_core->m_lc != 1)
+			m_core->m_lc = m_core->m_lc ? m_core->m_lc-1 : 0xffff;
 		else {
-			m_lc = m_temp_lc;
-			m_rep = false;
+			m_core->m_lc = m_core->m_temp_lc;
+			m_core->m_rep = false;
 		}
 	}
 	// The last pass of a repeated instruction carries on as normal, so
 	// a repeated instruction at LA still ends its DO loop iteration
-	if(!m_rep) {
-		m_npc = (m_pc + (ex ? 2 : 1)) & 0xffffff;
+	if(!m_core->m_rep) {
+		m_core->m_npc = (m_core->m_pc + (ex ? 2 : 1)) & 0xffffff;
 		if(loop)
 			loop_end();
 	}
-	m_skip = false;
+	m_core->m_skip = false;
 	if(first)
 		(this->*first)(opcode, exv);
-	if(ipar && !m_skip)
+	if(ipar && !m_core->m_skip)
 		(this->*ipar)(opcode, exv);
 	if(post)
 		(this->*post)(opcode, exv);
-	m_icount --;
-	m_pc = m_npc;
-	if(m_irq_fast && !m_rep)
+	m_core->m_icount --;
+	m_core->m_pc = m_core->m_npc;
+	if(m_core->m_irq_fast && !m_core->m_rep)
 		interrupt_flow();
 	return true;
 }
 
 template<bool Debug> void dsp563xx_device::run()
 {
-	while(m_icount > 0) {
+	while(m_core->m_icount > 0) {
 		if(!step<Debug>())
 			break;
 	}
@@ -469,14 +470,14 @@ device_memory_interface::space_config_vector dsp563xx_device::memory_space_confi
 void dsp563xx_device::state_import(const device_state_entry &entry)
 {
 	switch(entry.index()) {
-	case DSP563XX_A0: set_a0(m_temp); break;
-	case DSP563XX_A1: set_a1(m_temp); break;
-	case DSP563XX_A2: set_a2(m_temp); break;
-	case DSP563XX_B0: set_b0(m_temp); break;
-	case DSP563XX_B1: set_b1(m_temp); break;
-	case DSP563XX_B2: set_b2(m_temp); break;
-	case DSP563XX_X: set_x(m_temp); break;
-	case DSP563XX_Y: set_y(m_temp); break;
+	case DSP563XX_A0: set_a0(m_core->m_temp); break;
+	case DSP563XX_A1: set_a1(m_core->m_temp); break;
+	case DSP563XX_A2: set_a2(m_core->m_temp); break;
+	case DSP563XX_B0: set_b0(m_core->m_temp); break;
+	case DSP563XX_B1: set_b1(m_core->m_temp); break;
+	case DSP563XX_B2: set_b2(m_core->m_temp); break;
+	case DSP563XX_X: set_x(m_core->m_temp); break;
+	case DSP563XX_Y: set_y(m_core->m_temp); break;
 	default:
 		logerror("Unhandled state import %d\n", entry.index());
 	}
@@ -485,14 +486,14 @@ void dsp563xx_device::state_import(const device_state_entry &entry)
 void dsp563xx_device::state_export(const device_state_entry &entry)
 {
 	switch(entry.index()) {
-	case DSP563XX_A0: m_temp = get_a0(); break;
-	case DSP563XX_A1: m_temp = get_a1(); break;
-	case DSP563XX_A2: m_temp = get_a2(); break;
-	case DSP563XX_B0: m_temp = get_b0(); break;
-	case DSP563XX_B1: m_temp = get_b1(); break;
-	case DSP563XX_B2: m_temp = get_b2(); break;
-	case DSP563XX_X: m_temp = get_x(); break;
-	case DSP563XX_Y: m_temp = get_y(); break;
+	case DSP563XX_A0: m_core->m_temp = get_a0(); break;
+	case DSP563XX_A1: m_core->m_temp = get_a1(); break;
+	case DSP563XX_A2: m_core->m_temp = get_a2(); break;
+	case DSP563XX_B0: m_core->m_temp = get_b0(); break;
+	case DSP563XX_B1: m_core->m_temp = get_b1(); break;
+	case DSP563XX_B2: m_core->m_temp = get_b2(); break;
+	case DSP563XX_X: m_core->m_temp = get_x(); break;
+	case DSP563XX_Y: m_core->m_temp = get_y(); break;
 	default:
 		logerror("Unhandled state export %d\n", entry.index());
 	}
@@ -503,14 +504,14 @@ void dsp563xx_device::state_string_export(const device_state_entry &entry, std::
 	switch(entry.index()) {
 	case STATE_GENFLAGS:
 		str = string_format("%c%c%c%c%c%c%c%c",
-							(m_ccr & CCR_S) ? 'S' : '-',
-							(m_ccr & CCR_L) ? 'L' : '-',
-							(m_ccr & CCR_E) ? 'E' : '-',
-							(m_ccr & CCR_U) ? 'U' : '-',
-							(m_ccr & CCR_N) ? 'N' : '-',
-							(m_ccr & CCR_Z) ? 'Z' : '-',
-							(m_ccr & CCR_V) ? 'V' : '-',
-							(m_ccr & CCR_C) ? 'C' : '-');
+							(m_core->m_ccr & CCR_S) ? 'S' : '-',
+							(m_core->m_ccr & CCR_L) ? 'L' : '-',
+							(m_core->m_ccr & CCR_E) ? 'E' : '-',
+							(m_core->m_ccr & CCR_U) ? 'U' : '-',
+							(m_core->m_ccr & CCR_N) ? 'N' : '-',
+							(m_core->m_ccr & CCR_Z) ? 'Z' : '-',
+							(m_core->m_ccr & CCR_V) ? 'V' : '-',
+							(m_core->m_ccr & CCR_C) ? 'C' : '-');
 		break;
 	}
 }
@@ -524,20 +525,20 @@ std::unique_ptr<util::disasm_interface> dsp563xx_device::create_disassembler()
 // at the accumulator LSB.  Same flag model as do_add56.
 u64 dsp563xx_device::do_adc56(u64 v1, u64 v2)
 {
-	u64 cin = (m_ccr & CCR_C) ? 1 : 0;
+	u64 cin = (m_core->m_ccr & CCR_C) ? 1 : 0;
 
-	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+	m_core->m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
 
 	s64 r = ((s64)v2 - ((s64)(v2 >> 55) << 56)) + (s64)(v1 + cin);
 
 	u64 umask = (u64)r & 0xffffffffffffff;
 	update_eun56(umask);
 	if(!umask)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	if(BIT(r, 56) != BIT(r, 55))
-		m_ccr |= CCR_L|CCR_V;
+		m_core->m_ccr |= CCR_L|CCR_V;
 	if(BIT(v2 + (v1 & 0xffffffffffffff) + cin, 56))
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 
 	return umask;
 }
@@ -546,78 +547,78 @@ u64 dsp563xx_device::do_adc56(u64 v1, u64 v2)
 // (DSP56300 Family Manual, SBC).  Same flag model as do_sub56.
 u64 dsp563xx_device::do_sbc56(u64 v1, u64 v2)
 {
-	u64 bin = (m_ccr & CCR_C) ? 1 : 0;
+	u64 bin = (m_core->m_ccr & CCR_C) ? 1 : 0;
 
-	m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
+	m_core->m_ccr &= ~(CCR_E|CCR_U|CCR_N|CCR_Z|CCR_V|CCR_C);
 
 	s64 r = ((s64)v2 - ((s64)(v2 >> 55) << 56)) - (s64)(v1 + bin);
 
 	u64 umask = (u64)r & 0xffffffffffffff;
 	update_eun56(umask);
 	if(!umask)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	if(BIT(r, 56) != BIT(r, 55))
-		m_ccr |= CCR_L|CCR_V;
+		m_core->m_ccr |= CCR_L|CCR_V;
 	if(BIT(v2 - (v1 & 0xffffffffffffff) - bin, 56))
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 
 	return umask;
 }
 
 u32 dsp563xx_device::do_lsl24(u8 n, u32 v)
 {
-	m_ccr &= ~(CCR_N|CCR_Z|CCR_V|CCR_C);
+	m_core->m_ccr &= ~(CCR_N|CCR_Z|CCR_V|CCR_C);
 	u32 res = (n >= 24) ? 0 : ((v << n) & 0xffffff);
 	if(BIT(res, 23))
-		m_ccr |= CCR_N;
+		m_core->m_ccr |= CCR_N;
 	if(!res)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	if(n != 0 && n <= 24 && BIT(v, 24-n))
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 
 	return res;
 }
 
 u32 dsp563xx_device::do_lsr24(u8 n, u32 v)
 {
-	m_ccr &= ~(CCR_N|CCR_Z|CCR_V|CCR_C);
+	m_core->m_ccr &= ~(CCR_N|CCR_Z|CCR_V|CCR_C);
 	u32 res = (n >= 24) ? 0 : (v >> n);
 	if(BIT(res, 23))
-		m_ccr |= CCR_N;
+		m_core->m_ccr |= CCR_N;
 	if(!res)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	if(n != 0 && n <= 24 && BIT(v, n-1))
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 
 	return res;
 }
 
 u32 dsp563xx_device::do_rol24(u32 v)
 {
-	bool old_c = (m_ccr & CCR_C) != 0;
-	m_ccr &= ~(CCR_N|CCR_Z|CCR_V|CCR_C);
+	bool old_c = (m_core->m_ccr & CCR_C) != 0;
+	m_core->m_ccr &= ~(CCR_N|CCR_Z|CCR_V|CCR_C);
 	u32 res = (((u32)v << 1) | (old_c ? 1 : 0)) & 0xffffff;
 	if(BIT(res, 23))
-		m_ccr |= CCR_N;
+		m_core->m_ccr |= CCR_N;
 	if(!res)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	if(BIT(v, 23))
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 
 	return res;
 }
 
 u32 dsp563xx_device::do_ror24(u32 v)
 {
-	bool old_c = (m_ccr & CCR_C) != 0;
-	m_ccr &= ~(CCR_N|CCR_Z|CCR_V|CCR_C);
+	bool old_c = (m_core->m_ccr & CCR_C) != 0;
+	m_core->m_ccr &= ~(CCR_N|CCR_Z|CCR_V|CCR_C);
 	u32 res = (v >> 1) | ((old_c ? 1 : 0) << 23);
 	if(BIT(res, 23))
-		m_ccr |= CCR_N;
+		m_core->m_ccr |= CCR_N;
 	if(!res)
-		m_ccr |= CCR_Z;
+		m_core->m_ccr |= CCR_Z;
 	if(BIT(v, 0))
-		m_ccr |= CCR_C;
+		m_core->m_ccr |= CCR_C;
 
 	return res;
 }
