@@ -151,6 +151,7 @@ private:
 	required_device<midi_port_device> m_mdin;
 
 	void virus_common(machine_config &config) ATTR_COLD;
+	void dsp_fastram() ATTR_COLD;
 	void rate_pwm(machine_config &config) ATTR_COLD;
 
 	void prog_map(address_map &map) ATTR_COLD;
@@ -428,6 +429,13 @@ void acvirus_state::red_palette_init(palette_device &palette)
 	palette.set_pen_color(1, rgb_t(234, 56, 57));
 }
 
+// the external RAM, in all three spaces
+void acvirus_state::dsp_fastram()
+{
+	for (int space : { dsp563xx_device::AS_P, dsp563xx_device::AS_X, dsp563xx_device::AS_Y })
+		m_dsp->add_fastram(space, 0x20000, 0x3ffff);
+}
+
 void acvirus_state::virus_common(machine_config &config)
 {
 	MIDI_PORT(config, "mdin", midiin_slot, "midiin").rxd_handler().set(
@@ -484,6 +492,7 @@ void acvirus_state::virusa_common(machine_config &config)
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
+	dsp_fastram();
 	m_dsp->set_hard_omr(0xe);
 	m_dsp->hi08_hreq_callback().set_inputline(m_maincpu, MCS51_INT0_LINE).invert(); // HREQ, active low
 
@@ -506,6 +515,7 @@ void acvirus_state::virusb_common(machine_config &config)
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
+	dsp_fastram();
 	m_dsp->set_hard_omr(0xe);
 	m_dsp->hi08_hreq_callback().set_inputline(m_maincpu, MCS51_INT0_LINE).invert(); // HREQ, active low
 
@@ -532,6 +542,7 @@ void acvirus_state::virusc_common(machine_config &config)
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::virusc_dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
+	dsp_fastram();
 	m_dsp->set_hard_omr(0xe);
 	m_dsp->hi08_hreq_callback().set_inputline(m_maincpu, MCS51_INT0_LINE).invert(); // HREQ, active low
 
