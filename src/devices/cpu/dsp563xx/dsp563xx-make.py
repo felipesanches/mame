@@ -568,6 +568,99 @@ class Variant:
         else:
             self.inst.source[SourceType.interp_post if post else SourceType.interp_pre].gen(f, self.slots, self.inst.slots, self.inst.mnemonic)
 
+class MoveStatement:
+    """A statement of a move, written in dsp563xx.lst as '@dst = src', '@rn v = pos, bits' (v is the
+    address register number in BIT(opcode, pos, bits)) or '@use $s' (the slot is computed for its side
+    effect alone).  The generator prints its C++.  An operand is tmp1 or tmp2; memory, x:[addr], y:[addr], p:[addr] or $s:[addr] for the
+    space slot s names; a register by name (ah is A through the limiter, x0, ...); or a slot, $s or
+    $s:h, as destination $d:wh.  addr is $a, $a + $b, or rel(v, $o): R[v] plus $o, R unchanged."""
+    REGS = ['x0', 'x1', 'y0', 'y1', 'a0', 'a1', 'b0', 'b1', 'ah', 'bh']
+    SPACES = {'x': 'm_x', 'y': 'm_y', 'p': 'm_p'}
+
+    def __init__(self, text):
+        self.text = text
+        if text.startswith('rn '):
+            self.kind = 'rn'
+            self.var, field = self.split(text[3:], ' = ')
+            pos, bits = self.split(field, ', ')
+            self.pos, self.bits = int(pos), int(bits)
+        elif text.startswith('use '):
+            self.kind, self.slot = 'use', self.slot_name(text[4:])
+        else:
+            dst, src = self.split(text, ' = ')
+            self.kind, self.dst, self.src = 'move', self.operand(dst), self.operand(src)
+
+    def bad(self):
+        sys.exit('dsp563xx-make.py: unknown move statement @%s' % self.text)
+
+    def split(self, text, sep):
+        parts = text.split(sep)
+        if len(parts) != 2:
+            self.bad()
+        return parts
+
+    def slot_name(self, o):
+        # $s or $s:mode
+        name = o[1:].split(':')[0]
+        if not o.startswith('$') or not name.isalnum() or o.count(':') > 1:
+            self.bad()
+        return o
+
+    def operand(self, o):
+        if o in ('tmp1', 'tmp2'):
+            return ('tmp', int(o[3]))
+        if ':[' in o and o.endswith(']'):
+            space, address = o[:-1].split(':[', 1)
+            if space not in self.SPACES:
+                self.slot_name(space)
+            return ('mem', space, self.address(address))
+        if o in self.REGS:
+            return ('reg', o)
+        return ('slot', self.slot_name(o))
+
+    def address(self, a):
+        if a.startswith('rel(') and a.endswith(')'):
+            v, o = self.split(a[4:-1], ', ')
+            return ('rel', v, self.slot_name(o))
+        if ' + ' in a:
+            x, y = self.split(a, ' + ')
+            return ('sum', self.slot_name(x), self.slot_name(y))
+        return ('slot', self.slot_name(a))
+
+    def space_cxx(self, space):
+        return self.SPACES[space] if space in self.SPACES else space + ':m'
+
+    def address_cxx(self, a):
+        if a[0] == 'rel':
+            return 'calc_add_r(%s, %s)' % (a[1], a[2])
+        if a[0] == 'sum':
+            return '%s + %s' % (a[1], a[2])
+        return a[1]
+
+    def value_cxx(self, o):
+        if o[0] == 'tmp':
+            return 'm_core->m_tmp%d' % o[1]
+        if o[0] == 'mem':
+            return '%s.read_dword(%s)' % (self.space_cxx(o[1]), self.address_cxx(o[2]))
+        if o[0] == 'reg':
+            return 'get_%s()' % o[1]
+        return o[1]
+
+    def cxx(self):
+        """The statement as C++, with its slots still to expand"""
+        if self.kind == 'rn':
+            return 'int %s = BIT(opcode, %d, %d) & 7;' % (self.var, self.pos, self.bits)
+        if self.kind == 'use':
+            return '(void)(%s);' % self.slot
+        d, v = self.dst, self.value_cxx(self.src)
+        if d[0] == 'tmp':
+            return 'm_core->m_tmp%d = %s;' % (d[1], v)
+        if d[0] == 'mem':
+            return '%s.write_dword(%s, %s);' % (self.space_cxx(d[1]), self.address_cxx(d[2]), v)
+        if d[0] == 'reg':
+            return 'set_%s(%s);' % (d[1], v)
+        return '%s(%s);' % (d[1], v)
+
 class Source:
     def __init__(self):
         self.text = []
@@ -638,7 +731,7 @@ class Source:
         return r
 
     def add(self, line):
-        self.text.append(self.parse(line))
+        self.text.append(self.parse(MoveStatement(line[1:]).cxx() if line.startswith('@') else line))
 
     def expand(self, line, slots, islots, regs24=None):
         global NormalRegs

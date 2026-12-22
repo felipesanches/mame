@@ -256,237 +256,237 @@
 	$d:wb($i);
 
 2000.. s,d                   - s:fvbr1(13) d:fvbr1(8)
-	m_tmp1 = $s:h;
+	@tmp1 = $s:h
 	%p
-	$d:wh(m_tmp1);
+	@$d:wh = tmp1
 
 2040.. ea                    - ea:eam4(8)
-	(void)($ea);
+	@use $ea
 
 40c0.. xy:ea,d               - d:fvbr1s(20, 16) xy:xyc(19) ea:eam1(8)
-	m_tmp1 = $xy:m.read_dword($ea);
+	@tmp1 = $xy:[$ea]
 	%p
-	$d:wh(m_tmp1);
+	@$d:wh = tmp1
 
 4040.. s,xy:ea               - s:fvbr1s(20, 16) xy:xyc(19) ea:eam1(8)
-	m_tmp1 = $s:h;
+	@tmp1 = $s:h
 	%p
-	$xy:m.write_dword($ea, m_tmp1);
+	@$xy:[$ea] = tmp1
 
 40c0.. xy:abs,d              - d:fvbr1s(20, 16) xy:xyc(19) abs:eam1a(8)
-	m_tmp1 = $xy:m.read_dword($abs);
+	@tmp1 = $xy:[$abs]
 	%p
-	$d:wh(m_tmp1);
+	@$d:wh = tmp1
 
 4040.. s,xy:abs              - s:fvbr1s(20, 16) xy:xyc(19) abs:eam1a(8)
-	m_tmp1 = $s:h;
+	@tmp1 = $s:h
 	%p
-	$xy:m.write_dword($abs, m_tmp1);
+	@$xy:[$abs] = tmp1
 
 40c0.. #i,d                  - d:fvbr1s(20, 16) i:eam1i(8)
 	%p
-	$d:wh($i);
+	@$d:wh = $i
 
 48c0.. #i,d                  - d:fvbr1s(20, 16) i:eam1i(8)
 	%p
-	$d:wh($i);
+	@$d:wh = $i
 
 4080.. xy:aa,d               - d:fvbr1s(20, 16) xy:xyc(19) aa:asa6(8)
-	m_tmp1 = $xy:m.read_dword($aa);
+	@tmp1 = $xy:[$aa]
 	%p
-	$d:wh(m_tmp1);
+	@$d:wh = tmp1
 
 4000.. s,xy:aa               - s:fvbr1s(20, 16) xy:xyc(19) aa:asa6(8)
-	m_tmp1 = $s:h;
+	@tmp1 = $s:h
 	%p
-	$xy:m.write_dword($aa, m_tmp1);
+	@$xy:[$aa] = tmp1
 
 1080.. x:ea,d1 s2,d2         - d1:tbrx(18) s2:acc(17) d2:yreg(16) ea:eam1(8)
-	m_tmp1 = m_x.read_dword($ea);
-	m_tmp2 = $s2:h;
+	@tmp1 = x:[$ea]
+	@tmp2 = $s2:h
 	%p
-	$d1:wh(m_tmp1);
-	$d2:wh(m_tmp2);
+	@$d1:wh = tmp1
+	@$d2:wh = tmp2
 
 1000.. s1,x:ea s2,d2         - s1:tbrx(18) s2:acc(17) d2:yreg(16) ea:eam1(8)
-	m_tmp1 = $s1:h;
-	m_tmp2 = $s2:h;
+	@tmp1 = $s1:h
+	@tmp2 = $s2:h
 	%p
-	m_x.write_dword($ea, m_tmp1);
-	$d2:wh(m_tmp2);
+	@x:[$ea] = tmp1
+	@$d2:wh = tmp2
 
 1080.. x:abs,d1 s2,d2        - d1:tbrx(18) s2:acc(17) d2:yreg(16) abs:eam1a(8)
-	m_tmp1 = m_x.read_dword($abs);
-	m_tmp2 = $s2:h;
+	@tmp1 = x:[$abs]
+	@tmp2 = $s2:h
 	%p
-	$d1:wh(m_tmp1);
-	$d2:wh(m_tmp2);
+	@$d1:wh = tmp1
+	@$d2:wh = tmp2
 
 1000.. s1,x:abs s2,d2        - s1:tbrx(18) s2:acc(17) d2:yreg(16) abs:eam1a(8)
-	m_tmp1 = $s1:h;
-	m_tmp2 = $s2:h;
+	@tmp1 = $s1:h
+	@tmp2 = $s2:h
 	%p
-	m_x.write_dword($abs, m_tmp1);
-	$d2:wh(m_tmp2);
+	@x:[$abs] = tmp1
+	@$d2:wh = tmp2
 
 
 1080.. #i,d1 s2,d2           - d1:tbrx(18) s2:acc(17) d2:yreg(16) i:eam1i(8)
-	m_tmp1 = $s2:h;
+	@tmp1 = $s2:h
 	%p
-	$d2:wh(m_tmp1);
-	$d1:wh($i);
+	@$d2:wh = tmp1
+	@$d1:wh = $i
 
 0800.. a,x:ea x0,a           - ea:eam1(8)
-	m_tmp1 = get_ah();
-	m_tmp2 = get_x0();
+	@tmp1 = ah
+	@tmp2 = x0
 	%p
-	m_x.write_dword($ea, m_tmp1);
-	set_ah(m_tmp2);
+	@x:[$ea] = tmp1
+	@ah = tmp2
 
 0900.. b,x:ea x0,b           - ea:eam1(8)
-	m_tmp1 = get_bh();
-	m_tmp2 = get_x0();
+	@tmp1 = bh
+	@tmp2 = x0
 	%p
-	m_x.write_dword($ea, m_tmp1);
-	set_bh(m_tmp2);
+	@x:[$ea] = tmp1
+	@bh = tmp2
 
 0800.. a,x:abs x0,a          - abs:eam1a(8)
-	m_tmp1 = get_ah();
-	m_tmp2 = get_x0();
+	@tmp1 = ah
+	@tmp2 = x0
 	%p
-	m_x.write_dword($abs, m_tmp1);
-	set_ah(m_tmp2);
+	@x:[$abs] = tmp1
+	@ah = tmp2
 
 0900.. b,x:abs x0,b          - abs:eam1a(8)
-	m_tmp1 = get_bh();
-	m_tmp2 = get_x0();
+	@tmp1 = bh
+	@tmp2 = x0
 	%p
-	m_x.write_dword($abs, m_tmp1);
-	set_bh(m_tmp2);
+	@x:[$abs] = tmp1
+	@bh = tmp2
 
 10c0.. s1,d1 y:ea,d2         - d2:tbry(16) s1:acc(19) d1:xreg(18) ea:eam1(8)
-	m_tmp1 = $s1:h;
-	m_tmp2 = m_y.read_dword($ea);
+	@tmp1 = $s1:h
+	@tmp2 = y:[$ea]
 	%p
-	$d1:wh(m_tmp1);
-	$d2:wh(m_tmp2);
+	@$d1:wh = tmp1
+	@$d2:wh = tmp2
 
 1040.. s1,d1 s2,y:ea         - s2:tbry(16) s1:acc(19) d1:xreg(18) ea:eam1(8)
-	m_tmp1 = $s1:h;
-	m_tmp2 = $s2:h;
+	@tmp1 = $s1:h
+	@tmp2 = $s2:h
 	%p
-	$d1:wh(m_tmp1);
-	m_y.write_dword($ea, m_tmp2);
+	@$d1:wh = tmp1
+	@y:[$ea] = tmp2
 
 10c0.. s1,d1 y:abs,d2        - d2:tbry(16) s1:acc(19) d1:xreg(18) abs:eam1a(8)
-	m_tmp1 = $s1:h;
-	m_tmp2 = m_y.read_dword($abs);
+	@tmp1 = $s1:h
+	@tmp2 = y:[$abs]
 	%p
-	$d1:wh(m_tmp1);
-	$d2:wh(m_tmp2);
+	@$d1:wh = tmp1
+	@$d2:wh = tmp2
 
 1040.. s1,d1 s2,y:abs        - s2:tbry(16) s1:acc(19) d1:xreg(18) abs:eam1a(8)
-	m_tmp1 = $s1:h;
-	m_tmp2 = $s2:h;
+	@tmp1 = $s1:h
+	@tmp2 = $s2:h
 	%p
-	$d1:wh(m_tmp1);
-	m_y.write_dword($abs, m_tmp2);
+	@$d1:wh = tmp1
+	@y:[$abs] = tmp2
 
 10c0.. s1,d1 #i,d2           - d2:tbry(16) s1:acc(19) d1:xreg(18) i:eam1i(8)
-	m_tmp1 = $s1:h;
+	@tmp1 = $s1:h
 	%p
-	$d1:wh(m_tmp1);
-	$d2:wh($i);
+	@$d1:wh = tmp1
+	@$d2:wh = $i
 
 0880.. a,y:ea y0,a           - ea:eam1(8)
-	m_tmp1 = get_ah();
-	m_tmp2 = get_y0();
+	@tmp1 = ah
+	@tmp2 = y0
 	%p
-	m_y.write_dword($ea, m_tmp1);
-	set_ah(m_tmp2);
+	@y:[$ea] = tmp1
+	@ah = tmp2
 
 0980.. b,y:ea y0,b           - ea:eam1(8)
-	m_tmp1 = get_bh();
-	m_tmp2 = get_y0();
+	@tmp1 = bh
+	@tmp2 = y0
 	%p
-	m_y.write_dword($ea, m_tmp1);
-	set_bh(m_tmp2);
+	@y:[$ea] = tmp1
+	@bh = tmp2
 
 0880.. a,y:abs y0,a          - abs:eam1a(8)
-	m_tmp1 = get_ah();
-	m_tmp2 = get_y0();
+	@tmp1 = ah
+	@tmp2 = y0
 	%p
-	m_y.write_dword($abs, m_tmp1);
-	set_ah(m_tmp2);
+	@y:[$abs] = tmp1
+	@ah = tmp2
 
 0980.. b,y:abs y0,b          - abs:eam1a(8)
-	m_tmp1 = get_bh();
-	m_tmp2 = get_y0();
+	@tmp1 = bh
+	@tmp2 = y0
 	%p
-	m_y.write_dword($abs, m_tmp1);
-	set_bh(m_tmp2);
+	@y:[$abs] = tmp1
+	@bh = tmp2
 
 40c0.. l:ea,d                - d:lmr(19, 16) ea:eam1(8)
-	m_tmp1 = m_x.read_dword($ea);
-	m_tmp2 = m_y.read_dword($ea);
+	@tmp1 = x:[$ea]
+	@tmp2 = y:[$ea]
 	%p
 	$d:wl(u64(m_tmp1) << 24 | m_tmp2);
 
 40c0.. l:abs,d               - d:lmr(19, 16) abs:eam1a(8)
-	m_tmp1 = m_x.read_dword($abs);
-	m_tmp2 = m_y.read_dword($abs);
+	@tmp1 = x:[$abs]
+	@tmp2 = y:[$abs]
 	%p
 	$d:wl(u64(m_tmp1) << 24 | m_tmp2);
 
 4080.. l:aa,d                - d:lmr(19, 16) aa:asa6(8)
-	m_tmp1 = m_x.read_dword($aa);
-	m_tmp2 = m_y.read_dword($aa);
+	@tmp1 = x:[$aa]
+	@tmp2 = y:[$aa]
 	%p
 	$d:wl(u64(m_tmp1) << 24 | m_tmp2);
 
 4040.. s,l:ea                - s:lmr(19, 16) ea:eam1(8)
-	m_tmp1 = $s:l >> 24;
-	m_tmp2 = $s:l & 0xffffff;
+	@tmp1 = $s:l >> 24
+	@tmp2 = $s:l & 0xffffff
 	%p
-	m_x.write_dword($ea, m_tmp1);
-	m_y.write_dword($ea, m_tmp2);
+	@x:[$ea] = tmp1
+	@y:[$ea] = tmp2
 
 4040.. s,l:abs               - s:lmr(19, 16) abs:eam1a(8)
-	m_tmp1 = $s:l >> 24;
-	m_tmp2 = $s:l & 0xffffff;
+	@tmp1 = $s:l >> 24
+	@tmp2 = $s:l & 0xffffff
 	%p
-	m_x.write_dword($abs, m_tmp1);
-	m_y.write_dword($abs, m_tmp2);
+	@x:[$abs] = tmp1
+	@y:[$abs] = tmp2
 
 4000.. s,l:aa                - s:lmr(19, 16) aa:asa6(8)
-	m_tmp1 = $s:l >> 24;
-	m_tmp2 = $s:l & 0xffffff;
+	@tmp1 = $s:l >> 24
+	@tmp2 = $s:l & 0xffffff
 	%p
-	m_x.write_dword($aa, m_tmp1);
-	m_y.write_dword($aa, m_tmp2);
+	@x:[$aa] = tmp1
+	@y:[$aa] = tmp2
 
 c080.. x:eax,d1 y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) d1:tbrx(18) d2:tbry(16)
-	m_tmp1 = m_x.read_dword($eax);
-	m_tmp2 = m_y.read_dword($eay);
+	@tmp1 = x:[$eax]
+	@tmp2 = y:[$eay]
 	%p
-	$d1:wh(m_tmp1);
-	$d2:wh(m_tmp2);
+	@$d1:wh = tmp1
+	@$d2:wh = tmp2
 
 8080.. x:eax,d1 s2,y:eay     - eax:xyeax(8) eay:xyeay(20, 13, 10) d1:tbrx(18) s2:tbry(16)
-	m_tmp1 = m_x.read_dword($eax);
-	m_y.write_dword($eay, $s2:h);
+	@tmp1 = x:[$eax]
+	@y:[$eay] = $s2:h
 	%p
-	$d1:wh(m_tmp1);
+	@$d1:wh = tmp1
 
 c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2:tbry(16)
-	m_x.write_dword($eax, $s1:h);
-	m_tmp2 = m_y.read_dword($eay);
+	@x:[$eax] = $s1:h
+	@tmp2 = y:[$eay]
 	%p
-	$d2:wh(m_tmp2);
+	@$d2:wh = tmp2
 
 8000.. s1,x:eax s2,y:eay     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) s2:tbry(16)
-	m_x.write_dword($eax, $s1:h);
-	m_y.write_dword($eay, $s2:h);
+	@x:[$eax] = $s1:h
+	@y:[$eay] = $s2:h
 
 2020.. ifcc                  - cc:cc(8)
 	m_ifcc_ccr = get_ccr();
@@ -502,18 +502,18 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 000000                       -
 
 0a70c0 move xy:(r+o),d       - xy:xyc(16) r:ar(8) d:sbr(0) o:exoff()
-	$d:wh($xy:m.read_dword($r + $o));
+	@$d:wh = $xy:[$r + $o]
 
 0a7080 move s,xy:(r+o)       - xy:xyc(16) r:ar(8) s:sbr(0) o:exoff()
-	$xy:m.write_dword($r + $o, $s:h);
+	@$xy:[$r + $o] = $s:h
 
 020090 move xy:(r+o),d       - xy:xyc(5) o:sda7(11, 6) r:ar(8) d:fobr(0)
-	int mrr = BIT(opcode, 8, 3) & 7;
-	$d:wh($xy:m.read_dword(calc_add_r(mrr, $o)));
+	@rn mrr = 8, 3
+	@$d:wh = $xy:[rel(mrr, $o)]
 
 020080 move s,xy:(r+o)       - xy:xyc(5) o:sda7(11, 6) r:ar(8) s:fobr(0)
-	int mrr = BIT(opcode, 8, 3) & 7;
-	$xy:m.write_dword(calc_add_r(mrr, $o), $s:h);
+	@rn mrr = 8, 3
+	@$xy:[rel(mrr, $o)] = $s:h
 
 014080 add #i,d              - i:imm6(8) d:acc(3)
 	$d:w(do_add56(u64($i) << 24, $d));
@@ -1575,7 +1575,7 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	$d:w1(do_lsr24($s, $d:1));
 
 044000 lua ea,d              - ea:eam4(8) d:fvbr1(0)
-	$d:wh($ea);
+	@$d:wh = $ea
 
 040000 lua (r+o),d           - r:ar(8) o:sda7b(11, 4) d:agu(0)
 	u32 lra_o = util::sext((BIT(opcode, 11, 3) << 4) | BIT(opcode, 4, 4), 7);
@@ -1638,7 +1638,7 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	$d1:w($xy:m.read_dword($ea));
 
 054020 movec s1,xy:ea        - ea:eam1(8) xy:xyc(6) s1:fvbr2(0)
-	$xy:m.write_dword($ea, $s1);
+	@$xy:[$ea] = $s1
 
 05c020 movec xy:abs,d1       - abs:eam1a(8) xy:xyc(6) d1:fvbr2(0)
 	$d1:w($xy:m.read_dword($abs));
@@ -1647,82 +1647,82 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	$d1:w($i);
 
 054020 movec s1,xy:abs       - abs:eam1a(8) xy:xyc(6) s1:fvbr2(0)
-	$xy:m.write_dword($abs, $s1);
+	@$xy:[$abs] = $s1
 
 058020 movec xy:aa,d1        - aa:asa6(8) xy:xyc(6) d1:fvbr2(0)
 	$d1:w($xy:m.read_dword($aa));
 
 050020 movec s1,xy:aa        - aa:asa6(8) xy:xyc(6) s1:fvbr2(0)
-	$xy:m.write_dword($aa, $s1);
+	@$xy:[$aa] = $s1
 
 04c0a0 movec s2,d1           - s2:sbr(8) d1:fvbr2(0)
 	$d1:w($s2:h);
 
 0440a0 movec s1,d2           - d2:sbr(8) s1:fvbr2(0)
-	$d2:wh($s1);
+	@$d2:wh = $s1
 
 0500a0 movec #i,d1           - i:imm8(8) d1:fvbr2(0)
 	$d1:w($i);
 
 07c080 movem p:ea,d          - ea:eam1(8) d:sbr(0)
-	$d:wh(m_p.read_dword($ea));
+	@$d:wh = p:[$ea]
 
 074080 movem s,p:ea          - ea:eam1(8) s:sbr(0)
-	m_p.write_dword($ea, $s:h);
+	@p:[$ea] = $s:h
 
 07c080 movem p:abs,d         - abs:eam1a(8) d:sbr(0)
-	$d:wh(m_p.read_dword($abs));
+	@$d:wh = p:[$abs]
 
 074080 movem s,p:abs         - abs:eam1a(8) s:sbr(0)
-	m_p.write_dword($abs, $s:h);
+	@p:[$abs] = $s:h
 
 078000 movem p:aa,d          - aa:asa6(8) d:sbr(0)
-	$d:wh(m_p.read_dword($aa));
+	@$d:wh = p:[$aa]
 
 070000 movem s,p:aa          - aa:asa6(8) s:sbr(0)
-	m_p.write_dword($aa, $s:h);
+	@p:[$aa] = $s:h
 
 08c080 movep xym:ea,xyp:pp   - xyp:xyc(16) ea:eam1(8) xym:xyc(6) pp:asa6p(0)
-	$xyp:m.write_dword($pp, $xym:m.read_dword($ea));
+	@$xyp:[$pp] = $xym:[$ea]
 
 084080 movep xyp:pp,xym:ea   - xyp:xyc(16) ea:eam1(8) xym:xyc(6) pp:asa6p(0)
-	$xym:m.write_dword($ea, $xyp:m.read_dword($pp));
+	@$xym:[$ea] = $xyp:[$pp]
 
 08c080 movep xym:abs,xyp:pp  - xyp:xyc(16) abs:eam1a(8) xym:xyc(6) pp:asa6p(0)
-	$xyp:m.write_dword($pp, $xym:m.read_dword($abs));
+	@$xyp:[$pp] = $xym:[$abs]
 
 084080 movep xyp:pp,xym:abs  - xyp:xyc(16) abs:eam1a(8) xym:xyc(6) pp:asa6p(0)
-	$xym:m.write_dword($abs, $xyp:m.read_dword($pp));
+	@$xym:[$abs] = $xyp:[$pp]
 
 08c080 movep #i,xyp:pp       - xyp:xyc(16) i:eam1i(8) pp:asa6p(0)
-	$xyp:m.write_dword($pp, $i);
+	@$xyp:[$pp] = $i
 
 07c000 movep xym:ea,x:qq     - ea:eam1(8) xym:xyc(6) qq:asa6q(0)
-	m_x.write_dword($qq, $xym:m.read_dword($ea));
+	@x:[$qq] = $xym:[$ea]
 
 074000 movep x:qq,xym:ea     - ea:eam1(8) xym:xyc(6) qq:asa6q(0)
 	$xym:m.write_dword($ea, m_x.read_dword($qq));
 
 07c000 movep xym:abs,x:qq    - abs:eam1a(8) xym:xyc(6) qq:asa6q(0)
-	m_x.write_dword($qq, $xym:m.read_dword($abs));
+	@x:[$qq] = $xym:[$abs]
 
 074000 movep x:qq,xym:abs    - abs:eam1a(8) xym:xyc(6) qq:asa6q(0)
 	$xym:m.write_dword($abs, m_x.read_dword($qq));
 
 07c000 movep #i,x:qq         - i:eam1i(8) qq:asa6q(0)
-	m_x.write_dword($qq, $i);
+	@x:[$qq] = $i
 
 078080 movep xym:ea,y:qq     - ea:eam1(8) xym:xyc(6) qq:asa6q(0)
-	m_y.write_dword($qq, $xym:m.read_dword($ea));
+	@y:[$qq] = $xym:[$ea]
 
 070080 movep y:qq,xym:ea     - ea:eam1(8) xym:xyc(6) qq:asa6q(0)
 	$xym:m.write_dword($ea, m_y.read_dword($qq));
 
 078080 movep xym:abs,y:qq    - abs:eam1a(8) xym:xyc(6) qq:asa6q(0)
-	m_y.write_dword($qq, $xym:m.read_dword($abs));
+	@y:[$qq] = $xym:[$abs]
 
 078080 movep #i,y:qq         - i:eam1i(8) qq:asa6q(0)
-	m_y.write_dword($qq, $i);
+	@y:[$qq] = $i
 
 070080 movep y:qq,xym:abs    - abs:eam1a(8) xym:xyc(6) qq:asa6q(0)
 	$xym:m.write_dword($abs, m_y.read_dword($qq));
@@ -1731,43 +1731,43 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	$xyp:m.write_dword($pp, m_p.read_dword($ea));
 
 084040 movep xyp:pp,p:ea     - xyp:xyc(16) ea:eam1(8) pp:asa6p(0)
-	m_p.write_dword($ea, $xyp:m.read_dword($pp));
+	@p:[$ea] = $xyp:[$pp]
 
 08c040 movep p:abs,xyp:pp    - xyp:xyc(16) abs:eam1a(8) pp:asa6p(0)
 	$xyp:m.write_dword($pp, m_p.read_dword($abs));
 
 084040 movep xyp:pp,p:abs    - xyp:xyc(16) abs:eam1a(8) pp:asa6p(0)
-	m_p.write_dword($abs, $xyp:m.read_dword($pp));
+	@p:[$abs] = $xyp:[$pp]
 
 00c000 movep p:ea,xyp:qq     - xyp:xyc(6) ea:eam1(8) qq:asa6q(0)
 	$xyp:m.write_dword($qq, m_p.read_dword($ea));
 
 008000 movep xyp:qq,p:ea     - xyp:xyc(6) ea:eam1(8) qq:asa6q(0)
-	m_p.write_dword($ea, $xyp:m.read_dword($qq));
+	@p:[$ea] = $xyp:[$qq]
 
 00c000 movep p:abs,xyp:qq    - xyp:xyc(6) abs:eam1a(8) qq:asa6q(0)
 	$xyp:m.write_dword($qq, m_p.read_dword($abs));
 
 008000 movep xyp:qq,p:abs    - xyp:xyc(6) abs:eam1a(8) qq:asa6q(0)
-	m_p.write_dword($abs, $xyp:m.read_dword($qq));
+	@p:[$abs] = $xyp:[$qq]
 
 08c000 movep s,xyp:pp        - xyp:xyc(16) s:sbr(8) pp:asa6p(0)
-	$xyp:m.write_dword($pp, $s:h);
+	@$xyp:[$pp] = $s:h
 
 084000 movep xyp:pp,d        - xyp:xyc(16) d:sbr(8) pp:asa6p(0)
-	$d:wh($xyp:m.read_dword($pp));
+	@$d:wh = $xyp:[$pp]
 
 04c080 movep s,x:qq          - s:sbr(8) qq:asa6qs(6, 0)
-	m_x.write_dword($qq, $s:h);
+	@x:[$qq] = $s:h
 
 044080 movep x:qq,d          - d:sbr(8) qq:asa6qs(6, 0)
-	$d:wh(m_x.read_dword($qq));
+	@$d:wh = x:[$qq]
 
 04c020 movep s,y:qq          - s:sbr(8) qq:asa6qs(6, 0)
-	m_y.write_dword($qq, $s:h);
+	@y:[$qq] = $s:h
 
 044020 movep y:qq,d          - d:sbr(8) qq:asa6qs(6, 0)
-	$d:wh(m_y.read_dword($qq));
+	@$d:wh = y:[$qq]
 
 0100c0 mpy +s,#i,d           - i:imm5m(8) s:damo2(4) d:acc(3) +:sign(2)
 	s64 r = (s64)util::sext($s, 24) * (s64)util::sext($i, 24);
@@ -1958,11 +1958,11 @@ c000.. s1,x:eax y:eay,d2     - eax:xyeax(8) eay:xyeay(20, 13, 10) s1:tbrx(18) d2
 	}
 
 0ac0c0 vsl s,i,l:ea          - s:acc(16) ea:eam1(8) i:imm1(4)
-	m_x.write_dword($ea, $s:1);
+	@x:[$ea] = $s:1
 	m_y.write_dword($ea, ((($s & 0xffffff) << 1) | $i) & 0xffffff);
 
 0ac0c0 vsl s,i,l:abs         - s:acc(16) abs:eam1a(8) i:imm1(4)
-	m_x.write_dword($abs, $s:1);
+	@x:[$abs] = $s:1
 	m_y.write_dword($abs, ((($s & 0xffffff) << 1) | $i) & 0xffffff);
 
 000086 wait                  -
