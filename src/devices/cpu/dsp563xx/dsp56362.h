@@ -14,6 +14,10 @@ class dsp56362_device : public dsp563xx_device {
 public:
 	dsp56362_device(const machine_config &mconfig, const char *tag, device_t *owner, u32 clock);
 
+	// port D: PD0 and PD1
+	auto portd_in_callback() { return m_portd_in.bind(); }
+	auto portd_out_callback() { return m_portd_out.bind(); }
+
 protected:
 	virtual void device_start() override ATTR_COLD;
 	virtual void device_reset() override ATTR_COLD;
@@ -25,6 +29,20 @@ protected:
 	void p_map(address_map &map);
 	void x_map(address_map &map);
 	void y_map(address_map &map);
+
+private:
+	devcb_read8 m_portd_in;
+	devcb_write8 m_portd_out;
+	u32 m_pcrd, m_prrd, m_pdrd;
+	u8 m_portd_pins;
+
+	u32 pdrd_r();
+	void pdrd_w(u32 data);
+	u32 prrd_r() { return m_prrd; }
+	void prrd_w(u32 data);
+	u32 pcrd_r() { return m_pcrd; }
+	void pcrd_w(u32 data);
+	void portd_update();
 };
 
 DECLARE_DEVICE_TYPE(DSP56362, dsp56362_device)
