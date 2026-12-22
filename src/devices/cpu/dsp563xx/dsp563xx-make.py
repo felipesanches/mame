@@ -723,13 +723,34 @@ class Source:
             if type(e) == list:
                 self.ab_scan_gen(f, slot, inst, e[3], changes)
 
+    def gen_xy_address(self, f, slot, islots):
+        # The addresses of a dual X:Y move, decoded when the instruction runs: one handler serves every
+        # register and update mode.
+        sinfo = islots[slot]
+        if sinfo.func.name == 'xyeax':
+            rpos, rbits, mpos = sinfo.params[0], 3, sinfo.params[0] + 3
+            print('\t\tint %s_r = BIT(opcode, %d, %d);' % (slot, rpos, rbits), file=f)
+        else:
+            mpos = sinfo.params[0]
+            xslot = [s for s in islots if islots[s].func.name == 'xyeax'][0]
+            print('\t\tint %s_r = %s_r >= 4 ? %s_r : %s_r + 4;' % (slot, xslot, xslot, xslot), file=f)
+        print('\t\tu32 %s = get_r(%s_r);' % (slot, slot), file=f)
+        print('\t\tswitch(BIT(opcode, %d, 2)) {' % mpos, file=f)
+        print('\t\tcase 1: add_r(%s_r, m_n[%s_r]); break;' % (slot, slot), file=f)
+        print('\t\tcase 2: add_r(%s_r, -1); break;' % slot, file=f)
+        print('\t\tcase 3: add_r(%s_r, 1); break;' % slot, file=f)
+        print('\t\t}', file=f)
+
     def gen(self, f, slots, islots, idstr=''):
         regs24 = set()
+        xy_addresses = []
         for slot, sinfo in self.slots.items():
             if sinfo[SlotMode.read]:
                 if slot in slots:
                     inst = slots[slot]
-                    if inst in NormalRegs:
+                    if islots[slot].func.name in ('xyeax', 'xyeay'):
+                        xy_addresses.append(slot)
+                    elif inst in NormalRegs:
                         if inst == 'a' or inst == 'b':
                             changes = []
                             for line in self.text:
@@ -794,6 +815,9 @@ class Source:
                         print("instanciated slot (read)", slot, inst)
                 else:
                     print('\t\tu32 %s = %s;' % (slot, islots[slot].get_value_expression()), file=f)
+
+        for slot in xy_addresses:
+            self.gen_xy_address(f, slot, islots)
 
         for line in self.text:
             s = '\t\t' + self.expand(line, slots, islots, regs24)
