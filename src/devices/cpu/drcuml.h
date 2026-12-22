@@ -90,6 +90,7 @@ public:
 	bool inuse() const { return m_inuse; }
 	bool invariant() const { return m_invariant; }
 	u32 maxinst() const { return m_maxinst; }
+	u32 instruction_count() const { return m_nextinst; }
 
 	// code generation
 	void end();
