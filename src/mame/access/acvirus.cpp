@@ -110,13 +110,16 @@ protected:
 		m_rambank(*this, "rambank"),
 		m_row(*this, "ROW%u", 0U),
 		m_leds(*this, "leds"),
+		m_rate_pwm(*this, "rate_pwm"),
+		m_rate_led(*this, "lfo%u_rate_led", 1U),
 		m_mdin(*this, "mdin"),
 		m_scan(0),
 		m_led_pattern(0),
 		m_led_pattern_a(0),
 		m_mdin_bit(true),
 		m_lcd_ctrl(0xe0), // P1 resets high
-		m_lcd_data(0xff)
+		m_lcd_data(0xff),
+		m_rate_tio(0x03)
 	{ }
 
 	virtual void machine_start() override ATTR_COLD;
@@ -143,9 +146,12 @@ private:
 	required_memory_bank m_rambank;
 	required_ioport_array<8> m_row;
 	required_device<pwm_display_device> m_leds;
+	required_device<pwm_display_device> m_rate_pwm;
+	output_finder<2> m_rate_led;
 	required_device<midi_port_device> m_mdin;
 
 	void virus_common(machine_config &config) ATTR_COLD;
+	void rate_pwm(machine_config &config) ATTR_COLD;
 
 	void prog_map(address_map &map) ATTR_COLD;
 	void data_map(address_map &map) ATTR_COLD;
@@ -161,6 +167,10 @@ private:
 	void p4_w(u8 data);
 	void p5_w(u8 data);
 
+	template <int N> void rate_tio_w(int state);
+	void rate_pwm_w(offs_t offset, u8 data);
+	void dsp_portd_w(u8 data);
+
 	u8 p402_r();
 
 	void red_palette_init(palette_device &palette) ATTR_COLD;
@@ -172,6 +182,7 @@ private:
 	bool m_mdin_bit;
 	u8 m_lcd_ctrl;
 	u8 m_lcd_data;
+	u8 m_rate_tio;
 };
 
 class acvirus_desktop_state : public acvirus_state
@@ -216,6 +227,41 @@ private:
 };
 
 
+// The LFO 1 and LFO 2 RATE LEDs are not in the matrix: the DSP dims them by PWM, so each LED's brightness
+// follows its LFO.  Outputs lfo1_rate_led and lfo2_rate_led give the level, 0 (off) to 8 (full).
+// Thresholds of the levels, as shares of the time lit:
+constexpr double RATE_LEVELS[8] = { 0.005, 0.02, 0.05, 0.1, 0.2, 0.35, 0.55, 0.8 };
+
+void acvirus_state::rate_pwm(machine_config &config)
+{
+	PWM_DISPLAY(config, m_rate_pwm).set_size(1, 2);
+	for (int i = 0; i < 8; i++)
+		m_rate_pwm->set_bri_one(i, RATE_LEVELS[i]);
+	m_rate_pwm->output_x().set(FUNC(acvirus_state::rate_pwm_w));
+}
+
+void acvirus_state::rate_pwm_w(offs_t offset, u8 data)
+{
+	m_rate_led[offset >> 6] = data;
+}
+
+// The A's DSP program sets INV on timers 1 and 0 but idles them near the end of the period like the later models,
+// so the LEDs must light while TIO is low (inferred, not checked on a board).
+template <int N>
+void acvirus_state::rate_tio_w(int state)
+{
+	m_rate_tio = (m_rate_tio & ~(1 << N)) | (state ? 1 << N : 0);
+	m_rate_pwm->write_row(0, ~m_rate_tio & 3);
+}
+
+// The DSP56362 has no timer pins for this.  The B and C DSP programs run timers 1 and 2 with compare and overflow
+// interrupts whose handlers set PD0 (LFO 1) and PD1 (LFO 2) on overflow and clear them on compare.  As on the A,
+// the LEDs must light while the pins are low (inferred, not checked on a board).
+void acvirus_state::dsp_portd_w(u8 data)
+{
+	m_rate_pwm->write_row(0, ~data & 3);
+}
+
 void acvirus_state::machine_start()
 {
 	m_rombank->configure_entries(0, 16, memregion("maincpu")->base(), 0x8000);
@@ -233,6 +279,7 @@ void acvirus_state::machine_start()
 	save_item(NAME(m_mdin_bit));
 	save_item(NAME(m_lcd_ctrl));
 	save_item(NAME(m_lcd_data));
+	save_item(NAME(m_rate_tio));
 }
 
 void acvirus_state::machine_reset()
@@ -430,6 +477,10 @@ void acvirus_state::virusa_common(machine_config &config)
 	// transmitter 0, slots 0 and 1; which slot is the left channel is not confirmed
 	dsp.add_route(0, "speaker", 1.0, 0);
 	dsp.add_route(1, "speaker", 1.0, 1);
+	// timer 1 dims the LFO 1 RATE LED and timer 0 the LFO 2 one
+	rate_pwm(config);
+	dsp.tio_callback<1>().set(FUNC(acvirus_state::rate_tio_w<0>));
+	dsp.tio_callback<0>().set(FUNC(acvirus_state::rate_tio_w<1>));
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
@@ -450,6 +501,8 @@ void acvirus_state::virusb_common(machine_config &config)
 	// transmitter 0, slots 0 and 1; which slot is the left channel is not confirmed
 	dsp.add_route(0, "speaker", 1.0, 0);
 	dsp.add_route(1, "speaker", 1.0, 1);
+	rate_pwm(config);
+	dsp.portd_out_callback().set(FUNC(acvirus_state::dsp_portd_w));
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);
@@ -474,6 +527,8 @@ void acvirus_state::virusc_common(machine_config &config)
 	// transmitter 0, slots 0 and 1; which slot is the left channel is not confirmed
 	dsp.add_route(0, "speaker", 1.0, 0);
 	dsp.add_route(1, "speaker", 1.0, 1);
+	rate_pwm(config);
+	dsp.portd_out_callback().set(FUNC(acvirus_state::dsp_portd_w)); // PD1 is the LFO 2/3 RATE LED
 	m_dsp->set_addrmap(dsp563xx_device::AS_P, &acvirus_state::virusc_dsp_p_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_X, &acvirus_state::dsp_x_map);
 	m_dsp->set_addrmap(dsp563xx_device::AS_Y, &acvirus_state::dsp_y_map);

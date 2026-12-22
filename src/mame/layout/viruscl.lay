@@ -56,6 +56,14 @@ license:CC0-1.0
 		</disk>
 	</element>
 
+	<!-- LFO RATE LED: brightness level 0 (off) to 8 (full) -->
+	<element name="rate_led" defstate="0">
+		<disk>
+			<color state="0" red="0.5" green="0.5" blue="0.16"/>
+			<color state="8" red="1" green="1" blue="0"/>
+		</disk>
+	</element>
+
 	<!-- Knob body with its value; the item doubles as the knob's drag area -->
 	<element name="knob_0">
 		<disk><color red="0" green="0" blue="0"/><bounds x="15.2" y="16.5" width="47.62" height="51.7"/></disk>
@@ -833,7 +841,7 @@ license:CC0-1.0
 
 <!-- LFO 1 -->
 		<element ref="knob_0" id="knob_knob_3"><!-- RATE --><bounds x="209" y="115" width="77" height="77"/></element>
-		<element ref="led" name="7.a"><bounds x="292" y="108" width="11" height="11"/></element>
+		<element ref="rate_led" name="lfo1_rate_led"><bounds x="292" y="108" width="11" height="11"/></element>
 		<element ref="button" inputtag="ROW2" inputmask="0x20"><!-- SHAPE --><bounds x="320" y="142" width="45" height="45"/></element>
 		<element ref="led" name="5.5"><bounds x="380" y="124" width="11" height="11"/></element>
 		<element ref="led" name="5.7"><bounds x="380" y="141" width="11" height="11"/></element>
@@ -853,7 +861,7 @@ license:CC0-1.0
 
 <!-- LFO 2 -->
 		<element ref="knob_0" id="knob_knob_4"><!-- RATE --><bounds x="209" y="360" width="77" height="77"/></element>
-		<element ref="led" name="7.a"><bounds x="292" y="353" width="11" height="11"/></element>
+		<element ref="rate_led" name="lfo2_rate_led"><bounds x="292" y="353" width="11" height="11"/></element>
 		<element ref="button" inputtag="ROW2" inputmask="0x08"><!-- SHAPE --><bounds x="320" y="386" width="45" height="45"/></element>
 		<element ref="led" name="4.6"><bounds x="380" y="369" width="11" height="11"/></element>
 		<element ref="led" name="4.3"><bounds x="380" y="386" width="11" height="11"/></element>

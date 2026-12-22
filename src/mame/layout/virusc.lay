@@ -56,6 +56,14 @@ license:CC0-1.0
 		</disk>
 	</element>
 
+	<!-- LFO RATE LED: brightness level 0 (off) to 8 (full) -->
+	<element name="rate_led" defstate="0">
+		<disk>
+			<color state="0" red="0.5" green="0.11" blue="0.10"/>
+			<color state="8" red="1" green="0.38" blue="0.29"/>
+		</disk>
+	</element>
+
 	<!-- Knob body with its value; the item doubles as the knob's drag area -->
 	<element name="knob_0">
 		<disk><color red="0.9" green="0.9" blue="1.0" alpha="0.05"/><bounds x="15.2" y="19.77" width="47.62" height="48.91"/></disk>
@@ -837,8 +845,8 @@ license:CC0-1.0
 		<element ref="led" name="0.11"><!-- 0A3 --><bounds x="168" y="233" width="11" height="11"/></element>
 		<element ref="button" inputtag="ROW0" inputmask="0x01"><!-- EDIT --><bounds x="106" y="250" width="45" height="45"/></element>
 		<element ref="button" inputtag="ROW0" inputmask="0x08"><!-- ARP ON --><bounds x="151" y="250" width="45" height="45"/></element>
-		<element ref="led" name=""><bounds x="373" y="106" width="11" height="11"/></element>
-		<element ref="led" name=""><bounds x="460" y="106" width="11" height="11"/></element>
+		<element ref="rate_led" name="lfo1_rate_led"><!-- LFO 1 RATE --><bounds x="373" y="106" width="11" height="11"/></element>
+		<element ref="rate_led" name="lfo2_rate_led"><!-- LFO 2/3 RATE --><bounds x="460" y="106" width="11" height="11"/></element>
 		<element ref="led" name="0.2"><!-- 0B2 --><bounds x="240" y="127" width="11" height="11"/></element>
 		<element ref="button" inputtag="ROW0" inputmask="0x20"><!-- EDIT --><bounds x="222" y="146" width="45" height="45"/></element>
 		<element ref="button" inputtag="ROW1" inputmask="0x01"><!-- SELECT --><bounds x="267" y="146" width="45" height="45"/></element>
